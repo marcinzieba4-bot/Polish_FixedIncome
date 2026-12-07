@@ -1,0 +1,7254 @@
+{
+ "2026-09-01": {
+  "C": "2026-08-31",
+  "irs": {
+   "1": null,
+   "2": null,
+   "3": null,
+   "4": null,
+   "5": null,
+   "7": null,
+   "8": null,
+   "10": null
+  },
+  "fra": {
+   "1x4": 3.84,
+   "3x6": 3.89,
+   "6x9": 4.2,
+   "9x12": 4.32,
+   "3x9": 4.0,
+   "6x12": 4.26
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 276,
+  "eur_irs": {
+   "1": 3.02,
+   "2": 3.14,
+   "3": 3.17,
+   "4": 3.19,
+   "5": 3.2,
+   "8": 3.29,
+   "10": 3.35
+  },
+  "usd_irs": {
+   "1": 4.42,
+   "2": 4.48,
+   "3": 4.48,
+   "4": 4.48,
+   "5": 4.5,
+   "8": 4.59,
+   "10": 4.64
+  },
+  "eurpln_close": 4.3301,
+  "eurpln_session": {
+   "min": 4.3243,
+   "max": 4.344,
+   "open": 4.3417,
+   "close": 4.3301,
+   "fixing": 4.3264
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260901085528/download?id=169705&lang=pl_PL",
+   "created": "2026-09-01T06:33:15Z",
+   "upload": "url time 2026-09-01 08:55:28",
+   "header_date": "31.08.2026",
+   "fx_header_date": "31.08.2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published. For this R all PL IRS tenors are null: the 1 Sep Erste PL IRS block (headed 31.08.2026, UK bank holiday) is a stale copy of the 28 Aug levels (4 of 7 tenors identical with zero change, the rest -1/+4/-1bp while bonds rose 8-10bp); see flags.",
+  "flags": [
+   "Erste STALE PL IRS (irs = null): the 1 Sep daily (id 169705) is headed 31.08.2026 (= C), but C was a UK bank holiday (Summer bank holiday) and its PL IRS block was evidently not updated by the LSEG feed: 4 of the 7 tenors (2Y 4.27, 3Y 4.36, 4Y 4.44, 10Y 4.91) repeat the 28.08 levels exactly with change 0, and the other three print 1Y 4.07 (-1), 5Y 4.57 (+4), 8Y 4.75 (-1), i.e. the block reads -1/0/0/0/+4/-1/0bp (1-10Y) on a day when Polish rates jumped: Bloomberg PL 2Y/5Y/10Y +9/+9/+8bp, BondSpot fixings PS0728/PS0731/DS0436 +6/+11/+8, Erste's own bond table +9/+10/+8, PAP PS0728/PS0731/DS0436 +9/+9/+9 (28 Aug 15:17 -> 31 Aug 14:00), and in the same daily the FRAs moved +0/-1/+8/+9/+6/+8 (1x4..6x12; change columns consistent), EZ IRS +3..+4, US IRS 0..+4. The daily's own commentary says the IRS curve rose by about 6-7bp (bonds +8-11bp). The PL IRS-bond spreads widen by 9/8bp on 31.08 and return the next day (IRS 2Y minus BBG 2Y -11/-20/-10bp, 10Y -107/-115/-105bp on 28.08/31.08/01.09). Same feed pattern as the UK bank holidays of 4 May (exact copy, irs null, R 2026-05-05) and 25 May. Printed (not used): 4.07/4.27/4.36/4.44/4.57 (1-5Y), 4.75/4.91 (8Y/10Y). Not reconstructible: [post-R audit] the 2 Sep daily's PL IRS change columns (+11/+13/+15/+14/+10/+13/+13) are measured from these printed 31.08 levels (level minus change = the stale print within 1bp) and so mostly cover 28 Aug -> 1 Sep (two-day +9/+13/+15/+14/+13/+12/+13 vs Bloomberg PL +12/+13/+11 over the two days; on 1 Sep alone +3/+4/+3): no PL IRS value is available for C. Kept from this daily (fresh): fra, eur_irs, usd_irs, cds5y 51 (CDS block identical to 28.08, a single repeat as usual), pl_bund_10y 276 (+3; BBG gap 274), eurpln_close 4.3301 and the FX session (fixing = NBP 31 Aug).",
+   "PAP table: C = 31 Aug was the UK Summer bank holiday (no gilt session). The UK row of the 1 Sep edition is stamped 28.08.2026 and identical to the 31 Aug edition's UK row: its c_close 4.41/4.62/5.06 is the 28 Aug close (the last close before C, not C-dated; the 2 Sep edition 1D col repeats 5.06 for 31 Aug). All other EU/CEE/TR rows are stamped 31.08.2026 = C; JP/US are live (06:32) with d1 = the 31 Aug close."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260901/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-01 06:34",
+   "columns": [
+    "01.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.47,
+     "y3": null,
+     "y5": 5.46,
+     "y10": 6.06,
+     "d1": null,
+     "2Y": [
+      4.47,
+      4.38,
+      4.36,
+      4.38,
+      4.45,
+      4.38
+     ],
+     "5Y": [
+      5.46,
+      5.37,
+      5.33,
+      5.23,
+      5.14,
+      4.93
+     ],
+     "10Y": [
+      6.06,
+      5.98,
+      5.92,
+      5.76,
+      5.64,
+      5.53
+     ],
+     "c_close": [
+      4.47,
+      5.46,
+      6.06
+     ],
+     "c_close_src": "current column",
+     "note": "Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+3/+2bp above the BondSpot fixings on 28 Aug-31 Aug; OK0129 fixes 23-24bp above the 2Y generic and DS0432 7-8bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.42,
+     "y5": 5.45,
+     "y10": 5.59,
+     "d1": null,
+     "3Y": [
+      5.42,
+      5.37,
+      5.34,
+      5.39,
+      5.33,
+      6.52
+     ],
+     "5Y": [
+      5.45,
+      5.4,
+      5.39,
+      5.47,
+      5.32,
+      6.72
+     ],
+     "10Y": [
+      5.59,
+      5.53,
+      5.49,
+      5.47,
+      5.3,
+      7.09
+     ],
+     "c_close": [
+      5.42,
+      5.45,
+      5.59
+     ],
+     "c_close_src": "current column"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.0,
+     "y3": null,
+     "y5": 4.49,
+     "y10": 5.13,
+     "d1": null,
+     "2Y": [
+      4.0,
+      4.02,
+      3.95,
+      3.99,
+      3.89,
+      3.53
+     ],
+     "5Y": [
+      4.49,
+      4.46,
+      4.39,
+      4.42,
+      4.29,
+      3.9
+     ],
+     "10Y": [
+      5.13,
+      5.09,
+      5.0,
+      4.96,
+      4.78,
+      4.29
+     ],
+     "c_close": [
+      4.0,
+      4.49,
+      5.13
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.58,
+     "y3": null,
+     "y5": 34.83,
+     "y10": 31.84,
+     "d1": null,
+     "2Y": [
+      36.58,
+      36.73,
+      36.74,
+      38.37,
+      39.78,
+      35.74
+     ],
+     "5Y": [
+      34.83,
+      34.85,
+      35.07,
+      35.77,
+      36.03,
+      32.96
+     ],
+     "10Y": [
+      31.84,
+      31.81,
+      32.05,
+      32.32,
+      32.94,
+      29.11
+     ],
+     "c_close": [
+      36.58,
+      34.83,
+      31.84
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.87,
+     "y3": null,
+     "y5": 3.06,
+     "y10": 3.47,
+     "d1": null,
+     "2Y": [
+      2.87,
+      2.85,
+      2.81,
+      2.77,
+      2.53,
+      1.96
+     ],
+     "5Y": [
+      3.06,
+      3.03,
+      2.99,
+      2.95,
+      2.68,
+      2.38
+     ],
+     "10Y": [
+      3.47,
+      3.43,
+      3.4,
+      3.36,
+      3.11,
+      2.97
+     ],
+     "c_close": [
+      2.87,
+      3.06,
+      3.47
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.11,
+     "y3": null,
+     "y5": 3.54,
+     "y10": 4.15,
+     "d1": null,
+     "2Y": [
+      3.11,
+      3.09,
+      3.06,
+      3.0,
+      2.68,
+      2.21
+     ],
+     "5Y": [
+      3.54,
+      3.5,
+      3.47,
+      3.41,
+      3.04,
+      2.76
+     ],
+     "10Y": [
+      4.15,
+      4.1,
+      4.08,
+      4.02,
+      3.65,
+      3.59
+     ],
+     "c_close": [
+      3.11,
+      3.54,
+      4.15
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.92,
+     "y3": null,
+     "y5": 3.2,
+     "y10": 3.67,
+     "d1": null,
+     "2Y": [
+      2.92,
+      2.9,
+      2.86,
+      2.8,
+      2.53,
+      1.98
+     ],
+     "5Y": [
+      3.2,
+      3.16,
+      3.13,
+      3.07,
+      2.78,
+      2.46
+     ],
+     "10Y": [
+      3.67,
+      3.63,
+      3.6,
+      3.55,
+      3.3,
+      3.18
+     ],
+     "c_close": [
+      2.92,
+      3.2,
+      3.67
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.97,
+     "y3": null,
+     "y5": 3.24,
+     "y10": 3.78,
+     "d1": null,
+     "2Y": [
+      2.97,
+      2.95,
+      2.92,
+      2.87,
+      2.61,
+      2.04
+     ],
+     "5Y": [
+      3.24,
+      3.2,
+      3.17,
+      3.11,
+      2.84,
+      2.51
+     ],
+     "10Y": [
+      3.78,
+      3.73,
+      3.71,
+      3.65,
+      3.35,
+      3.33
+     ],
+     "c_close": [
+      2.97,
+      3.24,
+      3.78
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.94,
+     "y3": null,
+     "y5": 3.06,
+     "y10": 3.32,
+     "d1": null,
+     "2Y": [
+      2.94,
+      2.91,
+      2.87,
+      2.82,
+      2.53,
+      1.94
+     ],
+     "5Y": [
+      3.06,
+      3.02,
+      2.99,
+      2.94,
+      2.64,
+      2.26
+     ],
+     "10Y": [
+      3.32,
+      3.28,
+      3.25,
+      3.21,
+      2.94,
+      2.72
+     ],
+     "c_close": [
+      2.94,
+      3.06,
+      3.32
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "31.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.12,
+     "y3": null,
+     "y5": 3.58,
+     "y10": 4.18,
+     "d1": null,
+     "2Y": [
+      3.12,
+      3.09,
+      3.06,
+      3.0,
+      2.68,
+      2.2
+     ],
+     "5Y": [
+      3.58,
+      3.54,
+      3.52,
+      3.42,
+      2.96,
+      2.83
+     ],
+     "10Y": [
+      4.18,
+      4.13,
+      4.12,
+      4.0,
+      3.55,
+      3.51
+     ],
+     "c_close": [
+      3.12,
+      3.58,
+      4.18
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "28.08.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.41,
+     "y3": null,
+     "y5": 4.62,
+     "y10": 5.06,
+     "d1": null,
+     "2Y": [
+      4.41,
+      4.36,
+      4.36,
+      4.33,
+      4.24,
+      3.94
+     ],
+     "5Y": [
+      4.62,
+      4.58,
+      4.59,
+      4.5,
+      4.37,
+      4.1
+     ],
+     "10Y": [
+      5.06,
+      5.03,
+      5.06,
+      4.94,
+      4.81,
+      4.7
+     ],
+     "c_close": [
+      4.41,
+      4.62,
+      5.06
+     ],
+     "c_close_src": "current column",
+     "note": "stamped 28.08.2026, earlier than C: C = 31 Aug was the UK Summer bank holiday; row identical to the 31 Aug edition's UK row. c_close = 28 Aug close (equals the 31 Aug edition current col, the 7 Sep edition 5D col); not C-dated"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "06:32:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.78,
+     "y3": null,
+     "y5": 2.27,
+     "y10": 3.0,
+     "d1": {
+      "y2": 1.73,
+      "y5": 2.21,
+      "y10": 2.96
+     },
+     "2Y": [
+      1.78,
+      1.73,
+      1.68,
+      1.5,
+      1.4,
+      0.89
+     ],
+     "5Y": [
+      2.27,
+      2.21,
+      2.15,
+      2.04,
+      1.91,
+      1.17
+     ],
+     "10Y": [
+      3.0,
+      2.96,
+      2.9,
+      2.81,
+      2.69,
+      1.63
+     ],
+     "c_close": [
+      1.73,
+      2.21,
+      2.96
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:32:00 on morning of R (live, after C); current col unusable, use d1"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "06:32:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.36,
+     "y3": null,
+     "y5": 4.53,
+     "y10": 4.78,
+     "d1": {
+      "y2": 4.34,
+      "y5": 4.5,
+      "y10": 4.75
+     },
+     "2Y": [
+      4.36,
+      4.34,
+      4.17,
+      4.29,
+      4.03,
+      3.62
+     ],
+     "5Y": [
+      4.53,
+      4.5,
+      4.34,
+      4.45,
+      4.17,
+      3.7
+     ],
+     "10Y": [
+      4.78,
+      4.75,
+      4.63,
+      4.73,
+      4.45,
+      4.23
+     ],
+     "c_close": [
+      4.34,
+      4.5,
+      4.75
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:32:00 on morning of R (live, after C); current col unusable, use d1"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260831/dzien-na-fxfi-zloty-nieco-mocniejszy-na-krajowym-rynku-dlugu-mozliwa-korekta",
+   "time": "2026-08-31 14:12",
+   "quote_time": "14:00",
+   "y2": 4.45,
+   "y5": 5.44,
+   "y10": 6.04,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3279,
+   "usdpln": 3.732,
+   "note": "Early piece (14:00 quotes, published 14:12); no later PAP FX/FI note on C (only 2 FX/FI pieces that day: 09:18, 14:12; the next piece (01.09 09:47) uses \"poniedziałek 14:00\" as its previous-session column). Its 2Y/5Y/10Y (4.45/5.44/6.04) are 2/2/2bp below the Bloomberg PL C close (4.47/5.46/6.06), so not flagged. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Erste EUR/PLN close 4.3301"
+  }
+ },
+ "2026-09-02": {
+  "C": "2026-09-01",
+  "irs": {
+   "1": 4.17,
+   "2": 4.4,
+   "3": 4.51,
+   "4": 4.58,
+   "5": 4.66,
+   "7": null,
+   "8": 4.88,
+   "10": 5.04
+  },
+  "fra": {
+   "1x4": 3.86,
+   "3x6": 3.97,
+   "6x9": 4.25,
+   "9x12": 4.4,
+   "3x9": 4.02,
+   "6x12": 4.32
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 277,
+  "eur_irs": {
+   "1": 3.06,
+   "2": 3.21,
+   "3": 3.25,
+   "4": 3.26,
+   "5": 3.27,
+   "8": 3.34,
+   "10": 3.41
+  },
+  "usd_irs": {
+   "1": 4.45,
+   "2": 4.53,
+   "3": 4.54,
+   "4": 4.53,
+   "5": 4.55,
+   "8": 4.63,
+   "10": 4.68
+  },
+  "eurpln_close": 4.329,
+  "eurpln_session": {
+   "min": 4.3202,
+   "max": 4.3347,
+   "open": 4.3269,
+   "close": 4.329,
+   "fixing": 4.3328
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260902084922/download?id=169707&lang=pl_PL",
+   "created": "2026-09-02T06:33:46Z",
+   "upload": "url time 2026-09-02 08:49:22",
+   "header_date": "01.09.2026",
+   "fx_header_date": "01.09.2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Erste note (values used): the 2 Sep daily (headed 01.09.2026) prints fresh PL IRS levels (4.17/4.40/4.51/4.58/4.66, 8Y/10Y 4.88/5.04), but its PL IRS change column (+11/+13/+15/+14/+10/+13/+13bp) is measured against the stale 31.08 print (see R 2026-09-01), so it mostly reflects the 31 Aug move missed by the feed: the 1 Sep session alone moved Bloomberg PL 2Y/5Y/10Y +3/+4/+3bp, Erste's bond table +3/+3/+2, FRA +2/+9/+5/+8/+3/+7. Do not describe a 10-15bp rise of PLN swap rates on 1 Sep; the change versus the last valid print (28.08) is +9/+13/+15/+14/+13/+12/+13bp over two sessions. FRA, US/EZ IRS, CDS (51; the CDS block is identical to 28.08 and 31.08, a double repeat, while the spread column moved) and spread (277, BBG gap 275) are fresh."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260902/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-02 06:35",
+   "columns": [
+    "02.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.5,
+     "y3": null,
+     "y5": 5.5,
+     "y10": 6.09,
+     "d1": null,
+     "2Y": [
+      4.5,
+      4.47,
+      4.35,
+      4.38,
+      4.48,
+      4.39
+     ],
+     "5Y": [
+      5.5,
+      5.46,
+      5.28,
+      5.23,
+      5.27,
+      4.92
+     ],
+     "10Y": [
+      6.09,
+      6.06,
+      5.86,
+      5.76,
+      5.72,
+      5.52
+     ],
+     "c_close": [
+      4.5,
+      5.5,
+      6.09
+     ],
+     "c_close_src": "current column",
+     "note": "Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+3/+2..+3bp above the BondSpot fixings on 28 Aug-1 Sep; OK0129 fixes 23-24bp above the 2Y generic and DS0432 7-8bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.5,
+     "y5": 5.56,
+     "y10": 5.71,
+     "d1": null,
+     "3Y": [
+      5.5,
+      5.42,
+      5.36,
+      5.39,
+      5.38,
+      6.52
+     ],
+     "5Y": [
+      5.56,
+      5.45,
+      5.41,
+      5.47,
+      5.39,
+      6.72
+     ],
+     "10Y": [
+      5.71,
+      5.59,
+      5.51,
+      5.47,
+      5.36,
+      7.11
+     ],
+     "c_close": [
+      5.5,
+      5.56,
+      5.71
+     ],
+     "c_close_src": "current column"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.04,
+     "y3": null,
+     "y5": 4.55,
+     "y10": 5.19,
+     "d1": null,
+     "2Y": [
+      4.04,
+      4.0,
+      3.96,
+      3.99,
+      3.91,
+      3.52
+     ],
+     "5Y": [
+      4.55,
+      4.49,
+      4.37,
+      4.42,
+      4.33,
+      3.9
+     ],
+     "10Y": [
+      5.19,
+      5.13,
+      4.99,
+      4.96,
+      4.83,
+      4.32
+     ],
+     "c_close": [
+      4.04,
+      4.55,
+      5.19
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.58,
+     "y3": null,
+     "y5": 34.69,
+     "y10": 31.86,
+     "d1": null,
+     "2Y": [
+      36.58,
+      36.58,
+      36.57,
+      38.37,
+      39.79,
+      35.74
+     ],
+     "5Y": [
+      34.69,
+      34.83,
+      34.87,
+      35.77,
+      35.94,
+      33.05
+     ],
+     "10Y": [
+      31.86,
+      31.84,
+      31.92,
+      32.32,
+      32.62,
+      29.25
+     ],
+     "c_close": [
+      36.58,
+      34.69,
+      31.86
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.9,
+     "y3": null,
+     "y5": 3.08,
+     "y10": 3.49,
+     "d1": null,
+     "2Y": [
+      2.9,
+      2.87,
+      2.75,
+      2.77,
+      2.61,
+      1.99
+     ],
+     "5Y": [
+      3.08,
+      3.06,
+      2.93,
+      2.95,
+      2.75,
+      2.4
+     ],
+     "10Y": [
+      3.49,
+      3.47,
+      3.35,
+      3.36,
+      3.15,
+      3.0
+     ],
+     "c_close": [
+      2.9,
+      3.08,
+      3.49
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.13,
+     "y3": null,
+     "y5": 3.56,
+     "y10": 4.17,
+     "d1": null,
+     "2Y": [
+      3.13,
+      3.11,
+      2.99,
+      3.0,
+      2.79,
+      2.23
+     ],
+     "5Y": [
+      3.56,
+      3.54,
+      3.39,
+      3.41,
+      3.13,
+      2.79
+     ],
+     "10Y": [
+      4.17,
+      4.15,
+      4.0,
+      4.02,
+      3.74,
+      3.61
+     ],
+     "c_close": [
+      3.13,
+      3.56,
+      4.17
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.95,
+     "y3": null,
+     "y5": 3.23,
+     "y10": 3.69,
+     "d1": null,
+     "2Y": [
+      2.95,
+      2.92,
+      2.8,
+      2.8,
+      2.63,
+      2.0
+     ],
+     "5Y": [
+      3.23,
+      3.2,
+      3.07,
+      3.07,
+      2.87,
+      2.48
+     ],
+     "10Y": [
+      3.69,
+      3.67,
+      3.55,
+      3.55,
+      3.37,
+      3.19
+     ],
+     "c_close": [
+      2.95,
+      3.23,
+      3.69
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.99,
+     "y3": null,
+     "y5": 3.26,
+     "y10": 3.8,
+     "d1": null,
+     "2Y": [
+      2.99,
+      2.97,
+      2.86,
+      2.87,
+      2.71,
+      2.06
+     ],
+     "5Y": [
+      3.26,
+      3.24,
+      3.11,
+      3.11,
+      2.92,
+      2.53
+     ],
+     "10Y": [
+      3.8,
+      3.78,
+      3.65,
+      3.65,
+      3.43,
+      3.35
+     ],
+     "c_close": [
+      2.99,
+      3.26,
+      3.8
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.96,
+     "y3": null,
+     "y5": 3.09,
+     "y10": 3.34,
+     "d1": null,
+     "2Y": [
+      2.96,
+      2.94,
+      2.81,
+      2.82,
+      2.63,
+      1.96
+     ],
+     "5Y": [
+      3.09,
+      3.06,
+      2.93,
+      2.94,
+      2.72,
+      2.28
+     ],
+     "10Y": [
+      3.34,
+      3.32,
+      3.2,
+      3.21,
+      3.0,
+      2.75
+     ],
+     "c_close": [
+      2.96,
+      3.09,
+      3.34
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.15,
+     "y3": null,
+     "y5": 3.61,
+     "y10": 4.21,
+     "d1": null,
+     "2Y": [
+      3.15,
+      3.12,
+      2.99,
+      3.0,
+      2.78,
+      2.22
+     ],
+     "5Y": [
+      3.61,
+      3.58,
+      3.45,
+      3.42,
+      3.05,
+      2.85
+     ],
+     "10Y": [
+      4.21,
+      4.18,
+      4.05,
+      4.0,
+      3.63,
+      3.54
+     ],
+     "c_close": [
+      3.15,
+      3.61,
+      4.21
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "01.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.61,
+     "y3": null,
+     "y5": 4.71,
+     "y10": 5.22,
+     "d1": null,
+     "2Y": [
+      4.61,
+      4.41,
+      4.31,
+      4.4,
+      4.33,
+      3.97
+     ],
+     "5Y": [
+      4.71,
+      4.62,
+      4.53,
+      4.6,
+      4.45,
+      4.13
+     ],
+     "10Y": [
+      5.22,
+      5.06,
+      4.99,
+      5.05,
+      4.9,
+      4.75
+     ],
+     "c_close": [
+      4.61,
+      4.71,
+      5.22
+     ],
+     "c_close_src": "current column"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "06:33:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.86,
+     "y3": null,
+     "y5": 2.31,
+     "y10": 3.02,
+     "d1": {
+      "y2": 1.79,
+      "y5": 2.27,
+      "y10": 3.01
+     },
+     "2Y": [
+      1.86,
+      1.79,
+      1.7,
+      1.5,
+      1.39,
+      0.87
+     ],
+     "5Y": [
+      2.31,
+      2.27,
+      2.15,
+      2.04,
+      1.87,
+      1.16
+     ],
+     "10Y": [
+      3.02,
+      3.01,
+      2.9,
+      2.81,
+      2.58,
+      1.62
+     ],
+     "c_close": [
+      1.79,
+      2.27,
+      3.01
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:33:00 on morning of R (live, after C); current col unusable, use d1"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "06:33:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.4,
+     "y3": null,
+     "y5": 4.56,
+     "y10": 4.8,
+     "d1": {
+      "y2": 4.4,
+      "y5": 4.56,
+      "y10": 4.8
+     },
+     "2Y": [
+      4.4,
+      4.4,
+      4.21,
+      4.29,
+      4.04,
+      3.64
+     ],
+     "5Y": [
+      4.56,
+      4.56,
+      4.36,
+      4.45,
+      4.17,
+      3.72
+     ],
+     "10Y": [
+      4.8,
+      4.8,
+      4.65,
+      4.73,
+      4.44,
+      4.26
+     ],
+     "c_close": [
+      4.4,
+      4.56,
+      4.8
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:33:00 on morning of R (live, after C); current col unusable, use d1"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260901/dzien-na-fxfi-eurozloty-bez-wiekszych-zmian-notowania-usdpln-lekko-w-gore",
+   "time": "2026-09-01 17:54",
+   "quote_time": "17:48",
+   "y2": 4.48,
+   "y5": 5.48,
+   "y10": 6.07,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3294,
+   "usdpln": 3.7351,
+   "note": "Quotes 17:48 (published 17:54); 2 FX/FI pieces on C (09:47, 17:54); the next piece (02.09 09:28) uses \"wtorek 17:48\" as its previous-session column. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.50/5.50/6.09; Erste EUR/PLN close 4.3290"
+  }
+ },
+ "2026-09-03": {
+  "C": "2026-09-02",
+  "irs": {
+   "1": 4.24,
+   "2": 4.48,
+   "3": 4.6,
+   "4": 4.68,
+   "5": 4.76,
+   "7": null,
+   "8": 4.98,
+   "10": 5.14
+  },
+  "fra": {
+   "1x4": 3.89,
+   "3x6": 4.03,
+   "6x9": 4.33,
+   "9x12": 4.5,
+   "3x9": 4.1,
+   "6x12": 4.41
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 280,
+  "eur_irs": {
+   "1": 3.06,
+   "2": 3.2,
+   "3": 3.22,
+   "4": 3.25,
+   "5": 3.27,
+   "8": 3.34,
+   "10": 3.4
+  },
+  "usd_irs": {
+   "1": 4.43,
+   "2": 4.51,
+   "3": 4.51,
+   "4": 4.51,
+   "5": 4.53,
+   "8": 4.61,
+   "10": 4.67
+  },
+  "eurpln_close": 4.3281,
+  "eurpln_session": {
+   "min": 4.3245,
+   "max": 4.339,
+   "open": 4.3356,
+   "close": 4.3281,
+   "fixing": 4.3311
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260903090525/download?id=169710&lang=pl_PL",
+   "created": "2026-09-03T06:50:14Z",
+   "upload": "url time 2026-09-03 09:05:25 (late: 5 min after the 09:00 open of R; PDF created 08:50:14 CEST)",
+   "header_date": "02.09.2026",
+   "fx_header_date": "02.09.2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260903/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-03 06:35",
+   "columns": [
+    "03.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.55,
+     "y3": null,
+     "y5": 5.57,
+     "y10": 6.16,
+     "d1": null,
+     "2Y": [
+      4.55,
+      4.5,
+      4.31,
+      4.38,
+      4.46,
+      4.36
+     ],
+     "5Y": [
+      5.57,
+      5.5,
+      5.26,
+      5.23,
+      5.23,
+      4.91
+     ],
+     "10Y": [
+      6.16,
+      6.09,
+      5.86,
+      5.76,
+      5.68,
+      5.5
+     ],
+     "c_close": [
+      4.55,
+      5.57,
+      6.16
+     ],
+     "c_close_src": "current column",
+     "note": "Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+3/+2..+3bp above the BondSpot fixings on 28 Aug-2 Sep; OK0129 fixes 23-25bp above the 2Y generic and DS0432 7-8bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.54,
+     "y5": 5.57,
+     "y10": 5.72,
+     "d1": null,
+     "3Y": [
+      5.54,
+      5.5,
+      5.31,
+      5.39,
+      5.35,
+      6.56
+     ],
+     "5Y": [
+      5.57,
+      5.56,
+      5.35,
+      5.47,
+      5.35,
+      6.75
+     ],
+     "10Y": [
+      5.72,
+      5.71,
+      5.46,
+      5.47,
+      5.35,
+      7.15
+     ],
+     "c_close": [
+      5.54,
+      5.57,
+      5.72
+     ],
+     "c_close_src": "current column"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.07,
+     "y3": null,
+     "y5": 4.58,
+     "y10": 5.21,
+     "d1": null,
+     "2Y": [
+      4.07,
+      4.04,
+      3.98,
+      3.99,
+      3.97,
+      3.53
+     ],
+     "5Y": [
+      4.58,
+      4.55,
+      4.41,
+      4.42,
+      4.33,
+      3.92
+     ],
+     "10Y": [
+      5.21,
+      5.19,
+      5.02,
+      4.96,
+      4.81,
+      4.35
+     ],
+     "c_close": [
+      4.07,
+      4.58,
+      5.21
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.46,
+     "y3": null,
+     "y5": 34.82,
+     "y10": 31.82,
+     "d1": null,
+     "2Y": [
+      36.46,
+      36.58,
+      36.57,
+      38.37,
+      39.5,
+      36.62
+     ],
+     "5Y": [
+      34.82,
+      34.69,
+      34.87,
+      35.77,
+      35.38,
+      33.99
+     ],
+     "10Y": [
+      31.82,
+      31.86,
+      31.87,
+      32.32,
+      32.14,
+      30.2
+     ],
+     "c_close": [
+      36.46,
+      34.82,
+      31.82
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.95,
+     "y3": null,
+     "y5": 3.11,
+     "y10": 3.52,
+     "d1": null,
+     "2Y": [
+      2.95,
+      2.9,
+      2.78,
+      2.77,
+      2.61,
+      2.0
+     ],
+     "5Y": [
+      3.11,
+      3.08,
+      2.96,
+      2.95,
+      2.73,
+      2.43
+     ],
+     "10Y": [
+      3.52,
+      3.49,
+      3.38,
+      3.36,
+      3.12,
+      3.04
+     ],
+     "c_close": [
+      2.95,
+      3.11,
+      3.52
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.18,
+     "y3": null,
+     "y5": 3.6,
+     "y10": 4.21,
+     "d1": null,
+     "2Y": [
+      3.18,
+      3.13,
+      3.03,
+      3.0,
+      2.77,
+      2.27
+     ],
+     "5Y": [
+      3.6,
+      3.56,
+      3.44,
+      3.41,
+      3.09,
+      2.85
+     ],
+     "10Y": [
+      4.21,
+      4.17,
+      4.06,
+      4.02,
+      3.69,
+      3.68
+     ],
+     "c_close": [
+      3.18,
+      3.6,
+      4.21
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.99,
+     "y3": null,
+     "y5": 3.26,
+     "y10": 3.72,
+     "d1": null,
+     "2Y": [
+      2.99,
+      2.95,
+      2.84,
+      2.8,
+      2.59,
+      2.02
+     ],
+     "5Y": [
+      3.26,
+      3.23,
+      3.11,
+      3.07,
+      2.84,
+      2.51
+     ],
+     "10Y": [
+      3.72,
+      3.69,
+      3.58,
+      3.55,
+      3.34,
+      3.23
+     ],
+     "c_close": [
+      2.99,
+      3.26,
+      3.72
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.03,
+     "y3": null,
+     "y5": 3.3,
+     "y10": 3.83,
+     "d1": null,
+     "2Y": [
+      3.03,
+      2.99,
+      2.88,
+      2.87,
+      2.69,
+      2.09
+     ],
+     "5Y": [
+      3.3,
+      3.26,
+      3.14,
+      3.11,
+      2.89,
+      2.57
+     ],
+     "10Y": [
+      3.83,
+      3.8,
+      3.69,
+      3.65,
+      3.39,
+      3.4
+     ],
+     "c_close": [
+      3.03,
+      3.3,
+      3.83
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.0,
+     "y3": null,
+     "y5": 3.12,
+     "y10": 3.38,
+     "d1": null,
+     "2Y": [
+      3.0,
+      2.96,
+      2.84,
+      2.82,
+      2.62,
+      1.97
+     ],
+     "5Y": [
+      3.12,
+      3.09,
+      2.96,
+      2.94,
+      2.69,
+      2.31
+     ],
+     "10Y": [
+      3.38,
+      3.34,
+      3.23,
+      3.21,
+      2.98,
+      2.79
+     ],
+     "c_close": [
+      3.0,
+      3.12,
+      3.38
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.19,
+     "y3": null,
+     "y5": 3.66,
+     "y10": 4.25,
+     "d1": null,
+     "2Y": [
+      3.19,
+      3.15,
+      3.03,
+      3.0,
+      2.77,
+      2.24
+     ],
+     "5Y": [
+      3.66,
+      3.61,
+      3.49,
+      3.42,
+      3.02,
+      2.88
+     ],
+     "10Y": [
+      4.25,
+      4.21,
+      4.09,
+      4.0,
+      3.6,
+      3.58
+     ],
+     "c_close": [
+      3.19,
+      3.66,
+      4.25
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "02.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.62,
+     "y3": null,
+     "y5": 4.72,
+     "y10": 5.23,
+     "d1": null,
+     "2Y": [
+      4.62,
+      4.61,
+      4.35,
+      4.4,
+      4.31,
+      3.98
+     ],
+     "5Y": [
+      4.72,
+      4.71,
+      4.57,
+      4.6,
+      4.42,
+      4.17
+     ],
+     "10Y": [
+      5.23,
+      5.22,
+      5.03,
+      5.05,
+      4.86,
+      4.8
+     ],
+     "c_close": [
+      4.62,
+      4.72,
+      5.23
+     ],
+     "c_close_src": "current column"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "06:33:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.86,
+     "y3": null,
+     "y5": 2.29,
+     "y10": 2.97,
+     "d1": {
+      "y2": 1.87,
+      "y5": 2.32,
+      "y10": 3.03
+     },
+     "2Y": [
+      1.86,
+      1.87,
+      1.7,
+      1.57,
+      1.41,
+      0.87
+     ],
+     "5Y": [
+      2.29,
+      2.32,
+      2.16,
+      2.09,
+      1.91,
+      1.16
+     ],
+     "10Y": [
+      2.97,
+      3.03,
+      2.91,
+      2.84,
+      2.64,
+      1.63
+     ],
+     "c_close": [
+      1.87,
+      2.32,
+      3.03
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:33:00 on morning of R (live, after C); current col unusable, use d1"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "06:33:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.37,
+     "y3": null,
+     "y5": 4.53,
+     "y10": 4.77,
+     "d1": {
+      "y2": 4.37,
+      "y5": 4.53,
+      "y10": 4.78
+     },
+     "2Y": [
+      4.37,
+      4.37,
+      4.23,
+      4.24,
+      4.08,
+      3.62
+     ],
+     "5Y": [
+      4.53,
+      4.53,
+      4.4,
+      4.39,
+      4.22,
+      3.69
+     ],
+     "10Y": [
+      4.77,
+      4.78,
+      4.68,
+      4.68,
+      4.49,
+      4.22
+     ],
+     "c_close": [
+      4.37,
+      4.53,
+      4.78
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:33:00 on morning of R (live, after C); current col unusable, use d1"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260902/dzien-na-fxfi-pln-pozostaje-na-ok-433eur-rentownosci-spw-nadal-w-trendzie",
+   "time": "2026-09-02 16:46",
+   "quote_time": "16:35",
+   "y2": 4.52,
+   "y5": 5.54,
+   "y10": 6.14,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3298,
+   "usdpln": 3.735,
+   "note": "Quotes 16:35 (published 16:46); 2 FX/FI pieces on C (09:28, 16:46); the next piece (03.09 09:25) uses \"środa 16:35\" as its previous-session column. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.55/5.57/6.16; Erste EUR/PLN close 4.3281"
+  }
+ },
+ "2026-09-04": {
+  "C": "2026-09-03",
+  "irs": {
+   "1": 4.2,
+   "2": 4.43,
+   "3": 4.56,
+   "4": 4.64,
+   "5": 4.72,
+   "7": null,
+   "8": 4.95,
+   "10": 5.1
+  },
+  "fra": {
+   "1x4": 3.88,
+   "3x6": 4.0,
+   "6x9": 4.3,
+   "9x12": 4.46,
+   "3x9": 4.06,
+   "6x12": 4.38
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 278,
+  "eur_irs": {
+   "1": 3.05,
+   "2": 3.18,
+   "3": 3.21,
+   "4": 3.22,
+   "5": 3.24,
+   "8": 3.32,
+   "10": 3.39
+  },
+  "usd_irs": {
+   "1": 4.4,
+   "2": 4.48,
+   "3": 4.49,
+   "4": 4.5,
+   "5": 4.52,
+   "8": 4.6,
+   "10": 4.66
+  },
+  "eurpln_close": 4.3228,
+  "eurpln_session": {
+   "min": 4.3245,
+   "max": 4.3313,
+   "open": 4.3271,
+   "close": 4.3228,
+   "fixing": 4.3211
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260904083743/download?id=169711&lang=pl_PL",
+   "created": "2026-09-04T06:22:17Z",
+   "upload": "url time 2026-09-04 08:37:43",
+   "header_date": "03.09.2026",
+   "fx_header_date": "03.09.2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "PAP close note: no PAP FX/FI afternoon piece of C (3 Sep) is linked from the strefainwestorow listing (pages 177-179 carry the 3 Sep links; pages 158-186 fetched; only the 09:25 morning piece with 09:16 quotes is listed, and a web search found nothing). The next morning piece (4 Sep 09:25, published after the open of R; read only for C-dated values) shows a \"czwartek 16:35\" column: EUR/PLN 4.3257, PS0728/PS0731/DS0436 4.50/5.51/6.09; pap_close carries these 16:35 quotes and its url/time point to that piece (June R 3 Jun precedent). They are 3/1/2bp below the Bloomberg PL C close (4.53/5.52/6.11). The only piece on C published before R has 09:16 quotes (EUR/PLN 4.3300, 4.49/5.51/6.10).",
+   "Erste FX block (03.09.2026) internally inconsistent: EUR/PLN min 4.3245 / max 4.3313 / open 4.3271 / close 4.3228 / fixing 4.3211, i.e. the close and the NBP fixing (171/A 4.3211) lie below the printed session minimum. The close (kept as eurpln_close, 4.3228) is consistent with the PAP 16:35 quote 4.3257 and with the 4 Sep daily's opening rate 4.3185; the printed min (kept as printed in eurpln_session) is not reliable. USD/PLN and EUR/USD are consistent. The rate tables of the same daily chain cleanly."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260904/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-04 07:20",
+   "columns": [
+    "04.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.53,
+     "y3": null,
+     "y5": 5.52,
+     "y10": 6.11,
+     "d1": null,
+     "2Y": [
+      4.53,
+      4.55,
+      4.37,
+      4.3,
+      4.47,
+      4.38
+     ],
+     "5Y": [
+      5.52,
+      5.57,
+      5.31,
+      5.14,
+      5.26,
+      4.93
+     ],
+     "10Y": [
+      6.11,
+      6.16,
+      5.92,
+      5.67,
+      5.7,
+      5.51
+     ],
+     "c_close": [
+      4.53,
+      5.52,
+      6.11
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col); Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+3/+2..+3bp above the BondSpot fixings on 28 Aug-3 Sep; OK0129 fixes 21-25bp above the 2Y generic and DS0432 7-10bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.47,
+     "y5": 5.52,
+     "y10": 5.65,
+     "d1": null,
+     "3Y": [
+      5.47,
+      5.54,
+      5.32,
+      5.38,
+      5.4,
+      6.57
+     ],
+     "5Y": [
+      5.52,
+      5.57,
+      5.35,
+      5.46,
+      5.41,
+      6.78
+     ],
+     "10Y": [
+      5.65,
+      5.72,
+      5.47,
+      5.47,
+      5.47,
+      7.15
+     ],
+     "c_close": [
+      5.47,
+      5.52,
+      5.65
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.04,
+     "y3": null,
+     "y5": 4.52,
+     "y10": 5.15,
+     "d1": null,
+     "2Y": [
+      4.04,
+      4.07,
+      4.0,
+      3.96,
+      4.04,
+      3.51
+     ],
+     "5Y": [
+      4.52,
+      4.58,
+      4.41,
+      4.37,
+      4.34,
+      3.92
+     ],
+     "10Y": [
+      5.15,
+      5.21,
+      5.06,
+      4.9,
+      4.83,
+      4.37
+     ],
+     "c_close": [
+      4.04,
+      4.52,
+      5.15
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.26,
+     "y3": null,
+     "y5": 34.77,
+     "y10": 31.71,
+     "d1": null,
+     "2Y": [
+      36.26,
+      36.46,
+      36.76,
+      38.11,
+      39.54,
+      37.41
+     ],
+     "5Y": [
+      34.77,
+      34.82,
+      34.84,
+      35.53,
+      35.49,
+      34.46
+     ],
+     "10Y": [
+      31.71,
+      31.82,
+      31.87,
+      32.24,
+      32.22,
+      30.57
+     ],
+     "c_close": [
+      36.26,
+      34.77,
+      31.71
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.89,
+     "y3": null,
+     "y5": 3.06,
+     "y10": 3.42,
+     "d1": null,
+     "2Y": [
+      2.89,
+      2.95,
+      2.8,
+      2.73,
+      2.66,
+      2.0
+     ],
+     "5Y": [
+      3.06,
+      3.11,
+      2.98,
+      2.9,
+      2.78,
+      2.4
+     ],
+     "10Y": [
+      3.42,
+      3.52,
+      3.4,
+      3.31,
+      3.18,
+      3.0
+     ],
+     "c_close": [
+      2.89,
+      3.06,
+      3.42
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.12,
+     "y3": null,
+     "y5": 3.55,
+     "y10": 4.16,
+     "d1": null,
+     "2Y": [
+      3.12,
+      3.18,
+      3.05,
+      2.95,
+      2.84,
+      2.23
+     ],
+     "5Y": [
+      3.55,
+      3.6,
+      3.46,
+      3.33,
+      3.17,
+      2.79
+     ],
+     "10Y": [
+      4.16,
+      4.21,
+      4.08,
+      3.94,
+      3.78,
+      3.61
+     ],
+     "c_close": [
+      3.12,
+      3.55,
+      4.16
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.95,
+     "y3": null,
+     "y5": 3.21,
+     "y10": 3.67,
+     "d1": null,
+     "2Y": [
+      2.95,
+      2.99,
+      2.85,
+      2.76,
+      2.65,
+      1.99
+     ],
+     "5Y": [
+      3.21,
+      3.26,
+      3.12,
+      3.01,
+      2.9,
+      2.47
+     ],
+     "10Y": [
+      3.67,
+      3.72,
+      3.6,
+      3.49,
+      3.4,
+      3.18
+     ],
+     "c_close": [
+      2.95,
+      3.21,
+      3.67
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.98,
+     "y3": null,
+     "y5": 3.25,
+     "y10": 3.78,
+     "d1": null,
+     "2Y": [
+      2.98,
+      3.03,
+      2.9,
+      2.83,
+      2.74,
+      2.06
+     ],
+     "5Y": [
+      3.25,
+      3.3,
+      3.16,
+      3.06,
+      2.96,
+      2.52
+     ],
+     "10Y": [
+      3.78,
+      3.83,
+      3.7,
+      3.59,
+      3.46,
+      3.35
+     ],
+     "c_close": [
+      2.98,
+      3.25,
+      3.78
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.96,
+     "y3": null,
+     "y5": 3.08,
+     "y10": 3.34,
+     "d1": null,
+     "2Y": [
+      2.96,
+      3.0,
+      2.86,
+      2.78,
+      2.67,
+      1.97
+     ],
+     "5Y": [
+      3.08,
+      3.12,
+      2.98,
+      2.89,
+      2.75,
+      2.28
+     ],
+     "10Y": [
+      3.34,
+      3.38,
+      3.25,
+      3.15,
+      3.04,
+      2.74
+     ],
+     "c_close": [
+      2.96,
+      3.08,
+      3.34
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.14,
+     "y3": null,
+     "y5": 3.61,
+     "y10": 4.2,
+     "d1": null,
+     "2Y": [
+      3.14,
+      3.19,
+      3.05,
+      2.95,
+      2.82,
+      2.22
+     ],
+     "5Y": [
+      3.61,
+      3.66,
+      3.5,
+      3.36,
+      3.1,
+      2.85
+     ],
+     "10Y": [
+      4.2,
+      4.25,
+      4.11,
+      3.94,
+      3.67,
+      3.54
+     ],
+     "c_close": [
+      3.14,
+      3.61,
+      4.2
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.52,
+     "y3": null,
+     "y5": 4.62,
+     "y10": 5.13,
+     "d1": null,
+     "2Y": [
+      4.52,
+      4.62,
+      4.36,
+      4.31,
+      4.37,
+      3.96
+     ],
+     "5Y": [
+      4.62,
+      4.72,
+      4.58,
+      4.5,
+      4.49,
+      4.13
+     ],
+     "10Y": [
+      5.13,
+      5.23,
+      5.03,
+      4.95,
+      4.93,
+      4.75
+     ],
+     "c_close": [
+      4.52,
+      4.62,
+      5.13
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 7 Sep edition 1D col, the 11 Sep edition 5D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.83,
+     "y3": null,
+     "y5": 2.23,
+     "y10": 2.91,
+     "d1": {
+      "y2": 1.85,
+      "y5": 2.28,
+      "y10": 2.96
+     },
+     "2Y": [
+      1.83,
+      1.85,
+      1.71,
+      1.58,
+      1.42,
+      0.85
+     ],
+     "5Y": [
+      2.23,
+      2.28,
+      2.19,
+      2.09,
+      1.93,
+      1.14
+     ],
+     "10Y": [
+      2.91,
+      2.96,
+      2.93,
+      2.86,
+      2.67,
+      1.6
+     ],
+     "c_close": [
+      1.85,
+      2.28,
+      2.96
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column in this edition (published 07:20 CEST = 14:20 JST on 4 Sep, i.e. JGB session open); current col 1.83/2.23/2.91 differs from its 1D col (1.85/2.28/2.96), which is the 3 Sep close (the 10 Sep edition 5D col); the 5D col (1.71/2.19/2.93) is the 28 Aug value (the 31 Aug edition 1D col): live. d1 = C close (1.85/2.28/2.96)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.33,
+     "y3": null,
+     "y5": 4.51,
+     "y10": 4.76,
+     "d1": {
+      "y2": 4.34,
+      "y5": 4.51,
+      "y10": 4.77
+     },
+     "2Y": [
+      4.33,
+      4.34,
+      4.34,
+      4.19,
+      4.04,
+      3.59
+     ],
+     "5Y": [
+      4.51,
+      4.51,
+      4.48,
+      4.33,
+      4.18,
+      3.65
+     ],
+     "10Y": [
+      4.76,
+      4.77,
+      4.72,
+      4.61,
+      4.47,
+      4.16
+     ],
+     "c_close": [
+      4.34,
+      4.51,
+      4.77
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column in this edition (published 07:20); inferred live morning-of-R quote: the 1D col (4.34/4.51/4.77) is the 3 Sep close (the 10 Sep edition 5D col) and the 5D col (4.34/4.48/4.72) the 28 Aug value (the 31 Aug edition 1D col), so the current col (4.33/4.51/4.76) refers to 4 Sep. d1 = C close (4.34/4.51/4.77)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260904/dzien-na-fxfi-rynki-czekaja-na-dane-z-rynku-pracy-usa-rentownosci-10-latek",
+   "time": "2026-09-04 09:25",
+   "quote_time": "16:35",
+   "y2": 4.5,
+   "y5": 5.51,
+   "y10": 6.09,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3257,
+   "usdpln": 3.7227,
+   "note": "Quotes 16:35 of C, read from the previous-session column (\"czwartek 16:35\") of the next morning piece (04.09, published 09:25, after the open of R; read only for these C-dated values). The afternoon FX/FI piece of 3 Sep that carried them is not linked from any strefainwestorow listing page (pages 177-179 carry the 3 Sep links; pages 158-186 fetched) and was not found by web search; the only FX/FI piece on C found is the morning piece (published 09:25, quotes 09:16: EUR/PLN 4.3300, PS0728/PS0731/DS0436 4.49/5.51/6.10). y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.53/5.52/6.11 (3/1/2bp below); Erste EUR/PLN close 4.3228"
+  }
+ },
+ "2026-09-07": {
+  "C": "2026-09-04",
+  "irs": {
+   "1": 4.18,
+   "2": 4.41,
+   "3": 4.55,
+   "4": 4.63,
+   "5": 4.71,
+   "7": null,
+   "8": 4.94,
+   "10": 5.09
+  },
+  "fra": {
+   "1x4": 3.86,
+   "3x6": 3.99,
+   "6x9": 4.26,
+   "9x12": 4.41,
+   "3x9": 4.05,
+   "6x12": 4.26
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 279,
+  "eur_irs": {
+   "1": 3.05,
+   "2": 3.17,
+   "3": 3.2,
+   "4": 3.22,
+   "5": 3.24,
+   "8": 3.31,
+   "10": 3.37
+  },
+  "usd_irs": {
+   "1": 4.41,
+   "2": 4.5,
+   "3": 4.52,
+   "4": 4.52,
+   "5": 4.54,
+   "8": 4.61,
+   "10": 4.67
+  },
+  "eurpln_close": 4.3119,
+  "eurpln_session": {
+   "min": 4.3093,
+   "max": 4.3221,
+   "open": 4.3182,
+   "close": 4.3119,
+   "fixing": 4.3179
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260907084617/download?id=169715&lang=pl_PL",
+   "created": "2026-09-07T06:31:02Z",
+   "upload": "url time 2026-09-07 08:46:17",
+   "header_date": "04/09/2026",
+   "fx_header_date": "04/09/2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260907/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-07 06:37",
+   "columns": [
+    "07.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.5,
+     "y3": null,
+     "y5": 5.52,
+     "y10": 6.1,
+     "d1": null,
+     "2Y": [
+      4.5,
+      4.53,
+      4.38,
+      4.25,
+      4.47,
+      4.37
+     ],
+     "5Y": [
+      5.52,
+      5.52,
+      5.37,
+      5.07,
+      5.26,
+      4.92
+     ],
+     "10Y": [
+      6.1,
+      6.11,
+      5.98,
+      5.63,
+      5.7,
+      5.5
+     ],
+     "c_close": [
+      4.5,
+      5.52,
+      6.1
+     ],
+     "c_close_src": "current column",
+     "note": "Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+4/+2..+3bp above the BondSpot fixings on 28 Aug-4 Sep; OK0129 fixes 21-25bp above the 2Y generic and DS0432 7-10bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.39,
+     "y5": 5.4,
+     "y10": 5.48,
+     "d1": null,
+     "3Y": [
+      5.39,
+      5.47,
+      5.37,
+      5.38,
+      5.4,
+      6.56
+     ],
+     "5Y": [
+      5.4,
+      5.52,
+      5.4,
+      5.44,
+      5.42,
+      6.77
+     ],
+     "10Y": [
+      5.48,
+      5.65,
+      5.53,
+      5.47,
+      5.5,
+      7.14
+     ],
+     "c_close": [
+      5.39,
+      5.4,
+      5.48
+     ],
+     "c_close_src": "current column"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.04,
+     "y3": null,
+     "y5": 4.47,
+     "y10": 5.1,
+     "d1": null,
+     "2Y": [
+      4.04,
+      4.04,
+      4.02,
+      3.9,
+      3.96,
+      3.53
+     ],
+     "5Y": [
+      4.47,
+      4.52,
+      4.46,
+      4.31,
+      4.31,
+      3.95
+     ],
+     "10Y": [
+      5.1,
+      5.15,
+      5.09,
+      4.84,
+      4.79,
+      4.39
+     ],
+     "c_close": [
+      4.04,
+      4.47,
+      5.1
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.28,
+     "y3": null,
+     "y5": 34.79,
+     "y10": 31.7,
+     "d1": null,
+     "2Y": [
+      36.28,
+      36.26,
+      36.73,
+      37.83,
+      39.42,
+      37.52
+     ],
+     "5Y": [
+      34.79,
+      34.77,
+      34.85,
+      35.23,
+      35.3,
+      34.53
+     ],
+     "10Y": [
+      31.7,
+      31.71,
+      31.81,
+      32.09,
+      31.8,
+      30.54
+     ],
+     "c_close": [
+      36.28,
+      34.79,
+      31.7
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.9,
+     "y3": null,
+     "y5": 3.05,
+     "y10": 3.46,
+     "d1": null,
+     "2Y": [
+      2.9,
+      2.89,
+      2.85,
+      2.67,
+      2.64,
+      1.97
+     ],
+     "5Y": [
+      3.05,
+      3.06,
+      3.03,
+      2.84,
+      2.77,
+      2.37
+     ],
+     "10Y": [
+      3.46,
+      3.42,
+      3.43,
+      3.26,
+      3.17,
+      2.96
+     ],
+     "c_close": [
+      2.9,
+      3.05,
+      3.46
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.11,
+     "y3": null,
+     "y5": 3.54,
+     "y10": 4.15,
+     "d1": null,
+     "2Y": [
+      3.11,
+      3.12,
+      3.09,
+      2.88,
+      2.83,
+      2.22
+     ],
+     "5Y": [
+      3.54,
+      3.55,
+      3.5,
+      3.26,
+      3.16,
+      2.77
+     ],
+     "10Y": [
+      4.15,
+      4.16,
+      4.1,
+      3.86,
+      3.77,
+      3.57
+     ],
+     "c_close": [
+      3.11,
+      3.54,
+      4.15
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.94,
+     "y3": null,
+     "y5": 3.21,
+     "y10": 3.67,
+     "d1": null,
+     "2Y": [
+      2.94,
+      2.95,
+      2.9,
+      2.7,
+      2.64,
+      1.98
+     ],
+     "5Y": [
+      3.21,
+      3.21,
+      3.16,
+      2.95,
+      2.89,
+      2.44
+     ],
+     "10Y": [
+      3.67,
+      3.67,
+      3.63,
+      3.43,
+      3.39,
+      3.14
+     ],
+     "c_close": [
+      2.94,
+      3.21,
+      3.67
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.97,
+     "y3": null,
+     "y5": 3.24,
+     "y10": 3.77,
+     "d1": null,
+     "2Y": [
+      2.97,
+      2.98,
+      2.95,
+      2.77,
+      2.74,
+      2.05
+     ],
+     "5Y": [
+      3.24,
+      3.25,
+      3.2,
+      2.99,
+      2.95,
+      2.5
+     ],
+     "10Y": [
+      3.77,
+      3.78,
+      3.73,
+      3.54,
+      3.45,
+      3.31
+     ],
+     "c_close": [
+      2.97,
+      3.24,
+      3.77
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.95,
+     "y3": null,
+     "y5": 3.08,
+     "y10": 3.34,
+     "d1": null,
+     "2Y": [
+      2.95,
+      2.96,
+      2.91,
+      2.72,
+      2.66,
+      1.96
+     ],
+     "5Y": [
+      3.08,
+      3.08,
+      3.02,
+      2.83,
+      2.74,
+      2.27
+     ],
+     "10Y": [
+      3.34,
+      3.34,
+      3.28,
+      3.11,
+      3.02,
+      2.72
+     ],
+     "c_close": [
+      2.95,
+      3.08,
+      3.34
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.13,
+     "y3": null,
+     "y5": 3.6,
+     "y10": 4.2,
+     "d1": null,
+     "2Y": [
+      3.13,
+      3.14,
+      3.09,
+      2.89,
+      2.81,
+      2.21
+     ],
+     "5Y": [
+      3.6,
+      3.61,
+      3.54,
+      3.3,
+      3.09,
+      2.82
+     ],
+     "10Y": [
+      4.2,
+      4.2,
+      4.13,
+      3.88,
+      3.67,
+      3.49
+     ],
+     "c_close": [
+      3.13,
+      3.6,
+      4.2
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "04.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.53,
+     "y3": null,
+     "y5": 4.63,
+     "y10": 5.13,
+     "d1": null,
+     "2Y": [
+      4.53,
+      4.52,
+      4.41,
+      4.24,
+      4.33,
+      3.95
+     ],
+     "5Y": [
+      4.63,
+      4.62,
+      4.62,
+      4.44,
+      4.45,
+      4.11
+     ],
+     "10Y": [
+      5.13,
+      5.13,
+      5.06,
+      4.9,
+      4.9,
+      4.72
+     ],
+     "c_close": [
+      4.53,
+      4.63,
+      5.13
+     ],
+     "c_close_src": "current column"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "06:34:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.85,
+     "y3": null,
+     "y5": 2.25,
+     "y10": 2.94,
+     "d1": {
+      "y2": 1.84,
+      "y5": 2.24,
+      "y10": 2.92
+     },
+     "2Y": [
+      1.85,
+      1.84,
+      1.73,
+      1.61,
+      1.41,
+      0.84
+     ],
+     "5Y": [
+      2.25,
+      2.24,
+      2.21,
+      2.08,
+      1.92,
+      1.12
+     ],
+     "10Y": [
+      2.94,
+      2.92,
+      2.96,
+      2.81,
+      2.67,
+      1.58
+     ],
+     "c_close": [
+      1.84,
+      2.24,
+      2.92
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:34:00 on morning of R (live, after C); current col unusable, use d1"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "06:00:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.37,
+     "y3": null,
+     "y5": 4.54,
+     "y10": 4.78,
+     "d1": {
+      "y2": 4.37,
+      "y5": 4.54,
+      "y10": 4.78
+     },
+     "2Y": [
+      4.37,
+      4.37,
+      4.34,
+      4.2,
+      4.15,
+      3.51
+     ],
+     "5Y": [
+      4.54,
+      4.54,
+      4.5,
+      4.35,
+      4.27,
+      3.58
+     ],
+     "10Y": [
+      4.78,
+      4.78,
+      4.75,
+      4.65,
+      4.53,
+      4.07
+     ],
+     "c_close": [
+      4.37,
+      4.54,
+      4.78
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:00:00 on morning of R (live, after C); current col unusable, use d1; stamped 06:00 on Mon 7 Sep (= midnight New York on Labor Day): current col equals the 1D col (4.37/4.54/4.78, the 4 Sep close), no US session yet; d1 = 4 Sep close"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260904/dzien-na-fxfi-pln-z-kolejnym-umocnieniem-rentownosci-spw-ustabilizowaly-sie",
+   "time": "2026-09-04 17:16",
+   "quote_time": "16:55",
+   "y2": 4.48,
+   "y5": 5.5,
+   "y10": 6.08,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.316,
+   "usdpln": 3.7156,
+   "note": "Quotes 16:55 (published 17:16); 2 FX/FI pieces on C (09:25, 17:16); the next piece (07.09 09:14) uses \"piątek 16:55\" as its previous-session column. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.50/5.52/6.10; Erste EUR/PLN close 4.3119"
+  }
+ },
+ "2026-09-08": {
+  "C": "2026-09-07",
+  "irs": {
+   "1": 4.2,
+   "2": 4.43,
+   "3": 4.56,
+   "4": 4.65,
+   "5": 4.73,
+   "7": null,
+   "8": 4.97,
+   "10": 5.12
+  },
+  "fra": {
+   "1x4": 3.86,
+   "3x6": 4.0,
+   "6x9": 4.29,
+   "9x12": 4.43,
+   "3x9": 4.06,
+   "6x12": 4.36
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 278,
+  "eur_irs": {
+   "1": 3.07,
+   "2": 3.21,
+   "3": 3.24,
+   "4": 3.27,
+   "5": 3.28,
+   "8": 3.36,
+   "10": 3.42
+  },
+  "usd_irs": {
+   "1": 4.41,
+   "2": 4.5,
+   "3": 4.52,
+   "4": 4.52,
+   "5": 4.54,
+   "8": 4.62,
+   "10": 4.68
+  },
+  "eurpln_close": 4.3112,
+  "eurpln_session": {
+   "min": 4.3059,
+   "max": 4.3155,
+   "open": 4.3136,
+   "close": 4.3112,
+   "fixing": 4.31
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260908083825/download?id=169718&lang=pl_PL",
+   "created": "2026-09-08T06:14:48Z",
+   "upload": "url time 2026-09-08 08:38:25",
+   "header_date": "07/09/2026",
+   "fx_header_date": "07/09/2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Erste (C = 7 Sep, US Labor Day; New York closed): the US IRS block of the 8 Sep daily (headed 07/09/2026) repeats the 04/09 levels in 1Y-5Y (4.41/4.50/4.52/4.52/4.54) with change 0, and 8Y/10Y print 4.62/4.68 (0/+1, vs 4.61/4.67): usd_irs are in effect the 4 Sep levels (no US session on C), kept as published (May R 2026-05-26 precedent, Memorial Day). PL IRS (+2/+2/+1/+2/+2/+4/+3), FRA, EZ IRS, CDS/spread and FX of the same daily are fresh (change columns consistent).",
+   "PAP table: C = 7 Sep was US Labor Day. The US row is live (06:31) and its d1 (4.37/4.54/4.78) is the 4 Sep close carried (the 7 Sep edition's 1D col and the 11 Sep edition's 5D col give the same values for 4 Sep, and the 14 Sep edition's 5D col repeats them for 7 Sep): not a C-dated close (the builder drops live rows and takes US from the Treasury curve). All EU/CEE/TR rows are stamped 07.09.2026 = C; JP live (06:31) with d1 = the 7 Sep close."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260908/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-08 06:34",
+   "columns": [
+    "08.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.54,
+     "y3": null,
+     "y5": 5.57,
+     "y10": 6.17,
+     "d1": null,
+     "2Y": [
+      4.54,
+      4.5,
+      4.47,
+      4.2,
+      4.55,
+      4.32
+     ],
+     "5Y": [
+      5.57,
+      5.52,
+      5.46,
+      5.05,
+      5.36,
+      4.87
+     ],
+     "10Y": [
+      6.17,
+      6.1,
+      6.06,
+      5.65,
+      5.79,
+      5.44
+     ],
+     "c_close": [
+      4.54,
+      5.57,
+      6.17
+     ],
+     "c_close_src": "current column",
+     "note": "Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+4/+2..+4bp above the BondSpot fixings on 28 Aug-7 Sep; OK0129 fixes 21-25bp above the 2Y generic and DS0432 7-10bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.39,
+     "y5": 5.4,
+     "y10": 5.43,
+     "d1": null,
+     "3Y": [
+      5.39,
+      5.39,
+      5.42,
+      5.26,
+      5.39,
+      6.56
+     ],
+     "5Y": [
+      5.4,
+      5.4,
+      5.45,
+      5.31,
+      5.41,
+      6.77
+     ],
+     "10Y": [
+      5.43,
+      5.48,
+      5.59,
+      5.36,
+      5.44,
+      7.13
+     ],
+     "c_close": [
+      5.39,
+      5.4,
+      5.43
+     ],
+     "c_close_src": "current column"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.05,
+     "y3": null,
+     "y5": 4.5,
+     "y10": 5.13,
+     "d1": null,
+     "2Y": [
+      4.05,
+      4.04,
+      4.0,
+      3.83,
+      4.01,
+      3.5
+     ],
+     "5Y": [
+      4.5,
+      4.47,
+      4.49,
+      4.19,
+      4.39,
+      3.93
+     ],
+     "10Y": [
+      5.13,
+      5.1,
+      5.13,
+      4.74,
+      4.88,
+      4.37
+     ],
+     "c_close": [
+      4.05,
+      4.5,
+      5.13
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.28,
+     "y3": null,
+     "y5": 34.79,
+     "y10": 31.69,
+     "d1": null,
+     "2Y": [
+      36.28,
+      36.28,
+      36.58,
+      37.74,
+      39.74,
+      37.3
+     ],
+     "5Y": [
+      34.79,
+      34.79,
+      34.83,
+      35.75,
+      35.9,
+      34.51
+     ],
+     "10Y": [
+      31.69,
+      31.7,
+      31.84,
+      32.2,
+      32.05,
+      30.35
+     ],
+     "c_close": [
+      36.28,
+      34.79,
+      31.69
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.94,
+     "y3": null,
+     "y5": 3.16,
+     "y10": 3.51,
+     "d1": null,
+     "2Y": [
+      2.94,
+      2.9,
+      2.87,
+      2.7,
+      2.67,
+      1.95
+     ],
+     "5Y": [
+      3.16,
+      3.05,
+      3.06,
+      2.87,
+      2.8,
+      2.32
+     ],
+     "10Y": [
+      3.51,
+      3.46,
+      3.47,
+      3.28,
+      3.22,
+      2.9
+     ],
+     "c_close": [
+      2.94,
+      3.16,
+      3.51
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.17,
+     "y3": null,
+     "y5": 3.6,
+     "y10": 4.21,
+     "d1": null,
+     "2Y": [
+      3.17,
+      3.11,
+      3.11,
+      2.91,
+      2.87,
+      2.19
+     ],
+     "5Y": [
+      3.6,
+      3.54,
+      3.54,
+      3.29,
+      3.2,
+      2.7
+     ],
+     "10Y": [
+      4.21,
+      4.15,
+      4.15,
+      3.9,
+      3.8,
+      3.5
+     ],
+     "c_close": [
+      3.17,
+      3.6,
+      4.21
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.99,
+     "y3": null,
+     "y5": 3.26,
+     "y10": 3.72,
+     "d1": null,
+     "2Y": [
+      2.99,
+      2.94,
+      2.92,
+      2.72,
+      2.66,
+      1.93
+     ],
+     "5Y": [
+      3.26,
+      3.21,
+      3.2,
+      2.98,
+      2.92,
+      2.39
+     ],
+     "10Y": [
+      3.72,
+      3.67,
+      3.67,
+      3.46,
+      3.41,
+      3.09
+     ],
+     "c_close": [
+      2.99,
+      3.26,
+      3.72
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.03,
+     "y3": null,
+     "y5": 3.3,
+     "y10": 3.82,
+     "d1": null,
+     "2Y": [
+      3.03,
+      2.97,
+      2.97,
+      2.79,
+      2.76,
+      2.0
+     ],
+     "5Y": [
+      3.3,
+      3.24,
+      3.24,
+      3.02,
+      2.98,
+      2.45
+     ],
+     "10Y": [
+      3.82,
+      3.77,
+      3.78,
+      3.56,
+      3.48,
+      3.25
+     ],
+     "c_close": [
+      3.03,
+      3.3,
+      3.82
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.01,
+     "y3": null,
+     "y5": 3.13,
+     "y10": 3.39,
+     "d1": null,
+     "2Y": [
+      3.01,
+      2.95,
+      2.94,
+      2.75,
+      2.69,
+      1.93
+     ],
+     "5Y": [
+      3.13,
+      3.08,
+      3.06,
+      2.86,
+      2.77,
+      2.22
+     ],
+     "10Y": [
+      3.39,
+      3.34,
+      3.32,
+      3.13,
+      3.04,
+      2.66
+     ],
+     "c_close": [
+      3.01,
+      3.13,
+      3.39
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.19,
+     "y3": null,
+     "y5": 3.65,
+     "y10": 4.25,
+     "d1": null,
+     "2Y": [
+      3.19,
+      3.13,
+      3.12,
+      2.92,
+      2.84,
+      2.17
+     ],
+     "5Y": [
+      3.65,
+      3.6,
+      3.58,
+      3.34,
+      3.12,
+      2.78
+     ],
+     "10Y": [
+      4.25,
+      4.2,
+      4.18,
+      3.92,
+      3.69,
+      3.45
+     ],
+     "c_close": [
+      3.19,
+      3.65,
+      4.25
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "07.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.57,
+     "y3": null,
+     "y5": 4.67,
+     "y10": 5.18,
+     "d1": null,
+     "2Y": [
+      4.57,
+      4.53,
+      4.41,
+      4.28,
+      4.34,
+      3.91
+     ],
+     "5Y": [
+      4.67,
+      4.63,
+      4.62,
+      4.47,
+      4.46,
+      4.05
+     ],
+     "10Y": [
+      5.18,
+      5.13,
+      5.06,
+      4.92,
+      4.9,
+      4.65
+     ],
+     "c_close": [
+      4.57,
+      4.67,
+      5.18
+     ],
+     "c_close_src": "current column"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "06:31:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.85,
+     "y3": null,
+     "y5": 2.23,
+     "y10": 2.88,
+     "d1": {
+      "y2": 1.85,
+      "y5": 2.24,
+      "y10": 2.93
+     },
+     "2Y": [
+      1.85,
+      1.85,
+      1.79,
+      1.61,
+      1.42,
+      0.83
+     ],
+     "5Y": [
+      2.23,
+      2.24,
+      2.27,
+      2.08,
+      1.95,
+      1.1
+     ],
+     "10Y": [
+      2.88,
+      2.93,
+      3.01,
+      2.81,
+      2.73,
+      1.57
+     ],
+     "c_close": [
+      1.85,
+      2.24,
+      2.93
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:31:00 on morning of R (live, after C); current col unusable, use d1"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "06:31:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.36,
+     "y3": null,
+     "y5": 4.54,
+     "y10": 4.78,
+     "d1": {
+      "y2": 4.37,
+      "y5": 4.54,
+      "y10": 4.78
+     },
+     "2Y": [
+      4.36,
+      4.37,
+      4.4,
+      4.2,
+      4.16,
+      3.49
+     ],
+     "5Y": [
+      4.54,
+      4.54,
+      4.56,
+      4.35,
+      4.29,
+      3.56
+     ],
+     "10Y": [
+      4.78,
+      4.78,
+      4.8,
+      4.65,
+      4.56,
+      4.04
+     ],
+     "c_close": [
+      4.37,
+      4.54,
+      4.78
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:31:00 on morning of R (live, after C); current col unusable, use d1; C = 7 Sep was US Labor Day: d1 (4.37/4.54/4.78) is the 4 Sep close carried (equals the 7 Sep edition 1D col and the 11 Sep edition 5D col for 4 Sep, and the 14 Sep edition 5D col for 7 Sep); not a C-dated close"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260907/dzien-na-fxfi-retownosci-spw-z-kolejnym-wzrostem-rynki-czekaja-na-dane",
+   "time": "2026-09-07 17:16",
+   "quote_time": "16:55",
+   "y2": 4.51,
+   "y5": 5.56,
+   "y10": 6.15,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3102,
+   "usdpln": 3.7055,
+   "note": "Quotes 16:55 (published 17:16); 2 FX/FI pieces on C (09:14, 17:16); the next piece (08.09 09:29) uses \"poniedziałek 16:55\" as its previous-session column. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.54/5.57/6.17; Erste EUR/PLN close 4.3112"
+  }
+ },
+ "2026-09-09": {
+  "C": "2026-09-08",
+  "irs": {
+   "1": 4.2,
+   "2": 4.43,
+   "3": 4.56,
+   "4": 4.66,
+   "5": 4.74,
+   "7": null,
+   "8": 4.98,
+   "10": 5.13
+  },
+  "fra": {
+   "1x4": 3.89,
+   "3x6": 4.0,
+   "6x9": 4.28,
+   "9x12": 4.42,
+   "3x9": 4.06,
+   "6x12": 4.34
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 281,
+  "eur_irs": {
+   "1": 3.06,
+   "2": 3.2,
+   "3": 3.25,
+   "4": 3.26,
+   "5": 3.28,
+   "8": 3.35,
+   "10": 3.41
+  },
+  "usd_irs": {
+   "1": 4.43,
+   "2": 4.53,
+   "3": 4.54,
+   "4": 4.55,
+   "5": 4.56,
+   "8": 4.62,
+   "10": 4.67
+  },
+  "eurpln_close": 4.3112,
+  "eurpln_session": {
+   "min": 4.308,
+   "max": 4.3177,
+   "open": 4.3081,
+   "close": 4.3112,
+   "fixing": 4.3155
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260909083858/download?id=169719&lang=pl_PL",
+   "created": "2026-09-09T06:29:05Z",
+   "upload": "url time 2026-09-09 08:38:58",
+   "header_date": "08/09/2026",
+   "fx_header_date": "08/09/2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260909/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-09 06:41",
+   "columns": [
+    "09.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.5,
+     "y3": null,
+     "y5": 5.55,
+     "y10": 6.14,
+     "d1": null,
+     "2Y": [
+      4.5,
+      4.54,
+      4.5,
+      4.2,
+      4.6,
+      4.3
+     ],
+     "5Y": [
+      5.55,
+      5.57,
+      5.5,
+      5.05,
+      5.43,
+      4.84
+     ],
+     "10Y": [
+      6.14,
+      6.17,
+      6.09,
+      5.65,
+      5.85,
+      5.43
+     ],
+     "c_close": [
+      4.5,
+      5.55,
+      6.14
+     ],
+     "c_close_src": "current column",
+     "note": "Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+4/+2..+4bp above the BondSpot fixings on 28 Aug-8 Sep; OK0129 fixes 21-25bp above the 2Y generic and DS0432 7-10bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.43,
+     "y5": 5.45,
+     "y10": 5.49,
+     "d1": null,
+     "3Y": [
+      5.43,
+      5.39,
+      5.5,
+      5.26,
+      5.44,
+      6.51
+     ],
+     "5Y": [
+      5.45,
+      5.4,
+      5.56,
+      5.31,
+      5.5,
+      6.72
+     ],
+     "10Y": [
+      5.49,
+      5.43,
+      5.71,
+      5.36,
+      5.52,
+      7.07
+     ],
+     "c_close": [
+      5.43,
+      5.45,
+      5.49
+     ],
+     "c_close_src": "current column"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.05,
+     "y3": null,
+     "y5": 4.48,
+     "y10": 5.12,
+     "d1": null,
+     "2Y": [
+      4.05,
+      4.05,
+      4.04,
+      3.83,
+      4.09,
+      3.53
+     ],
+     "5Y": [
+      4.48,
+      4.5,
+      4.55,
+      4.19,
+      4.43,
+      3.94
+     ],
+     "10Y": [
+      5.12,
+      5.13,
+      5.19,
+      4.74,
+      4.91,
+      4.38
+     ],
+     "c_close": [
+      4.05,
+      4.48,
+      5.12
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.36,
+     "y3": null,
+     "y5": 34.82,
+     "y10": 31.72,
+     "d1": null,
+     "2Y": [
+      36.36,
+      36.28,
+      36.58,
+      37.74,
+      39.74,
+      37.47
+     ],
+     "5Y": [
+      34.82,
+      34.79,
+      34.69,
+      35.75,
+      36.03,
+      34.99
+     ],
+     "10Y": [
+      31.72,
+      31.69,
+      31.86,
+      32.2,
+      32.24,
+      30.74
+     ],
+     "c_close": [
+      36.36,
+      34.82,
+      31.72
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.93,
+     "y3": null,
+     "y5": 3.15,
+     "y10": 3.49,
+     "d1": null,
+     "2Y": [
+      2.93,
+      2.94,
+      2.9,
+      2.7,
+      2.69,
+      1.96
+     ],
+     "5Y": [
+      3.15,
+      3.16,
+      3.08,
+      2.87,
+      2.82,
+      2.32
+     ],
+     "10Y": [
+      3.49,
+      3.51,
+      3.49,
+      3.28,
+      3.24,
+      2.87
+     ],
+     "c_close": [
+      2.93,
+      3.15,
+      3.49
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.17,
+     "y3": null,
+     "y5": 3.59,
+     "y10": 4.18,
+     "d1": null,
+     "2Y": [
+      3.17,
+      3.17,
+      3.13,
+      2.91,
+      2.88,
+      2.17
+     ],
+     "5Y": [
+      3.59,
+      3.6,
+      3.56,
+      3.29,
+      3.23,
+      2.67
+     ],
+     "10Y": [
+      4.18,
+      4.21,
+      4.17,
+      3.9,
+      3.83,
+      3.47
+     ],
+     "c_close": [
+      3.17,
+      3.59,
+      4.18
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.99,
+     "y3": null,
+     "y5": 3.25,
+     "y10": 3.7,
+     "d1": null,
+     "2Y": [
+      2.99,
+      2.99,
+      2.95,
+      2.72,
+      2.68,
+      1.93
+     ],
+     "5Y": [
+      3.25,
+      3.26,
+      3.23,
+      2.98,
+      2.94,
+      2.37
+     ],
+     "10Y": [
+      3.7,
+      3.72,
+      3.69,
+      3.46,
+      3.44,
+      3.06
+     ],
+     "c_close": [
+      2.99,
+      3.25,
+      3.7
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.02,
+     "y3": null,
+     "y5": 3.29,
+     "y10": 3.81,
+     "d1": null,
+     "2Y": [
+      3.02,
+      3.03,
+      2.99,
+      2.79,
+      2.77,
+      2.01
+     ],
+     "5Y": [
+      3.29,
+      3.3,
+      3.26,
+      3.02,
+      3.0,
+      2.43
+     ],
+     "10Y": [
+      3.81,
+      3.82,
+      3.8,
+      3.56,
+      3.5,
+      3.23
+     ],
+     "c_close": [
+      3.02,
+      3.29,
+      3.81
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.0,
+     "y3": null,
+     "y5": 3.12,
+     "y10": 3.37,
+     "d1": null,
+     "2Y": [
+      3.0,
+      3.01,
+      2.96,
+      2.75,
+      2.71,
+      1.93
+     ],
+     "5Y": [
+      3.12,
+      3.13,
+      3.09,
+      2.86,
+      2.79,
+      2.21
+     ],
+     "10Y": [
+      3.37,
+      3.39,
+      3.34,
+      3.13,
+      3.06,
+      2.64
+     ],
+     "c_close": [
+      3.0,
+      3.12,
+      3.37
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.19,
+     "y3": null,
+     "y5": 3.64,
+     "y10": 4.23,
+     "d1": null,
+     "2Y": [
+      3.19,
+      3.19,
+      3.15,
+      2.92,
+      2.89,
+      2.16
+     ],
+     "5Y": [
+      3.64,
+      3.65,
+      3.61,
+      3.34,
+      3.28,
+      2.75
+     ],
+     "10Y": [
+      4.23,
+      4.25,
+      4.21,
+      3.92,
+      3.84,
+      3.41
+     ],
+     "c_close": [
+      3.19,
+      3.64,
+      4.23
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "08.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.59,
+     "y3": null,
+     "y5": 4.69,
+     "y10": 5.17,
+     "d1": null,
+     "2Y": [
+      4.59,
+      4.57,
+      4.61,
+      4.28,
+      4.38,
+      3.9
+     ],
+     "5Y": [
+      4.69,
+      4.67,
+      4.71,
+      4.47,
+      4.5,
+      4.02
+     ],
+     "10Y": [
+      5.17,
+      5.18,
+      5.22,
+      4.92,
+      4.94,
+      4.61
+     ],
+     "c_close": [
+      4.59,
+      4.69,
+      5.17
+     ],
+     "c_close_src": "current column"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "06:35:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.84,
+     "y3": null,
+     "y5": 2.23,
+     "y10": 2.88,
+     "d1": {
+      "y2": 1.85,
+      "y5": 2.25,
+      "y10": 2.9
+     },
+     "2Y": [
+      1.84,
+      1.85,
+      1.87,
+      1.61,
+      1.42,
+      0.84
+     ],
+     "5Y": [
+      2.23,
+      2.25,
+      2.32,
+      2.08,
+      1.94,
+      1.11
+     ],
+     "10Y": [
+      2.88,
+      2.9,
+      3.03,
+      2.81,
+      2.68,
+      1.57
+     ],
+     "c_close": [
+      1.85,
+      2.25,
+      2.9
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:35:00 on morning of R (live, after C); current col unusable, use d1"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "06:35:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.4,
+     "y3": null,
+     "y5": 4.57,
+     "y10": 4.79,
+     "d1": {
+      "y2": 4.39,
+      "y5": 4.56,
+      "y10": 4.79
+     },
+     "2Y": [
+      4.4,
+      4.39,
+      4.37,
+      4.2,
+      4.12,
+      3.56
+     ],
+     "5Y": [
+      4.57,
+      4.56,
+      4.53,
+      4.35,
+      4.24,
+      3.62
+     ],
+     "10Y": [
+      4.79,
+      4.79,
+      4.78,
+      4.65,
+      4.52,
+      4.09
+     ],
+     "c_close": [
+      4.39,
+      4.56,
+      4.79
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:35:00 on morning of R (live, after C); current col unusable, use d1"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260908/dzien-na-fxfi-na-rynku-obligacji-odreagowanie-bliski-wschod-w-centrum-uwagi",
+   "time": "2026-09-08 17:27",
+   "quote_time": "16:55",
+   "y2": 4.47,
+   "y5": 5.54,
+   "y10": 6.13,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3129,
+   "usdpln": 3.709,
+   "note": "Quotes 16:55 (published 17:27); 2 FX/FI pieces on C (09:29, 17:27); the next piece (09.09 09:15) uses \"wtorek 16:55\" as its previous-session column. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.50/5.55/6.14; Erste EUR/PLN close 4.3112"
+  }
+ },
+ "2026-09-10": {
+  "C": "2026-09-09",
+  "irs": {
+   "1": 4.23,
+   "2": 4.47,
+   "3": 4.6,
+   "4": 4.69,
+   "5": 4.78,
+   "7": null,
+   "8": 5.02,
+   "10": 5.17
+  },
+  "fra": {
+   "1x4": 3.85,
+   "3x6": 4.02,
+   "6x9": 4.34,
+   "9x12": 4.5,
+   "3x9": 4.07,
+   "6x12": 4.41
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 277,
+  "eur_irs": {
+   "1": 3.11,
+   "2": 3.29,
+   "3": 3.33,
+   "4": 3.34,
+   "5": 3.36,
+   "8": 3.42,
+   "10": 3.48
+  },
+  "usd_irs": {
+   "1": 4.46,
+   "2": 4.57,
+   "3": 4.59,
+   "4": 4.59,
+   "5": 4.61,
+   "8": 4.68,
+   "10": 4.72
+  },
+  "eurpln_close": 4.3137,
+  "eurpln_session": {
+   "min": 4.3097,
+   "max": 4.3173,
+   "open": 4.3115,
+   "close": 4.3137,
+   "fixing": 4.3171
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260910084210/download?id=169721&lang=pl_PL",
+   "created": "2026-09-10T06:25:13Z",
+   "upload": "url time 2026-09-10 08:42:10",
+   "header_date": "09/09/2026",
+   "fx_header_date": "09/09/2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "PAP table: the Bloomberg PL closes of C (9 Sep, MPC decision day) are high relative to the other C sources, most clearly the 10Y. Bloomberg PL 2Y/5Y/10Y 4.59/5.59/6.24 (+9/+4/+10bp on the day) vs PAP PS0728/PS0731/DS0436 at 16:55 4.52/5.57/6.17 (+5/+3/+4bp vs 8 Sep 16:55; Bloomberg minus PAP +7/+2/+7bp, usually +1..+3), BondSpot fixings 4.49/5.56/6.16 (+2/+2/+4bp; Bloomberg minus fixing +10/+3/+8, usually +2..+5) and Erste's end-of-day LSEG bond table 4.56/5.67/6.21 (+8/+3/+4bp). For the 2Y, Erste's end-of-day +8bp agrees with Bloomberg (+9), so the 2Y rose late in the session, after the PAP 16:55 quote; for the 10Y, Bloomberg's +10bp exceeds every other source (+4), and Erste's PL-Bund spread (277) sits 3bp below the Bloomberg PL10Y-DE10Y gap (280) instead of its usual 0-4bp above it. Treat the Bloomberg PL 10Y day change on C (+10bp) and level (6.24) with caution (about 5bp high relative to Erste/PAP/BondSpot); values kept as printed."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260910/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-10 07:28",
+   "columns": [
+    "10.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.59,
+     "y3": null,
+     "y5": 5.59,
+     "y10": 6.24,
+     "d1": null,
+     "2Y": [
+      4.59,
+      4.5,
+      4.55,
+      4.2,
+      4.48,
+      4.31
+     ],
+     "5Y": [
+      5.59,
+      5.55,
+      5.57,
+      5.05,
+      5.28,
+      4.85
+     ],
+     "10Y": [
+      6.24,
+      6.14,
+      6.16,
+      5.65,
+      5.72,
+      5.44
+     ],
+     "c_close": [
+      4.59,
+      5.59,
+      6.24
+     ],
+     "c_close_src": "current column",
+     "note": "2Y/10Y closes 4.59/6.24 (+9/+10bp) sit 7/7bp above the PAP 16:55 quotes and 10/8bp above the BondSpot fixings (usually +1..+3 and +2..+5); the 2Y agrees with Erste's end-of-day PS0728 (+8bp), the 10Y exceeds Erste's DS0436 (+4bp): see flags; Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+4/+2..+4bp above the BondSpot fixings on 28 Aug-9 Sep (larger on 9 Sep +10/+3/+8, a day of late-session moves after the fixing); OK0129 fixes 15-25bp above the 2Y generic and DS0432 7-10bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.46,
+     "y5": 5.49,
+     "y10": 5.53,
+     "d1": null,
+     "3Y": [
+      5.46,
+      5.43,
+      5.54,
+      5.26,
+      5.34,
+      6.51
+     ],
+     "5Y": [
+      5.49,
+      5.45,
+      5.57,
+      5.31,
+      5.36,
+      6.71
+     ],
+     "10Y": [
+      5.53,
+      5.49,
+      5.72,
+      5.36,
+      5.43,
+      7.07
+     ],
+     "c_close": [
+      5.46,
+      5.49,
+      5.53
+     ],
+     "c_close_src": "current column"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.07,
+     "y3": null,
+     "y5": 4.51,
+     "y10": 5.16,
+     "d1": null,
+     "2Y": [
+      4.07,
+      4.05,
+      4.07,
+      3.83,
+      4.11,
+      3.53
+     ],
+     "5Y": [
+      4.51,
+      4.48,
+      4.58,
+      4.19,
+      4.4,
+      3.94
+     ],
+     "10Y": [
+      5.16,
+      5.12,
+      5.21,
+      4.74,
+      4.88,
+      4.38
+     ],
+     "c_close": [
+      4.07,
+      4.51,
+      5.16
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.27,
+     "y3": null,
+     "y5": 34.82,
+     "y10": 31.72,
+     "d1": null,
+     "2Y": [
+      36.27,
+      36.36,
+      36.46,
+      37.74,
+      39.74,
+      37.39
+     ],
+     "5Y": [
+      34.82,
+      34.82,
+      34.82,
+      35.75,
+      35.88,
+      34.63
+     ],
+     "10Y": [
+      31.72,
+      31.72,
+      31.82,
+      32.2,
+      32.2,
+      30.57
+     ],
+     "c_close": [
+      36.27,
+      34.82,
+      31.72
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 2.99,
+     "y3": null,
+     "y5": 3.25,
+     "y10": 3.55,
+     "d1": null,
+     "2Y": [
+      2.99,
+      2.93,
+      2.95,
+      2.7,
+      2.65,
+      1.96
+     ],
+     "5Y": [
+      3.25,
+      3.15,
+      3.11,
+      2.87,
+      2.79,
+      2.34
+     ],
+     "10Y": [
+      3.55,
+      3.49,
+      3.52,
+      3.28,
+      3.22,
+      2.89
+     ],
+     "c_close": [
+      2.99,
+      3.25,
+      3.55
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.25,
+     "y3": null,
+     "y5": 3.7,
+     "y10": 4.29,
+     "d1": null,
+     "2Y": [
+      3.25,
+      3.17,
+      3.18,
+      2.91,
+      2.83,
+      2.19
+     ],
+     "5Y": [
+      3.7,
+      3.59,
+      3.6,
+      3.29,
+      3.19,
+      2.69
+     ],
+     "10Y": [
+      4.29,
+      4.18,
+      4.21,
+      3.9,
+      3.8,
+      3.48
+     ],
+     "c_close": [
+      3.25,
+      3.7,
+      4.29
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.06,
+     "y3": null,
+     "y5": 3.34,
+     "y10": 3.79,
+     "d1": null,
+     "2Y": [
+      3.06,
+      2.99,
+      2.99,
+      2.72,
+      2.64,
+      1.95
+     ],
+     "5Y": [
+      3.34,
+      3.25,
+      3.26,
+      2.98,
+      2.91,
+      2.39
+     ],
+     "10Y": [
+      3.79,
+      3.7,
+      3.72,
+      3.46,
+      3.42,
+      3.08
+     ],
+     "c_close": [
+      3.06,
+      3.34,
+      3.79
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.09,
+     "y3": null,
+     "y5": 3.38,
+     "y10": 3.9,
+     "d1": null,
+     "2Y": [
+      3.09,
+      3.02,
+      3.03,
+      2.79,
+      2.73,
+      2.04
+     ],
+     "5Y": [
+      3.38,
+      3.29,
+      3.3,
+      3.02,
+      2.96,
+      2.45
+     ],
+     "10Y": [
+      3.9,
+      3.81,
+      3.83,
+      3.56,
+      3.48,
+      3.25
+     ],
+     "c_close": [
+      3.09,
+      3.38,
+      3.9
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.07,
+     "y3": null,
+     "y5": 3.2,
+     "y10": 3.44,
+     "d1": null,
+     "2Y": [
+      3.07,
+      3.0,
+      3.0,
+      2.75,
+      2.67,
+      1.94
+     ],
+     "5Y": [
+      3.2,
+      3.12,
+      3.12,
+      2.86,
+      2.76,
+      2.23
+     ],
+     "10Y": [
+      3.44,
+      3.37,
+      3.38,
+      3.13,
+      3.04,
+      2.66
+     ],
+     "c_close": [
+      3.07,
+      3.2,
+      3.44
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.26,
+     "y3": null,
+     "y5": 3.75,
+     "y10": 4.34,
+     "d1": null,
+     "2Y": [
+      3.26,
+      3.19,
+      3.19,
+      2.92,
+      2.85,
+      2.17
+     ],
+     "5Y": [
+      3.75,
+      3.64,
+      3.66,
+      3.34,
+      3.24,
+      2.75
+     ],
+     "10Y": [
+      4.34,
+      4.23,
+      4.25,
+      3.92,
+      3.81,
+      3.47
+     ],
+     "c_close": [
+      3.26,
+      3.75,
+      4.34
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "09.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.7,
+     "y3": null,
+     "y5": 4.79,
+     "y10": 5.26,
+     "d1": null,
+     "2Y": [
+      4.7,
+      4.59,
+      4.62,
+      4.28,
+      4.33,
+      3.91
+     ],
+     "5Y": [
+      4.79,
+      4.69,
+      4.72,
+      4.47,
+      4.46,
+      4.04
+     ],
+     "10Y": [
+      5.26,
+      5.17,
+      5.23,
+      4.92,
+      4.9,
+      4.62
+     ],
+     "c_close": [
+      4.7,
+      4.79,
+      5.26
+     ],
+     "c_close_src": "current column"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "07:26:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.83,
+     "y3": null,
+     "y5": 2.24,
+     "y10": 2.93,
+     "d1": {
+      "y2": 1.84,
+      "y5": 2.23,
+      "y10": 2.89
+     },
+     "2Y": [
+      1.83,
+      1.84,
+      1.85,
+      1.62,
+      1.43,
+      0.86
+     ],
+     "5Y": [
+      2.24,
+      2.23,
+      2.28,
+      2.09,
+      1.94,
+      1.11
+     ],
+     "10Y": [
+      2.93,
+      2.89,
+      2.96,
+      2.83,
+      2.69,
+      1.57
+     ],
+     "c_close": [
+      1.84,
+      2.23,
+      2.89
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 07:26:00 on morning of R (live, after C); current col unusable, use d1"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "07:26:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.42,
+     "y3": null,
+     "y5": 4.61,
+     "y10": 4.84,
+     "d1": {
+      "y2": 4.43,
+      "y5": 4.62,
+      "y10": 4.84
+     },
+     "2Y": [
+      4.42,
+      4.43,
+      4.34,
+      4.24,
+      4.14,
+      3.54
+     ],
+     "5Y": [
+      4.61,
+      4.62,
+      4.51,
+      4.41,
+      4.28,
+      3.6
+     ],
+     "10Y": [
+      4.84,
+      4.84,
+      4.77,
+      4.71,
+      4.55,
+      4.05
+     ],
+     "c_close": [
+      4.43,
+      4.62,
+      4.84
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 07:26:00 on morning of R (live, after C); current col unusable, use d1"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260909/dzien-na-fxfi-pln-lekko-mocniejszy-do-usd-rentownosci-spw-stabilne",
+   "time": "2026-09-09 17:17",
+   "quote_time": "16:55",
+   "y2": 4.52,
+   "y5": 5.57,
+   "y10": 6.17,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3144,
+   "usdpln": 3.7042,
+   "note": "Quotes 16:55 (published 17:17); 2 FX/FI pieces on C (09:15, 17:17); the next piece (10.09 09:09) uses \"środa 16:55\" as its previous-session column. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.59/5.59/6.24; Erste EUR/PLN close 4.3137"
+  }
+ },
+ "2026-09-11": {
+  "C": "2026-09-10",
+  "irs": {
+   "1": 4.28,
+   "2": 4.53,
+   "3": 4.66,
+   "4": 4.76,
+   "5": 4.84,
+   "7": null,
+   "8": 5.08,
+   "10": 5.23
+  },
+  "fra": {
+   "1x4": 3.88,
+   "3x6": 4.05,
+   "6x9": 4.39,
+   "9x12": 4.55,
+   "3x9": 4.12,
+   "6x12": 4.49
+  },
+  "cds5y": null,
+  "pl_bund_10y": null,
+  "eur_irs": {
+   "1": 3.21,
+   "2": 3.42,
+   "3": 3.45,
+   "4": 3.46,
+   "5": 3.46,
+   "8": 3.5,
+   "10": 3.53
+  },
+  "usd_irs": {
+   "1": 4.59,
+   "2": 4.72,
+   "3": 4.74,
+   "4": 4.74,
+   "5": 4.75,
+   "8": 4.8,
+   "10": 4.82
+  },
+  "eurpln_close": 4.3235,
+  "eurpln_session": {
+   "min": 4.312,
+   "max": 4.3277,
+   "open": 4.3148,
+   "close": 4.3235,
+   "fixing": 4.318
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260914085934/download?id=169726&lang=pl_PL",
+   "created": "2026-09-14T06:48:37Z",
+   "upload": "url time 2026-09-14 08:59:34 (published 14 Sep, after R: used only to derive the 10 Sep levels)",
+   "header_date": "derived 10.09.2026 (= 11.09.2026 levels minus change col of the 14 Sep daily; the R-dated 11 Sep daily's own 10/09/2026 rate tables are a copy of the 09/09 tables)",
+   "fx_header_date": "10/09/2026 (EUR/PLN fields read directly from the R-dated 11 Sep daily, id 169723, url time 2026-09-11 08:55:21)",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published. In this R the PL/US/EZ IRS pillars and the FRAs are DERIVED (14 Sep daily level minus change column, +-1bp), because the 11 Sep daily's rate tables (headed 10/09/2026) are an exact copy of the 09/09 tables; cds5y and pl_bund_10y are null (see flags).",
+  "flags": [
+   "Erste STALE RATE TABLES; irs/fra/eur_irs/usd_irs DERIVED (not a direct read); cds5y and pl_bund_10y NULL. The R-dated 11 Sep daily (id 169723, created 06:41:46Z) heads its tables 10/09/2026 (= C), but every rate block under that header (PL/US/EZ IRS, FRA, the bond table, CDS and 10Y spreads) is an exact copy of the 10 Sep daily's 09/09 tables, levels and change columns included (e.g. PL IRS 4.23/4.47/4.60/4.69/4.78...; PL-Bund 277 (-4)); only WIBOR and the FX block were updated (EUR/PLN fixing 4.3180 = NBP 176/A of 10 Sep). Meanwhile C moved: Bloomberg PL 2Y/5Y/10Y -2/+6/+1bp, BondSpot fixings +4/+8/+8, PAP 16:50 vs 16:55 +1/+6/+6, UST +16/+14/+12, Bund +17/+11/+6. No daily prints a 10.09 rate table. Per the coordinator's rule (April R 9 / R 14 precedent), the 10 Sep levels are DERIVED as level minus change column of the 14 Sep daily (id 169726, headed 11.09.2026, created 2026-09-14T06:48:37Z, published 14 Sep, i.e. AFTER R; irs_src describes it): PL IRS 4.28/4.53/4.66/4.76/4.84 (1-5Y), 5.08/5.23 (8Y/10Y), +5/+6/+6/+7/+6/+6/+6bp vs 9 Sep; FRA 3.88/4.05/4.39/4.55/4.12/4.49 (+3/+3/+5/+5/+5/+8); US IRS 4.59/4.72/4.74/4.74/4.75/4.80/4.82 (+10..+15); EZ IRS 3.21/3.42/3.45/3.46/3.46/3.50/3.53 (+5..+13). The 14 Sep daily's change columns are measured from these unprinted 10 Sep levels, not from the copied print (its differences to the printed 10/09 table are PL IRS +6..+8 vs changes 0/+1), and the method reproduces every other printed level of the chain (31 Aug-16 Sep dailies) within 1bp, so the derived values are good to about +-1bp. cds5y is NULL (the CDS change column is always 0, so it cannot be rebuilt) and pl_bund_10y is NULL (not quoted for C; the same method gives 278 (11.09 280 minus +2) vs the Bloomberg gap 275, usual basis 0-4bp, for reference only). eurpln_close and eurpln_session are direct reads of the R-dated daily's fresh FX block (fx_header_date). Null the derived dicts if only direct reads are acceptable (the copied, not-used values equal R 2026-09-10)."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260911/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-11 07:30",
+   "columns": [
+    "11.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.57,
+     "y3": null,
+     "y5": 5.65,
+     "y10": 6.25,
+     "d1": null,
+     "2Y": [
+      4.57,
+      4.59,
+      4.53,
+      4.3,
+      4.44,
+      4.33
+     ],
+     "5Y": [
+      5.65,
+      5.59,
+      5.52,
+      5.17,
+      5.27,
+      4.89
+     ],
+     "10Y": [
+      6.25,
+      6.24,
+      6.11,
+      5.77,
+      5.72,
+      5.48
+     ],
+     "c_close": [
+      4.57,
+      5.65,
+      6.25
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col); Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +2..+5/+1..+4/+1..+4bp above the BondSpot fixings on 28 Aug-10 Sep (larger on 9 Sep +10/+3/+8, a day of late-session moves after the fixing); OK0129 fixes 15-25bp above the 2Y generic and DS0432 7-10bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C; the 10Y 1D col (6.24 = the 9 Sep close, which looked ~5bp high, see the R 2026-09-10 flag) makes the 10Y day change +1bp, while PAP DS0436 rose 6bp (16:55 -> 16:50) and the DS0436 BondSpot fixing 8bp on 10 Sep"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.5,
+     "y5": 5.55,
+     "y10": 5.58,
+     "d1": null,
+     "3Y": [
+      5.5,
+      5.46,
+      5.47,
+      5.29,
+      5.37,
+      6.54
+     ],
+     "5Y": [
+      5.55,
+      5.49,
+      5.52,
+      5.34,
+      5.4,
+      6.75
+     ],
+     "10Y": [
+      5.58,
+      5.53,
+      5.65,
+      5.4,
+      5.48,
+      7.08
+     ],
+     "c_close": [
+      5.5,
+      5.55,
+      5.58
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col, the 15 Sep edition 1D col, the 16 Sep edition 1D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.06,
+     "y3": null,
+     "y5": 4.53,
+     "y10": 5.2,
+     "d1": null,
+     "2Y": [
+      4.06,
+      4.07,
+      4.04,
+      3.84,
+      4.12,
+      3.53
+     ],
+     "5Y": [
+      4.53,
+      4.51,
+      4.52,
+      4.25,
+      4.4,
+      3.93
+     ],
+     "10Y": [
+      5.2,
+      5.16,
+      5.15,
+      4.83,
+      4.89,
+      4.37
+     ],
+     "c_close": [
+      4.06,
+      4.53,
+      5.2
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.44,
+     "y3": null,
+     "y5": 34.89,
+     "y10": 31.86,
+     "d1": null,
+     "2Y": [
+      36.44,
+      36.27,
+      36.26,
+      37.99,
+      39.73,
+      37.39
+     ],
+     "5Y": [
+      34.89,
+      34.82,
+      34.77,
+      35.75,
+      36.05,
+      34.48
+     ],
+     "10Y": [
+      31.86,
+      31.72,
+      31.71,
+      32.2,
+      32.2,
+      30.53
+     ],
+     "c_close": [
+      36.44,
+      34.89,
+      31.86
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.13,
+     "y3": null,
+     "y5": 3.34,
+     "y10": 3.62,
+     "d1": null,
+     "2Y": [
+      3.13,
+      2.99,
+      2.89,
+      2.74,
+      2.71,
+      1.98
+     ],
+     "5Y": [
+      3.34,
+      3.25,
+      3.06,
+      2.93,
+      2.84,
+      2.34
+     ],
+     "10Y": [
+      3.62,
+      3.55,
+      3.42,
+      3.34,
+      3.25,
+      2.88
+     ],
+     "c_close": [
+      3.13,
+      3.34,
+      3.62
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.45,
+     "y3": null,
+     "y5": 3.85,
+     "y10": 4.38,
+     "d1": null,
+     "2Y": [
+      3.45,
+      3.25,
+      3.12,
+      2.97,
+      2.89,
+      2.2
+     ],
+     "5Y": [
+      3.85,
+      3.7,
+      3.55,
+      3.36,
+      3.24,
+      2.69
+     ],
+     "10Y": [
+      4.38,
+      4.29,
+      4.16,
+      3.97,
+      3.85,
+      3.47
+     ],
+     "c_close": [
+      3.45,
+      3.85,
+      4.38
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.23,
+     "y3": null,
+     "y5": 3.46,
+     "y10": 3.88,
+     "d1": null,
+     "2Y": [
+      3.23,
+      3.06,
+      2.95,
+      2.78,
+      2.69,
+      1.96
+     ],
+     "5Y": [
+      3.46,
+      3.34,
+      3.21,
+      3.03,
+      2.96,
+      2.38
+     ],
+     "10Y": [
+      3.88,
+      3.79,
+      3.67,
+      3.51,
+      3.46,
+      3.07
+     ],
+     "c_close": [
+      3.23,
+      3.46,
+      3.88
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.27,
+     "y3": null,
+     "y5": 3.51,
+     "y10": 3.98,
+     "d1": null,
+     "2Y": [
+      3.27,
+      3.09,
+      2.98,
+      2.85,
+      2.78,
+      2.04
+     ],
+     "5Y": [
+      3.51,
+      3.38,
+      3.25,
+      3.08,
+      3.01,
+      2.45
+     ],
+     "10Y": [
+      3.98,
+      3.9,
+      3.78,
+      3.62,
+      3.52,
+      3.24
+     ],
+     "c_close": [
+      3.27,
+      3.51,
+      3.98
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.24,
+     "y3": null,
+     "y5": 3.31,
+     "y10": 3.5,
+     "d1": null,
+     "2Y": [
+      3.24,
+      3.07,
+      2.96,
+      2.8,
+      2.72,
+      1.95
+     ],
+     "5Y": [
+      3.31,
+      3.2,
+      3.08,
+      2.92,
+      2.8,
+      2.23
+     ],
+     "10Y": [
+      3.5,
+      3.44,
+      3.34,
+      3.18,
+      3.08,
+      2.65
+     ],
+     "c_close": [
+      3.24,
+      3.31,
+      3.5
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.44,
+     "y3": null,
+     "y5": 3.9,
+     "y10": 4.44,
+     "d1": null,
+     "2Y": [
+      3.44,
+      3.26,
+      3.14,
+      2.98,
+      2.9,
+      2.18
+     ],
+     "5Y": [
+      3.9,
+      3.75,
+      3.61,
+      3.4,
+      3.29,
+      2.75
+     ],
+     "10Y": [
+      4.44,
+      4.34,
+      4.2,
+      3.98,
+      3.85,
+      3.46
+     ],
+     "c_close": [
+      3.44,
+      3.9,
+      4.44
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.87,
+     "y3": null,
+     "y5": 4.95,
+     "y10": 5.37,
+     "d1": null,
+     "2Y": [
+      4.87,
+      4.7,
+      4.52,
+      4.34,
+      4.37,
+      3.94
+     ],
+     "5Y": [
+      4.95,
+      4.79,
+      4.62,
+      4.54,
+      4.49,
+      4.06
+     ],
+     "10Y": [
+      5.37,
+      5.26,
+      5.13,
+      4.99,
+      4.93,
+      4.63
+     ],
+     "c_close": [
+      4.87,
+      4.95,
+      5.37
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column in this edition; current col verified = C close (equals the 14 Sep edition 1D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.84,
+     "y3": null,
+     "y5": 2.27,
+     "y10": 2.99,
+     "d1": {
+      "y2": 1.83,
+      "y5": 2.23,
+      "y10": 2.92
+     },
+     "2Y": [
+      1.84,
+      1.83,
+      1.84,
+      1.62,
+      1.42,
+      0.86
+     ],
+     "5Y": [
+      2.27,
+      2.23,
+      2.24,
+      2.09,
+      1.93,
+      1.12
+     ],
+     "10Y": [
+      2.99,
+      2.92,
+      2.92,
+      2.83,
+      2.69,
+      1.58
+     ],
+     "c_close": [
+      1.83,
+      2.23,
+      2.92
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column in this edition (published 07:30 CEST = 14:30 JST on 11 Sep, i.e. JGB session open); current col 1.84/2.27/2.99 differs from its 1D col (1.83/2.23/2.92), which is the 10 Sep close (the 17 Sep edition 5D col); the 5D col (1.84/2.24/2.92) is the 4 Sep value (the 7 Sep edition 1D col): live. d1 = C close (1.83/2.23/2.92)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.57,
+     "y3": null,
+     "y5": 4.75,
+     "y10": 4.96,
+     "d1": {
+      "y2": 4.59,
+      "y5": 4.76,
+      "y10": 4.96
+     },
+     "2Y": [
+      4.57,
+      4.59,
+      4.37,
+      4.21,
+      4.06,
+      3.54
+     ],
+     "5Y": [
+      4.75,
+      4.76,
+      4.54,
+      4.39,
+      4.18,
+      3.6
+     ],
+     "10Y": [
+      4.96,
+      4.96,
+      4.78,
+      4.69,
+      4.46,
+      4.02
+     ],
+     "c_close": [
+      4.59,
+      4.76,
+      4.96
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column in this edition (published 07:30); inferred live morning-of-R quote: the 1D col (4.59/4.76/4.96) is the 10 Sep close (the 17 Sep edition 5D col) and the 5D col (4.37/4.54/4.78) the 4 Sep value (the 7 Sep edition 1D col), so the current col (4.57/4.75/4.96) refers to 11 Sep. d1 = C close (4.59/4.76/4.96)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260910/dzien-na-fxfi-pln-oslabil-sie-w-slad-za-aprecjacja-usd-na-spw-dalsze-stromienie",
+   "time": "2026-09-10 17:13",
+   "quote_time": "16:50",
+   "y2": 4.53,
+   "y5": 5.63,
+   "y10": 6.23,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3255,
+   "usdpln": 3.7207,
+   "note": "Quotes 16:50 (published 17:13); 2 FX/FI pieces on C (09:09, 17:13); the next piece (11.09 10:06) uses \"czwartek 16:50\" as its previous-session column. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.57/5.65/6.25; Erste EUR/PLN close 4.3235"
+  }
+ },
+ "2026-09-14": {
+  "C": "2026-09-11",
+  "irs": {
+   "1": 4.29,
+   "2": 4.54,
+   "3": 4.67,
+   "4": 4.77,
+   "5": 4.85,
+   "7": null,
+   "8": 5.08,
+   "10": 5.23
+  },
+  "fra": {
+   "1x4": 3.88,
+   "3x6": 4.05,
+   "6x9": 4.41,
+   "9x12": 4.58,
+   "3x9": 4.12,
+   "6x12": 4.48
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 280,
+  "eur_irs": {
+   "1": 3.21,
+   "2": 3.41,
+   "3": 3.45,
+   "4": 3.46,
+   "5": 3.46,
+   "8": 3.5,
+   "10": 3.54
+  },
+  "usd_irs": {
+   "1": 4.64,
+   "2": 4.77,
+   "3": 4.79,
+   "4": 4.77,
+   "5": 4.78,
+   "8": 4.81,
+   "10": 4.84
+  },
+  "eurpln_close": 4.3239,
+  "eurpln_session": {
+   "min": 4.319,
+   "max": 4.3261,
+   "open": 4.3246,
+   "close": 4.3239,
+   "fixing": 4.3228
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260914085934/download?id=169726&lang=pl_PL",
+   "created": "2026-09-14T06:48:37Z",
+   "upload": "url time 2026-09-14 08:59:34",
+   "header_date": "11.09.2026",
+   "fx_header_date": "11.09.2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260914/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-14 06:34",
+   "columns": [
+    "14.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.57,
+     "y3": null,
+     "y5": 5.67,
+     "y10": 6.28,
+     "d1": null,
+     "2Y": [
+      4.57,
+      4.57,
+      4.5,
+      4.36,
+      4.38,
+      4.29
+     ],
+     "5Y": [
+      5.67,
+      5.65,
+      5.52,
+      5.24,
+      5.2,
+      4.86
+     ],
+     "10Y": [
+      6.28,
+      6.25,
+      6.1,
+      5.83,
+      5.68,
+      5.45
+     ],
+     "c_close": [
+      4.57,
+      5.67,
+      6.28
+     ],
+     "c_close_src": "current column",
+     "note": "Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun); no roll of the 2Y/5Y/10Y generics up to C: they move in line with PS0728/PS0731/DS0436, +1..+5/+1..+4/+1..+4bp above the BondSpot fixings on 28 Aug-11 Sep (larger on 9 Sep +10/+3/+8, a day of late-session moves after the fixing); OK0129 fixes 15-25bp above the 2Y generic and DS0432 7-10bp above the 5Y; the new 5Y line PS1031 has no BondSpot fixing up to C"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.56,
+     "y5": 5.61,
+     "y10": 5.66,
+     "d1": null,
+     "3Y": [
+      5.56,
+      5.5,
+      5.39,
+      5.37,
+      5.34,
+      6.53
+     ],
+     "5Y": [
+      5.61,
+      5.55,
+      5.4,
+      5.42,
+      5.36,
+      6.74
+     ],
+     "10Y": [
+      5.66,
+      5.58,
+      5.48,
+      5.5,
+      5.41,
+      7.07
+     ],
+     "c_close": [
+      5.56,
+      5.61,
+      5.66
+     ],
+     "c_close_src": "current column"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.09,
+     "y3": null,
+     "y5": 4.54,
+     "y10": 5.23,
+     "d1": null,
+     "2Y": [
+      4.09,
+      4.06,
+      4.04,
+      3.88,
+      4.11,
+      3.54
+     ],
+     "5Y": [
+      4.54,
+      4.53,
+      4.47,
+      4.28,
+      4.36,
+      3.92
+     ],
+     "10Y": [
+      5.23,
+      5.2,
+      5.1,
+      4.87,
+      4.84,
+      4.35
+     ],
+     "c_close": [
+      4.09,
+      4.54,
+      5.23
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.55,
+     "y3": null,
+     "y5": 34.95,
+     "y10": 31.72,
+     "d1": null,
+     "2Y": [
+      36.55,
+      36.44,
+      36.28,
+      38.02,
+      39.6,
+      37.22
+     ],
+     "5Y": [
+      34.95,
+      34.89,
+      34.79,
+      35.99,
+      35.63,
+      34.32
+     ],
+     "10Y": [
+      31.72,
+      31.86,
+      31.7,
+      32.35,
+      31.95,
+      30.46
+     ],
+     "c_close": [
+      36.55,
+      34.95,
+      31.72
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.1,
+     "y3": null,
+     "y5": 3.32,
+     "y10": 3.62,
+     "d1": null,
+     "2Y": [
+      3.1,
+      3.13,
+      2.9,
+      2.73,
+      2.66,
+      2.01
+     ],
+     "5Y": [
+      3.32,
+      3.34,
+      3.05,
+      2.89,
+      2.8,
+      2.37
+     ],
+     "10Y": [
+      3.62,
+      3.62,
+      3.46,
+      3.31,
+      3.21,
+      2.88
+     ],
+     "c_close": [
+      3.1,
+      3.32,
+      3.62
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.38,
+     "y3": null,
+     "y5": 3.79,
+     "y10": 4.35,
+     "d1": null,
+     "2Y": [
+      3.38,
+      3.45,
+      3.11,
+      2.96,
+      2.85,
+      2.23
+     ],
+     "5Y": [
+      3.79,
+      3.85,
+      3.54,
+      3.34,
+      3.2,
+      2.71
+     ],
+     "10Y": [
+      4.35,
+      4.38,
+      4.15,
+      3.95,
+      3.8,
+      3.45
+     ],
+     "c_close": [
+      3.38,
+      3.79,
+      4.35
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.2,
+     "y3": null,
+     "y5": 3.43,
+     "y10": 3.86,
+     "d1": null,
+     "2Y": [
+      3.2,
+      3.23,
+      2.94,
+      2.76,
+      2.66,
+      1.99
+     ],
+     "5Y": [
+      3.43,
+      3.46,
+      3.21,
+      3.02,
+      2.91,
+      2.4
+     ],
+     "10Y": [
+      3.86,
+      3.88,
+      3.67,
+      3.5,
+      3.41,
+      3.07
+     ],
+     "c_close": [
+      3.2,
+      3.43,
+      3.86
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.23,
+     "y3": null,
+     "y5": 3.47,
+     "y10": 3.96,
+     "d1": null,
+     "2Y": [
+      3.23,
+      3.27,
+      2.97,
+      2.83,
+      2.75,
+      2.07
+     ],
+     "5Y": [
+      3.47,
+      3.51,
+      3.24,
+      3.07,
+      2.96,
+      2.47
+     ],
+     "10Y": [
+      3.96,
+      3.98,
+      3.77,
+      3.6,
+      3.47,
+      3.23
+     ],
+     "c_close": [
+      3.23,
+      3.47,
+      3.96
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.2,
+     "y3": null,
+     "y5": 3.29,
+     "y10": 3.5,
+     "d1": null,
+     "2Y": [
+      3.2,
+      3.24,
+      2.95,
+      2.79,
+      2.68,
+      1.99
+     ],
+     "5Y": [
+      3.29,
+      3.31,
+      3.08,
+      2.9,
+      2.76,
+      2.26
+     ],
+     "10Y": [
+      3.5,
+      3.5,
+      3.34,
+      3.16,
+      3.03,
+      2.66
+     ],
+     "c_close": [
+      3.2,
+      3.29,
+      3.5
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.4,
+     "y3": null,
+     "y5": 3.89,
+     "y10": 4.45,
+     "d1": null,
+     "2Y": [
+      3.4,
+      3.44,
+      3.13,
+      2.98,
+      2.86,
+      2.21
+     ],
+     "5Y": [
+      3.89,
+      3.9,
+      3.6,
+      3.4,
+      3.24,
+      2.76
+     ],
+     "10Y": [
+      4.45,
+      4.44,
+      4.2,
+      3.98,
+      3.8,
+      3.44
+     ],
+     "c_close": [
+      3.4,
+      3.89,
+      4.45
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.81,
+     "y3": null,
+     "y5": 4.9,
+     "y10": 5.34,
+     "d1": null,
+     "2Y": [
+      4.81,
+      4.87,
+      4.53,
+      4.31,
+      4.34,
+      3.93
+     ],
+     "5Y": [
+      4.9,
+      4.95,
+      4.63,
+      4.51,
+      4.46,
+      4.04
+     ],
+     "10Y": [
+      5.34,
+      5.37,
+      5.13,
+      4.96,
+      4.91,
+      4.61
+     ],
+     "c_close": [
+      4.81,
+      4.9,
+      5.34
+     ],
+     "c_close_src": "current column"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "06:32:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.84,
+     "y3": null,
+     "y5": 2.28,
+     "y10": 2.99,
+     "d1": {
+      "y2": 1.84,
+      "y5": 2.28,
+      "y10": 2.99
+     },
+     "2Y": [
+      1.84,
+      1.84,
+      1.85,
+      1.67,
+      1.41,
+      0.87
+     ],
+     "5Y": [
+      2.28,
+      2.28,
+      2.24,
+      2.14,
+      1.89,
+      1.14
+     ],
+     "10Y": [
+      2.99,
+      2.99,
+      2.93,
+      2.89,
+      2.63,
+      1.59
+     ],
+     "c_close": [
+      1.84,
+      2.28,
+      2.99
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:32:00 on morning of R (live, after C); current col unusable, use d1; the 11 Sep JP close is observed only here (the 11 Sep edition is unstamped with a live JP row, and the 18 Sep edition returns 404, so no 5D col covers 11 Sep)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "06:32:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.62,
+     "y3": null,
+     "y5": 4.78,
+     "y10": 4.97,
+     "d1": {
+      "y2": 4.63,
+      "y5": 4.78,
+      "y10": 4.97
+     },
+     "2Y": [
+      4.62,
+      4.63,
+      4.37,
+      4.17,
+      4.08,
+      3.56
+     ],
+     "5Y": [
+      4.78,
+      4.78,
+      4.54,
+      4.36,
+      4.21,
+      3.63
+     ],
+     "10Y": [
+      4.97,
+      4.97,
+      4.78,
+      4.69,
+      4.48,
+      4.06
+     ],
+     "c_close": [
+      4.63,
+      4.78,
+      4.97
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:32:00 on morning of R (live, after C); current col unusable, use d1"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260911/dzien-na-fxfi-pln-konczy-tydzien-slabszy-do-eur-i-usd-rentownosc-10-latek",
+   "time": "2026-09-11 17:13",
+   "quote_time": "16:55",
+   "y2": 4.55,
+   "y5": 5.65,
+   "y10": 6.27,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3234,
+   "usdpln": 3.7225,
+   "note": "Quotes 16:55 (published 17:13); 2 FX/FI pieces on C (10:06, 17:13); the next piece (14.09 10:00) uses \"piątek 16:55\" as its previous-session column ([post-R] in that piece the 5Y row is relabelled PS1031, a benchmark change, with these PS0731 quotes in its previous-session columns; see R 2026-09-15). y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS0731 (5Y benchmark since 28 Apr; PS0731 in every FX/FI piece from 28 Aug to C; the new 5Y line PS1031 (4.75%, Oct 2031; first sold 26 Aug, listed 31 Aug) is not in the FX/FI quote table up to C); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.57/5.67/6.28; Erste EUR/PLN close 4.3239"
+  }
+ },
+ "2026-09-15": {
+  "C": "2026-09-14",
+  "irs": {
+   "1": 4.41,
+   "2": 4.71,
+   "3": 4.83,
+   "4": 4.91,
+   "5": 4.99,
+   "7": null,
+   "8": 5.21,
+   "10": 5.35
+  },
+  "fra": {
+   "1x4": 3.9,
+   "3x6": 4.15,
+   "6x9": 4.59,
+   "9x12": 4.76,
+   "3x9": 4.22,
+   "6x12": 4.65
+  },
+  "cds5y": 51,
+  "pl_bund_10y": 290,
+  "eur_irs": {
+   "1": 3.3,
+   "2": 3.48,
+   "3": 3.53,
+   "4": 3.51,
+   "5": 3.49,
+   "8": 3.51,
+   "10": 3.56
+  },
+  "usd_irs": {
+   "1": 4.67,
+   "2": 4.81,
+   "3": 4.82,
+   "4": 4.81,
+   "5": 4.82,
+   "8": 4.85,
+   "10": 4.86
+  },
+  "eurpln_close": 4.3414,
+  "eurpln_session": {
+   "min": 4.3228,
+   "max": 4.3487,
+   "open": 4.3241,
+   "close": 4.3414,
+   "fixing": 4.3391
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20260915090147/download?id=169730&lang=pl_PL",
+   "created": "2026-09-15T06:49:26Z",
+   "upload": "url time 2026-09-15 09:01:47 (late: 1 min after the 09:00 open of R; PDF created 08:49:26 CEST)",
+   "header_date": "14.09.2026",
+   "fx_header_date": "14.09.2026",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source LSEG Datastream",
+   "publisher": "Erste Bank Polska (ex-Santander) Codziennik"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Erste table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "PAP table / PAP close note: 5Y benchmark switch from PS0731 to the new PS1031 (4.75%, 25 Oct 2031; first sold 26 Aug, listed 31 Aug) on C (14 Sep). PAP FX/FI: the 14 Sep 10:00 morning piece lists PS1031 instead of PS0731, its 09:50 quote marked \"5,78*\" with the footnote \"* zmiana benchmarku\", and shows the PS0731 quotes of 11 Sep (16:55 5.65, 09:47 5.64) in its previous-session columns under the new label; pap_close.y5 = PS1031 5.90 (16:50). Bloomberg PL 5Y generic: 5.67 -> 5.93 (+26bp) while 2Y/10Y rose 16/13bp; it now sits 13bp above the PS0731 BondSpot fixing (5.80; +1..+4bp on 28 Aug-11 Sep) and only 3bp below Erste's LSEG PS0731 (5.96, 7-9bp above the generic on every C from 28 Aug to 11 Sep except 7 Sep, when Erste's 5L print fell 4bp against the market), and 3bp above PAP PS1031 (the usual Bloomberg-PAP basis): the generic rolled to PS1031 on C. Day-on-day 5Y comparisons across 11/14 Sep (PAP y5, the Bloomberg 5Y current vs 1D col) mix two bonds; PS1031 yields roughly 5-10bp more than PS0731 (yields implied by the BondSpot bid/ask mids, scripts/ps1031_yield.py: PS1031 5-10bp above PS0731 on every C from 31 Aug to 14 Sep, e.g. 5.84 vs 5.74 on C; PS1031 is quoted on BondSpot from 31 Aug but has no BondSpot fixing up to C). The Erste bond table still labels its 5L row PS0731 (5.96, +20) on C. 2Y (PS0728) and 10Y (DS0436) unchanged in all three sources. [Post-R audit only: 15 Sep Bloomberg 5Y 5.95 vs PS0731 fixing 5.81 (+14) and a PS1031 mid-implied ~5.96.]",
+   "PAP table: in the 15 Sep edition the HU row is stamped 11.09.2026 (earlier than C) and identical to the 14 Sep edition's HU row: Bloomberg printed no HU close for 14 Sep (no Hungarian holiday); c_close 5.56/5.61/5.66 is the 11 Sep close, not C-dated. [Post-R audit: the 16 Sep edition repeats the same row; the 22 Sep edition's 5D col later gives HU 3Y/10Y 5.60/5.69 for 14 Sep - not used.] All other EU/CEE/TR rows are stamped 14.09.2026 = C."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260915/rentownosci-obligacji-wybranych-panstw-tabela",
+   "published": "2026-09-15 06:36",
+   "columns": [
+    "15.09.2026",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.73,
+     "y3": null,
+     "y5": 5.93,
+     "y10": 6.41,
+     "d1": null,
+     "2Y": [
+      4.73,
+      4.57,
+      4.54,
+      4.38,
+      4.47,
+      4.31
+     ],
+     "5Y": [
+      5.93,
+      5.67,
+      5.57,
+      5.26,
+      5.1,
+      4.89
+     ],
+     "10Y": [
+      6.41,
+      6.28,
+      6.17,
+      5.84,
+      5.59,
+      5.47
+     ],
+     "c_close": [
+      4.73,
+      5.93,
+      6.41
+     ],
+     "c_close_src": "current column",
+     "note": "Bloomberg PL 2Y generic = PS0728 since 12 Jun (rolled from WS0428: +9bp jump on 12 Jun while 5Y/10Y fell; see the R 2026-06-16 flag): the 2Y 3M and 12M cols predate the roll and refer to earlier 2Y bonds (WS0428 until 11 Jun). 5Y: the Bloomberg PL 5Y generic rolled from PS0731 to the new PS1031 on C (14 Sep; see flags): 5Y current col 5.93 vs 1D 5.67 (+26bp) while 2Y/10Y rose 16/13bp, and the generic now sits 13bp above the PS0731 BondSpot fixing (5.80) vs +1..+4bp on 28 Aug-11 Sep; the 5Y 1D (11 Sep), 5D, 1M, 3M and 12M cols predate the roll (PS0731 and earlier 5Y bonds), so the 5Y 1D change mixes two bonds. 2Y/10Y: no roll (2Y +8, 10Y +2bp above the PS0728/DS0436 fixings on C, an intraday sell-off after the fixing; +1..+5/+1..+4bp on the calmer days since 28 Aug)"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": "11.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 5.56,
+     "y5": 5.61,
+     "y10": 5.66,
+     "d1": null,
+     "3Y": [
+      5.56,
+      5.5,
+      5.39,
+      5.37,
+      5.34,
+      6.53
+     ],
+     "5Y": [
+      5.61,
+      5.55,
+      5.4,
+      5.42,
+      5.36,
+      6.74
+     ],
+     "10Y": [
+      5.66,
+      5.58,
+      5.48,
+      5.5,
+      5.41,
+      7.07
+     ],
+     "c_close": [
+      5.56,
+      5.61,
+      5.66
+     ],
+     "c_close_src": "current column",
+     "note": "stamped 11.09.2026, earlier than C, and identical to the 14 Sep edition's HU row: no Bloomberg HU close for 14 Sep; c_close = 11 Sep close (equals the 14 Sep edition current col, the 16 Sep edition current col, the 21 Sep edition 5D col); not C-dated"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.14,
+     "y3": null,
+     "y5": 4.65,
+     "y10": 5.34,
+     "d1": null,
+     "2Y": [
+      4.14,
+      4.09,
+      4.05,
+      3.89,
+      4.01,
+      3.55
+     ],
+     "5Y": [
+      4.65,
+      4.54,
+      4.5,
+      4.28,
+      4.27,
+      3.93
+     ],
+     "10Y": [
+      5.34,
+      5.23,
+      5.13,
+      4.86,
+      4.76,
+      4.36
+     ],
+     "c_close": [
+      4.14,
+      4.65,
+      5.34
+     ],
+     "c_close_src": "current column"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 36.88,
+     "y3": null,
+     "y5": 35.35,
+     "y10": 32.02,
+     "d1": null,
+     "2Y": [
+      36.88,
+      36.55,
+      36.28,
+      37.59,
+      38.97,
+      37.2
+     ],
+     "5Y": [
+      35.35,
+      34.95,
+      34.79,
+      35.73,
+      35.09,
+      34.1
+     ],
+     "10Y": [
+      32.02,
+      31.72,
+      31.69,
+      32.42,
+      31.35,
+      30.36
+     ],
+     "c_close": [
+      36.88,
+      35.35,
+      32.02
+     ],
+     "c_close_src": "current column"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.17,
+     "y3": null,
+     "y5": 3.37,
+     "y10": 3.63,
+     "d1": null,
+     "2Y": [
+      3.17,
+      3.1,
+      2.94,
+      2.74,
+      2.6,
+      2.03
+     ],
+     "5Y": [
+      3.37,
+      3.32,
+      3.16,
+      2.93,
+      2.75,
+      2.41
+     ],
+     "10Y": [
+      3.63,
+      3.62,
+      3.51,
+      3.35,
+      3.17,
+      2.95
+     ],
+     "c_close": [
+      3.17,
+      3.37,
+      3.63
+     ],
+     "c_close_src": "current column"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.47,
+     "y3": null,
+     "y5": 3.86,
+     "y10": 4.39,
+     "d1": null,
+     "2Y": [
+      3.47,
+      3.38,
+      3.17,
+      2.97,
+      2.78,
+      2.26
+     ],
+     "5Y": [
+      3.86,
+      3.79,
+      3.6,
+      3.37,
+      3.12,
+      2.76
+     ],
+     "10Y": [
+      4.39,
+      4.35,
+      4.21,
+      3.98,
+      3.72,
+      3.52
+     ],
+     "c_close": [
+      3.47,
+      3.86,
+      4.39
+     ],
+     "c_close_src": "current column"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.26,
+     "y3": null,
+     "y5": 3.47,
+     "y10": 3.88,
+     "d1": null,
+     "2Y": [
+      3.26,
+      3.2,
+      2.99,
+      2.78,
+      2.59,
+      2.03
+     ],
+     "5Y": [
+      3.47,
+      3.43,
+      3.26,
+      3.05,
+      2.86,
+      2.45
+     ],
+     "10Y": [
+      3.88,
+      3.86,
+      3.72,
+      3.54,
+      3.36,
+      3.13
+     ],
+     "c_close": [
+      3.26,
+      3.47,
+      3.88
+     ],
+     "c_close_src": "current column"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.29,
+     "y3": null,
+     "y5": 3.52,
+     "y10": 3.98,
+     "d1": null,
+     "2Y": [
+      3.29,
+      3.23,
+      3.03,
+      2.84,
+      2.69,
+      2.12
+     ],
+     "5Y": [
+      3.52,
+      3.47,
+      3.3,
+      3.1,
+      2.91,
+      2.53
+     ],
+     "10Y": [
+      3.98,
+      3.96,
+      3.82,
+      3.65,
+      3.42,
+      3.29
+     ],
+     "c_close": [
+      3.29,
+      3.52,
+      3.98
+     ],
+     "c_close_src": "current column"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.26,
+     "y3": null,
+     "y5": 3.33,
+     "y10": 3.52,
+     "d1": null,
+     "2Y": [
+      3.26,
+      3.2,
+      3.01,
+      2.8,
+      2.62,
+      2.02
+     ],
+     "5Y": [
+      3.33,
+      3.29,
+      3.13,
+      2.93,
+      2.71,
+      2.31
+     ],
+     "10Y": [
+      3.52,
+      3.5,
+      3.39,
+      3.2,
+      3.0,
+      2.72
+     ],
+     "c_close": [
+      3.26,
+      3.33,
+      3.52
+     ],
+     "c_close_src": "current column"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 3.48,
+     "y3": null,
+     "y5": 3.93,
+     "y10": 4.47,
+     "d1": null,
+     "2Y": [
+      3.48,
+      3.4,
+      3.19,
+      2.99,
+      2.79,
+      2.25
+     ],
+     "5Y": [
+      3.93,
+      3.89,
+      3.65,
+      3.45,
+      3.18,
+      2.82
+     ],
+     "10Y": [
+      4.47,
+      4.45,
+      4.25,
+      4.05,
+      3.75,
+      3.51
+     ],
+     "c_close": [
+      3.48,
+      3.93,
+      4.47
+     ],
+     "c_close_src": "current column"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": "14.09.2026",
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.89,
+     "y3": null,
+     "y5": 4.95,
+     "y10": 5.37,
+     "d1": null,
+     "2Y": [
+      4.89,
+      4.81,
+      4.57,
+      4.36,
+      4.24,
+      3.98
+     ],
+     "5Y": [
+      4.95,
+      4.9,
+      4.67,
+      4.56,
+      4.37,
+      4.1
+     ],
+     "10Y": [
+      5.37,
+      5.34,
+      5.18,
+      5.04,
+      4.84,
+      4.67
+     ],
+     "c_close": [
+      4.89,
+      4.95,
+      5.37
+     ],
+     "c_close_src": "current column"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": "06:32:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 1.86,
+     "y3": null,
+     "y5": 2.31,
+     "y10": 3.02,
+     "d1": {
+      "y2": 1.85,
+      "y5": 2.3,
+      "y10": 3.01
+     },
+     "2Y": [
+      1.86,
+      1.85,
+      1.85,
+      1.67,
+      1.4,
+      0.87
+     ],
+     "5Y": [
+      2.31,
+      2.3,
+      2.25,
+      2.14,
+      1.87,
+      1.14
+     ],
+     "10Y": [
+      3.02,
+      3.01,
+      2.9,
+      2.89,
+      2.58,
+      1.59
+     ],
+     "c_close": [
+      1.85,
+      2.3,
+      3.01
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:32:00 on morning of R (live, after C); current col unusable, use d1"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": "06:32:00",
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 4.67,
+     "y3": null,
+     "y5": 4.84,
+     "y10": 5.01,
+     "d1": {
+      "y2": 4.66,
+      "y5": 4.82,
+      "y10": 4.99
+     },
+     "2Y": [
+      4.67,
+      4.66,
+      4.39,
+      4.17,
+      4.07,
+      3.54
+     ],
+     "5Y": [
+      4.84,
+      4.82,
+      4.56,
+      4.36,
+      4.19,
+      3.61
+     ],
+     "10Y": [
+      5.01,
+      4.99,
+      4.79,
+      4.69,
+      4.47,
+      4.04
+     ],
+     "c_close": [
+      4.66,
+      4.82,
+      4.99
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "time stamp 06:32:00 on morning of R (live, after C); current col unusable, use d1"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20260914/dzien-na-fxfi-pln-oslabia-sie-rentownosci-spw-na-rekordowych-poziomach",
+   "time": "2026-09-14 17:07",
+   "quote_time": "16:50",
+   "y2": 4.7,
+   "y5": 5.9,
+   "y10": 6.4,
+   "bonds": {
+    "OK0128": null,
+    "PS0131": null,
+    "DS1035": null
+   },
+   "eurpln": 4.3468,
+   "usdpln": 3.7661,
+   "note": "Quotes 16:50 (published 17:07); 2 FX/FI pieces on C (10:00, 17:07); the next piece (15.09 09:15) uses \"pon. 16:50\" as its previous-session column. y2 = PS0728 (2Y benchmark of the PAP FX/FI table since the 15 Jun 09:16 morning piece; PS0728 in every FX/FI piece from 28 Aug to C, no switch to OK0129 or another 2Y line); y5 = PS1031 (new 5Y benchmark, 4.75%, Oct 2031: the 14 Sep 10:00 morning piece lists PS1031 instead of PS0731 with its 09:50 quote marked \"5,78*\" and the footnote \"* zmiana benchmarku\"; its previous-session columns under the PS1031 label (piątek 16:55 5.65, 09:47 5.64) are the PS0731 quotes of the 11 Sep pieces, so day-on-day 5Y comparisons across 11/14 Sep mix two bonds); y10 = DS0436 (10Y benchmark since the 12 May morning piece, 09:45 quotes marked \"*nowy benchmark\"; DS0436 in every piece to C). bonds.OK0128, bonds.PS0131 and bonds.DS1035 = null because none of them is quoted any more (key set of bonds kept as in the earlier schema). Bloomberg PL C close 4.73/5.93/6.41; Erste EUR/PLN close 4.3414"
+  }
+ }
+}
