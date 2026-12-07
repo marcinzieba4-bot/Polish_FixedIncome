@@ -104,8 +104,13 @@ def main(prev, out, spec_path, raw):
     w = S["wibor"]
     rp = repo_stats(B["repo"])
     mm = M["money_market"]
-    mm.update(wibor_1m=w["1m"], wibor_3m=w["3m"], wibor_6m=w["6m"], wibor_1y=w["1y"], wibor_on=w["on"],
-              overnight_label=f"WIBOR O/N {w['on']:.2f}", funding_rate=round(rp["funding"], 3), repo_special_on=round(rp["funding"], 3),
+    if w.get("on") is not None:
+        on_label = f"WIBOR O/N {w['on']:.2f}"
+    else:  # WIBOR/WIBID O/N and S/W are no longer fixed after 30 Sep 2026: show the latest usable POLSTR instead
+        ps = S.get("polstr") or {}
+        on_label = (f"POLSTR {ps['value']:.2f} ({dmy(ps['date'])}); " if ps.get("value") is not None else "") + "WIBOR O/N discontinued after 30 Sep 2026"
+    mm.update(wibor_1m=w["1m"], wibor_3m=w["3m"], wibor_6m=w["6m"], wibor_1y=w["1y"], wibor_on=w.get("on"),
+              overnight_label=on_label, funding_rate=round(rp["funding"], 3), repo_special_on=round(rp["funding"], 3),
               repo_gc=round(rp["gc"], 3) if rp["gc"] else None)
     lab = f"special {rp['funding']:.2f}"
     if rp["term_lo"] is not None:
