@@ -1,0 +1,1059 @@
+{
+ "report_date": "2021-07-22",
+ "market_cutoff": "2021-07-21",
+ "info_cutoff": "2021-07-21",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.1,
+  "tn": 0.1,
+  "sw": 0.1,
+  "1m": 0.18,
+  "3m": 0.21,
+  "6m": 0.25,
+  "1y": 0.26,
+  "wibid": {
+   "on": -0.06,
+   "tn": -0.07,
+   "sw": -0.06,
+   "1m": -0.02,
+   "3m": 0.01,
+   "6m": 0.05
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf (scanned table, page 4, transcribed)",
+  "src_row_date": "2021-07-21",
+  "src_fetched": "2026-12-08",
+  "source_label": "GPW Benchmark WIBOR/WIBID 2021 annual table (cross-checked with the Santander daily WIBOR block)",
+  "audit_note": "WIBOR O/N, T/N, S/W, 1M, 3M, 6M, 1Y fixings of the cut-off day (no POLSTR in 2021)."
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.33,
+   "2": 0.6,
+   "3": 0.85,
+   "4": 1.03,
+   "5": 1.16,
+   "7": null,
+   "8": 1.42,
+   "10": 1.52
+  },
+  "header": "21.07.2021",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 22 Jul 2021, archived at erste.pl",
+  "published": "read from the Santander Codziennik of 22 Jul 2021 (table headed 21.07.2021)",
+  "short": "Refinitiv bid via the Santander daily",
+  "missing_note": "7Y not printed.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not printed."
+ },
+ "fra": {
+  "1x4": 0.21,
+  "3x6": 0.27,
+  "6x9": 0.36,
+  "9x12": 0.49,
+  "3x9": 0.31,
+  "6x12": 0.42
+ },
+ "cds5y": 46,
+ "pl_bund_10y": 197,
+ "euribor": {
+  "1m": -0.553,
+  "3m": -0.546,
+  "6m": -0.513,
+  "12m": -0.484,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 0.71,
+  "6m": 0.87,
+  "1y": 1.03,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-07-21",
+  "3m": 1.07,
+  "6m": 1.16,
+  "12m": 1.43,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.5983,
+  "usd": 3.9035,
+  "chf": 4.2379,
+  "table": "139/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-06-25/2021-08-02/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 99.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-19"
+  },
+  "FPC0630": {
+   "close": 98.2,
+   "vol": 1270,
+   "traded": true,
+   "last_trade_date": "2021-07-21"
+  },
+  "FPC0725": {
+   "close": 99.5,
+   "vol": 1430,
+   "traded": true,
+   "last_trade_date": "2021-07-21"
+  },
+  "FPC0733": {
+   "close": 99.49,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "FPC1140": {
+   "close": 98.8,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-19"
+  },
+  "FPC0328": {
+   "close": 98.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "FPC0631": {
+   "close": 98.85,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-14"
+  },
+  "PFR0627": {
+   "close": 99.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "PFR0330": {
+   "close": 97.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-06"
+  }
+ },
+ "pap": {
+  "date": "21 Jul 2021 closes (PAP/Bloomberg table published 2021-07-22 09:44; US = US Treasury 21 Jul 2021 curve; rows JP excluded (live/after cut-off))",
+  "source": "PAP Biznes/Bloomberg 'Rentowności obligacji wybranych państw' table on strefainwestorow.pl (R morning edition; current column = C close); US from the US Treasury curve",
+  "audit_note": "Only closes dated C; the 2021 edition carries no per-row date stamp, so each current column was checked against later editions' 1D/5D columns.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20210722/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.35,
+     null,
+     0.39,
+     0.38,
+     0.09,
+     null
+    ],
+    "5Y": [
+     1.06,
+     null,
+     1.19,
+     1.35,
+     0.85,
+     null
+    ],
+    "10Y": [
+     1.56,
+     null,
+     1.67,
+     1.81,
+     1.57,
+     null
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     1.79,
+     1.78,
+     1.77,
+     1.76,
+     1.26,
+     null
+    ],
+    "5Y": [
+     2.02,
+     2.04,
+     2.06,
+     2.11,
+     1.78,
+     null
+    ],
+    "10Y": [
+     2.77,
+     2.76,
+     2.85,
+     2.87,
+     2.69,
+     null
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     1.43,
+     null,
+     1.39,
+     1.21,
+     1.05,
+     null
+    ],
+    "5Y": [
+     1.69,
+     null,
+     1.73,
+     1.64,
+     1.51,
+     null
+    ],
+    "10Y": [
+     1.74,
+     null,
+     1.78,
+     1.69,
+     1.88,
+     null
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     17.63,
+     17.62,
+     18.24,
+     17.88,
+     18.43,
+     null
+    ],
+    "5Y": [
+     17.68,
+     17.59,
+     17.61,
+     18.09,
+     17.64,
+     null
+    ],
+    "10Y": [
+     16.79,
+     16.72,
+     16.77,
+     17.21,
+     17.21,
+     null
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.61,
+     null,
+     -0.59,
+     -0.55,
+     -0.59,
+     null
+    ],
+    "5Y": [
+     -0.53,
+     null,
+     -0.48,
+     -0.34,
+     -0.42,
+     null
+    ],
+    "10Y": [
+     0.0,
+     null,
+     0.04,
+     0.21,
+     0.11,
+     null
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.42,
+     null,
+     -0.4,
+     -0.32,
+     -0.36,
+     null
+    ],
+    "5Y": [
+     0.02,
+     null,
+     0.03,
+     0.17,
+     0.07,
+     null
+    ],
+    "10Y": [
+     0.69,
+     null,
+     0.72,
+     0.9,
+     0.76,
+     null
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.6,
+     null,
+     -0.62,
+     -0.58,
+     -0.55,
+     null
+    ],
+    "5Y": [
+     -0.42,
+     null,
+     -0.42,
+     -0.27,
+     -0.25,
+     null
+    ],
+    "10Y": [
+     0.26,
+     null,
+     0.28,
+     0.45,
+     0.4,
+     null
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.55,
+     null,
+     -0.52,
+     -0.5,
+     -0.49,
+     null
+    ],
+    "5Y": [
+     -0.33,
+     null,
+     -0.31,
+     -0.21,
+     -0.24,
+     null
+    ],
+    "10Y": [
+     0.28,
+     null,
+     0.31,
+     0.46,
+     0.39,
+     null
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.72,
+     null,
+     -0.68,
+     -0.65,
+     -0.69,
+     null
+    ],
+    "5Y": [
+     -0.68,
+     null,
+     -0.62,
+     -0.56,
+     -0.6,
+     null
+    ],
+    "10Y": [
+     -0.4,
+     null,
+     -0.33,
+     -0.16,
+     -0.25,
+     null
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.67,
+     null,
+     -0.65,
+     -0.63,
+     -0.65,
+     null
+    ],
+    "5Y": [
+     -0.63,
+     null,
+     -0.58,
+     -0.49,
+     -0.54,
+     null
+    ],
+    "10Y": [
+     -0.05,
+     null,
+     0.0,
+     0.17,
+     0.08,
+     null
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.1,
+     null,
+     0.15,
+     0.11,
+     0.04,
+     null
+    ],
+    "5Y": [
+     0.3,
+     null,
+     0.36,
+     0.39,
+     0.32,
+     null
+    ],
+    "10Y": [
+     0.6,
+     null,
+     0.66,
+     0.78,
+     0.74,
+     null
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.22,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     0.74,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.3,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "row_stamps": {
+   "Polska": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Węgry": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Czechy": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Turcja": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Irlandia": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Włochy": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Portugalia": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Hiszpania": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Niemcy": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Francja": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close",
+   "Wielka Brytania": "no per-row stamp (2021 edition): current column = 21 Jul 2021 close"
+  },
+  "published": "2021-07-22 09:44"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210721/dzien-na-fxfi-zloty-nadal-pod-presja-rentownosci-spw-powinny-lekko-rosnac",
+  "time": "2021-07-21 15:58",
+  "quote_time": "15:38",
+  "y2": 0.33,
+  "y5": 1.04,
+  "y10": 1.54,
+  "bonds": {
+   "OK0128": null,
+   "PS0131": null,
+   "DS1035": null
+  },
+  "eurpln": 4.595,
+  "usdpln": 3.9027,
+  "note": "Last PAP Biznes 'DZIEŃ NA FX/FI' piece on C (2 pieces that day: 09:34, 15:58); quote column 'środa 15.38'; checked against the previous-session column of the next piece (20210722 09:42): EUR/PLN equal, bond yields equal to the printed precision; y2 = OK0423, y5 = DS0726, y10 = DS1030 (the PAP FX/FI 2Y/5Y/10Y benchmarks; unchanged in every FX/FI piece from 28 Jun to C); bonds.OK0128/PS0131/DS1035 = null: key set kept from the 2026 schema, none of these lines is quoted in 2021; Bloomberg PL generic C close minus this quote: +2/+2/+2bp (2Y/5Y/10Y); quote taken at 15:38 (before 16:00) but within 5bp of the Bloomberg close: not flagged"
+ },
+ "policy": {
+  "nbp_reference": 0.1,
+  "nbp_deposit": 0.0,
+  "nbp_lombard": 0.5,
+  "last_change": "28 May 2020 (-40bp to 0.10%, eff. 29 May 2020); held since, last on 8 Jul 2021",
+  "next_mpc": "2021-09-08"
+ },
+ "facts": {
+  "policy": {
+   "nbp_reference": 0.1,
+   "next_mpc_label": "MPC next: 8 Sep",
+   "pricing_text": "FRAs at the 21 Jul close (1x4 0.21, 3x6 0.27, 6x9 0.36, 9x12 0.49 vs WIBOR 3M 0.21) price roughly 30bp of NBP hikes within 12 months. The MPC held the reference rate at 0.10% on 8 Jul (statement 18:15: the overshoot is temporary and supply-driven; QE continues); the July projection puts CPI at 3.8-4.4% in 2021, 2.5-4.1% in 2022 and 2.4-4.3% in 2023 (March central path 3.1% / 2.8% / 3.2%). Zubelewicz (Bloomberg, 21 Jul): a hike is needed; Glapiński (20 Jul): unwise to hike now. June CPI 4.4% (final, 15 Jul; flash 4.4%); core 3.5% (16 Jul), the lowest in a year. NBP bought PLN 4.36bn on 16 Jul (POLGBs 3.66bn: PS1024 2.33bn, DS0725 0.80bn; BGK 0.71bn) of up to 10bn offered; QE ~PLN 140.2bn.",
+   "risk_text": "The 23 Jul offer was trimmed to PLN 4.0-6.5bn; risks: the ECB (22 Jul), EUR/PLN near 4.60, the EC rule-of-law dispute."
+  },
+  "macro": {
+   "cpi": {
+    "v": 4.4,
+    "m": "Jun (GUS final, 15 Jul; +0.1% m/m); core 3.5%"
+   },
+   "projection_text": "NBP July projection (Inflation Report, 12 Jul): central CPI 4.2% / 3.3% / 3.4% (2021-23), GDP 5.0% / 5.4% / 5.3%; March: CPI 3.1% / 2.8% / 3.2%; Q1 GDP -0.9% y/y (+1.1% q/q); EC summer forecast (7 Jul): GDP 4.8% / 5.2%, HICP 4.2% / 3.1% (2021-22); June wages +9.8% y/y, industry +18.4%, PPI 7.0%, retail +8.6%.",
+   "fiscal_text": "2021 budget: deficit cap PLN 82.3bn, gross borrowing needs PLN 283.6bn; PM (19 Jul): surplus above PLN 25bn after June; Polish Deal tax changes under coalition debate; State Treasury debt PLN 1,133.6bn at end-June.",
+   "fiscal_risk_text": "budget accounts PLN 146.8bn at end-June (MoF, 8 Jul); non-residents held PLN 120.2bn of domestic SPW in May (14.9%). 9 Jul switch: PLN 5.47bn sold (OK0423 0.48bn at 0.394%, PS1026 1.61bn at 1.375%, WZ1126 1.45bn, WZ1131 1.87bn, DS0432 0.06bn) vs 5.25bn bought back (PS0721 3.66bn, DS1021 0.78bn, PS0422 0.81bn); ~76% of 2021 borrowing needs financed. Moody's A2 stable, S&P A- stable, Fitch A- stable (all affirmed in the spring round); next scheduled reviews: Fitch 27 Aug, S&P 1 Oct, Moody's 29 Oct.",
+   "backdrop_text": "The NBP held at 0.10% on 8 Jul (July projection: CPI 3.8-4.4% in 2021); June CPI 4.4% y/y; Q1 GDP -0.9% y/y. Ratings: Moody's A2, S&P A-, Fitch A- (all stable). 21 Jul: retail sales 8.6% (=cons.), construction 4.4% (cons. 7.1%), consumer confidence up. MoF offer for 23 Jul: 4.0-6.5bn of OK0423/PS1026/WZ1126/WZ1131/DS0432 (plan 4-8bn). Zubelewicz (MPC, Bloomberg): a hike is needed. SPW rebounded from lows, 10Y 1.55%; EUR/PLN failed at 4.60. Abroad: 21 Jul: risk-on continues: Europe +1.4-1.8%, US indices back above Friday's close. UST10 +7bp to 1.29%. WTI +4.4% to $70.1, Brent +4% to $72.1. ECB tomorrow 13:45 (Lagarde 14:30). ING: two BoE hikes (15+25bp) priced by mid-2023. No UK CPI today (June CPI 2.5% was out 14 Jul)."
+  },
+  "calendar": {
+   "plan_text": "MoF Q3 plan (30 Jun): 1-2 sale auctions for PLN 4-13bn and 3-4 switches buying back 2021-22 maturities. July plan (30 Jun): a switch on 9 Jul (sells OK0423, PS1026, WZ1126, WZ1131 and DS0432; buys back PS0721, DS1021 and PS0422) and a sale on 23 Jul (PLN 4-8bn in the same lines, possibly other WS or IZ); no T-bills. 9 Jul switch: PLN 5.47bn sold (OK0423 0.48bn at 0.394%, PS1026 1.61bn at 1.375%, WZ1126 1.45bn, WZ1131 1.87bn, DS0432 0.06bn) vs 5.25bn bought back (PS0721 3.66bn, DS1021 0.78bn, PS0422 0.81bn); ~76% of 2021 borrowing needs financed. 23 Jul offer (21 Jul): PLN 4.0-6.5bn of OK0423, PS1026, WZ1126, WZ1131 and DS0432 (top of the plan range cut by 1.5bn). BGK sold PLN 1.22bn of FPC on 14 Jul plus 0.16bn additional.",
+   "timing_text": "Remaining July operations: 23 Jul (sale). Next MPC 8 Sep (non-decision meeting 24 Aug): the MPC majority waits for the November projection.",
+   "events": [
+    {
+     "date": "2021-07-01",
+     "type": "Data",
+     "title": "Manufacturing PMI (June)",
+     "note": "Consensus 57.5.",
+     "source_date": "IHS Markit calendar"
+    },
+    {
+     "date": "2021-07-09",
+     "type": "Auction",
+     "title": "MoF switch auction",
+     "note": "Sells OK0423, PS1026, WZ1126, WZ1131, DS0432; buys back PS0721, DS1021, PS0422.",
+     "source_date": "MoF offer, 7 Jul"
+    },
+    {
+     "date": "2021-07-09",
+     "type": "MPC",
+     "title": "Glapiński press conference; June MPC minutes",
+     "note": "",
+     "source_date": "NBP"
+    },
+    {
+     "date": "2021-07-12",
+     "type": "MPC",
+     "title": "NBP Inflation Report (July)",
+     "note": "",
+     "source_date": "NBP"
+    },
+    {
+     "date": "2021-07-13",
+     "type": "Data",
+     "title": "US June CPI",
+     "note": "",
+     "source_date": "BLS calendar"
+    },
+    {
+     "date": "2021-07-14",
+     "type": "Data",
+     "title": "NBP May current account",
+     "note": "",
+     "source_date": "NBP calendar"
+    },
+    {
+     "date": "2021-07-15",
+     "type": "Data",
+     "title": "GUS final June CPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-07-16",
+     "type": "Data",
+     "title": "NBP core inflation (June)",
+     "note": "",
+     "source_date": "NBP calendar"
+    },
+    {
+     "date": "2021-07-16",
+     "type": "QE",
+     "title": "NBP outright purchase of bonds",
+     "note": "Treasuries and guaranteed bonds.",
+     "source_date": "NBP July plan, 30 Jun"
+    },
+    {
+     "date": "2021-07-19",
+     "type": "Data",
+     "title": "GUS June wages and employment",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-07-20",
+     "type": "Data",
+     "title": "GUS June industry and PPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-07-21",
+     "type": "Data",
+     "title": "GUS June retail sales and construction",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-07-22",
+     "type": "CB",
+     "title": "ECB decision (new forward guidance)",
+     "note": "First meeting under the new strategy.",
+     "source_date": "ECB calendar"
+    },
+    {
+     "date": "2021-07-23",
+     "type": "Auction",
+     "title": "MoF sale auction PLN 4.0-6.5bn",
+     "note": "OK0423, PS1026, WZ1126, WZ1131, DS0432.",
+     "source_date": "MoF offer, 21 Jul"
+    },
+    {
+     "date": "2021-07-25",
+     "type": "Cash flow",
+     "title": "PS0721 redemption; WZ0124/WZ0126 coupon reset",
+     "note": "WIBOR 6M fixings of 19-21 Jul.",
+     "source_date": "bond terms"
+    },
+    {
+     "date": "2021-07-27",
+     "type": "CB",
+     "title": "MNB decision",
+     "note": "Further hikes signalled in June.",
+     "source_date": "MNB calendar"
+    },
+    {
+     "date": "2021-07-28",
+     "type": "CB",
+     "title": "FOMC decision (27-28 Jul)",
+     "note": "Taper debate.",
+     "source_date": "Fed calendar"
+    },
+    {
+     "date": "2021-07-30",
+     "type": "Data",
+     "title": "GUS July flash CPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-07-30",
+     "type": "Index",
+     "title": "TBSP.Index periodic portfolio change",
+     "note": "Maturity-window rule.",
+     "source_date": "GPW Benchmark rules"
+    },
+    {
+     "date": "2021-07-30",
+     "type": "Plan",
+     "title": "MoF August supply plan",
+     "note": "",
+     "source_date": "MoF practice"
+    },
+    {
+     "date": "2021-08-05",
+     "type": "CB",
+     "title": "BoE and CNB decisions",
+     "note": "",
+     "source_date": "BoE/CNB calendars"
+    },
+    {
+     "date": "2021-08-27",
+     "type": "Rating",
+     "title": "Fitch review of Poland (A-, stable)",
+     "note": "After the close.",
+     "source_date": "Fitch 2021 sovereign calendar"
+    },
+    {
+     "date": "2021-09-08",
+     "type": "MPC",
+     "title": "MPC decision",
+     "note": "",
+     "source_date": "NBP 2021 schedule"
+    }
+   ]
+  },
+  "core_policy": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "bank": "NBP",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 8 Jul 2021 (0.10%)",
+     "next": "8 Sep 2021",
+     "stance": "On hold; QE continues; a hike only after QE ends",
+     "tone": "wait",
+     "pricing": "FRAs ~30bp of hikes within 12M (21 Jul close)"
+    },
+    "Euro area": {
+     "bank": "ECB depo",
+     "rate": -0.5,
+     "rate_disp": "-0.50",
+     "last": "held 10 Jun (PEPP pace kept high)",
+     "next": "22 Jul 2021",
+     "stance": "On hold; symmetric 2% target from 8 Jul",
+     "tone": "go",
+     "pricing": "No hike priced for at least three years (FXStreet, 18 Jul); ECB decision due 22 Jul 13:45."
+    },
+    "United States": {
+     "bank": "Fed",
+     "rate": 0.125,
+     "rate_disp": "0-0.25",
+     "last": "held 16 Jun (dots: two hikes in 2023)",
+     "next": "27-28 Jul 2021",
+     "stance": "On hold; taper debate under way",
+     "tone": "wait",
+     "pricing": "First hike priced for December 2022 (DailyFX, 20 Jul); UST10 back to 1.29% as risk appetite recovered (21 Jul)."
+    },
+    "United Kingdom": {
+     "bank": "BoE",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 24 Jun (9-0; gilt target 8-1)",
+     "next": "5 Aug 2021",
+     "stance": "On hold; CPI above 3% seen as temporary",
+     "tone": "wait",
+     "pricing": "Markets price roughly two hikes (15bp + 25bp) by mid-2023, a first partial 15bp hike around mid-2022; ING sees no hawkish shift on 5 Aug (ING, 21 Jul)."
+    },
+    "Czechia": {
+     "bank": "CNB",
+     "rate": 0.5,
+     "rate_disp": "0.50",
+     "last": "hiked 23 Jun (+25bp to 0.50%)",
+     "next": "5 Aug 2021",
+     "stance": "Hiking; more steps signalled",
+     "tone": "avoid",
+     "pricing": "further hikes expected in 2021"
+    },
+    "Hungary": {
+     "bank": "MNB",
+     "rate": 0.9,
+     "rate_disp": "0.90",
+     "last": "hiked 22 Jun (+30bp to 0.90%)",
+     "next": "27 Jul 2021",
+     "stance": "Hiking; a tightening cycle started",
+     "tone": "avoid",
+     "pricing": "another hike expected on 27 Jul"
+    },
+    "Romania": {
+     "bank": "BNR",
+     "rate": 1.25,
+     "rate_disp": "1.25",
+     "last": "held 7 Jul (1.25%)",
+     "next": "5 Aug 2021",
+     "stance": "On hold",
+     "tone": "wait",
+     "pricing": "not found"
+    }
+   }
+  },
+  "core_cpi": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "v": 4.4,
+     "m": "Jun"
+    },
+    "Euro area": {
+     "v": 1.9,
+     "m": "Jun (core 0.9)"
+    },
+    "United States": {
+     "v": 5.4,
+     "m": "Jun (core 4.5)"
+    },
+    "United Kingdom": {
+     "v": 2.5,
+     "m": "Jun (core 2.3)"
+    },
+    "Czechia": {
+     "v": 2.8,
+     "m": "Jun"
+    },
+    "Hungary": {
+     "v": 5.3,
+     "m": "Jun (core 3.8)"
+    },
+    "Romania": {
+     "v": 3.94,
+     "m": "Jun"
+    }
+   }
+  },
+  "core_policy_note": "Real rate = policy rate − latest CPI. Fed rate = midpoint of the range. Sources: NBP/MPC; ECB, Fed, BoE, CNB, MNB, BNR press releases; GUS, Eurostat, BLS, ONS, CZSO, KSH, INS. Releases used only where published by the info cut-off; market pricing quoted with its own date.",
+  "core_text": "Regime: risk-on continued, UST10 back to 1.29%; the ECB decides on 22 Jul with new forward guidance; the NBP held at 0.10% on 8 Jul while FRAs price roughly 30bp of NBP hikes; the ECB is at -0.50%, the Fed at 0-0.25%, the CNB at 0.50% and the MNB at 0.90%. Poland's 5Y CDS was 46bp and the 10Y spread to Bunds 197bp (Santander daily, 21 Jul close). UST10 back to 1.29%; Brent $72 (21 Jul)."
+ },
+ "quasi_takeaways": [
+  "<b>FPC fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+  "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). For buy-and-hold books the guarantee makes the pickup attractive; the NBP also buys FPC lines in its QE operations, which supports them.",
+  "<b>Supply:</b> BGK sold PLN 1.22bn of FPC on 14 Jul plus 0.16bn additional.",
+  "<b>Use auctions, not Catalyst:</b> trades are small retail lots and several lines (PFR in particular) go weeks or months without a print."
+ ],
+ "audit_updates": {
+  "MoF auctions & switch results": {
+   "as_of": "9 Jul 2021 switch",
+   "published": "auction days",
+   "source": "MoF wholesale-bond database (rows whose same-day release PAP confirms); MoF/PAP communiques",
+   "note": "July plan (30 Jun): one switch and one sale, no T-bills. MoF offers are used only from their first dated mention; the 1 Jul OK0423 transfer to public media is non-market."
+  },
+  "Index portfolios": {
+   "as_of": "30 Jun 2021 change",
+   "published": "25-28 Jun 2021",
+   "source": "GPW Benchmark 'TBSP.Index' communique (no 1-3Y/1-4Y sub-indices existed in 2021: buckets are replicas)",
+   "note": "TBSP.Index only; 1-3Y and 1-4Y buckets are rule-based replicas."
+  },
+  "NBP rates, MPC comments, 2021 MPC schedule": {
+   "as_of": "8 Jul 2021 decision (hold); comments to 21 Jul",
+   "published": "<= 21 Jul",
+   "source": "NBP/MPC via PAP (nbp.pl not reachable); press interviews (first dated mention)",
+   "note": ""
+  },
+  "Bank views": {
+   "as_of": "to 21 Jul",
+   "published": "<= 21 Jul",
+   "source": "PKO, Pekao, Santander, Millennium, ING, mBank, BofA; PAP",
+   "note": "Only commentary published by the info cut-off."
+  },
+  "CPI, core CPI, GDP, NBP projection": {
+   "as_of": "Jun 2021 CPI final; core Jun; Q1 GDP; NBP July projection",
+   "published": "30 Jun (flash), 8/12 Jul (projection), 15 Jul (final CPI), 16 Jul (core)",
+   "source": "GUS, NBP (via PAP)",
+   "note": ""
+  },
+  "Ratings & 2021 review calendar": {
+   "as_of": "to 21 Jul",
+   "published": "agency releases",
+   "source": "S&P, Fitch, Moody's; MoF; PAP",
+   "note": "Moody's A2 stable, S&P A- stable, Fitch A- stable (all affirmed in the spring round); next scheduled reviews: Fitch 27 Aug, S&P 1 Oct, Moody's 29 Oct."
+  },
+  "Central banks (ECB, Fed, BoE, CNB, MNB, BNR), peer CPI": {
+   "as_of": "decisions and prints published by 21 Jul",
+   "published": "release dates",
+   "source": "ECB, Fed, BoE, CNB, MNB, BNR; Eurostat, BLS, ONS, CZSO, KSH, INS; pricing via PAP, Reuters, DailyFX, bank research",
+   "note": "Market pricing quoted with its own date."
+  }
+ },
+ "new_facts_audit": {
+  "input": "New facts 21 Jul 2021",
+  "as_of": "21 Jul",
+  "published": "21 Jul",
+  "source": "PAP Biznes feed (strefainwestorow.pl), ISBnews, MoF, NBP (via PAP), GUS, BGK, GPW Benchmark, Eurostat, BLS, ONS, ECB/Fed/BoE/CNB/MNB/BNR, rating agencies, bank research",
+  "note": "Facts placed in the window they were first published; PAP digest times are upper bounds."
+ },
+ "hedge_note": "The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative",
+ "mof_ops_add": [
+  {
+   "date": "2021-07-01",
+   "settle": "2021-07-01",
+   "type": "S",
+   "op": "OB",
+   "lines": [
+    {
+     "series": "OK0423",
+     "sold": 550,
+     "demand": null,
+     "avg_yld": null,
+     "price": null,
+     "isin": "PL0000112900",
+     "maturity": "2023-04-25",
+     "coupon": 0
+    }
+   ],
+   "published": null,
+   "published_basis": "not checked: MoF database row; MoF result communiques are normally released on the operation day (assume same-day release unless a dated in-window report says otherwise)"
+  },
+  {
+   "date": "2021-07-09",
+   "settle": "2021-07-13",
+   "type": "O",
+   "op": "AZ",
+   "lines": [
+    {
+     "series": "PS0721",
+     "sold": -3659.378,
+     "demand": null,
+     "avg_yld": null,
+     "price": null,
+     "switch_price": 100.058,
+     "offer_min": null,
+     "offer_max": 4190.134,
+     "isin": "PL0000109153",
+     "maturity": "2021-07-25",
+     "coupon": 1.7500000000000002
+    },
+    {
+     "series": "DS1021",
+     "sold": -778.278,
+     "demand": null,
+     "avg_yld": null,
+     "price": null,
+     "switch_price": 101.638,
+     "offer_min": null,
+     "offer_max": 798.278,
+     "isin": "PL0000106670",
+     "maturity": "2021-10-25",
+     "coupon": 5.75
+    },
+    {
+     "series": "PS0422",
+     "sold": -811.5,
+     "demand": null,
+     "avg_yld": null,
+     "price": null,
+     "switch_price": 101.761,
+     "offer_min": null,
+     "offer_max": 1236.5,
+     "isin": "PL0000109492",
+     "maturity": "2022-04-25",
+     "coupon": 2.25
+    }
+   ],
+   "published": null,
+   "published_basis": "not checked: MoF database row; MoF result communiques are normally released on the operation day (assume same-day release unless a dated in-window report says otherwise)"
+  },
+  {
+   "date": "2021-07-09",
+   "settle": "2021-07-13",
+   "type": "S",
+   "op": "AZ",
+   "lines": [
+    {
+     "series": "OK0423",
+     "sold": 484.664,
+     "demand": 634.663,
+     "avg_yld": 0.394,
+     "price": 99.301,
+     "isin": "PL0000112900",
+     "maturity": "2023-04-25",
+     "coupon": 0
+    },
+    {
+     "series": "PS1026",
+     "sold": 1611.13,
+     "demand": 1731.393,
+     "avg_yld": 1.375,
+     "price": 94.301,
+     "isin": "PL0000113460",
+     "maturity": "2026-10-25",
+     "coupon": 0.25
+    },
+    {
+     "series": "WZ1126",
+     "sold": 1448.295,
+     "demand": 1591.43,
+     "avg_yld": null,
+     "price": 100.1,
+     "isin": "PL0000113130",
+     "maturity": "2026-11-25",
+     "coupon": "FRN"
+    },
+    {
+     "series": "WZ1131",
+     "sold": 1867.724,
+     "demand": 2091.378,
+     "avg_yld": null,
+     "price": 99.65,
+     "isin": "PL0000113213",
+     "maturity": "2031-11-25",
+     "coupon": "FRN"
+    },
+    {
+     "series": "DS0432",
+     "sold": 60.861,
+     "demand": 452.232,
+     "avg_yld": 1.815,
+     "price": 99.35,
+     "isin": "PL0000113783",
+     "maturity": "2032-04-25",
+     "coupon": 1.7500000000000002
+    }
+   ],
+   "published": null,
+   "published_basis": "not checked: MoF database row; MoF result communiques are normally released on the operation day (assume same-day release unless a dated in-window report says otherwise)"
+  },
+  {
+   "date": "2021-07-09",
+   "settle": "2021-07-13",
+   "type": "S",
+   "op": "ZG",
+   "lines": [
+    {
+     "series": "OK0423",
+     "sold": 0.534,
+     "demand": 0.534,
+     "avg_yld": 0.394,
+     "price": 99.301,
+     "offer_min": 1.336,
+     "offer_max": 1.336,
+     "isin": "PL0000112900",
+     "maturity": "2023-04-25",
+     "coupon": 0
+    },
+    {
+     "series": "PS1026",
+     "sold": 0,
+     "demand": 0,
+     "avg_yld": null,
+     "price": null,
+     "offer_min": 4.87,
+     "offer_max": 4.87,
+     "isin": "PL0000113460",
+     "maturity": "2026-10-25",
+     "coupon": 0.25
+    },
+    {
+     "series": "WZ1126",
+     "sold": 0.348,
+     "demand": 0.348,
+     "avg_yld": null,
+     "price": 100.1,
+     "offer_min": 2.705,
+     "offer_max": 2.705,
+     "isin": "PL0000113130",
+     "maturity": "2026-11-25",
+     "coupon": "FRN"
+    },
+    {
+     "series": "WZ1131",
+     "sold": 0,
+     "demand": 0,
+     "avg_yld": null,
+     "price": null,
+     "offer_min": 3.276,
+     "offer_max": 3.276,
+     "isin": "PL0000113213",
+     "maturity": "2031-11-25",
+     "coupon": "FRN"
+    },
+    {
+     "series": "DS0432",
+     "sold": 0.493,
+     "demand": 0.493,
+     "avg_yld": 1.815,
+     "price": 99.35,
+     "offer_min": 2.139,
+     "offer_max": 2.139,
+     "isin": "PL0000113783",
+     "maturity": "2032-04-25",
+     "coupon": 1.7500000000000002
+    }
+   ],
+   "published": null,
+   "published_basis": "not checked: MoF database row; MoF result communiques are normally released on the operation day (assume same-day release unless a dated in-window report says otherwise)"
+  }
+ ]
+}
