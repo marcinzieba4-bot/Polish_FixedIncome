@@ -215,6 +215,9 @@ def main(prev, out, spec_path, raw):
         x = S["fpc"].get(row[0])
         if not x:
             continue
+        if not x.get("traded", True) and (x.get("last_trade_date") is None or x.get("close") is None):  # never traded on Catalyst yet
+            row[5], row[6] = None, "no Catalyst trade yet"
+            continue
         row[5] = x["close"]
         if x.get("traded", True):
             row[6] = f"Catalyst close {dmy(C)}" + (f" on {x['vol']:g} bond{'s' if x['vol'] != 1 else ''} (stale: treat as indicative)" if x.get("vol") is not None and x["vol"] < 10 else "")

@@ -144,10 +144,13 @@ def main(asof: dt.date, snap=None):
             return (q["bid"] + q["ask"]) / 2, f"mid {mk['quotes_date']}", q["ask"] - q["bid"]
         return None, None, None
 
+    # years without POLSTR (2021): a WZ line that has left the BondSpot fixing is not priced from session mids
+    # (its DM is meaningless near redemption); the 2026 series keeps its mid fallback ("fixing_only" overrides)
+    fixing_only = (T.get("fixing_only", T.get("polstr_basis") is None)) if snap else False
     fl = []
     for tk, (mat, months, cpn, start, out_bn) in FLOATERS.items():
         clean, src, ba = px(tk)
-        if clean is None:
+        if clean is None or (fixing_only and src != "fixing"):
             continue
         basis = POLSTR_BASIS if tk.startswith("NZ") else 0.0
         ai = accrued_floater(tk, settle)

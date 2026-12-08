@@ -65,7 +65,8 @@ def main(asof, snap=None):
     for r in rows:
         r["yield"] = r.pop("yield_")
     fl = [dict(ticker=t, issuer=("BGK · FWSZ" if t.startswith("FWA") else "BGK · FPC"), coupon_desc=d, maturity=m, outstanding_bn=o, price=p, yield_=None, polgb_same=None, spread_polgb_bp=None,
-               asw_bp=None, note=(f"floater, price {p:.2f}; margin not in our sources" if p is not None else "floater; no Catalyst close known at the cut-off")) for t, d, m, o, p in FLOATERS]
+               asw_bp=None, note=((f"floater, price {p:.2f}; " + (f"coupon {d}, DM not computed" if "+" in d else "margin not in our sources")) if p is not None
+                     else (f"floater ({d}); no Catalyst close known at the cut-off" if "+" in d else "floater; no Catalyst close known at the cut-off"))) for t, d, m, o, p in FLOATERS]
     for r in fl:
         r["yield"] = r.pop("yield_")
     pfr = [dict(ticker=t, issuer="PFR", coupon_desc=f"{c}% fixed", maturity=m, outstanding_bn=o, price=None, yield_=None,

@@ -117,8 +117,10 @@ month are `null` until that month exists: re-run after the merge (the coordinato
 
 ## Known limits
 
-* WZ lines that left the fixing are still priced from session mids until maturity (2026 convention, kept for byte-identity), so a
-  WZ a few weeks from redemption shows a meaningless DM; ideas use only WZ with more than 0.9Y.
+* WZ lines that left the BondSpot fixing: in years without POLSTR (2021) they are dropped from the floater table and the pick
+  (`floaters.json` `fixing_only`, default = no POLSTR basis); the 2026 series keeps its session-mid fallback (byte-identity).
+* Catalyst lines never traded (`fpc` entry with `traded: false` and no `last_trade_date`/`close`) are listed as "no Catalyst trade yet".
+  Quasi floaters show their coupon (e.g. "WIBOR 6M + 0.5%") from quasi_master; no DM is computed for them.
 * "Spread over swaps rises with maturity" in the bottom line is fixed text (as in 2026).
 * Cross-country table shows only the 2026 country set (PL, DE, US, UK, FR, IT, ES, CZ, HU, JP); extra rows in `pap.data` are kept in
   the snapshot but not displayed.
