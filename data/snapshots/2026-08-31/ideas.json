@@ -1,0 +1,73 @@
+{
+ "report_date": "2026-08-31",
+ "market_cutoff": "2026-08-28",
+ "funding": 3.6,
+ "wibor_6m": 3.85,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (OK0129, PS0728, PS0729)",
+   "type": "carry",
+   "instruments": [
+    "OK0129",
+    "PS0728",
+    "PS0729"
+   ],
+   "text": "OK0129: 5.32% 12M on an unchanged curve, +1.72% over repo, 75bp per duration year, breakeven 128bp.",
+   "risk": "Risk: the forwards (4.31% implied 6M WIBOR in 6M) realise or the NBP path changes; The 2027 draft keeps the GG deficit at ~7.1% of GDP in 2026-27 with 2027 gross needs of PLN 565bn, and Warsh sounded hawkish (28 Aug); risks: oil and Hormuz, the fuel cut ending 31 Aug, the 9 Sep MPC and September supply."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell WS0429, buy OK0129",
+   "type": "rv_switch",
+   "instruments": [
+    "WS0429",
+    "OK0129"
+   ],
+   "text": "+2bp of yield at similar duration (2.38 → 2.29); 9bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (DS0436, ASW +108bp)",
+   "type": "asw_long",
+   "instruments": [
+    "DS0436"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 133bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. 2026 needs ~75% (MoF, 26 Aug) financed; budget accounts PLN 228.9bn at end-July (MoF, 6 Aug); 12 Aug switch: PLN 10.72bn sold (demand 13.25bn, MoF database) vs 10.15bn bought back (DS0727 5.48bn), net +0.57bn; OK0129 4.652%, PS0731 5.277%, DS0436 5.848%. Fitch affirmed A- with a negative outlook (21 Aug; deficit 6.9% / 6.7% of GDP in 2026/27, debt 72.7% by 2028); S&P A-/stable (next 6 Nov); Moody's A2 negative; Scope A negative."
+  },
+  {
+   "status": "go",
+   "idea": "No-duration spread: WZ0330",
+   "type": "floater",
+   "instruments": [
+    "WZ0330"
+   ],
+   "text": "DM +70bp over WIBOR, 21bp per spread-duration year, +14bp vs same-maturity fixed ASW; 12M carry vs repo +0.95%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~3.3)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0836",
+   "type": "linker",
+   "instruments": [
+    "IZ0836",
+    "DS0436"
+   ],
+   "text": "Breakeven 2.61%; on the central CPI scenario it out-carries the nominal neighbour by −0.27% over 12M; CPI needed to match ≈3.2%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈3.60% vs 1Y POLGB 3.81% (−21bp); sub-1Y POLGBs 3.56-3.72%.",
+   "risk": "Hedge from no market forward points were found, so hedges use covered interest parity on 1Y fixings of 28 Aug 2026 (WIBOR 1Y 3.86%, EURIBOR 12M 2.981% ACT/360, 1Y T-bill 4.15%). With NBP cuts priced, the FX-implied PLN rate is likely below WIBOR 1Y, so these pickups are probably an upper bound; verify live forward points before executing."
+  }
+ ]
+}
