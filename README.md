@@ -95,6 +95,33 @@ python src/pit_snapshot.py data/snapshots/$PREV data/snapshots/$R spec_$R.json $
 # then analytics / auction_study / floaters_linkers / quasi / core_compare / build_report as above
 ```
 
+### 2021 series (retrospective year, built month by month)
+
+Snapshots exist for every 2021 session report (`data/snapshots/2021-MM-DD/`, 251 reports, 4 Jan - 30 Dec 2021) under
+the same point-in-time rules. They were built by one session per month in parallel; the coordination brief, with the
+2021 calendar and the differences from 2026, is `data/snapshots/_inputs/2021/BRIEF_2021.md`.
+- Master data, as-of dated (bonds, WZ coupon periods, IZ0823, TBSP portfolios per periodic change, MoF operations and
+  supply plans, BGK FPC / PFR lines, calendar): `data/snapshots/_inputs/2021-master/`.
+- Engine notes (seed spec schema, replicas of the TBSP 1-3Y / 1-4Y buckets, which GPW did not publish in 2021, tests):
+  `data/snapshots/_inputs/2021-engine/ENGINE_2021.md`.
+- Each month's research, day specs, entry seed and hindsight: `data/snapshots/_inputs/2021-MM/`. A month starts from a
+  seed snapshot (the previous month's last report) built from master data, then chains with `pit_snapshot.py`.
+- 2021 differences: no POLSTR/NZ (`"polstr": null`, WIBOR O/N, T/N, S/W used); PLN IRS/FRA from the Santander Bank
+  Polska Codziennik (archived at erste.pl); cross-country yields from the PAP/Bloomberg table on strefainwestorow.pl;
+  NBP reference rate 0.10% until the 6 Oct hike (0.50%), then 1.25% (3 Nov) and 1.75% (8 Dec).
+
+```bash
+python src/seed_snapshot.py SEED_SPEC.json data/snapshots/$SEED_R RAW_DIR     # a month's entry snapshot
+python src/refresh_master_rows.py data/snapshots/2021-*                       # re-derive quasi/floater/bond rows as of C
+python src/hindsight.py 2021-MM --hist data/snapshots/_inputs/2021-10/hindsight_inputs/fixing_history_2022-01.json \
+  data/snapshots/_inputs/2021-12/hindsight_fixings_2022-01-03_2022-04-08.json \
+  --irs data/snapshots/_inputs/2021/hindsight/irs_horizons_2021-06_2022-04.json --out data/snapshots/_inputs/2021/hindsight
+python data/snapshots/_inputs/2021/tools/aggregate_hindsight.py              # year table
+```
+
+The year review (what the reports said vs what happened, scored at 1M and 3M) is
+`data/snapshots/_inputs/2021/HINDSIGHT_2021.md`; hindsight files use later data and are never shown inside a report.
+
 ### Daily archive
 
 `python src/build_archive.py` builds `dist/archive/index.html` (all point-in-time reports by month with key numbers and two
