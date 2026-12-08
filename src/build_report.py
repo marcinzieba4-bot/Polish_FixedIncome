@@ -340,7 +340,7 @@ The full source-and-date audit is at the bottom.</div>
         if Q and Q.get("bonds"):
             qrows = "".join(f"<tr><td class='l'>{E(r['ticker'])}</td><td class='l'>{E(r.get('coupon_desc', ''))}</td><td>{E(r.get('maturity', ''))}</td><td>{f(r.get('price'))}</td><td>{f(r.get('yield'))}</td>"
                             f"<td>{f(r.get('polgb_same'))}</td><td><b>{sg(r.get('spread_polgb_bp'), 0)}</b></td><td>{sg(r.get('asw_bp'), 0)}</td><td class='l' style='white-space:normal;max-width:240px'>{E(r.get('note', ''))}</td></tr>" for r in Q["bonds"])
-            q_html = f"""<h3>Quasi-sovereigns ({'BGK FPC, PFR' if any(r['ticker'].startswith('PFR') for r in Q['bonds']) else 'BGK FPC'})</h3><p class="small">{E(Q.get('lede', ''))}</p>
+            q_html = f"""<h3>Quasi-sovereigns ({'BGK FPC, PFR' if any(r.get('issuer') == 'PFR' for r in Q['bonds']) else 'BGK FPC'})</h3><p class="small">{E(Q.get('lede', ''))}</p>
   <div class="tablewrap"><table class="t"><thead><tr><th class="l">Series</th><th class="l">Coupon</th><th>Maturity</th><th>Price</th><th>Yield %</th><th>POLGB same mat. %</th><th>Spread vs POLGB bp</th><th>ASW bp</th><th class="l">Note</th></tr></thead><tbody>{qrows}</tbody></table></div>
   <div class="note"><ul class="tight">{''.join(f'<li>{x}</li>' for x in Q.get('takeaways_html', []))}</ul></div><p class="small">{E(Q.get('sources', ''))}</p>"""
         nz = FL.get("polstr_basis") is not None  # NZ (POLSTR) floaters exist only from 2024
