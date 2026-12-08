@@ -80,6 +80,9 @@ if __name__ == '__main__':
         spec = market(R, C, I)
         if R == '2021-02-01':  # GPWB periodic change effective after the 29 Jan session (communique 27 Jan 18:47)
             spec['index_portfolios'] = str(REPO / MASTER / 'index_portfolios_2021-01-29.json')
+        if R == '2021-02-23':  # OK0423: first BondSpot fixing 22 Feb 2021 (first wholesale sale 23 Jul 2020)
+            spec['bonds_static_add'] = {"bonds": [{"ticker": "OK0423", "isin": "PL0000112900", "coupon": 0.0, "maturity": "2023-04-25"}],
+                                        "note": "OK0423 (zero coupon, 25 Apr 2023; first sold 23 Jul 2020) added from the 22 Feb 2021 close, its first BondSpot fixing."}
         spec.update(FD.get('_all', {}))
         spec.update(FD.get(R, {}))
         if R == '2021-01-29':
