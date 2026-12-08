@@ -13,6 +13,8 @@ spec = dict(mk)
 spec.update(info_cutoff_time="2021-08-30 23:59", master="data/snapshots/_inputs/2021-master",
             policy={'nbp_reference': 0.10, 'nbp_deposit': 0.00, 'nbp_lombard': 0.50, 'last_change': "28 May 2020 (-40bp to 0.10%, eff. 29 May 2020); held since",
                     'next_mpc': "2021-09-08"},
+            audit_updates={"Index portfolios": dict(as_of="30 Jul 2021 change (holdings 27 Jul)", published="28 Jul 2021 (PDF 17:22)", source="GPW Benchmark 'TBSP.Index (Komunikat)'",
+                                                    note="No entries or exits; the 31 Aug change (communique 27 Aug: unit changes only) takes effect after the 31 Aug session. TBSP 1-3Y / 1-4Y buckets are replicas.")},
             new_facts_audit=dict(input="New facts 30 Aug 2021", as_of="30 Aug", published="30 Aug",
                                  source="PAP Biznes (strefainwestorow.pl), ISBnews, MoF, NBP, GUS, BGK, GPW Benchmark, Santander daily, Fitch",
                                  note="Entry snapshot (seed): state of knowledge at 30 Aug 2021 23:59; facts placed in the window they were first published."))

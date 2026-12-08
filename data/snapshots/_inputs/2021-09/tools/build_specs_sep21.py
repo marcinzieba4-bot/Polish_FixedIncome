@@ -79,7 +79,7 @@ def market(R, C, I, T2):
     w['audit_note'] = "WIBOR O/N, T/N, S/W, 2W and 1M-1Y fixings of the cut-off day (no 9M fixing in 2021)."
     fpc = {t: dict(close=x['close'], vol=x['vol'], traded=x['traded'], last_trade_date=x.get('last_trade_date')) for t, x in f['fpc'].items()}
     spec = dict(report_date=R, market_cutoff=C, info_cutoff=I,
-                settlement_note="normal T+2" if (dt.date.fromisoformat(T2) - dt.date.fromisoformat(R)).days == 2 else f"T+2 = {dmy(T2)}",
+                settlement_note="normal T+2",
                 wibor=w, polstr=None, irs=irs, fra=v['fra'], cds5y=None, pl_bund_10y=None if R in REPRINT else v.get('pl_bund_10y'),
                 euribor=f['euribor'], pribor=f['pribor'], bubor=f['bubor'], fx=f['nbp_fx'], fpc=fpc, pap=pap, pap_close=v['pap_close'])
     return spec

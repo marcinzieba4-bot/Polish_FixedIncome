@@ -103,8 +103,10 @@ RISK = {'2021-09-01': "Flash CPI 5.4% beat (5.2%) and the long end sold off (10Y
         '2021-09-03': "The 2 Sep switch went smoothly (net +0.2bn) while 10Y hit a three-month high (1.91%); risks: US payrolls (3 Sep) and the 8 Sep MPC.",
         '2021-09-06': "Weak US payrolls did not stop the SPW sell-off (10Y 1.95%); risks: the 8 Sep MPC rhetoric, the ECB (9 Sep), KPO/rule-of-law.",
         '2021-09-07': "Glapiński's dovish interview cut hike bets and SPW rallied 2-6bp; risks: the 8 Sep MPC statement, the 9 Sep conference and the ECB.",
+        '2021-09-08': "PKO: the priced November hike is now in question and 10Y touched 2% intraday; risks: the 8 Sep MPC statement, Glapiński's 9 Sep conference, the ECB (9 Sep).",
         '2021-09-09': "The MPC held as expected; risks: Glapiński's conference (9 Sep 15:00), the ECB (9 Sep), 10Y near 2%.",
         '2021-09-10': "Glapiński's dovish conference pushed hike bets to 2022 and the curve fell >=5bp; risks: US CPI (14 Sep), final CPI (15 Sep), the 16 Sep switch.",
+        '2021-09-13': "The market moved the first full hike to March 2022 while 10Y tests 2%; risks: US CPI (14 Sep), final CPI and the NBP purchase (15 Sep), the 16 Sep switch.",
         '2021-09-14': "10Y back above 2% (highest since early 2020) despite the dovish NBP; risks: final CPI (15 Sep), the NBP purchase (15 Sep), the 16 Sep switch, core CPI.",
         '2021-09-15': "The 16 Sep switch offer is standard (DS1021/PS0422/OK0722 buybacks); risks: final CPI and the NBP outright purchase (15 Sep), core CPI (16 Sep), US CPI.",
         '2021-09-16': "CPI confirmed at 5.5% while the NBP bought only 1.83bn of up to 10bn; risks: core CPI and the switch (16 Sep), wages (17 Sep), the FOMC (22 Sep).",
@@ -164,7 +166,7 @@ def policy_block(R):
     fra_s = (f"FRAs at the {lab(C)} close (bid; 1x4 {fra['1x4']:.2f}, 3x6 {fra['3x6']:.2f}, 6x9 {fra['6x9']:.2f}, 9x12 {fra['9x12']:.2f} vs WIBOR 3M {w['3m']:.2f}, "
              f"reference 0.10%) price {pr} within 12 months.")
     v, m = latest(CPI, R)
-    cpi_s = f"CPI {v}% y/y ({m})."
+    cpi_s = f"Latest CPI {v}% y/y: {m}."
     txt = " ".join(t for t in (fra_s, latest(MPCV, R) or "The MPC held at 0.10% on 8 Jul; the next decision is due on 8 Sep.", cpi_s, latest(BANKS, R)) if t)
     nxt = "MPC next: 6 Oct" if ge(R, '2021-09-09') else "MPC next: 8 Sep"
     return dict(nbp_reference=0.10, next_mpc_label=nxt, pricing_text=txt, risk_text=RISK[R]), x, pr
@@ -256,6 +258,11 @@ if __name__ == '__main__':
               "CPI, core CPI, GDP, NBP projection": dict(as_of=latest({'2021-09-01': "Aug 2021 CPI flash; Q2 GDP (31 Aug)", '2021-09-16': "Aug 2021 CPI final; core Jul",
                                                                        '2021-09-17': "Aug 2021 CPI final; core Aug"}, R) + "; NBP July projection",
                                                          published=latest({'2021-09-01': "31 Aug", '2021-09-16': "31 Aug, 15 Sep", '2021-09-17': "31 Aug, 15-16 Sep"}, R), source="GUS, NBP", note="")}
+        au["Index portfolios"] = dict(as_of="31 Aug 2021 change (holdings 26 Aug)", published="27 Aug 2021 (PDF 17:52)", source="GPW Benchmark 'TBSP.Index (Komunikat)'",
+                                      note="No entries or exits; unit changes in OK0423, OK0722, PS0422, PS1026. TBSP 1-3Y / 1-4Y buckets are replicas (GPW Benchmark published no sub-index in 2021)."
+                                      + (" The 30 Sep communique (28 Sep: PS0422 leaves) is quoted in text only." if ge(R, '2021-09-29') else ""))
+        au["WZ coupons"] = dict(as_of="periods in force: 0.25% on all WZ lines (25 May-25 Nov and 25 Jul 2021-25 Jan 2022)", published="MoF rate notices 20 May and 22 Jul 2021",
+                                source="MoF; floaters_master.json (session D)", note="No WZ reset in September; next notices ~18-22 Nov (25 Nov period).")
         nfa = dict(input=f"New facts {WIN[R]} 2021", as_of=WIN[R], published=WIN[R],
                    source="PAP Biznes (strefainwestorow.pl), ISBnews (inwestycje.pl), MoF, NBP, GUS, BGK, GPW Benchmark, Santander daily, Eurostat, BLS, ECB/Fed/BoE/CNB/MNB, rating agencies, bank research",
                    note="Facts placed in the window they were first published; PAP/ISBnews times are upper bounds.")
