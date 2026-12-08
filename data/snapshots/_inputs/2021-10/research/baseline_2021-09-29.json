@@ -1,0 +1,451 @@
+{
+ "_meta": {
+  "agent": "base",
+  "report_date": "2021-09-30",
+  "market_cutoff": "2021-09-29",
+  "info_cutoff": "2021-09-29 23:59 Europe/Warsaw",
+  "rule": "Every fact first published <= 29 Sep 2021 23:59 Warsaw, except market closes dated 29 Sep read from the 30 Sep Santander daily (tables headed 29/09/2021) and the US Treasury curve file (value dated 29 Sep).",
+  "santander_note": "A Santander daily dated D (upload ~09:00-09:30 on D) is used as the dated source for events of D-1 and earlier; its own D-morning content is cited only when D <= 29 Sep."
+ },
+ "policy": {
+  "rates": {
+   "fact": "NBP rates unchanged since 29 May 2020: reference 0.10%, deposit 0.00%, lombard 0.50%, rediscount 0.11%, discount 0.12%; required reserve ratio 0.50% (reserves remunerated at the reference rate). Last change 28 May 2020 decision (effective 29 May 2020).",
+   "published": "2020-05-28",
+   "source": "NBP/MPC communique 28 May 2020 (nbp.pl blocked; values per 2021 BRIEF and the 8 Sep 2021 communique 'rates unchanged')",
+   "basis": "standing fact; rediscount/discount per NBP schedule of rates (not re-read here)"
+  },
+  "last_mpc": {
+   "fact": "MPC 8 Sep 2021: rates unchanged after an unusually long meeting (decision released 18:05). Statement unchanged: elevated inflation driven by temporary and supply/regulatory factors beyond monetary policy; inflation to stay elevated 'in the coming months'; current policy to keep inflation at target in the medium term; NBP continues bond purchases; FX intervention not excluded. A hike motion was very likely voted down (Santander).",
+   "published": "2021-09-08",
+   "source": "https://www.erste.pl/regulation_file_server/time20210909090024/download?id=163438&lang=pl_PL",
+   "basis": "Santander daily 9 Sep reporting the 8 Sep decision"
+  },
+  "glapinski": [
+   {
+    "fact": "PAP interview (6 Sep, morning): withdrawing accommodation now 'risky'; 'not worth speculating' about pace/level of hikes; NBP will tighten 'if the economy stays very strong, the labour market favourable and inflation above target', but 'too early' now given pandemic uncertainty; zloty appreciation 'not beneficial', FX intervention possible; tapering of asset purchases 'has already happened'; purchases will end 'when we start raising rates'.",
+    "published": "2021-09-06",
+    "source": "https://www.erste.pl/regulation_file_server/time20210906091326/download?id=163431&lang=pl_PL"
+   },
+   {
+    "fact": "Press conference 9 Sep 15:00 (first in-person since the pandemic): dovish start (no demand-side inflation pressure), but a November start of tightening 'cannot be excluded' as the new projection is key; MPC will hike immediately if it judges inflation persistently above target due to demand; Glapinski not in favour of a 15bp first step (Santander).",
+    "published": "2021-09-09",
+    "source": "https://www.erste.pl/regulation_file_server/time20210910090949/download?id=163440&lang=pl_PL",
+    "basis": "Santander 10 Sep"
+   },
+   {
+    "fact": "Polskie Radio 1 interview (10 Sep): no reason to hike now but a hike will come at some point; November and March (new projections) can be turning points; inflation to fall in 2022 to 'slightly above 3.5%'.",
+    "published": "2021-09-10",
+    "source": "https://www.erste.pl/regulation_file_server/time20210913091847/download?id=163445&lang=pl_PL",
+    "basis": "Santander 13 Sep"
+   },
+   {
+    "fact": "Glapinski scheduled to speak at the NBP-MNB conference in Warsaw on Fri 1 Oct; MPC in blackout from Wed 29 Sep before the 6 Oct meeting.",
+    "published": "2021-09-24",
+    "source": "https://www.erste.pl/regulation_file_server/time20210924164227/download?id=163592&lang=pl_PL",
+    "basis": "Santander weekly 24 Sep 16:42"
+   }
+  ],
+  "mpc_members": [
+   {
+    "fact": "Gatnar (31 Aug, after flash CPI): worried by inflation, the hike cycle should start gently (voted for hikes in June and July). Zyzynski: rates unchanged to year-end. Ancyparowicz: wait for the November projection; inflation driven by 'non-monetary' factors.",
+    "published": "2021-08-31",
+    "source": "https://www.erste.pl/regulation_file_server/time20210901084807/download?id=163423&lang=pl_PL"
+   },
+   {
+    "fact": "Lon (6 Sep): nothing decided for November; can imagine rates unchanged at year-end; would think about a hike only if core inflation rose persistently.",
+    "published": "2021-09-06",
+    "source": "https://www.erste.pl/regulation_file_server/time20210907091123/download?id=163435&lang=pl_PL"
+   },
+   {
+    "fact": "Hardt (13 Sep): all conditions met to start cautious normalisation; inflation overshoot not temporary; recommends +15bp without announcing the end of QE. Zyzynski: no hike this year, possibly next year; 'wait out' inflation.",
+    "published": "2021-09-13",
+    "source": "https://www.erste.pl/regulation_file_server/time20210914090447/download?id=163448&lang=pl_PL"
+   },
+   {
+    "fact": "Kropiwnicki (16 Sep): inclined to back a 15bp hike in November depending on growth impact. Lon: no need to hike; rates could stay stable 'for some part of 2022'.",
+    "published": "2021-09-16",
+    "source": "https://www.erste.pl/regulation_file_server/time20210917091259/download?id=163454&lang=pl_PL"
+   },
+   {
+    "fact": "Zubelewicz (20 Sep): a 'decisive', one-off hike needed but Glapinski opposes it; certainly no hike at the 6 Oct meeting; hikes may not come even in 2022. Gatnar: start with a 15bp signalling hike; risk of de-anchored expectations and wage-price spiral.",
+    "published": "2021-09-20",
+    "source": "https://www.erste.pl/regulation_file_server/time20210921091933/download?id=163497&lang=pl_PL"
+   },
+   {
+    "fact": "Kochalski (22 Sep): Glapinski set out criteria for tightening on behalf of the MPC; key is not to choke the recovery; no hint November is a turning point.",
+    "published": "2021-09-22",
+    "source": "https://www.erste.pl/regulation_file_server/time20210923092105/download?id=163583&lang=pl_PL"
+   },
+   {
+    "fact": "Lon (24 Sep): cannot yet say how he will vote in November; avoid strong zloty appreciation. Hardt (24 Sep, CFA conference): November projection path will be higher than July; second-round risks materialising; favours a signalling 15bp hike, compatible with QE fading out.",
+    "published": "2021-09-24",
+    "source": "https://www.erste.pl/regulation_file_server/time20210927091140/download?id=163593&lang=pl_PL"
+   },
+   {
+    "fact": "Unannounced one-day non-decision MPC meeting held Tue 28 Sep (Santander suspects the MPC opinion on the 2022 draft budget; no explanation given).",
+    "published": "2021-09-24",
+    "source": "https://www.erste.pl/regulation_file_server/time20210924164227/download?id=163592&lang=pl_PL"
+   }
+  ],
+  "mpc_membership_flag": "Members in Sep 2021 quoted in dated sources: Glapinski (chair), Ancyparowicz, Gatnar, Hardt, Kochalski, Kropiwnicki, Lon, Zubelewicz, Zyzynski. Kotecki, Dabrowski, Litwiniuk, Wnorowski were NOT MPC members in 2021 (2022 term) - do not quote them.",
+  "next_mpc": {
+   "fact": "2021 MPC schedule (10 Dec 2020): one-day meetings 6 Oct, 3 Nov (with the November projection), 8 Dec 2021. Glapinski's press conference usually the day after the decision (9 Sep was a Thursday).",
+   "published": "2020-12-10",
+   "source": "https://strefainwestorow.pl/wiadomosci/20201210/w-2021-r-rpp-bedzie-obradowac-raz-w-miesiacu-na-posiedzeniach-jednodniowych",
+   "basis": "PAP 10 Dec 2020 15:36 (master calendar_2021.json)"
+  },
+  "market_pricing": {
+   "fact": "29 Sep close (bid, LSEG/Refinitiv end-of-day): WIBOR O/N 0.10, 1M 0.18, 3M 0.24, 6M 0.31, 1Y 0.48; FRA 1x4 0.32, 3x6 0.41 (-11bp d/d as printed), 6x9 0.81, 9x12 1.08, 3x9 0.59, 6x12 0.91 => ~85bp of hikes priced within 12M (9x12 vs WIBOR 3M). IRS 1Y 0.66, 2Y 1.14, 3Y 1.46, 4Y 1.66, 5Y 1.81, 8Y 2.06, 10Y 2.18. Benchmarks DS1023 0.72, DS0726 1.52, DS0432 2.14. 5Y CDS 51bp, 10Y spread to Bund 236bp. On 31 Aug the FRA covering November priced ~22bp.",
+   "published": "2021-09-30",
+   "source": "https://www.erste.pl/regulation_file_server/time20210930090932/download?id=163601&lang=pl_PL",
+   "basis": "tables headed 29/09/2021 in the 30 Sep daily (value dated C)"
+  },
+  "bank_views": [
+   {
+    "fact": "Santander (10 Sep): a November hike less likely after Glapinski but not excluded; start may slip to Q1 2022 with a bigger first move. Santander (16 Sep): normalisation in coming months, if not November then around the turn of the year.",
+    "published": "2021-09-10",
+    "source": "https://www.erste.pl/regulation_file_server/time20210910090949/download?id=163440&lang=pl_PL"
+   },
+   {
+    "fact": "Fitch (16 Sep GEO): NBP +15bp by end-2021 and two 25bp hikes in 2022; Polish GDP 2021 raised to 5.7%.",
+    "published": "2021-09-16",
+    "source": "https://www.erste.pl/regulation_file_server/time20210917091259/download?id=163454&lang=pl_PL",
+    "basis": "Santander 17 Sep"
+   },
+   {
+    "fact": "S&P (28 Sep): first NBP hike brought forward to early 2022 from June 2022; GDP 5.1% (2021), 5.3% (2022).",
+    "published": "2021-09-28",
+    "source": "https://www.erste.pl/regulation_file_server/time20210929091317/download?id=163598&lang=pl_PL",
+    "basis": "Santander 29 Sep"
+   }
+  ],
+  "qe": [
+   {
+    "fact": "NBP September open-market schedule (31 Aug 16:59): one structural (outright buy) operation on 15 Sep (settle 17 Sep); more possible; October schedule due by end-September.",
+    "published": "2021-08-31",
+    "source": "https://forsal.pl/gospodarka/stopy-procentowe/artykuly/8235088,nbp-planuje-operacje-strukturalna-skupu-obligacji-15-wrzesnia.html"
+   },
+   {
+    "fact": "15 Sep outright buy: POLGB PLN 0.43bn (~28% of bonds offered) and BGK FPC PLN 1.40bn (FPC0328 1.10bn, FPC0630 0.30bn; ~83% of the pool); NBP had offered to buy up to PLN 10bn. Previous: 18 Aug (BGK FPC0328 5m, FPC0630 23.5m).",
+    "published": "2021-09-15",
+    "source": "https://www.erste.pl/regulation_file_server/time20210916090912/download?id=163453&lang=pl_PL",
+    "basis": "Santander 16 Sep; ISBnews 15 Sep 15:52 (quasi_master)"
+   },
+   {
+    "fact": "Cumulative programme total as of end-Sep 2021: no dated figure found (later sources give ~PLN 143.7bn for the whole programme, incl. later operations) - GAP.",
+    "published": "n/a",
+    "source": "https://bank.pl/nbp-odkupil-na-przetargu-outright-buy-cztery-serie-obligacji-lacznie-za-578-mln-zl/",
+    "basis": "undated/later - not usable"
+   }
+  ],
+  "projection": {
+   "fact": "NBP July 2021 projection (NECMOD, data to 22 Jun; MPC 8 Jul, report 12 Jul): CPI 4.2% (2021), 3.3% (2022), 3.4% (2023); GDP 5.0%, 5.4%, 5.3%. 50% ranges not retrieved (nbp.pl blocked).",
+   "published": "2021-07-12",
+   "source": "https://nbp.pl/en/inflation-and-gdp-projection-july-2021",
+   "basis": "search snippet of NBP page; ranges GAP"
+  },
+  "monetary_policy_guidelines_2022": {
+   "fact": "NBP 'Monetary policy guidelines for 2022' (24 Sep): target 2.5% +/-1pp unchanged; floating FX with intervention possible; inflation likely above the upper band in 2H21, 'some decline' expected in 2022.",
+   "published": "2021-09-24",
+   "source": "https://www.erste.pl/regulation_file_server/time20210927091140/download?id=163593&lang=pl_PL"
+  }
+ },
+ "macro": {
+  "cpi": {
+   "fact": "August CPI 5.5% y/y final (15 Sep; flash 5.4% on 31 Aug), highest in 20 years; core (ex food & energy) 3.9% (16 Sep, from 3.7%); CPI ex administered 5.1%, trimmed mean 4.1%.",
+   "published": "2021-09-16",
+   "source": "https://www.erste.pl/regulation_file_server/time20210917091259/download?id=163454&lang=pl_PL"
+  },
+  "cpi_next": {
+   "fact": "September flash CPI and PMI on FRI 1 OCT (not 30 Sep): consensus 5.5%, Santander 5.5% (upside risk); PMI Santander 54.5 (Aug 56.0).",
+   "published": "2021-09-24",
+   "source": "https://www.erste.pl/regulation_file_server/time20210924164227/download?id=163592&lang=pl_PL",
+   "basis": "Santander weekly 24 Sep; calendar in 30 Sep daily"
+  },
+  "gdp": {
+   "fact": "Q2 2021 GDP 11.1% y/y (31 Aug flash-detailed), record, driven by consumption and inventories; investment disappointed.",
+   "published": "2021-08-31",
+   "source": "https://www.erste.pl/regulation_file_server/time20210901084807/download?id=163423&lang=pl_PL"
+  },
+  "labour": {
+   "fact": "August (17 Sep): corporate wages 9.5% y/y (cons 8.7%), employment 0.9% y/y (-10k m/m, cons 1.1%). Registered unemployment Aug 5.8% (MRiPS estimate 6 Sep; GUS 23 Sep).",
+   "published": "2021-09-17",
+   "source": "https://www.erste.pl/regulation_file_server/time20210920092649/download?id=163456&lang=pl_PL"
+  },
+  "industry": {
+   "fact": "August industrial output 13.2% y/y (cons 13.7%); PPI 9.5% (decade high) - 20 Sep.",
+   "published": "2021-09-20",
+   "source": "https://www.erste.pl/regulation_file_server/time20210921091933/download?id=163497&lang=pl_PL"
+  },
+  "retail_construction": {
+   "fact": "August retail sales (real) 5.4% y/y (cons 5.3%), construction 10.2% (cons 7.5%) - 21 Sep.",
+   "published": "2021-09-21",
+   "source": "https://www.erste.pl/regulation_file_server/time20210922092700/download?id=163563&lang=pl_PL"
+  },
+  "pmi": {
+   "fact": "Manufacturing PMI Aug 56.0 (cons 57.0), lowest since April - 1 Sep.",
+   "published": "2021-09-01",
+   "source": "https://www.erste.pl/regulation_file_server/time20210902090256/download?id=163427&lang=pl_PL"
+  },
+  "bop": {
+   "fact": "July current account deficit EUR 1.8bn (cons -0.27bn), first monthly deficit since Aug 2019; 12M CA 1.9% of GDP - 13 Sep.",
+   "published": "2021-09-13",
+   "source": "https://www.erste.pl/regulation_file_server/time20210914090447/download?id=163448&lang=pl_PL"
+  },
+  "money": {
+   "fact": "M3 Aug 9.1% y/y (22 Sep); consumer sentiment Sep best since Mar 2020.",
+   "published": "2021-09-22",
+   "source": "https://www.erste.pl/regulation_file_server/time20210923092105/download?id=163583&lang=pl_PL"
+  },
+  "other": {
+   "fact": "Minimum wage 2022 set at PLN 3,010 (+7.5%) on 13 Sep; URE approved PGNiG gas tariff +7.4% from 1 Oct (16 Sep).",
+   "published": "2021-09-14",
+   "source": "https://www.erste.pl/regulation_file_server/time20210915090609/download?id=163451&lang=pl_PL"
+  },
+  "october_calendar_note": "October release dates (GUS/NBP calendars, scheduled in advance; days cross-checked against the Santander calendars of Oct 2021, used ONLY for the dates): 1 Oct flash CPI + PMI; 14 Oct Aug BoP; 15 Oct final Sep CPI; 18 Oct core CPI; 19 Oct wages/employment; 20 Oct industry/PPI; 21 Oct retail/construction; 22 Oct M3; 25 Oct unemployment; 29 Oct Oct flash CPI."
+ },
+ "fiscal": {
+  "budget_2021_amendment": {
+   "fact": "Government adopted the 2021 budget amendment on 21 Sep: revenue PLN 483.0bn (+78.5bn), spending 523.5bn, deficit PLN 40.5bn (from 82.3bn); sent to the Sejm (MoF page 23 Sep 09:26).",
+   "published": "2021-09-23",
+   "source": "https://www.gov.pl/web/finanse/projekt-nowelizacji-przekazany-do-sejmu2",
+   "basis": "page first published 23 Sep 09:26 (v2.0 of 8 Oct not used); adoption 21 Sep"
+  },
+  "execution": {
+   "fact": "State budget surplus PLN 43.4bn after August (35.3bn after July); revenue 320.1bn (+19% y/y), spending 276.7bn (56.8% of plan).",
+   "published": "2021-09-23",
+   "source": "https://forsal.pl/gospodarka/artykuly/8253549,nadwyzka-koscinski-w-budzecie-na-koniec-sierpnia-odnotowano-nadwyzke-na-kwote-434-mld-zl.html",
+   "basis": "Forsal 23 Sep 16:15"
+  },
+  "budget_2022": {
+   "fact": "Government adopted the 2022 draft budget on 28 Sep: deficit max PLN 30.9bn (revenue 481.4bn, spending 512.4bn); GG deficit 2.8% of GDP, public debt 56.6%; also the debt-management strategy 2022-25.",
+   "published": "2021-09-28",
+   "source": "https://www.erste.pl/regulation_file_server/time20210929091317/download?id=163598&lang=pl_PL",
+   "basis": "Santander 29 Sep"
+  },
+  "polski_lad": {
+   "fact": "Polski Lad tax package adopted by the government 8 Sep (health-contribution change raises cost by PLN 4.5bn; minimum CIT ~PLN 2bn); intended from 1 Jan 2022; in the Sejm by 29 Sep. Fitch (7 Sep): Polski Lad to hurt local-government revenues/ratings.",
+   "published": "2021-09-09",
+   "source": "https://www.erste.pl/regulation_file_server/time20210909090024/download?id=163438&lang=pl_PL"
+  },
+  "kpo_eu": [
+   {
+    "fact": "KPO (Recovery plan) not approved: Gentiloni links the delay to doubts over EU-law primacy; Dombrovskis: funds for PL/HU not released until judiciary concerns addressed (2 Sep).",
+    "published": "2021-09-02",
+    "source": "https://www.erste.pl/regulation_file_server/time20210903092252/download?id=163428&lang=pl_PL"
+   },
+   {
+    "fact": "EC asked the CJEU (7 Sep) for daily fines over the Disciplinary Chamber and opened an infringement; CJEU imposed EUR 0.5m/day over Turow (20 Sep). FT: EC weighing withholding cohesion funds (21 Sep).",
+    "published": "2021-09-08",
+    "source": "https://www.erste.pl/regulation_file_server/time20210908092012/download?id=163437&lang=pl_PL"
+   },
+   {
+    "fact": "Constitutional Tribunal case K 3/21 (EU-law primacy, PM's motion): hearings 31 Aug->adjourned to 22 Sep, 22 Sep interrupted before the ruling and adjourned to 30 Sep 12:00.",
+    "published": "2021-09-23",
+    "source": "https://www.erste.pl/regulation_file_server/time20210923092105/download?id=163583&lang=pl_PL"
+   }
+  ],
+  "retail_bonds": {
+   "fact": "Retail savings bonds: August sales PLN 3.73bn (MoF 14 Sep). October offer terms not checked - GAP.",
+   "published": "2021-09-14",
+   "source": "https://www.gov.pl/attachment/ff82819b-56a1-4342-84a6-96eb00af047c",
+   "basis": "search snippet"
+  }
+ },
+ "ratings": {
+  "sp": {
+   "fact": "S&P: A-/A-2 FX, stable; spring review 2 Apr 2021 passed without a report; next scheduled review Fri 1 Oct 2021 (Santander expects no change). S&P (28 Sep) raised 2021 GDP f'cast to 5.1%; KPO delays main risk.",
+   "published": "2021-09-29",
+   "source": "https://www.erste.pl/regulation_file_server/time20210929091317/download?id=163598&lang=pl_PL"
+  },
+  "fitch": {
+   "fact": "Fitch: A- stable, affirmed 27 Aug 2021 (ST FX upgraded to F1); GDP 5.2/4.5/3.8% (2021-23). Spring: 19 Mar affirmed. No further 2021 date.",
+   "published": "2021-08-27",
+   "source": "https://www.gov.pl/web/finance/fitch-rating-agency-affirmed-polands-credit-rating5"
+  },
+  "moodys": {
+   "fact": "Moody's: A2 stable, affirmed 30 Apr 2021; next scheduled date 29 Oct 2021.",
+   "published": "2021-04-30",
+   "source": "https://www.gov.pl/web/finance/moodys-rating-agency-affirmed-polands-credit-rating2"
+  },
+  "scope": {
+   "fact": "Scope: A+/Stable; monitoring review completed 15 Jul 2021, no action.",
+   "published": "2021-07-15",
+   "source": "https://scoperatings.com/ratings-and-research/issuer/451474/rating-news",
+   "basis": "search snippet"
+  },
+  "calendar": "2021 dates: Fitch 19 Mar & 27 Aug, S&P 2 Apr & 1 Oct, Moody's 30 Apr & 29 Oct (agency calendars; Bankier/MoF). DBRS: not rated/not found."
+ },
+ "mof": {
+  "q3_operations": "From master mof_operations_master.json (same-day publication assumed): 9 Jul switch (sold 5.47bn: OK0423 0.48, PS1026 1.61, WZ1126 1.45, WZ1131 1.87, DS0432 0.06; bought back 5.25bn PS0721/DS1021/PS0422); 23 Jul SALE 6.50bn + 0.29bn SD (PS1026 4.59bn at 1.126%); 19 Aug switch 4.51bn sold / 4.39bn bought (DS1021, PS0422, OK0722); 2 Sep switch 4.48bn sold (OK0724 0.08 @0.649, PS1026 1.51 @1.371, WZ1126 1.59, WZ1131 1.16, DS0432 0.15 @1.868) / 4.28bn bought; 16 Sep switch 3.57bn sold (PS1026 1.45 @1.448, WZ1126 0.74, WZ1131 1.23, DS0432 0.16 @2.023; OK0724 none) / 3.36bn bought (DS1021 1.76, PS0422 1.29, OK0722 0.31) - confirmed by Santander 17 Sep; 22 Sep PP0931 PLN 3.0bn non-marketable 10Y to BFG (MoF communique, Santander 24 Sep).",
+  "q3_plan": {
+   "fact": "Q3 plan (30 Jun): 1-2 sale auctions PLN 4-13bn, 3-4 switches; Sept plan (31 Aug): switches 2 and 16 Sep only, no sales, no T-bills.",
+   "published": "2021-08-31",
+   "source": "https://www.gov.pl/web/finanse/podaz-skarbowych-papierow-wartosciowych-we-wrzesniu-2021-roku"
+  },
+  "q4_known": {
+   "fact": "Known by 29 Sep: only the annual calendar slots 7 Oct, 21 Oct, 4 Nov, 25 Nov, 9 Dec ('sale or switch'). The Q4 and October plans (PDFs created 29 Sep 09:31/09:36) were published 30 Sep -> NOT in this window. Santander (28 Sep): October DS1021 redemption (~PLN 8.5bn) plus >3.5bn coupons; without more supply ASW spreads may stay tight.",
+   "published": "2020-12-31",
+   "source": "https://www.gov.pl/web/finanse/kalendarz-przetargow-skarbowych-papierow-wartosciowych-spw-na-2021-r"
+  },
+  "financing": {
+   "fact": "Financing of 2021 gross needs ~79% at end-July (Skuza 30 Jul; budget accounts ~PLN 158bn); ~80% at end-Aug per MoF 'Informacja wrzesien' (first publication date not established - flag). Needs fall with the amendment (deficit 40.5bn).",
+   "published": "2021-07-30",
+   "source": "https://strefainwestorow.pl/wiadomosci/20210730/skrot-wiadomosci-piatek-30-lipca-1945"
+  }
+ },
+ "bgk_pfr": {
+  "issues": [
+   {
+    "fact": "BGK FPC auction 8 Sep: ~PLN 2.12bn sold (FPC0725 0.15 @1.546%, FPC0328 0.48 @2.199%, FPC0631 1.33, FPC1140 0.17 @2.643% + 0.06 SD), demand 2.30bn.",
+    "published": "2021-09-08",
+    "source": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-212-mld-zl/",
+    "basis": "ISBnews 12:25"
+   },
+   {
+    "fact": "BGK FPC auction 22 Sep: PLN 0.66bn (FPC0725 0.26 @1.595%, FPC0328 0.21 @2.243%, FPC0631 0.19) + 0.03bn SD, demand 0.75bn; 2021 FPC issuance 33.1bn = 83.4% of the PLN 39.7bn planned supply.",
+    "published": "2021-09-22",
+    "source": "https://www.erste.pl/regulation_file_server/time20210924095455/download?id=163589&lang=pl_PL",
+    "basis": "Santander 23 Sep; ISBnews 15:06"
+   },
+   {
+    "fact": "BGK non-auction sale FPC0733 PLN 0.70bn nominal (27 Sep).",
+    "published": "2021-09-27",
+    "source": "https://inwestycje.pl/gielda/bgk-sprzedal-12-letnie-obligacje-o-wartosci-nominalnej-700-mln-zl/",
+    "basis": "ISBnews 14:08"
+   },
+   {
+    "fact": "PFR: no 2021 issue after Feb (PFR0228); government plans PFR to service shield-bond interest from unspent proceeds (8 Sep).",
+    "published": "2021-09-08",
+    "source": "https://inwestycje.pl/gospodarka/rzad-chce-by-pfr-prowadzil-obsluge-odsetek-od-obligacji-na-tarcze-finansowa/"
+   }
+  ],
+  "flag": "Santander (21 Sep) already cites a 39.7bn 2021 FPC pool; quasi_master dates the 39.7bn cap to 7 Oct - the figure was public by 21 Sep."
+ },
+ "core": {
+  "Poland": {
+   "rate": 0.1,
+   "rate_disp": "0.10",
+   "last": "held 8 Sep 2021",
+   "next": "6 Oct 2021",
+   "cpi": [
+    5.5,
+    "Aug (core 3.9)"
+   ],
+   "pricing": "FRAs ~85bp within 12M (29 Sep)"
+  },
+  "Euro area": {
+   "rate": -0.5,
+   "rate_disp": "-0.50",
+   "last": "held 9 Sep; PEPP pace 'moderately lower' for Q4, review in December",
+   "next": "28 Oct 2021",
+   "cpi": [
+    3.0,
+    "Aug (core 1.6)"
+   ],
+   "src": "https://www.erste.pl/regulation_file_server/time20210910090949/download?id=163440&lang=pl_PL"
+  },
+  "United States": {
+   "rate": 0.125,
+   "rate_disp": "0.00-0.25",
+   "last": "held 22 Sep; taper 'may soon be warranted'; 9 of 18 dots see a 2022 hike; Powell: taper could end mid-2022",
+   "next": "2-3 Nov 2021",
+   "cpi": [
+    5.3,
+    "Aug (core 4.0)"
+   ],
+   "src": "https://www.erste.pl/regulation_file_server/time20210923092105/download?id=163583&lang=pl_PL"
+  },
+  "United Kingdom": {
+   "rate": 0.1,
+   "rate_disp": "0.10",
+   "last": "held 23 Sep (9-0; 7-2 on QE, Ramsden & Saunders to stop early); case for modest tightening strengthened",
+   "next": "4 Nov 2021",
+   "cpi": [
+    3.2,
+    "Aug (core 3.1)"
+   ],
+   "pricing": "first 15bp hike pulled forward to early 2022",
+   "src": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/september-2021"
+  },
+  "Czechia": {
+   "rate": 0.75,
+   "rate_disp": "0.75",
+   "last": "hiked 5 Aug (+25bp)",
+   "next": "30 Sep 2021",
+   "cpi": [
+    4.1,
+    "Aug"
+   ],
+   "pricing": "hike to 1.25% expected 30 Sep (consensus, Santander calendar)",
+   "src": "https://www.erste.pl/regulation_file_server/time20210930090932/download?id=163601&lang=pl_PL"
+  },
+  "Hungary": {
+   "rate": 1.65,
+   "rate_disp": "1.65",
+   "last": "hiked 21 Sep (+15bp; steps cut from 30bp)",
+   "next": "19 Oct 2021",
+   "cpi": [
+    4.9,
+    "Aug"
+   ],
+   "src": "https://www.erste.pl/regulation_file_server/time20210922092700/download?id=163563&lang=pl_PL"
+  },
+  "Romania": {
+   "rate": 1.25,
+   "rate_disp": "1.25",
+   "last": "held 6 Aug (1.25%; corridor 0.75-1.75)",
+   "next": "5 Oct 2021",
+   "cpi": [
+    5.25,
+    "Aug"
+   ],
+   "src": "https://www.romania-insider.com/business/bnr-refinancing-rate-aug-2021"
+  },
+  "global": {
+   "fact": "29 Sep: UST10 1.55% (Treasury curve; +~25bp since the FOMC), Bund10 ~-0.22%, Brent ~$78-80 after first close above $80 since 2018 (28 Sep), record European gas prices; Evergrande missed a 23 Sep USD coupon (30-day grace) with another due 29 Sep; US debt-ceiling/shutdown deadline Fri 1 Oct; EURUSD 1.1610 (lowest since Nov 2020), EURPLN 4.6313.",
+   "published": "2021-09-30",
+   "source": "https://www.erste.pl/regulation_file_server/time20210930090932/download?id=163601&lang=pl_PL",
+   "basis": "closes dated 29 Sep"
+  }
+ },
+ "window_29sep": [
+  {
+   "fact": "Core yields paused: UST10 -5bp to ~1.50% intraday-close basis (Treasury par 1.55%), Bund -3bp to ~-0.23%; equities +0.4%.",
+   "published": "2021-09-29",
+   "source": "https://www.erste.pl/regulation_file_server/time20210930090932/download?id=163601&lang=pl_PL"
+  },
+  {
+   "fact": "EZ ESI Sep 117.8 (cons 117.0); German import prices Aug +1.4% m/m, +16.5% y/y; Spain flash CPI Sep 4.0% (highest since 2008); US pending home sales +8.1% m/m.",
+   "published": "2021-09-29",
+   "source": "https://www.erste.pl/regulation_file_server/time20210930090932/download?id=163601&lang=pl_PL"
+  },
+  {
+   "fact": "EURUSD fell to 1.1610 (lowest since Nov 2020); EURPLN closed 4.6313 (range 4.6222-4.6375), fixing 4.6287; EURHUF above 360.",
+   "published": "2021-09-29",
+   "source": "https://www.erste.pl/regulation_file_server/time20210930090932/download?id=163601&lang=pl_PL"
+  },
+  {
+   "fact": "POLGB curve broadly stable: DS1023 0.72 (-1), DS0726 1.52 (-1), DS0432 2.14 (-2); IRS 10Y 2.18 (+3), 2Y 1.14 (-4); FRA 9x12 1.08 (-2), 3x6 0.41.",
+   "published": "2021-09-29",
+   "source": "https://www.erste.pl/regulation_file_server/time20210930090932/download?id=163601&lang=pl_PL"
+  },
+  {
+   "fact": "MPC blackout began Wed 29 Sep before the 6 Oct decision (Santander weekly).",
+   "published": "2021-09-24",
+   "source": "https://www.erste.pl/regulation_file_server/time20210924164227/download?id=163592&lang=pl_PL"
+  },
+  {
+   "fact": "ECB Forum on Central Banking (online) policy panel with Lagarde, Powell, Bailey, Kuroda on 29 Sep evening (content not captured - GAP).",
+   "published": "2021-09-29",
+   "source": "https://www.bankier.pl/wiadomosc/Zapowiedz-dnia-29-wrzesnia-2021-r-8196085.html",
+   "basis": "search snippet"
+  },
+  {
+   "fact": "MoF Q4/October plan PDFs were created 29 Sep 09:31/09:36 but published 30 Sep: content NOT usable for R=30 Sep.",
+   "published": "2021-09-30",
+   "source": "https://www.gov.pl/web/finanse/plan-finansowania-potrzeb-pozyczkowych-budzetu-panstwa-w-czwartym-kwartale-2021-roku",
+   "basis": "excluded"
+  }
+ ]
+}
