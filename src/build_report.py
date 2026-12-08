@@ -471,6 +471,10 @@ The full source-and-date audit is at the bottom.</div>
 <footer>Generated {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} · report date {E(report_date)} · market cut-off {E(cutoff)} · information cut-off {E(info_cut)}</footer>
 """)
     tpl = (ROOT / "src" / "template.html").read_text().replace("<title>Polish FI Desk</title>", f"<title>Polish FI Desk {E(report_date)}</title>")
+    if not (FL and FL.get("polstr_basis") is not None):
+        # years without POLSTR (2021): drop the live-desk-only tooltip row (a 6 Nov 2026 LSEG reference that snapshots never carry)
+        tpl = tpl.replace(',\n                    { name: "LSEG generic ASW (6 Nov)", value: ref === null || ref === undefined ? "–" : ref + " bp" }] };', '] };')
+        tpl = tpl.replace(',\n                       { name: "NZ (POLSTR, WIBOR-equiv.)", color: "--s3", shape: "square", pts: mk("NZ") }]', ']')
     page = tpl.replace("<!--BODY-->", "\n".join(o)).replace("/*DATA*/", json.dumps(js, separators=(",", ":"), default=str).replace("</", "<\\/"))
     out = snap / "dist" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

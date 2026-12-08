@@ -196,7 +196,13 @@ def main(prev, out, spec_path, raw):
     # 6) core inputs: money, CIP hedge rates, 1Y IBORs
     CI = load(out / "core_inputs.json")
     e, sofr = S["euribor"], K["sofr"][max(K["sofr"])]
-    estr = K["estr"][max(d for d in K["estr"] if d <= C)]
+    est_days = [d for d in (K.get("estr") or {}) if d <= C]
+    if est_days:
+        estr = K["estr"][max(est_days)]
+    else:  # empty €STR series in the raw file: carry the previous snapshot's value, labelled
+        estr = (CI.get("money") or {}).get("EUR", {}).get("estr")
+        print(f"WARNING {R}: no €STR <= {C} in core_{Cs}.json; carrying the previous snapshot's €STR {estr}", file=sys.stderr)
+        CI["estr_note"] = f"€STR missing in the fetch for {dmy(C)}: previous snapshot value carried"
     CI["money"] = {"EUR": {"3m": e["3m"], "6m": e["6m"], "12m": e["12m"], "estr": estr}, "USD": {"3m": ust["3 Mo"], "sofr": sofr}}
     eur1y = round(e["12m"] * 365 / 360, 3)
     # closing sentence of the hedge method: spec "hedge_note", else carried from the previous snapshot
@@ -273,6 +279,8 @@ def main(prev, out, spec_path, raw):
     for a in F["audit"]:
         if a["input"] in S.get("audit_updates", {}):
             a.update(S["audit_updates"][a["input"]])
+    for k in set(S.get("audit_updates", {})) - {a["input"] for a in F["audit"]}:
+        print(f"WARNING {R}: audit_updates['{k}'] matches no audit row (rows: {', '.join(a['input'] for a in F['audit'])})", file=sys.stderr)
     F["audit"] = [a for a in F["audit"] if not a["input"].startswith("New facts")]
     nf = S.get("new_facts_audit")
     if nf:

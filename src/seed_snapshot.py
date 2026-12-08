@@ -41,21 +41,20 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_MASTER = ROOT / "data" / "snapshots" / "_inputs" / "2021-master"
 
 # audit rows pit_snapshot.py fills automatically each day + the usual hand-written rows (base.facts.audit overrides by name)
-DEFAULT_AUDIT = [
-    dict(input="POLGB prices & yields", as_of="", published="", source="Treasury BondSpot Poland closing fixing + session summary", note=""),
-    dict(input="Index portfolios", as_of="", published="", source="GPW Benchmark 'Portfele obligacji' communique", note=""),
-    dict(input="PLN IRS curve", as_of="", published="", source="", note=""),
-    dict(input="WIBOR", as_of="", published="", source="GPW Benchmark (WIBOR/WIBID fixings)", note=""),
-    dict(input="FRA strip", as_of="", published="", source="", note=""),
-    dict(input="MoF auctions & switch results", as_of="", published="auction days", source="MoF wholesale-bond database; MoF/PAP communiques", note="MoF offers are used only from their first dated mention."),
-    dict(input="Fixing history (auction study, charts)", as_of="", published="daily", source="Treasury BondSpot Poland fixing archive", note=""),
-    dict(input="WZ coupons", as_of="", published="", source="MoF rate notices", note=""),
-    dict(input="Bund curve, UST curve, €STR, SOFR", as_of="", published="", source="", note=""),
-    dict(input="EURIBOR, PRIBOR, BUBOR", as_of="", published="", source="", note=""),
-    dict(input="Cross-country yields", as_of="", published="", source="", note=""),
-    dict(input="BGK FPC prices & plans", as_of="", published="", source="Catalyst", note=""),
-    dict(input="NOT used (unavailable point-in-time)", as_of="", published="", source="", note=""),
+_ROWS = [  # the 2026 row set with year-neutral names (base.facts.audit replaces it; day specs update rows by name)
+    ("POLGB prices & yields", "Treasury BondSpot Poland closing fixing + session summary"),
+    ("Index portfolios", "GPW Benchmark 'Portfele obligacji' / TBSP.Index communique"),
+    ("PLN IRS curve", ""), ("WIBOR", "GPW Benchmark (WIBOR/WIBID fixings)"), ("FRA strip", ""),
+    ("MoF auctions & switch results", "MoF wholesale-bond database; MoF/PAP communiques"),
+    ("MoF plans, supply, financing, cash", "MoF issuance plans and communiques"),
+    ("Fixing history (auction study, charts)", "Treasury BondSpot Poland fixing archive"),
+    ("NBP rates, MPC comments, MPC schedule", "NBP/MPC communiques"), ("NBP asset purchases", "NBP structural open market operations"),
+    ("CPI, core CPI, GDP, NBP projection", "GUS, NBP"), ("Ratings & review calendar", "rating agencies"), ("Bank views", "bank research"),
+    ("WZ coupons", "MoF rate notices"), ("Bund curve, UST curve, €STR, SOFR", ""), ("EURIBOR, PRIBOR, BUBOR", ""), ("Cross-country yields", ""),
+    ("Central banks (ECB, Fed, BoE, CNB, MNB, NBR), peer CPI", "central-bank and statistics releases"), ("BGK FPC prices & plans", "Catalyst"),
+    ("NOT used (unavailable point-in-time)", ""),
 ]
+DEFAULT_AUDIT = [dict(input=n, as_of="–", published="", source=src, note="") for n, src in _ROWS]
 
 
 def load(p):
@@ -279,13 +278,15 @@ def build(seed_path, out, raw=None, master=None):
             F.setdefault(k, "")
         audit = F.get("audit") or copy.deepcopy(DEFAULT_AUDIT)
         have = {a["input"] for a in audit}
-        if "Index portfolios" in have and not any(a.get("as_of") for a in audit if a["input"] == "Index portfolios"):
+        if "Index portfolios" in have and not any(a.get("as_of") not in (None, "", "–") for a in audit if a["input"] == "Index portfolios"):
             a = next(a for a in audit if a["input"] == "Index portfolios")
-            a.update(as_of=f"{pit_snapshot.dmy(IP['effective'])} change (holdings {IP.get('official_stats_asof', '')})", published=str(IP.get("published", "")),
+            ref = IP.get("official_stats_asof") or IP.get("holdings_asof")
+            a.update(as_of=f"{pit_snapshot.dmy(IP['effective'])} change" + (f" (holdings {pit_snapshot.dmy(ref)})" if ref else ""),
+                     published=" ".join(str(x) for x in (IP.get("published"), IP.get("published_time")) if x),
                      note=f"Indices: {', '.join(v['label'] for v in IP['indices'].values())}. " + (IP.get("_selected", "")))
-        if "WZ coupons" in have and fl_notes and not any(a.get("as_of") for a in audit if a["input"] == "WZ coupons"):
+        if "WZ coupons" in have and fl_notes and not any(a.get("as_of") not in (None, "", "–") for a in audit if a["input"] == "WZ coupons"):
             next(a for a in audit if a["input"] == "WZ coupons").update(as_of=f"coupons in force at {pit_snapshot.dmy(C)}", note="; ".join(fl_notes))
-        if "MoF auctions & switch results" in have and ops and not any(a.get("as_of") for a in audit if a["input"] == "MoF auctions & switch results"):
+        if "MoF auctions & switch results" in have and ops and not any(a.get("as_of") not in (None, "", "–") for a in audit if a["input"] == "MoF auctions & switch results"):
             last = max(o["date"] for o in ops if o["type"] == "S" and o["op"] in ("AS", "AZ", "SD")) if any(o["type"] == "S" and o["op"] in ("AS", "AZ", "SD") for o in ops) else None
             next(a for a in audit if a["input"] == "MoF auctions & switch results").update(as_of=(f"{pit_snapshot.dmy(last)} operation" if last else ""))
         F["audit"] = audit
