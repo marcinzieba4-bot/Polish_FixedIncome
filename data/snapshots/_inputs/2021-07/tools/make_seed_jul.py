@@ -21,7 +21,7 @@ AUDIT = [row("POLGB prices & yields", "Treasury BondSpot Poland closing fixing +
          row("WZ coupons", "MoF rate notices"), row("Bund curve, UST curve, €STR, SOFR"), row("EURIBOR, PRIBOR, BUBOR"), row("Cross-country yields"),
          row("Central banks (ECB, Fed, BoE, CNB, MNB, BNR), peer CPI"), row("BGK FPC prices & plans", "Catalyst (GPW) daily session statistics"),
          dict(input="NOT used (unavailable point-in-time)", as_of="—", published="—",
-              source="EUR/CZK/HUF swap curves, EUR/PLN forward points & basis, Poland Eurobond yields, POLSTR/WIRON (not in existence in 2021), 7Y PLN IRS (not printed)",
+              source="EUR/CZK/HUF swap curves, EUR/PLN forward points & basis, Poland Eurobond yields, 7Y PLN IRS (not printed)",
               note="Peer comparison uses a rolling 1Y IBOR hedge instead of matched swaps; flagged where used.")]
 cp = F['core_policy']['_value']; cc = F['core_cpi']['_value']
 base = dict(

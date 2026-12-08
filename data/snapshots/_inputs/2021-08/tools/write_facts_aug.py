@@ -265,7 +265,7 @@ for i, (R, C, WIN) in enumerate(DAYS):
           "BGK FPC prices & plans": dict(as_of=f"{L} 2021 Catalyst session", published="Catalyst daily statistics (gpwcatalyst.pl)", source="GPW Catalyst daily statistics files; BGK/PFR releases via PAP/ISBnews",
                                          note="Lines without a trade on the cut-off carry their last session close (flagged stale); PFR0324, PFR0925, PFR0927, PF10927 and PFR0827 had no 2021 session trade and are listed unpriced."),
           "NOT used (unavailable point-in-time)": dict(as_of="", published="", source="",
-                                                       note="POLSTR/WIRON (did not exist); WIBID (not in the daily); 7Y IRS (not quoted); TBSP.Index level (BondSpot page shows the current value); official TBSP statistics (not in the 2021 communiques).")}
+                                                       note="WIBID (not in the daily); 7Y IRS (not quoted); TBSP.Index level (BondSpot page shows the current value); official TBSP statistics (not in the 2021 communiques).")}
     nfa = dict(input=f"New facts {WIN} 2021", as_of=WIN, published=WIN,
                source="PAP feed (strefainwestorow.pl), Santander daily (erste.pl archive), MoF, NBP, GUS, BGK, GPW Benchmark, Eurostat, BLS, Trading Economics, ECB/Fed/BoE/CNB/MNB, rating agencies",
                note="Facts placed in the window they were first published; PAP summary times and PDF upload times are upper bounds.")

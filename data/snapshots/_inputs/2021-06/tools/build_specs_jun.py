@@ -65,7 +65,7 @@ def market(R, C, I):
                audit_note='Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available.' + how)
     w = dict(f['wibor'])
     w['source_label'] = 'GPW Benchmark WIBOR/WIBID annual table 2021 (cross-checked with the Santander daily WIBOR table)'
-    w['audit_note'] = 'WIBOR O/N, T/N, S/W and 1M-1Y fixings of the cut-off day (no POLSTR in 2021).'
+    w['audit_note'] = 'WIBOR O/N, T/N, S/W and 1M-1Y fixings of the cut-off day.'
     fpc = {}
     for t, x in f['fpc'].items():
         if not x.get('last_trade_date'):

@@ -301,7 +301,7 @@ def audit_updates(R):
                                                                          source="ECB, Fed, BoE, CNB, MNB, BNR; Eurostat, BLS, ONS, CZSO, KSH, INS; Trading Economics, XTB, ISBnews, PAP",
                                                                          note="Market pricing quoted with its own date; no fed-funds-futures levels in the dated sources."),
           "NOT used (unavailable point-in-time)": dict(as_of="-", published="-", source="-",
-                                                       note="POLSTR/WIRON (did not exist in 2021); live Bloomberg/LSEG screens; nbp.pl pages (blocked: NBP items via PAP/ISBnews); later revisions, outcomes and commentary.")}
+                                                       note="live Bloomberg/LSEG screens; nbp.pl pages (blocked: NBP items via PAP/ISBnews); later revisions, outcomes and commentary.")}
     if ge(R, '2021-01-21'):
         au["WZ coupons"] = dict(as_of="period from 25 Jan 2021 (WZ0124, WZ0126: 0.25%); May/Nov lines 0.25% from 25 Nov 2020", published="20 Jan 2021 (13:01, HTTP Last-Modified)",
                                 source="MoF rate notice (WIBOR 6M 18-20 Jan: 0.25/0.25/0.25)",

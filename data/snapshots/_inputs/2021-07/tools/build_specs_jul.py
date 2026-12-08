@@ -70,7 +70,7 @@ def market(R, C, I):
                audit_note='Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not printed.')
     w = dict(f['wibor'])
     w['source_label'] = 'GPW Benchmark WIBOR/WIBID 2021 annual table (cross-checked with the Santander daily WIBOR block)'
-    w['audit_note'] = 'WIBOR O/N, T/N, S/W, 1M, 3M, 6M, 1Y fixings of the cut-off day (no POLSTR in 2021).'
+    w['audit_note'] = 'WIBOR O/N, T/N, S/W, 1M, 3M, 6M, 1Y fixings of the cut-off day.'
     spec = dict(report_date=R, market_cutoff=C, info_cutoff=I, settlement_note='normal T+2',
                 wibor=w, polstr=None, irs=irs, fra=v['fra'], cds5y=v['cds5y'], pl_bund_10y=v['pl_bund_10y'],
                 euribor=f['euribor'], pribor=f['pribor'], bubor=f['bubor'], fx=f['nbp_fx'],

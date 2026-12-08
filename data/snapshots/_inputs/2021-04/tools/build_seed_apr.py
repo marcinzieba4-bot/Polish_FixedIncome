@@ -28,7 +28,7 @@ for a in audit:
     a.update(D['audit_updates'].get(a['input'], {}))
     if a['input'] == 'NOT used (unavailable point-in-time)':
         a.update(as_of="-", published="-", source="-",
-                 note="POLSTR/WIRON (did not exist in 2021); official TBSP statistics (2021 communiques print none); market-implied Fed/ECB/BoE probabilities "
+                 note="official TBSP statistics (2021 communiques print none); market-implied Fed/ECB/BoE probabilities "
                       "(no dated 2021 quotes found); the MPC minutes of the 7 Apr meeting (NBP publishes minutes after the next meeting); PFR Catalyst prints older than 1 Mar 2021 "
                       "and GPW reference prices of untraded PFR lines.")
 
