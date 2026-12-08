@@ -1,0 +1,996 @@
+{
+ "report_date": "2021-04-30",
+ "market_cutoff": "2021-04-29",
+ "info_cutoff": "2021-04-29",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.11,
+  "tn": 0.1,
+  "sw": 0.1,
+  "1m": 0.18,
+  "3m": 0.21,
+  "6m": 0.24,
+  "1y": 0.25,
+  "wibid": {
+   "on": -0.06,
+   "tn": -0.09,
+   "sw": -0.06,
+   "1m": -0.01,
+   "3m": 0.01,
+   "6m": 0.04,
+   "1y": 0.05
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf (page 3; scanned table, read visually and by OCR)",
+  "src_row_date": "2021-04-29",
+  "src_fetched": "2026-12-08",
+  "source_label": "GPW Benchmark WIBOR/WIBID fixings (2021 annual table)",
+  "audit_note": "WIBOR O/N, T/N, S/W and 1M-1Y fixings of the cut-off day (GPW Benchmark 2021 table; cross-checked with the Santander daily)."
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.28,
+   "2": 0.62,
+   "3": 0.94,
+   "4": 1.21,
+   "5": 1.43,
+   "7": null,
+   "8": 1.81,
+   "10": 1.97
+  },
+  "header": "29/04/2021 (29 Apr 2021 levels)",
+  "src_label": "Refinitiv end-of-day interbank bid rates in the Santander Bank Polska Codziennik of 30 Apr 2021, archived at erste.pl (tables headed 29/04/2021, a Polish holiday: levels = 29/04/2021 print minus its change column, i.e. the 29 Apr 2021 close)",
+  "published": "read from the Santander Bank Polska Codziennik of 30 Apr 2021, archived at erste.pl (table headed 29/04/2021) (tables headed 29/04/2021, a Polish holiday: levels = 29/04/2021 print minus its change column, i.e. the 29 Apr 2021 close)",
+  "short": "Refinitiv bid via Santander",
+  "missing_note": "7Y not available.",
+  "side_note": "Bid side, so roughly 1-2bp below mid.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available. (tables headed 29/04/2021, a Polish holiday: levels = 29/04/2021 print minus its change column, i.e. the 29 Apr 2021 close)"
+ },
+ "fra": {
+  "1x4": 0.22,
+  "3x6": 0.24,
+  "6x9": 0.26,
+  "9x12": 0.38,
+  "3x9": 0.29,
+  "6x12": 0.37
+ },
+ "cds5y": 37,
+ "pl_bund_10y": 190,
+ "euribor": {
+  "1m": -0.558,
+  "3m": -0.536,
+  "6m": -0.518,
+  "12m": -0.479,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv&startPeriod=2021-04-20&endPeriod=2021-06-05 (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 0.36,
+  "6m": 0.44,
+  "1y": 0.58,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-04-29",
+  "3m": 0.79,
+  "6m": 0.86,
+  "12m": 0.91,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.5782,
+  "usd": 3.7786,
+  "chf": 4.1509,
+  "table": "082/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-04-26/2021-06-01/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 101.0,
+   "vol": 201,
+   "traded": true,
+   "last_trade_date": "2021-04-29"
+  },
+  "FPC0630": {
+   "close": 99.0,
+   "vol": 1142,
+   "traded": true,
+   "last_trade_date": "2021-04-29"
+  },
+  "FPC0725": {
+   "close": 100.91,
+   "vol": 50,
+   "traded": true,
+   "last_trade_date": "2021-04-29"
+  },
+  "FPC0733": {
+   "close": 98.48,
+   "vol": 10,
+   "traded": true,
+   "last_trade_date": "2021-04-29"
+  },
+  "FPC1140": {
+   "close": 98.8,
+   "vol": 30,
+   "traded": true,
+   "last_trade_date": "2021-04-29"
+  },
+  "FPC0328": {
+   "close": 99.49,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-04-28"
+  },
+  "PFR0324": {
+   "close": 102.19,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2020-08-04"
+  },
+  "PFR0325": {
+   "close": 103.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-02-16"
+  },
+  "PFR0627": {
+   "close": 103.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-02-11"
+  }
+ },
+ "pap": {
+  "date": "29 Apr 2021 closes (PAP table 2021-04-30 07:36 (pre-open on R) = closes of 2021-04-29; US Treasury curve of 2021-04-29 (published ~18:00 ET C); MoF JGB curve (published ~15:30 JST))",
+  "source": "PAP Biznes/Bloomberg 'Rentowności obligacji wybranych państw' (strefainwestorow.pl), edition 2021-04-30 07:36; USA = US Treasury par curve, Japonia = MoF JGB curve",
+  "audit_note": "PAP Biznes/Bloomberg table published 2021-04-30 07:36 Warsaw (header 2021-04-30); USA/Japonia rows from official C-dated daily series (PAP rows for them are live R-morning quotes); cols = [C close, 1 session earlier, 5 sessions earlier, 1M, 3M, 12M]",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20210430/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.12,
+     0.07,
+     0.09,
+     0.05,
+     0.03,
+     0.59
+    ],
+    "5Y": [
+     0.93,
+     0.81,
+     0.85,
+     0.86,
+     0.56,
+     1.02
+    ],
+    "10Y": [
+     1.7,
+     1.58,
+     1.57,
+     1.5,
+     1.16,
+     1.46
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.68,
+     -0.69,
+     -0.69,
+     -0.71,
+     -0.73,
+     -0.71
+    ],
+    "5Y": [
+     -0.56,
+     -0.58,
+     -0.6,
+     -0.66,
+     -0.74,
+     -0.67
+    ],
+    "10Y": [
+     -0.19,
+     -0.23,
+     -0.25,
+     -0.32,
+     -0.52,
+     -0.5
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.16,
+     0.17,
+     0.16,
+     0.14,
+     0.11,
+     0.2
+    ],
+    "5Y": [
+     0.86,
+     0.86,
+     0.81,
+     0.89,
+     0.45,
+     0.36
+    ],
+    "10Y": [
+     1.65,
+     1.63,
+     1.57,
+     1.73,
+     1.11,
+     0.63
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.08,
+     0.06,
+     0.04,
+     0.07,
+     -0.11,
+     0.05
+    ],
+    "5Y": [
+     0.39,
+     0.36,
+     0.32,
+     0.34,
+     -0.03,
+     0.15
+    ],
+    "10Y": [
+     0.84,
+     0.8,
+     0.74,
+     0.79,
+     0.33,
+     0.29
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.65,
+     -0.65,
+     -0.65,
+     -0.62,
+     -0.62,
+     -0.57
+    ],
+    "5Y": [
+     -0.51,
+     -0.53,
+     -0.54,
+     -0.59,
+     -0.65,
+     -0.38
+    ],
+    "10Y": [
+     0.16,
+     0.11,
+     0.08,
+     -0.07,
+     -0.28,
+     -0.04
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.28,
+     -0.29,
+     -0.36,
+     -0.4,
+     -0.33,
+     0.7
+    ],
+    "5Y": [
+     0.19,
+     0.16,
+     0.07,
+     -0.02,
+     0.07,
+     1.19
+    ],
+    "10Y": [
+     0.91,
+     0.87,
+     0.76,
+     0.64,
+     0.64,
+     1.76
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.48,
+     -0.49,
+     -0.49,
+     -0.51,
+     -0.54,
+     -0.14
+    ],
+    "5Y": [
+     -0.2,
+     -0.22,
+     -0.24,
+     -0.3,
+     -0.37,
+     0.18
+    ],
+    "10Y": [
+     0.48,
+     0.43,
+     0.39,
+     0.31,
+     0.1,
+     0.8
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     1.03,
+     1.06,
+     1.05,
+     1.07,
+     0.28,
+     0.66
+    ],
+    "5Y": [
+     1.48,
+     1.54,
+     1.51,
+     1.63,
+     0.9,
+     0.88
+    ],
+    "10Y": [
+     1.8,
+     1.86,
+     1.88,
+     2.01,
+     1.4,
+     1.34
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     1.25,
+     1.24,
+     1.25,
+     1.39,
+     1.03,
+     1.44
+    ],
+    "5Y": [
+     1.73,
+     1.73,
+     1.75,
+     1.84,
+     1.45,
+     1.43
+    ],
+    "10Y": [
+     2.72,
+     2.71,
+     2.68,
+     2.62,
+     2.31,
+     1.98
+    ]
+   },
+   "Japonia": {
+    "2Y": [
+     -0.13,
+     -0.136,
+     -0.134,
+     -0.139,
+     -0.129,
+     -0.179
+    ],
+    "5Y": [
+     -0.092,
+     -0.102,
+     -0.102,
+     -0.097,
+     -0.113,
+     -0.17
+    ],
+    "10Y": [
+     0.095,
+     0.086,
+     0.075,
+     0.079,
+     0.056,
+     -0.045
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.54,
+     -0.56,
+     -0.55,
+     -0.59,
+     -0.68,
+     -0.09
+    ],
+    "5Y": [
+     -0.21,
+     -0.23,
+     -0.25,
+     -0.31,
+     -0.45,
+     0.42
+    ],
+    "10Y": [
+     0.48,
+     0.44,
+     0.4,
+     0.2,
+     0.04,
+     0.9
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.59,
+     -0.6,
+     -0.59,
+     -0.61,
+     -0.68,
+     -0.4
+    ],
+    "5Y": [
+     -0.38,
+     -0.41,
+     -0.42,
+     -0.48,
+     -0.57,
+     -0.17
+    ],
+    "10Y": [
+     0.18,
+     0.13,
+     0.11,
+     0.03,
+     -0.19,
+     0.14
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     17.33,
+     17.45,
+     17.22,
+     18.43,
+     14.16,
+     8.6
+    ],
+    "5Y": [
+     17.88,
+     17.89,
+     17.99,
+     18.41,
+     12.89,
+     10.77
+    ],
+    "10Y": [
+     17.76,
+     17.8,
+     17.8,
+     18.16,
+     12.54,
+     11.51
+    ]
+   }
+  },
+  "row_stamps": {},
+  "published": "PAP table 2021-04-30 07:36 (pre-open on R) = closes of 2021-04-29; US Treasury curve of 2021-04-29 (published ~18:00 ET C); MoF JGB curve (published ~15:30 JST)",
+  "flags": [
+   "Japonia: no JGB session on 2021-04-29 (Japanese holiday: Showa Day); MoF 2021-04-28 close carried"
+  ]
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210429/dzien-na-fxfi-w-piatek-eurpln-stabilny-rentownosci-10-latek-na-rekordowych",
+  "time": "2021-04-29 17:42",
+  "quote_time": "16:41",
+  "y2": 0.09,
+  "y5": 0.93,
+  "y10": 1.7,
+  "bonds": {
+   "OK0423": 0.09,
+   "DS0726": 0.93,
+   "DS1030": 1.7
+  },
+  "eurpln": 4.5673,
+  "usdpln": 3.7725,
+  "note": "Quotes 16:41 (published 17:42); 1 FX/FI piece(s) on C (17:42); the next piece (30.04 09:52) uses \"czwartek 16.41\" as its previous-session column (values identical). y2 = OK0423, y5 = DS0726, y10 = DS1030 (the three benchmarks of every PAP FX/FI quote table 29 Apr - 1 Jun 2021; no '*zmiana benchmarku' footnote seen). bonds keyed by the 2021 benchmark tickers (2026 schema keys OK0128/PS0131/DS1035 did not exist). Santander C close: EUR/PLN 4.5675, 10Y DS1030 1.7"
+ },
+ "info_cutoff_time": "2021-04-29 23:59",
+ "master": "data/snapshots/_inputs/2021-master",
+ "policy": {
+  "nbp_reference": 0.1,
+  "nbp_deposit": 0.0,
+  "nbp_lombard": 0.5,
+  "last_change": "28 May 2020 (-40bp to 0.10%, eff. 29 May 2020); held since, last on 7 Apr 2021",
+  "next_mpc": "2021-05-05"
+ },
+ "facts": {},
+ "new_facts_audit": {
+  "input": "New facts 29 Apr 2021",
+  "as_of": "29 Apr",
+  "published": "29 Apr",
+  "source": "PAP Biznes (strefainwestorow.pl), ISBnews, MoF, NBP, GUS, BGK, GPW Benchmark, Santander/PKO/ING/Pekao/Millennium research, Trading Economics, ECB/Fed/BoE/CNB/MNB/BNR, rating agencies",
+  "note": "Facts placed in the window they were first published; PAP summary times are upper bounds."
+ },
+ "base": {
+  "facts": {
+   "policy": {
+    "nbp_reference": 0.1,
+    "next_mpc_label": "MPC next: 5 May",
+    "pricing_text": "FRAs at the 29 Apr close (1x4 0.22, 3x6 0.24, 6x9 0.26, 9x12 0.38 vs WIBOR 3M 0.21) price roughly 15bp of NBP hikes within 12 months. The MPC held at 0.10% on 7 Apr; Glapiński (9 Apr): rates most likely unchanged to the end of the MPC term (mid-2022), the NBP will not react to supply shocks; decision on Wed 5 May. Ancyparowicz (27 Apr): no hike before her term ends (Feb 2022); Gatnar (20 Apr): a 10-15bp hike in 2H21 warranted; Kochalski (15 Apr): 2022 unlikely to warrant hikes. March CPI 3.2% (final); April flash due 30 Apr (4.0% expected); core 3.9% in March. NBP bought PLN 5.0bn on 29 Apr (DS1030 3.0bn; BGK FPC0328 0.13bn); programme PLN 123.8bn (POLGB 67.1bn, guaranteed 56.7bn).",
+    "risk_text": "10Y at ~1.70%, the highest since April 2020, despite NBP buying; risks: April flash CPI (30 Apr, 4.0% expected), the May supply plan and Moody's (30 Apr), the 5 May MPC."
+   },
+   "macro": {
+    "cpi": {
+     "v": 3.2,
+     "m": "Mar (GUS final, 15 Apr); core 3.9%"
+    },
+    "projection_text": "NBP March projection (8 Mar): CPI 3.1% / 2.8% / 3.2% (2021-23), GDP 4.1% / 5.4% / 5.4%, risks tilted down; next projection in July; NBP SPF (13 Apr): CPI 3.4% in 2021, reference rate 0.17% in 2022; 2020 GDP -2.7%, Q1 2021 flash due 14 May (~-1% expected).",
+    "fiscal_text": "2021 central-budget deficit cap PLN 82.3bn; deficit after March ~PLN 3.4bn; 2020 GG deficit 7.0% of GDP, debt 57.5%; the Sejm votes on the EU own-resources ratification on 4 May.",
+    "fiscal_risk_text": "MoF: ~60% of 2021 gross needs (PLN 283.6bn) financed at end-March, budget accounts PLN 112.3bn. S&P A- stable (spring review 2 Apr), Fitch A- stable (19 Mar), Moody's A2 stable - review on 30 Apr after the close.",
+    "backdrop_text": "The NBP is at 0.10% (held 7 Apr; decision 5 May); March CPI 3.2% y/y. Ratings: Moody's A2 stable (review 30 Apr), S&P A- stable, Fitch A- stable. 29 Apr: NBP bought PLN 5.0bn at its second April outright-buy operation (DS1030 3.0bn, DS0726 1.07bn, DS0727, WS0428, PS0425; BGK FPC0328 127m; demand 9.86bn); April purchases 10.4bn, programme 123.8bn. SPW sold off with core markets: 10Y +~12bp to ~1.70%, highest since April 2020, despite the purchase. EUR/PLN eased to ~4.57 after the CJEU CHF-loan ruling left key issues to national courts (SN rulings 7 and 11 May next). EC: ESI 101.6, consumer inflation expectations eased to 46.9. April flash CPI due Fri 10:00 (PAP consensus 4.0%); MoF May supply plan and Moody's review also Friday. Abroad: after the 28 Apr Fed hold Powell said it is not yet time to talk tapering. US Q1 GDP +6.4% ann., claims 553k; DE flash CPI 2.0%, ES 2.2%, EZ ESI 110.3. Bund touched -0.20% (13-month high), UST10 1.68%, gilt 0.85%. EUR/USD 1.214 (eight-week high), DXY 90.4. S&P 500 record; WTI $65.4, a six-week high. Biden's $1.8trn families plan."
+   },
+   "calendar": {
+    "plan_text": "MoF Q2 plan (31 Mar): 3-5 sales of PLN 20-35bn in Q2 and 1-3 switches in May-June buying back 2021-22 maturities; auction dates 6 and 21 May, 11 and 24 Jun. April: 8 Apr PLN 5.0bn plus 0.41bn additional, 23 Apr 7.0bn plus 0.79bn (OK0423, PS1026, WZ1126, DS1030, WZ1131). The May plan is due 30 Apr. BGK sold FPC on 15 Apr (PLN 1.73bn plus 0.13bn additional) and 27 Apr (3.04bn plus 0.07bn), mostly FPC0328. GPWB change effective 30 Apr (28 Apr): PS1026 enters TBSP.Index (17 bonds).",
+    "timing_text": "Remaining May MoF operations: 6 May (switch), 21 May (sale). MPC decision 5 May: a hold is expected.",
+    "events": [
+     {
+      "date": "2021-04-30",
+      "type": "Data",
+      "title": "GUS April flash CPI",
+      "note": "4.0% expected (PAP).",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-04-30",
+      "type": "Plan",
+      "title": "MoF May supply plan",
+      "note": "",
+      "source_date": "MoF practice"
+     },
+     {
+      "date": "2021-04-30",
+      "type": "Rating",
+      "title": "Moody's review of Poland (A2, stable)",
+      "note": "After the close.",
+      "source_date": "EU CRA calendar"
+     },
+     {
+      "date": "2021-05-04",
+      "type": "Data",
+      "title": "Manufacturing PMI (April)",
+      "note": "",
+      "source_date": "Markit calendar"
+     },
+     {
+      "date": "2021-05-05",
+      "type": "MPC",
+      "title": "MPC decision",
+      "note": "Hold expected.",
+      "source_date": "NBP 2021 calendar"
+     },
+     {
+      "date": "2021-05-06",
+      "type": "Auction",
+      "title": "MoF auction (Q2 plan date)",
+      "note": "",
+      "source_date": "MoF Q2 plan, 31 Mar"
+     },
+     {
+      "date": "2021-05-06",
+      "type": "CB",
+      "title": "BoE and CNB decisions",
+      "note": "",
+      "source_date": "BoE/CNB calendars"
+     },
+     {
+      "date": "2021-05-07",
+      "type": "Legal",
+      "title": "Supreme Court (7 judges): CHF-loan questions",
+      "note": "",
+      "source_date": "PAP, 29 Apr"
+     },
+     {
+      "date": "2021-05-11",
+      "type": "Legal",
+      "title": "Supreme Court full Civil Chamber: CHF loans",
+      "note": "",
+      "source_date": "PAP, 29 Apr"
+     },
+     {
+      "date": "2021-05-12",
+      "type": "Data",
+      "title": "US CPI (April)",
+      "note": "",
+      "source_date": "BLS calendar"
+     },
+     {
+      "date": "2021-05-14",
+      "type": "Data",
+      "title": "GUS Q1 GDP flash and final April CPI",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-05-17",
+      "type": "Data",
+      "title": "NBP core inflation (April)",
+      "note": "",
+      "source_date": "NBP calendar"
+     },
+     {
+      "date": "2021-05-19",
+      "type": "CB",
+      "title": "FOMC minutes (27-28 Apr)",
+      "note": "",
+      "source_date": "Fed calendar"
+     },
+     {
+      "date": "2021-05-20",
+      "type": "Data",
+      "title": "GUS April wages and employment",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-05-21",
+      "type": "Auction",
+      "title": "MoF sale auction PLN 4-7bn",
+      "note": "OK0423, PS1026, WZ1126, DS1030, WZ1131 (plan).",
+      "source_date": "MoF Q2 plan, 31 Mar"
+     },
+     {
+      "date": "2021-05-24",
+      "type": "Data",
+      "title": "GUS April industry and retail sales",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-05-25",
+      "type": "CB",
+      "title": "MNB decision",
+      "note": "",
+      "source_date": "MNB calendar"
+     },
+     {
+      "date": "2021-05-25",
+      "type": "Cash flow",
+      "title": "OK0521 redemption; WZ May/Nov coupon reset",
+      "note": "WIBOR 6M average of 18-20 May.",
+      "source_date": "bond terms"
+     },
+     {
+      "date": "2021-05-31",
+      "type": "Data",
+      "title": "GUS May flash CPI",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-05-31",
+      "type": "Index",
+      "title": "GPWB/TBSP periodic portfolio change",
+      "note": "Maturity-window changes (see Index section).",
+      "source_date": "GPW Benchmark rules"
+     },
+     {
+      "date": "2021-05-31",
+      "type": "Plan",
+      "title": "MoF June supply plan",
+      "note": "",
+      "source_date": "MoF practice"
+     },
+     {
+      "date": "2021-06-09",
+      "type": "MPC",
+      "title": "MPC decision",
+      "note": "",
+      "source_date": "NBP 2021 calendar"
+     },
+     {
+      "date": "2021-06-10",
+      "type": "CB",
+      "title": "ECB decision (staff projections; PEPP pace)",
+      "note": "",
+      "source_date": "ECB calendar"
+     },
+     {
+      "date": "2021-06-16",
+      "type": "CB",
+      "title": "FOMC decision (SEP)",
+      "note": "",
+      "source_date": "Fed calendar"
+     }
+    ]
+   },
+   "core_policy": {
+    "Poland": {
+     "bank": "NBP",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 7 Apr 2021 (0.10%)",
+     "next": "5 May 2021",
+     "stance": "On hold; QE ongoing",
+     "tone": "wait",
+     "pricing": "FRAs ~15bp of hikes within 12M (29 Apr close)"
+    },
+    "Euro area": {
+     "bank": "ECB depo",
+     "rate": -0.5,
+     "rate_disp": "-0.50",
+     "last": "held 22 Apr (PEPP at a higher Q2 pace)",
+     "next": "10 Jun 2021",
+     "stance": "On hold; June review of the PEPP pace",
+     "tone": "wait",
+     "pricing": "No hike priced; PEPP at a higher Q2 pace (22 Apr)."
+    },
+    "United States": {
+     "bank": "Fed",
+     "rate": 0.125,
+     "rate_disp": "0-0.25",
+     "last": "held 28 Apr (11-0; QE $120bn/month)",
+     "next": "15-16 Jun 2021",
+     "stance": "On hold; no taper talk yet",
+     "tone": "wait",
+     "pricing": "Hold at 0-0.25% with $120bn/month; Powell: not yet time to talk tapering (28 Apr; TE 29 Apr)."
+    },
+    "United Kingdom": {
+     "bank": "BoE",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 18 Mar (0.10%)",
+     "next": "6 May 2021",
+     "stance": "On hold; QE ongoing",
+     "tone": "wait",
+     "pricing": "No market quote found by 29 Apr; MPC on 6 May."
+    },
+    "Czechia": {
+     "bank": "CNB",
+     "rate": 0.25,
+     "rate_disp": "0.25",
+     "last": "held 24 Mar (0.25%)",
+     "next": "6 May 2021",
+     "stance": "On hold; hikes later in 2021 possible",
+     "tone": "wait",
+     "pricing": "no pricing found"
+    },
+    "Hungary": {
+     "bank": "MNB",
+     "rate": 0.6,
+     "rate_disp": "0.60",
+     "last": "held 27 Apr (0.60%)",
+     "next": "25 May 2021",
+     "stance": "On hold; ready to act on inflation",
+     "tone": "wait",
+     "pricing": "no pricing found"
+    },
+    "Romania": {
+     "bank": "BNR",
+     "rate": 1.25,
+     "rate_disp": "1.25",
+     "last": "held 15 Mar (1.25%)",
+     "next": "12 May 2021",
+     "stance": "On hold",
+     "tone": "wait",
+     "pricing": "not found"
+    }
+   },
+   "core_cpi": {
+    "Poland": {
+     "v": 3.2,
+     "m": "Mar"
+    },
+    "Euro area": {
+     "v": 1.3,
+     "m": "Mar (core 0.9)"
+    },
+    "United States": {
+     "v": 2.6,
+     "m": "Mar (core 1.6)"
+    },
+    "United Kingdom": {
+     "v": 0.7,
+     "m": "Mar (core 1.1)"
+    },
+    "Czechia": {
+     "v": 2.3,
+     "m": "Mar"
+    },
+    "Hungary": {
+     "v": 3.7,
+     "m": "Mar"
+    },
+    "Romania": {
+     "v": 3.05,
+     "m": "Mar"
+    }
+   },
+   "core_policy_note": "Real rate = policy rate − latest CPI. Fed rate = midpoint of the range. Sources: ECB 22 Apr, Fed 28 Apr, BoE 18 Mar, CNB 24 Mar, MNB 27 Apr, BNR 15 Mar, NBP 7 Apr; CPI releases (GUS, Eurostat, BLS, ONS, CZSO, KSH, INS) published by the info cut-off. Pricing labels quote their own publication dates (TE/PAP descriptions; no futures quotes found in window sources).",
+   "core_text": "Regime: the Fed held on 28 Apr (Powell: not yet time to talk tapering) and the ECB keeps PEPP at a higher Q2 pace; UST10 1.68%, Bund ~-0.20% (13-month high); the NBP is at 0.10% (decision 5 May) while FRAs price roughly 15bp of NBP hikes; the ECB deposit rate is -0.50%, the Fed 0-0.25%, the BoE 0.10%, the CNB 0.25% and the MNB 0.60%. Poland's 5Y CDS was 37bp and the 10Y spread to Bunds 190bp (Santander daily, 29 Apr close). US GDP 6.4%; Bund 13-month high (29 Apr).",
+   "audit": [
+    {
+     "input": "POLGB prices & yields",
+     "as_of": "",
+     "published": "",
+     "source": "Treasury BondSpot Poland closing fixing + session summary",
+     "note": ""
+    },
+    {
+     "input": "Index portfolios",
+     "as_of": "",
+     "published": "",
+     "source": "GPW Benchmark 'Portfele obligacji' communique",
+     "note": ""
+    },
+    {
+     "input": "PLN IRS curve",
+     "as_of": "",
+     "published": "",
+     "source": "",
+     "note": ""
+    },
+    {
+     "input": "WIBOR",
+     "as_of": "",
+     "published": "",
+     "source": "GPW Benchmark (WIBOR/WIBID fixings)",
+     "note": ""
+    },
+    {
+     "input": "FRA strip",
+     "as_of": "",
+     "published": "",
+     "source": "",
+     "note": ""
+    },
+    {
+     "input": "MoF auctions & switch results",
+     "as_of": "23 Apr 2021 sale",
+     "published": "auction days",
+     "source": "MoF wholesale-bond database (rows whose same-day release PAP/ISBnews confirm); MoF/PAP communiques",
+     "note": "Q2 plan (31 Mar). MoF offers are used only from their first dated mention."
+    },
+    {
+     "input": "Fixing history (auction study, charts)",
+     "as_of": "",
+     "published": "daily",
+     "source": "Treasury BondSpot Poland fixing archive",
+     "note": ""
+    },
+    {
+     "input": "WZ coupons",
+     "as_of": "",
+     "published": "",
+     "source": "MoF rate notices",
+     "note": ""
+    },
+    {
+     "input": "Bund curve, UST curve, €STR, SOFR",
+     "as_of": "",
+     "published": "",
+     "source": "",
+     "note": ""
+    },
+    {
+     "input": "EURIBOR, PRIBOR, BUBOR",
+     "as_of": "",
+     "published": "",
+     "source": "",
+     "note": ""
+    },
+    {
+     "input": "Cross-country yields",
+     "as_of": "",
+     "published": "",
+     "source": "",
+     "note": ""
+    },
+    {
+     "input": "BGK FPC prices & plans",
+     "as_of": "",
+     "published": "",
+     "source": "Catalyst daily statistics (GPW); BGK/PFR issue data",
+     "note": ""
+    },
+    {
+     "input": "MoF supply plan, financing, cash",
+     "as_of": "Q2 2021 plan (31 Mar); ~60% of 2021 gross needs (PLN 283.6bn) financed at end-March, budget accounts PLN 112.3bn",
+     "published": "31 Mar 2021",
+     "source": "MoF via PAP / gov.pl",
+     "note": ""
+    },
+    {
+     "input": "NBP rates, MPC comments, 2021 MPC schedule",
+     "as_of": "7 Apr 2021 decision (hold); comments to 29 Apr",
+     "published": "<= 29 Apr",
+     "source": "NBP/MPC; PAP/Bloomberg/press interviews (first dated mention)",
+     "note": ""
+    },
+    {
+     "input": "NBP asset purchases",
+     "as_of": "29 Apr 2021 operation",
+     "published": "operation days (PAP)",
+     "source": "NBP structural open-market operations via PAP",
+     "note": "Announcement times not established (nbp.pl unavailable); sizes from PAP the same day."
+    },
+    {
+     "input": "Bank views",
+     "as_of": "to 29 Apr",
+     "published": "<= 29 Apr",
+     "source": "PKO, Pekao, ING, Millennium, mBank, Santander, Credit Agricole, BNP; PAP",
+     "note": "Only commentary published by the info cut-off."
+    },
+    {
+     "input": "CPI, core CPI, GDP, NBP projection",
+     "as_of": "Mar 2021 CPI final; core Mar; 2020 GDP; NBP March projection",
+     "published": "15 Apr (Mar CPI), 8 Mar (projection)",
+     "source": "GUS, NBP",
+     "note": "Projection bands not captured (nbp.pl unavailable)."
+    },
+    {
+     "input": "Ratings & 2021 review calendar",
+     "as_of": "to 29 Apr",
+     "published": "agency releases",
+     "source": "S&P, Fitch, Moody's; PAP; Polskie Radio",
+     "note": "S&P A- stable (spring review 2 Apr), Fitch A- stable (19 Mar), Moody's A2 stable - review on 30 Apr after the close."
+    },
+    {
+     "input": "Central banks (ECB, Fed, BoE, CNB, MNB, BNR), peer CPI",
+     "as_of": "decisions and prints published by 29 Apr",
+     "published": "release dates",
+     "source": "ECB, Fed, BoE, CNB, MNB, BNR; Eurostat, BLS, ONS, CZSO, KSH, INS; Trading Economics, PAP",
+     "note": "Market pricing quoted with its own date."
+    },
+    {
+     "input": "NOT used (unavailable point-in-time)",
+     "as_of": "",
+     "published": "",
+     "source": "",
+     "note": "NBP projection fan bands (nbp.pl unavailable); futures/OIS-based Fed, ECB, BoE pricing (none found in window sources); official TBSP index statistics (not in the 2021 communiques); never-traded PFR lines' Catalyst reference prices."
+    }
+   ]
+  },
+  "market_inputs": {},
+  "core_inputs": {
+   "hedge_note": "The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative"
+  },
+  "quasi_inputs": {
+   "lede": "BGK bonds for the COVID-19 Response Fund (FPC) and PFR bonds carry an explicit State Treasury guarantee, i.e. the same credit as POLGBs. Prices are thin Catalyst closes (29 Apr 2021; lines without any Catalyst trade are listed unpriced), so levels are indicative. Spread vs POLGB = yield minus the fitted POLGB curve for the same cash flows; ASW = yield minus PLN IRS.",
+   "takeaways_html": [
+    "<b>Guaranteed FPC/PFR fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+    "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). The NBP buys BGK and PFR lines in its outright purchases, which supports the guaranteed curve; liquidity is the cost.",
+    "<b>Supply:</b> BGK sold FPC on 15 Apr (PLN 1.73bn plus 0.13bn additional) and 27 Apr (3.04bn plus 0.07bn), mostly FPC0328.",
+    "<b>Use auctions, not Catalyst:</b> trades are small retail lots and several PFR lines have not traded on Catalyst at all."
+   ],
+   "sources": "Catalyst daily statistics (GPW) for C; BGK FPC and PFR issue data (2021 master, quasi_master.json); BGK/PAP tender results; yields recomputed with each bond's coupon schedule."
+  },
+  "floaters": {
+   "cpi_scenarios": {
+    "2.5% (NBP target)": 2.5,
+    "3.5% (top of the band)": 3.5,
+    "4.5%": 4.5
+   },
+   "_sources": "IZ0823 scenarios: NBP target 2.5%, the 3.5% top of the tolerance band (central; CPI was 3.2% in March, 4.0% expected for April), 4.5%."
+  }
+ }
+}
