@@ -147,6 +147,14 @@ BGK = {'2021-09-01': " BGK: FPC tenders on 8 and 22 Sep (31 Aug).",
        '2021-09-28': " BGK FPC: 0.66bn on 22 Sep plus FPC0733 0.7bn sold off-auction (27 Sep), after 2.12bn on 8 Sep."}
 
 
+def quasi_tk(R):
+    return ["<b>FPC fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+            "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). The NBP buys FPC and PFR bonds under its asset-purchase programme"
+            + (" (15 Sep: BGK 1.40bn of the 1.83bn bought)" if ge(R, '2021-09-16') else "") + ", which caps the spread; Catalyst liquidity is the cost.",
+            "<b>Supply:</b>" + (latest(BGK, R) or " BGK sold PLN 0.60bn of FPC on 11 Aug (FPC0328, FPC0631) plus 0.11bn additional; September tenders are announced on 31 Aug."),
+            "<b>Use auctions, not Catalyst:</b> trades are small retail lots and some lines (most PFR) go weeks or months without a print."]
+
+
 def policy_block(R):
     C = CUT[R]
     w = FX[C]['wibor']
@@ -256,7 +264,7 @@ if __name__ == '__main__':
                           'next_mpc': "2021-10-06" if ge(R, '2021-09-09') else "2021-09-08"},
                   facts=dict(policy=pol, macro=macro_block(R), calendar=plan_block(R), core_policy={'_replace': True, '_value': cp}, core_cpi={'_replace': True, '_value': cc},
                              core_policy_note=note, core_text=ctext),
-                  audit_updates=au, new_facts_audit=nfa, mof_ops_add=mof_add(R))
+                  quasi_takeaways=quasi_tk(R), audit_updates=au, new_facts_audit=nfa, mof_ops_add=mof_add(R))
         OUT[R] = od
     json.dump(OUT, open(M / 'facts_days.json', 'w'), indent=1, ensure_ascii=False)
     json.dump(base_core(), open(M / 'seed/base_core_2021-08-31.json', 'w'), indent=1, ensure_ascii=False)
