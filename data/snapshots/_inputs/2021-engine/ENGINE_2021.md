@@ -59,7 +59,10 @@ Selections from the masters, as of C (market cut-off) and I (info cut-off):
   for the report's settlement (`periods[].start <= T+2 from C` and `notice_published <= I`, D's rule; `coupon`); IZ from `linkers` (`real_coupon` or `coupon`). Accepted shapes: `{ticker: {...}}` or
   `[{ticker, ...}]`; outstanding from `outstanding_mln {month_end: mln}` or `outstanding_bn`. Later coupon resets go in the day
   specs as `floaters_update` (from the report whose C is the period start), exactly as in 2026.
-* `quasi_inputs.json`: `quasi_master.json` fixed-coupon lines (`fixed` or `bonds`; dicts with ticker, isin, coupon, maturity,
+* `quasi_inputs.json` from D's `quasi_master.json` `lines`: lines with an ISIN (EIB placements PFR1227/PFR0228 excluded),
+  `first_issue <= C`, alive at C; outstanding = last `outstanding_path` `cum_bn` published by I; auction yield = last issue
+  `yield_pct` published by I; fixed lines go to `fixed` (FPC first, then PFR), floating lines (FPC0631) to `floaters`
+  (`"WIBOR 6M + 0.5%"`). Prices come from the day spec `fpc` block for fixed and floating lines alike. Older format: `quasi_master.json` fixed-coupon lines (`fixed` or `bonds`; dicts with ticker, isin, coupon, maturity,
   `catalyst_listing`/`listing_date`/`first_issue` <= C, `outstanding_bn`, or rows in the quasi_inputs convention). Prices come from
   the day spec `fpc` block (keyed by ticker, FPC and PFR alike); lines without a price are listed unpriced.
 * raw: `RAW_DIR/bondspot_<C>.json` (`src/fetch_bondspot.py C --out ...`), `RAW_DIR/core_<C>.json`
