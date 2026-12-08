@@ -1,0 +1,116 @@
+{
+ "report_date": "2021-10-06",
+ "market_cutoff": "2021-10-05",
+ "info_cutoff": "2021-10-05",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.1,
+  "tn": 0.11,
+  "sw": 0.11,
+  "1m": 0.19,
+  "3m": 0.25,
+  "6m": 0.33,
+  "1y": 0.54,
+  "wibid": {
+   "on": null,
+   "tn": null,
+   "sw": null,
+   "1m": null,
+   "3m": null,
+   "6m": null
+  },
+  "src": "WIBOR fixings of 5 Oct 2021 as printed in the Santander Bank Polska Codziennik of 6 Oct 2021 (WIBOR table headed 05.10.2021); WIBID not available",
+  "src_row_date": "2021-10-05",
+  "source_label": "GPW Benchmark WIBOR fixings (as printed in the Santander Bank Polska daily of the report morning)",
+  "audit_note": "WIBOR O/N, T/N, S/W and 1M-1Y fixings of the cut-off day (9M not printed)."
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.92,
+   "2": 1.46,
+   "3": 1.75,
+   "4": 1.92,
+   "5": 2.04,
+   "7": null,
+   "8": 2.25,
+   "10": 2.36
+  },
+  "header": "05.10.2021",
+  "src_label": "Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 6 Oct 2021, archived at erste.pl",
+  "published": "read from the Santander Bank Polska Codziennik of 6 Oct 2021 (uploaded 08:38; table headed 05.10.2021)",
+  "short": "Refinitiv bid via the Santander daily",
+  "missing_note": "7Y not available.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available."
+ },
+ "fra": {
+  "1x4": 0.52,
+  "3x6": 0.73,
+  "6x9": 1.17,
+  "9x12": 1.51,
+  "3x9": 0.88,
+  "6x12": 1.33
+ },
+ "cds5y": 51,
+ "pl_bund_10y": 244,
+ "euribor": {
+  "1m": -0.567,
+  "3m": -0.551,
+  "6m": -0.525,
+  "12m": -0.491,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 1.86,
+  "6m": 2.02,
+  "1y": 2.24,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-10-05",
+  "3m": 1.79,
+  "6m": 1.88,
+  "12m": 2.04,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.6034,
+  "usd": 3.9688,
+  "chf": 4.2836,
+  "table": "193/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-09-20/2021-11-05/"
+ },
+ "fpc": {},
+ "pap": {
+  "date": "5 Oct 2021 closes (dated closes; US = US Treasury 5 Oct 2021 curve)",
+  "source": "",
+  "audit_note": "Only closes dated 5 Oct 2021 (columns 1D-12M = closes on the earlier dates).",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "",
+  "data": {},
+  "published": ""
+ },
+ "pap_close": {
+  "url": "https://www.erste.pl/regulation_file_server/download?id=163622&lang=pl_PL",
+  "time": "2021-10-06 08:38:15",
+  "quote_time": "close (Refinitiv bid)",
+  "y2": 1.09,
+  "y5": 1.74,
+  "y10": 2.25,
+  "bonds": {
+   "DS1023": 1.09,
+   "DS0726": 1.74,
+   "DS0432": 2.25
+  },
+  "eurpln": 4.6165,
+  "usdpln": 3.9768,
+  "note": "Interbank benchmark yields (2Y DS1023, 5Y DS0726, 10Y DS0432) and FX closes of 5 Oct 2021 from the Santander daily of 6 Oct 2021."
+ }
+}
