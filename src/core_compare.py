@@ -109,10 +109,13 @@ def main(asof: dt.date, snapdir=None):
             continue
         short = d.get("2Y") or d.get("3Y")
         s_lab = "2Y" if d.get("2Y") else "3Y"
-        y10 = d["10Y"]
-        snap.append(dict(country=en, short_tenor=s_lab, y2=short[0], y5=d["5Y"][0], y10=y10[0],
-                         s2s10=(y10[0] - short[0]) * 100, s5s10=(y10[0] - d["5Y"][0]) * 100,
-                         sp_de=(y10[0] - de10) * 100, ch10_1m=(y10[0] - y10[3]) * 100 if y10[3] is not None else None,
+        y10 = d.get("10Y")
+        if not short or not y10 or short[0] is None or y10[0] is None:  # a row without a usable short or 10Y close is skipped
+            continue
+        y5 = (d.get("5Y") or [None])[0]
+        snap.append(dict(country=en, short_tenor=s_lab, y2=short[0], y5=y5, y10=y10[0],
+                         s2s10=(y10[0] - short[0]) * 100, s5s10=(y10[0] - y5) * 100 if y5 is not None else None,
+                         sp_de=(y10[0] - de10) * 100 if de10 is not None else None, ch10_1m=(y10[0] - y10[3]) * 100 if y10[3] is not None else None,
                          ch10_3m=(y10[0] - y10[4]) * 100 if y10[4] is not None else None,
                          ch10_12m=(y10[0] - y10[5]) * 100 if y10[5] is not None else None,
                          ch2_12m=(short[0] - short[5]) * 100 if short[5] is not None else None,
