@@ -1,0 +1,1292 @@
+{
+ "_source": "WZ coupons: MoF notices 'Stopa procentowa obligacji serii WZ' on gov.pl/web/finanse (page date only; the notice appears on the day of the 3rd WIBOR 6M fixing used, i.e. 3 business days before the period start: place it in the window of that date, known by the evening). Coupon = mean of WIBOR 6M fixings on the 5th/4th/3rd business day before period start, rounded to 2dp, margin 0. Lines, ISINs, first sales and settlement-date outstanding (PLN bn) from the MoF wholesale database Obligacje_Hurtowe.xlsm. IZ0823 terms from issue letter 28/2008; monthly index ratios recomputed from GUS CPI (about +-0.00003 vs MoF tables, which could not be retrieved). See research/notes_floaters.md.",
+ "usage": "For report R use, per line, the period with start <= T+2 settlement whose notice_published <= window_to(R); if the next period's notice is already published (notice date <= I) but the period has not started, keep the running coupon in 'coupon' and mention the next one in text. floaters.json keys: maturity, months, coupon, period_start, outstanding_bn (latest month-end <= C). No NZ lines and no POLSTR in 2021: polstr_basis/nz_running should be null or 0 per engine (session E).",
+ "floaters": {
+  "WZ0121": {
+   "isin": "PL0000106068",
+   "maturity": "2021-01-25",
+   "months": [
+    1,
+    7
+   ],
+   "margin": 0.0,
+   "first_sale": "2010-03-17",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": null,
+   "last_fixing": "2020-10-23",
+   "periods": [
+    {
+     "start": "2020-07-25",
+     "end": "2021-01-25",
+     "coupon": 0.28,
+     "wibor6m_fixing_date": [
+      "2020-07-20",
+      "2020-07-21",
+      "2020-07-22"
+     ],
+     "wibor6m": [
+      0.28,
+      0.28,
+      0.28
+     ],
+     "record_day": "2021-01-20",
+     "payment_day": "2021-01-25",
+     "notice_published": "2020-07-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25072020---25012021",
+     "note": "final coupon; WZ0121 redeemed 25.01.2021"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 14.301,
+    "2020-08-24": 13.204,
+    "2020-08-31": 13.204,
+    "2020-09-30": 12.823,
+    "2020-10-31": 10.681,
+    "2020-11-30": 9.43,
+    "2020-12-31": 9.43,
+    "2021-01-31": 0.0,
+    "2021-02-28": 0.0,
+    "2021-03-31": 0.0,
+    "2021-04-30": 0.0,
+    "2021-05-31": 0.0,
+    "2021-06-30": 0.0,
+    "2021-07-31": 0.0,
+    "2021-08-31": 0.0,
+    "2021-09-30": 0.0,
+    "2021-10-31": 0.0,
+    "2021-11-30": 0.0,
+    "2021-12-31": 0.0
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ1122": {
+   "isin": "PL0000109377",
+   "maturity": "2022-11-25",
+   "months": [
+    5,
+    11
+   ],
+   "margin": 0.0,
+   "first_sale": "2016-07-28",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": null,
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-05-25",
+     "end": "2020-11-25",
+     "coupon": 0.69,
+     "wibor6m_fixing_date": [
+      "2020-05-18",
+      "2020-05-19",
+      "2020-05-20"
+     ],
+     "wibor6m": [
+      0.69,
+      0.69,
+      0.69
+     ],
+     "record_day": "2020-11-20",
+     "payment_day": "2020-11-25",
+     "notice_published": "2020-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052020---25112020"
+    },
+    {
+     "start": "2020-11-25",
+     "end": "2021-05-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2020-11-18",
+      "2020-11-19",
+      "2020-11-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-05-20",
+     "payment_day": "2021-05-25",
+     "notice_published": "2020-11-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112020---25052021"
+    },
+    {
+     "start": "2021-05-25",
+     "end": "2021-11-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-05-18",
+      "2021-05-19",
+      "2021-05-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-11-22",
+     "payment_day": "2021-11-25",
+     "notice_published": "2021-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052021---25112021"
+    },
+    {
+     "start": "2021-11-25",
+     "end": "2022-05-25",
+     "coupon": 2.02,
+     "wibor6m_fixing_date": [
+      "2021-11-18",
+      "2021-11-19",
+      "2021-11-22"
+     ],
+     "wibor6m": [
+      2.01,
+      2.02,
+      2.04
+     ],
+     "record_day": "2022-05-20",
+     "payment_day": "2022-05-25",
+     "notice_published": "2021-11-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112021---25052022"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 29.923,
+    "2020-08-24": 29.923,
+    "2020-08-31": 29.923,
+    "2020-09-30": 29.923,
+    "2020-10-31": 29.923,
+    "2020-11-30": 29.923,
+    "2020-12-31": 29.923,
+    "2021-01-31": 29.923,
+    "2021-02-28": 29.923,
+    "2021-03-31": 29.923,
+    "2021-04-30": 29.923,
+    "2021-05-31": 29.923,
+    "2021-06-30": 29.923,
+    "2021-07-31": 29.923,
+    "2021-08-31": 29.923,
+    "2021-09-30": 29.923,
+    "2021-10-31": 29.923,
+    "2021-11-30": 29.253,
+    "2021-12-31": 27.399
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ0124": {
+   "isin": "PL0000107454",
+   "maturity": "2024-01-25",
+   "months": [
+    1,
+    7
+   ],
+   "margin": 0.0,
+   "first_sale": "2013-02-13",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": null,
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-07-25",
+     "end": "2021-01-25",
+     "coupon": 0.28,
+     "wibor6m_fixing_date": [
+      "2020-07-20",
+      "2020-07-21",
+      "2020-07-22"
+     ],
+     "wibor6m": [
+      0.28,
+      0.28,
+      0.28
+     ],
+     "record_day": "2021-01-20",
+     "payment_day": "2021-01-25",
+     "notice_published": "2020-07-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25072020---25012021"
+    },
+    {
+     "start": "2021-01-25",
+     "end": "2021-07-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-01-18",
+      "2021-01-19",
+      "2021-01-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-07-21",
+     "payment_day": "2021-07-26",
+     "notice_published": "2021-01-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25012021---25072021"
+    },
+    {
+     "start": "2021-07-25",
+     "end": "2022-01-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-07-19",
+      "2021-07-20",
+      "2021-07-21"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2022-01-20",
+     "payment_day": "2022-01-25",
+     "notice_published": "2021-07-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25072021---25012022"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 24.517,
+    "2020-08-24": 24.517,
+    "2020-08-31": 24.517,
+    "2020-09-30": 24.517,
+    "2020-10-31": 24.517,
+    "2020-11-30": 24.517,
+    "2020-12-31": 24.517,
+    "2021-01-31": 24.517,
+    "2021-02-28": 24.517,
+    "2021-03-31": 24.517,
+    "2021-04-30": 24.517,
+    "2021-05-31": 24.517,
+    "2021-06-30": 24.517,
+    "2021-07-31": 24.517,
+    "2021-08-31": 24.517,
+    "2021-09-30": 24.517,
+    "2021-10-31": 24.517,
+    "2021-11-30": 24.517,
+    "2021-12-31": 24.517
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ0524": {
+   "isin": "PL0000110615",
+   "maturity": "2024-05-25",
+   "months": [
+    5,
+    11
+   ],
+   "margin": 0.0,
+   "first_sale": "2018-02-22",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": null,
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-05-25",
+     "end": "2020-11-25",
+     "coupon": 0.69,
+     "wibor6m_fixing_date": [
+      "2020-05-18",
+      "2020-05-19",
+      "2020-05-20"
+     ],
+     "wibor6m": [
+      0.69,
+      0.69,
+      0.69
+     ],
+     "record_day": "2020-11-20",
+     "payment_day": "2020-11-25",
+     "notice_published": "2020-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052020---25112020"
+    },
+    {
+     "start": "2020-11-25",
+     "end": "2021-05-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2020-11-18",
+      "2020-11-19",
+      "2020-11-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-05-20",
+     "payment_day": "2021-05-25",
+     "notice_published": "2020-11-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112020---25052021"
+    },
+    {
+     "start": "2021-05-25",
+     "end": "2021-11-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-05-18",
+      "2021-05-19",
+      "2021-05-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-11-22",
+     "payment_day": "2021-11-25",
+     "notice_published": "2021-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052021---25112021"
+    },
+    {
+     "start": "2021-11-25",
+     "end": "2022-05-25",
+     "coupon": 2.02,
+     "wibor6m_fixing_date": [
+      "2021-11-18",
+      "2021-11-19",
+      "2021-11-22"
+     ],
+     "wibor6m": [
+      2.01,
+      2.02,
+      2.04
+     ],
+     "record_day": "2022-05-20",
+     "payment_day": "2022-05-25",
+     "notice_published": "2021-11-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112021---25052022"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 26.119,
+    "2020-08-24": 26.119,
+    "2020-08-31": 26.119,
+    "2020-09-30": 26.119,
+    "2020-10-31": 26.119,
+    "2020-11-30": 26.119,
+    "2020-12-31": 26.119,
+    "2021-01-31": 26.119,
+    "2021-02-28": 26.119,
+    "2021-03-31": 26.119,
+    "2021-04-30": 26.119,
+    "2021-05-31": 26.119,
+    "2021-06-30": 26.119,
+    "2021-07-31": 26.119,
+    "2021-08-31": 26.119,
+    "2021-09-30": 26.119,
+    "2021-10-31": 26.119,
+    "2021-11-30": 26.119,
+    "2021-12-31": 26.119
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ0525": {
+   "isin": "PL0000111738",
+   "maturity": "2025-05-25",
+   "months": [
+    5,
+    11
+   ],
+   "margin": 0.0,
+   "first_sale": "2019-05-23",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": null,
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-05-25",
+     "end": "2020-11-25",
+     "coupon": 0.69,
+     "wibor6m_fixing_date": [
+      "2020-05-18",
+      "2020-05-19",
+      "2020-05-20"
+     ],
+     "wibor6m": [
+      0.69,
+      0.69,
+      0.69
+     ],
+     "record_day": "2020-11-20",
+     "payment_day": "2020-11-25",
+     "notice_published": "2020-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052020---25112020"
+    },
+    {
+     "start": "2020-11-25",
+     "end": "2021-05-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2020-11-18",
+      "2020-11-19",
+      "2020-11-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-05-20",
+     "payment_day": "2021-05-25",
+     "notice_published": "2020-11-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112020---25052021"
+    },
+    {
+     "start": "2021-05-25",
+     "end": "2021-11-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-05-18",
+      "2021-05-19",
+      "2021-05-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-11-22",
+     "payment_day": "2021-11-25",
+     "notice_published": "2021-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052021---25112021"
+    },
+    {
+     "start": "2021-11-25",
+     "end": "2022-05-25",
+     "coupon": 2.02,
+     "wibor6m_fixing_date": [
+      "2021-11-18",
+      "2021-11-19",
+      "2021-11-22"
+     ],
+     "wibor6m": [
+      2.01,
+      2.02,
+      2.04
+     ],
+     "record_day": "2022-05-20",
+     "payment_day": "2022-05-25",
+     "notice_published": "2021-11-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112021---25052022"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 29.225,
+    "2020-08-24": 29.907,
+    "2020-08-31": 29.907,
+    "2020-09-30": 30.421,
+    "2020-10-31": 30.421,
+    "2020-11-30": 30.421,
+    "2020-12-31": 30.421,
+    "2021-01-31": 30.421,
+    "2021-02-28": 30.421,
+    "2021-03-31": 30.421,
+    "2021-04-30": 30.421,
+    "2021-05-31": 30.421,
+    "2021-06-30": 30.421,
+    "2021-07-31": 30.421,
+    "2021-08-31": 30.421,
+    "2021-09-30": 30.421,
+    "2021-10-31": 30.421,
+    "2021-11-30": 30.421,
+    "2021-12-31": 30.421
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ0126": {
+   "isin": "PL0000108817",
+   "maturity": "2026-01-25",
+   "months": [
+    1,
+    7
+   ],
+   "margin": 0.0,
+   "first_sale": "2015-08-06",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": null,
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-07-25",
+     "end": "2021-01-25",
+     "coupon": 0.28,
+     "wibor6m_fixing_date": [
+      "2020-07-20",
+      "2020-07-21",
+      "2020-07-22"
+     ],
+     "wibor6m": [
+      0.28,
+      0.28,
+      0.28
+     ],
+     "record_day": "2021-01-20",
+     "payment_day": "2021-01-25",
+     "notice_published": "2020-07-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25072020---25012021"
+    },
+    {
+     "start": "2021-01-25",
+     "end": "2021-07-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-01-18",
+      "2021-01-19",
+      "2021-01-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-07-21",
+     "payment_day": "2021-07-26",
+     "notice_published": "2021-01-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25012021---25072021"
+    },
+    {
+     "start": "2021-07-25",
+     "end": "2022-01-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-07-19",
+      "2021-07-20",
+      "2021-07-21"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2022-01-20",
+     "payment_day": "2022-01-25",
+     "notice_published": "2021-07-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25072021---25012022"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 22.483,
+    "2020-08-24": 22.483,
+    "2020-08-31": 22.483,
+    "2020-09-30": 22.483,
+    "2020-10-31": 22.483,
+    "2020-11-30": 22.483,
+    "2020-12-31": 22.483,
+    "2021-01-31": 22.483,
+    "2021-02-28": 22.483,
+    "2021-03-31": 22.483,
+    "2021-04-30": 22.483,
+    "2021-05-31": 22.483,
+    "2021-06-30": 22.483,
+    "2021-07-31": 22.483,
+    "2021-08-31": 22.483,
+    "2021-09-30": 22.483,
+    "2021-10-31": 22.483,
+    "2021-11-30": 22.483,
+    "2021-12-31": 22.483
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ1126": {
+   "isin": "PL0000113130",
+   "maturity": "2026-11-25",
+   "months": [
+    5,
+    11
+   ],
+   "margin": 0.0,
+   "first_sale": "2020-10-08",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": "2021-02-22",
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-05-25",
+     "end": "2020-11-25",
+     "coupon": 0.69,
+     "wibor6m_fixing_date": [
+      "2020-05-18",
+      "2020-05-19",
+      "2020-05-20"
+     ],
+     "wibor6m": [
+      0.69,
+      0.69,
+      0.69
+     ],
+     "record_day": "2020-11-20",
+     "payment_day": "2020-11-25",
+     "notice_published": "2020-10-06",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/komunikat-w-sprawie-wysokosci-stopy-procentowej-obligacji",
+     "note": "WZ1126 was not in the 20.05.2020 notice (line created later); separate MoF notice dated 06.10.2020 gave 0.69% for 25.05-25.11.2020 ahead of the first sale on 08.10.2020 (switch auction). Same fixings as the 20.05.2020 notice."
+    },
+    {
+     "start": "2020-11-25",
+     "end": "2021-05-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2020-11-18",
+      "2020-11-19",
+      "2020-11-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-05-20",
+     "payment_day": "2021-05-25",
+     "notice_published": "2020-11-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112020---25052021"
+    },
+    {
+     "start": "2021-05-25",
+     "end": "2021-11-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-05-18",
+      "2021-05-19",
+      "2021-05-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-11-22",
+     "payment_day": "2021-11-25",
+     "notice_published": "2021-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052021---25112021"
+    },
+    {
+     "start": "2021-11-25",
+     "end": "2022-05-25",
+     "coupon": 2.02,
+     "wibor6m_fixing_date": [
+      "2021-11-18",
+      "2021-11-19",
+      "2021-11-22"
+     ],
+     "wibor6m": [
+      2.01,
+      2.02,
+      2.04
+     ],
+     "record_day": "2022-05-20",
+     "payment_day": "2022-05-25",
+     "notice_published": "2021-11-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112021---25052022"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 0.0,
+    "2020-08-24": 0.0,
+    "2020-08-31": 0.0,
+    "2020-09-30": 0.0,
+    "2020-10-31": 1.294,
+    "2020-11-30": 2.42,
+    "2020-12-31": 2.79,
+    "2021-01-31": 3.483,
+    "2021-02-28": 5.203,
+    "2021-03-31": 5.992,
+    "2021-04-30": 7.769,
+    "2021-05-31": 9.062,
+    "2021-06-30": 10.357,
+    "2021-07-31": 12.737,
+    "2021-08-31": 13.345,
+    "2021-09-30": 15.672,
+    "2021-10-31": 16.479,
+    "2021-11-30": 18.89,
+    "2021-12-31": 19.861
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ0528": {
+   "isin": "PL0000110383",
+   "maturity": "2028-05-25",
+   "months": [
+    5,
+    11
+   ],
+   "margin": 0.0,
+   "first_sale": "2017-11-09",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": null,
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-05-25",
+     "end": "2020-11-25",
+     "coupon": 0.69,
+     "wibor6m_fixing_date": [
+      "2020-05-18",
+      "2020-05-19",
+      "2020-05-20"
+     ],
+     "wibor6m": [
+      0.69,
+      0.69,
+      0.69
+     ],
+     "record_day": "2020-11-20",
+     "payment_day": "2020-11-25",
+     "notice_published": "2020-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052020---25112020"
+    },
+    {
+     "start": "2020-11-25",
+     "end": "2021-05-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2020-11-18",
+      "2020-11-19",
+      "2020-11-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-05-20",
+     "payment_day": "2021-05-25",
+     "notice_published": "2020-11-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112020---25052021"
+    },
+    {
+     "start": "2021-05-25",
+     "end": "2021-11-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-05-18",
+      "2021-05-19",
+      "2021-05-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-11-22",
+     "payment_day": "2021-11-25",
+     "notice_published": "2021-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052021---25112021"
+    },
+    {
+     "start": "2021-11-25",
+     "end": "2022-05-25",
+     "coupon": 2.02,
+     "wibor6m_fixing_date": [
+      "2021-11-18",
+      "2021-11-19",
+      "2021-11-22"
+     ],
+     "wibor6m": [
+      2.01,
+      2.02,
+      2.04
+     ],
+     "record_day": "2022-05-20",
+     "payment_day": "2022-05-25",
+     "notice_published": "2021-11-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112021---25052022"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 28.263,
+    "2020-08-24": 28.263,
+    "2020-08-31": 28.263,
+    "2020-09-30": 28.263,
+    "2020-10-31": 28.263,
+    "2020-11-30": 28.263,
+    "2020-12-31": 28.263,
+    "2021-01-31": 28.263,
+    "2021-02-28": 28.263,
+    "2021-03-31": 28.263,
+    "2021-04-30": 28.263,
+    "2021-05-31": 28.263,
+    "2021-06-30": 28.263,
+    "2021-07-31": 28.263,
+    "2021-08-31": 28.263,
+    "2021-09-30": 28.263,
+    "2021-10-31": 28.263,
+    "2021-11-30": 28.263,
+    "2021-12-31": 28.263
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ1129": {
+   "isin": "PL0000111928",
+   "maturity": "2029-11-25",
+   "months": [
+    5,
+    11
+   ],
+   "margin": 0.0,
+   "first_sale": "2019-07-11",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": null,
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-05-25",
+     "end": "2020-11-25",
+     "coupon": 0.69,
+     "wibor6m_fixing_date": [
+      "2020-05-18",
+      "2020-05-19",
+      "2020-05-20"
+     ],
+     "wibor6m": [
+      0.69,
+      0.69,
+      0.69
+     ],
+     "record_day": "2020-11-20",
+     "payment_day": "2020-11-25",
+     "notice_published": "2020-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052020---25112020"
+    },
+    {
+     "start": "2020-11-25",
+     "end": "2021-05-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2020-11-18",
+      "2020-11-19",
+      "2020-11-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-05-20",
+     "payment_day": "2021-05-25",
+     "notice_published": "2020-11-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112020---25052021"
+    },
+    {
+     "start": "2021-05-25",
+     "end": "2021-11-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-05-18",
+      "2021-05-19",
+      "2021-05-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-11-22",
+     "payment_day": "2021-11-25",
+     "notice_published": "2021-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052021---25112021"
+    },
+    {
+     "start": "2021-11-25",
+     "end": "2022-05-25",
+     "coupon": 2.02,
+     "wibor6m_fixing_date": [
+      "2021-11-18",
+      "2021-11-19",
+      "2021-11-22"
+     ],
+     "wibor6m": [
+      2.01,
+      2.02,
+      2.04
+     ],
+     "record_day": "2022-05-20",
+     "payment_day": "2022-05-25",
+     "notice_published": "2021-11-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112021---25052022"
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 12.298,
+    "2020-08-24": 12.859,
+    "2020-08-31": 12.859,
+    "2020-09-30": 14.007,
+    "2020-10-31": 14.167,
+    "2020-11-30": 14.361,
+    "2020-12-31": 14.361,
+    "2021-01-31": 14.361,
+    "2021-02-28": 14.361,
+    "2021-03-31": 14.361,
+    "2021-04-30": 14.361,
+    "2021-05-31": 14.361,
+    "2021-06-30": 14.361,
+    "2021-07-31": 14.361,
+    "2021-08-31": 14.361,
+    "2021-09-30": 14.361,
+    "2021-10-31": 14.361,
+    "2021-11-30": 14.361,
+    "2021-12-31": 14.361
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  },
+  "WZ1131": {
+   "isin": "PL0000113213",
+   "maturity": "2031-11-25",
+   "months": [
+    5,
+    11
+   ],
+   "margin": 0.0,
+   "first_sale": "2020-11-26",
+   "coupon_rule": "Coupon = arithmetic mean of the WIBOR 6M fixings from the 5th, 4th and 3rd business day before the period start, rounded to 2 dp, margin 0 (each MoF notice lists the three fixings; e.g. 25.11.2021: (2.01+2.02+2.04)/3=2.0233->2.02). Interest per 1000 PLN = coupon/2*10 (e.g. 0.25% -> 1.25 PLN). Negative rate -> no interest (MoF komunikat 19.08.2020). Notice published on gov.pl the same day as the 3rd fixing (i.e. ~3 business days before period start).",
+   "first_fixing": "2021-02-25",
+   "last_fixing": "2021-12-30",
+   "periods": [
+    {
+     "start": "2020-11-25",
+     "end": "2021-05-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2020-11-18",
+      "2020-11-19",
+      "2020-11-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-05-20",
+     "payment_day": "2021-05-25",
+     "notice_published": "2020-11-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112020---25052021",
+     "note": "WZ1131 listed in the 20.11.2020 notice (page date 20.11.2020), before its first sale on 26.11.2020 (switch auction, settled 30.11.2020); cannot verify from the page whether WZ1131 was added to it later."
+    },
+    {
+     "start": "2021-05-25",
+     "end": "2021-11-25",
+     "coupon": 0.25,
+     "wibor6m_fixing_date": [
+      "2021-05-18",
+      "2021-05-19",
+      "2021-05-20"
+     ],
+     "wibor6m": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "record_day": "2021-11-22",
+     "payment_day": "2021-11-25",
+     "notice_published": "2021-05-20",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052021---25112021",
+     "note": "WZ1131 listed in the 20.11.2020 notice (page date 20.11.2020), before its first sale on 26.11.2020 (switch auction, settled 30.11.2020); cannot verify from the page whether WZ1131 was added to it later."
+    },
+    {
+     "start": "2021-11-25",
+     "end": "2022-05-25",
+     "coupon": 2.02,
+     "wibor6m_fixing_date": [
+      "2021-11-18",
+      "2021-11-19",
+      "2021-11-22"
+     ],
+     "wibor6m": [
+      2.01,
+      2.02,
+      2.04
+     ],
+     "record_day": "2022-05-20",
+     "payment_day": "2022-05-25",
+     "notice_published": "2021-11-22",
+     "notice_time": null,
+     "notice_basis": "page date only (gov.pl 'komunikaty-dlug' list/article date; no time shown). Time inferred: after the 3rd WIBOR 6M fixing (published ~11:00 Warsaw) the same day, so safe to treat as known by the evening of that date.",
+     "source_url": "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112021---25052022",
+     "note": "WZ1131 listed in the 20.11.2020 notice (page date 20.11.2020), before its first sale on 26.11.2020 (switch auction, settled 30.11.2020); cannot verify from the page whether WZ1131 was added to it later."
+    }
+   ],
+   "outstanding_bn": {
+    "2020-07-31": 0.0,
+    "2020-08-24": 0.0,
+    "2020-08-31": 0.0,
+    "2020-09-30": 0.0,
+    "2020-10-31": 0.0,
+    "2020-11-30": 0.756,
+    "2020-12-31": 1.214,
+    "2021-01-31": 2.136,
+    "2021-02-28": 2.97,
+    "2021-03-31": 3.741,
+    "2021-04-30": 5.684,
+    "2021-05-31": 7.045,
+    "2021-06-30": 10.357,
+    "2021-07-31": 12.655,
+    "2021-08-31": 14.913,
+    "2021-09-30": 17.296,
+    "2021-10-31": 18.643,
+    "2021-11-30": 19.161,
+    "2021-12-31": 19.214
+   },
+   "outstanding_note": "PLN bn nominal, cumulative sum of all MoF Operacje rows (sales, switch sales/buybacks, buybacks) by settlement date (DataRozliczenia) <= date; 0 from maturity. Matches Zadluzenie sheet totals for live lines. Auction amounts become public on the auction day (T-2 before settlement)."
+  }
+ },
+ "linkers": {
+  "IZ0823": {
+   "isin": "PL0000105359",
+   "maturity": "2023-08-25",
+   "real_coupon": 2.75,
+   "first_sale": "2008-08-13",
+   "coupon_month": 8,
+   "coupon_day": 25,
+   "issue_letter": "List emisyjny nr 28/2008 Ministra Finansow z dnia 25 lipca 2008 r. (copy via obligacje.pl document iz-0823.pdf)",
+   "base_index_WB": 115.14238,
+   "index_method": "Monthly index W_n = 100*prod_{k=1..n}(WR_k/100), WR_k = GUS monthly CPI (previous month=100), k=1 = July 2003, rounded 5 dp. Base WB = W_May2008 + 24/31*(W_Jun2008 - W_May2008) = 115.14238 (for 25.08.2008). Index ratio SI(d,D,m) = [W_{m-3} + (d-1)/D*(W_{m-2}-W_{m-3})]/WB, rounded 5 dp (i.e. 3-month lag, linear daily interpolation between CPI of m-3 and m-2). If GUS CPI not published by the 22nd of a month a substitute index WZ_n = W_{n-1}*(W_{n-1}/W_{n-13})^(1/12) is used; later GUS corrections do not change W. Floor: redemption at par if SI<1 (coupon not floored). Interest = 2.75% x nominal x SI(payment day), paid annually 25 Aug.",
+   "lag_convention": "3-month lag (CPI of months m-3 and m-2, linear interpolation by day); CPI for m-2 is released by GUS mid month m-1, so the whole month m table is computable/published around the 15th of month m-1.",
+   "coupon_periods": [
+    {
+     "start": "2019-08-25",
+     "end": "2020-08-25",
+     "record_day": "2020-08-20",
+     "payment_day": "2020-08-25",
+     "SI_payment_day_computed": 1.25373,
+     "interest_per_1000_computed": 34.48
+    },
+    {
+     "start": "2020-08-25",
+     "end": "2021-08-25",
+     "record_day": "2021-08-20",
+     "payment_day": "2021-08-25",
+     "SI_payment_day_computed": 1.30873,
+     "interest_per_1000_computed": 35.99
+    },
+    {
+     "start": "2021-08-25",
+     "end": "2022-08-25",
+     "record_day": "2022-08-22",
+     "payment_day": "2022-08-25"
+    }
+   ],
+   "index_ratio_by_month_computed": {
+    "2020-07": {
+     "W_m3": "143.97803",
+     "W_m2": "143.69007",
+     "cpi_mm_m3": "99.9",
+     "cpi_mm_m2": "99.8",
+     "SI_1st": "1.25043"
+    },
+    "2020-08": {
+     "W_m3": "143.69007",
+     "W_m2": "144.55221",
+     "cpi_mm_m3": "99.8",
+     "cpi_mm_m2": "100.6",
+     "SI_1st": "1.24793"
+    },
+    "2020-09": {
+     "W_m3": "144.55221",
+     "W_m2": "144.26311",
+     "cpi_mm_m3": "100.6",
+     "cpi_mm_m2": "99.8",
+     "SI_1st": "1.25542"
+    },
+    "2020-10": {
+     "W_m3": "144.26311",
+     "W_m2": "144.11885",
+     "cpi_mm_m3": "99.8",
+     "cpi_mm_m2": "99.9",
+     "SI_1st": "1.25291"
+    },
+    "2020-11": {
+     "W_m3": "144.11885",
+     "W_m2": "144.40708",
+     "cpi_mm_m3": "99.9",
+     "cpi_mm_m2": "100.2",
+     "SI_1st": "1.25166"
+    },
+    "2020-12": {
+     "W_m3": "144.40708",
+     "W_m2": "144.55149",
+     "cpi_mm_m3": "100.2",
+     "cpi_mm_m2": "100.1",
+     "SI_1st": "1.25416"
+    },
+    "2021-01": {
+     "W_m3": "144.55149",
+     "W_m2": "144.69604",
+     "cpi_mm_m3": "100.1",
+     "cpi_mm_m2": "100.1",
+     "SI_1st": "1.25542"
+    },
+    "2021-02": {
+     "W_m3": "144.69604",
+     "W_m2": "144.84074",
+     "cpi_mm_m3": "100.1",
+     "cpi_mm_m2": "100.1",
+     "SI_1st": "1.25667"
+    },
+    "2021-03": {
+     "W_m3": "144.84074",
+     "W_m2": "146.72367",
+     "cpi_mm_m3": "100.1",
+     "cpi_mm_m2": "101.3",
+     "SI_1st": "1.25793"
+    },
+    "2021-04": {
+     "W_m3": "146.72367",
+     "W_m2": "147.45729",
+     "cpi_mm_m3": "101.3",
+     "cpi_mm_m2": "100.5",
+     "SI_1st": "1.27428"
+    },
+    "2021-05": {
+     "W_m3": "147.45729",
+     "W_m2": "148.93186",
+     "cpi_mm_m3": "100.5",
+     "cpi_mm_m2": "101.0",
+     "SI_1st": "1.28065"
+    },
+    "2021-06": {
+     "W_m3": "148.93186",
+     "W_m2": "150.12331",
+     "cpi_mm_m3": "101.0",
+     "cpi_mm_m2": "100.8",
+     "SI_1st": "1.29346"
+    },
+    "2021-07": {
+     "W_m3": "150.12331",
+     "W_m2": "150.57368",
+     "cpi_mm_m3": "100.8",
+     "cpi_mm_m2": "100.3",
+     "SI_1st": "1.30381"
+    },
+    "2021-08": {
+     "W_m3": "150.57368",
+     "W_m2": "150.72426",
+     "cpi_mm_m3": "100.3",
+     "cpi_mm_m2": "100.1",
+     "SI_1st": "1.30772"
+    },
+    "2021-09": {
+     "W_m3": "150.72426",
+     "W_m2": "151.32715",
+     "cpi_mm_m3": "100.1",
+     "cpi_mm_m2": "100.4",
+     "SI_1st": "1.30903"
+    },
+    "2021-10": {
+     "W_m3": "151.32715",
+     "W_m2": "151.78114",
+     "cpi_mm_m3": "100.4",
+     "cpi_mm_m2": "100.3",
+     "SI_1st": "1.31426"
+    },
+    "2021-11": {
+     "W_m3": "151.78114",
+     "W_m2": "152.84360",
+     "cpi_mm_m3": "100.3",
+     "cpi_mm_m2": "100.7",
+     "SI_1st": "1.31820"
+    },
+    "2021-12": {
+     "W_m3": "152.84360",
+     "W_m2": "154.52488",
+     "cpi_mm_m3": "100.7",
+     "cpi_mm_m2": "101.1",
+     "SI_1st": "1.32743"
+    },
+    "2022-01": {
+     "W_m3": "154.52488",
+     "W_m2": "156.07013",
+     "cpi_mm_m3": "101.1",
+     "cpi_mm_m2": "101.0",
+     "SI_1st": "1.34203"
+    }
+   },
+   "index_ratio_note": "RECONSTRUCTED, not the MoF-published table: computed from the current GUS CSV of m/m CPI with the issue-letter formula. GUS file needed one pre-2008 m/m adjusted by +0.2 (100.5->100.7) to reproduce WB=115.14238 exactly. Cross-check: MoF published SI(01.12.2018)=1.18613 vs computed 1.18611 -> expect errors of ~+/-0.00003. MoF daily tables (gov.pl/finanse-arch \"Wspolczynniki indeksacji\") for 2020-2021 not retrievable (archive in maintenance, Wayback unreachable).",
+   "outstanding_bn": {
+    "2020-07-31": 3.889,
+    "2020-08-24": 3.889,
+    "2020-08-31": 3.889,
+    "2020-09-30": 3.889,
+    "2020-10-31": 3.889,
+    "2020-11-30": 3.889,
+    "2020-12-31": 3.889,
+    "2021-01-31": 3.889,
+    "2021-02-28": 3.889,
+    "2021-03-31": 3.889,
+    "2021-04-30": 3.889,
+    "2021-05-31": 3.889,
+    "2021-06-30": 3.889,
+    "2021-07-31": 3.889,
+    "2021-08-31": 3.889,
+    "2021-09-30": 3.889,
+    "2021-10-31": 3.889,
+    "2021-11-30": 3.889,
+    "2021-12-31": 3.889
+   },
+   "outstanding_note": "nominal (non-indexed) PLN bn; unchanged 3.889 bn throughout 2020-2021 (no IZ auctions). obligacje.pl also shows 3 889 092 000 PLN."
+  }
+ },
+ "other_linkers_alive_2021": "none: IZ0831 first sold 2025-01-09, IZ0836 first sold 2024-06-19 (MoF Operacje)"
+}
