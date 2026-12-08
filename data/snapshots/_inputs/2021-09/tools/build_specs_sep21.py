@@ -24,6 +24,7 @@ for n in ('curves_pap_1.json', 'curves_pap_2.json'):
 FD = json.load(open(M / 'facts_days.json')) if (M / 'facts_days.json').exists() else {}
 PLN = dict(PL='Polska', HU='Węgry', CZ='Czechy', TR='Turcja', IE='Irlandia', IT='Włochy', PT='Portugalia', ES='Hiszpania', DE='Niemcy', FR='Francja', UK='Wielka Brytania')
 CAL = [x for x in json.load(open(REPO / 'data/snapshots/_inputs/2021-master/calendar_2021.json'))['reports'] if '2021-08-31' <= x['R'] <= '2021-09-30']
+REPRINT = {'2021-09-22'}  # Santander CDS/spread block of 22 Sep reprints the 20 Sep block: spread not used
 DAYS = [(x['R'], x['C'], x['I'][:10], x['T2_from_R']) for x in CAL]
 
 
@@ -79,7 +80,7 @@ def market(R, C, I, T2):
     fpc = {t: dict(close=x['close'], vol=x['vol'], traded=x['traded'], last_trade_date=x.get('last_trade_date')) for t, x in f['fpc'].items()}
     spec = dict(report_date=R, market_cutoff=C, info_cutoff=I,
                 settlement_note="normal T+2" if (dt.date.fromisoformat(T2) - dt.date.fromisoformat(R)).days == 2 else f"T+2 = {dmy(T2)}",
-                wibor=w, polstr=None, irs=irs, fra=v['fra'], cds5y=None, pl_bund_10y=v.get('pl_bund_10y'),
+                wibor=w, polstr=None, irs=irs, fra=v['fra'], cds5y=None, pl_bund_10y=None if R in REPRINT else v.get('pl_bund_10y'),
                 euribor=f['euribor'], pribor=f['pribor'], bubor=f['bubor'], fx=f['nbp_fx'], fpc=fpc, pap=pap, pap_close=v['pap_close'])
     return spec
 
