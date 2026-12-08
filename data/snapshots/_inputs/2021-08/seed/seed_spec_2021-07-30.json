@@ -1,0 +1,914 @@
+{
+ "_note": "Entry seed spec of the August 2021 month session (M08): the 30 Jul 2021 report. Base = state of knowledge at 29 Jul 2021 23:59 Warsaw (research/baseline.json, research/notes_baseline.md); market data = 29 Jul 2021 closes.",
+ "report_date": "2021-07-30",
+ "market_cutoff": "2021-07-29",
+ "info_cutoff": "2021-07-29",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.1,
+  "tn": 0.1,
+  "sw": 0.1,
+  "2w": 0.16,
+  "1m": 0.18,
+  "3m": 0.21,
+  "6m": 0.25,
+  "1y": 0.26,
+  "wibid": {
+   "on": null,
+   "tn": null,
+   "sw": null,
+   "1m": null,
+   "3m": null,
+   "6m": null
+  },
+  "src": "Santander Bank Polska daily (Codziennik) of 30 Jul 2021, archived at erste.pl: table 'Stawki WIBOR' headed 29.07.2021 (20210730_163359.pdf)",
+  "src_row_date": "2021-07-29",
+  "src_fetched": "2026-12-08"
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.38,
+   "2": 0.7,
+   "3": 0.97,
+   "4": 1.17,
+   "5": 1.34,
+   "7": null,
+   "8": 1.58,
+   "10": 1.67
+  },
+  "header": "29.07.2021",
+  "src_label": "Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 30 Jul 2021, archived at erste.pl",
+  "published": "read from the Santander Bank Polska Codziennik of 30 Jul 2021 (table headed 29.07.2021)",
+  "short": "Refinitiv bid via the Santander daily",
+  "missing_note": "7Y not quoted.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not quoted."
+ },
+ "fra": {
+  "1x4": 0.22,
+  "3x6": 0.28,
+  "6x9": 0.43,
+  "9x12": 0.59,
+  "3x9": 0.33,
+  "6x12": 0.52
+ },
+ "cds5y": 46,
+ "pl_bund_10y": 218,
+ "euribor": {
+  "1m": -0.558,
+  "3m": -0.544,
+  "6m": -0.524,
+  "12m": -0.502,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 0.73,
+  "6m": 0.91,
+  "1y": 1.06,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-07-29",
+  "3m": 1.35,
+  "6m": 1.43,
+  "12m": 1.62,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.5866,
+  "usd": 3.8617,
+  "chf": 4.2526,
+  "table": "145/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-07-20/2021-09-03/"
+ },
+ "fpc": {},
+ "pap": {
+  "date": "29 Jul 2021 closes (dated closes; Polska = constant-maturity BondSpot fixing yields of fixed-rate POLGBs (10Y = longest line, DS1030, ~9Y); US = US Treasury 29 Jul 2021 curve; columns 1D/5D/1M/3M/12M = closes 28 Jul 2021, 22 Jul 2021, 29 Jun 2021, 29 Apr 2021, n/a)",
+  "source": "dated closes; Polska from the BondSpot fixing; USA from the Treasury curve; Germany = Bundesbank daily yield-curve estimates",
+  "audit_note": "Only closes dated on or before the cut-off; live morning quotes excluded.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.33,
+     0.3,
+     0.34,
+     0.38,
+     0.08,
+     null
+    ],
+    "5Y": [
+     1.06,
+     1.0,
+     1.05,
+     1.37,
+     0.88,
+     null
+    ],
+    "10Y": [
+     1.6,
+     1.54,
+     1.56,
+     1.77,
+     1.71,
+     null
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.2,
+     0.2,
+     0.2,
+     0.27,
+     0.16,
+     null
+    ],
+    "5Y": [
+     0.73,
+     0.72,
+     0.71,
+     0.89,
+     0.86,
+     null
+    ],
+    "10Y": [
+     1.28,
+     1.26,
+     1.27,
+     1.49,
+     1.65,
+     null
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.8,
+     -0.79,
+     -0.76,
+     -0.68,
+     -0.7,
+     null
+    ],
+    "5Y": [
+     -0.78,
+     -0.77,
+     -0.73,
+     -0.58,
+     -0.59,
+     null
+    ],
+    "10Y": [
+     -0.48,
+     -0.48,
+     -0.43,
+     -0.22,
+     -0.23,
+     null
+    ]
+   }
+  }
+ },
+ "policy": {
+  "nbp_reference": 0.1,
+  "nbp_deposit": 0.0,
+  "nbp_lombard": 0.5,
+  "last_change": "28 May 2020 (-40bp to 0.10%, eff. 29 May 2020); held since, last on 8 Jul 2021",
+  "next_mpc": "2021-09-08"
+ },
+ "facts": {
+  "policy": {
+   "nbp_reference": 0.1,
+   "next_mpc_label": "MPC next: 24 Aug (no decision); 8 Sep",
+   "pricing_text": "FRAs at the 29 Jul close (1x4 0.22, 3x6 0.28, 6x9 0.43, 9x12 0.59 vs WIBOR 3M 0.21) price roughly 40bp of NBP hikes within 12 months. The MPC held at 0.10% on 8 Jul (statement: elevated inflation seen as transitory, asset purchases continue, FX intervention possible) although the July projection lifted CPI to 3.8-4.4% (2021) and 2.4-4.3% (2023); Glapiński (9 Jul): three conditions for tightening (COVID no longer a serious threat, CPI durably above 3.5%, demand-driven inflation) and QE ends before or with the first hike. Gatnar (29 Jul) wants to start with +15bp; Łon (19 and 26 Jul): no move before the November projection. June CPI 4.4% (final), core 3.5%; July flash due 30 Jul (consensus 4.7%).",
+   "risk_text": "The front end has started to price a hike (9x12 0.59 vs 0.21 WIBOR 3M) while the MPC majority waits for the November projection; risks: the July flash CPI (30 Jul), the zloty near 4.60 per euro amid the rule-of-law dispute with the EC (16 Aug deadline) and the delayed KPO, MNB/CNB hikes, US tapering talk; the 23 Jul sale was solid (6.5bn sold, demand 8.8bn) and 2021 needs are ~79% financed."
+  },
+  "macro": {
+   "cpi": {
+    "v": 4.4,
+    "m": "Jun (GUS final, 15 Jul); core 3.5%"
+   },
+   "projection_text": "NBP July projection (8 Jul, details 12 Jul): CPI 3.8-4.4% in 2021, 2.5-4.1% in 2022, 2.4-4.3% in 2023 (50% bands; central 4.2% / 3.3% / 3.4%), CPI above 3% over the whole horizon and ~3.5% in Q4 2023; GDP 4.1-5.8% / 4.2-6.5% / 4.1-6.5% (central 5.0% / 5.4% / 5.3%), output gap closes in Q3 2021; the KPO adds ~0.4pp to GDP in 2022-23. Q1 GDP -0.9% y/y (GUS, 31 May). June: industry +18.4% y/y, PPI 7.0% (20 Jul), wages +9.8%, employment +2.8% (19 Jul), retail sales +8.6% real (21 Jul), unemployment 5.9% (23 Jul), PMI 59.4 (record, 1 Jul). EC summer interim forecast (7 Jul): GDP 4.8% / 5.2%, inflation 4.2% / 3.1% (2021-22); IMF (27 Jul): GDP 4.6% / 5.2%.",
+   "fiscal_text": "2021 state budget deficit cap PLN 82.3bn; the budget showed a surplus of ~PLN 28bn after June (MoF, 29 Jul; revenue ~234bn, +18.5% y/y; June boosted by the 8.9bn NBP profit transfer), after 9.4bn after May. EC spring forecast (12 May): GG deficit 4.3% of GDP in 2021, 2.3% in 2022, debt 57.1% / 55.1%. Polish Deal: the revised tax bill (26 Jul) costs PLN 8.5bn a year for public finances (central budget 7.2bn, local governments 13.7bn, NFZ +12.4bn), with 6bn to come from tighter tax collection; the family care capital (RKO) draft (22 Jul) costs ~3bn from 2022. KPO submitted on 3 May (~EUR 23.9bn grants, ~12.1bn loans): EC assessment still pending.",
+   "fiscal_risk_text": "2021 gross borrowing needs (PLN 283.6bn) ~79% financed after the 23 Jul sale (MoF); budget accounts PLN 146.8bn at end-June. Q3 plan (30 Jun): 1-2 sale auctions with PLN 4-13bn supply plus 3-4 switches buying back 2021-22 maturities; 9 Jul switch: PLN 5.47bn sold (3.32bn in WZ1126/WZ1131) vs 5.25bn bought back; 23 Jul sale: 6.50bn (max of the 4.0-6.5bn range) vs 8.83bn demand plus 0.29bn additional; PS1026 1.126%, DS0432 1.687%, OK0423 0.322%. The August plan is due at month-end. Ratings: S&P A- stable (review 2 Apr), Moody's A2 stable (30 Apr), Fitch A- stable (19 Mar), Scope A+ stable (no action 16 Jul); next scheduled: Fitch 27 Aug, S&P 1 Oct, Moody's 29 Oct.",
+   "backdrop_text": "The NBP held at 0.10% on 8 Jul despite a higher projection; June CPI 4.4%, core 3.5%; the NBP has bought >PLN 140bn of bonds since March 2020 (~80bn POLGBs, ~60bn BGK/PFR; 16 Jul operation 4.4bn). Ratings: S&P A- stable, Moody's A2 stable, Fitch A- stable. MoF sold 6.5bn on 23 Jul (79% financed); BGK sold 1.08bn FPC0328/FPC0631 plus 0.08bn additional on 28 Jul. 29 Jul: budget surplus ~28bn after June; POLGBs sold off for a second day (10Y DS1030 1.73%, +5bp; 2Y 0.44%), FRAs up to 10bp; EUR/PLN 4.5751 (from ~4.60) after the FOMC; 10Y spread to Bunds 218bp, CDS 46bp. Abroad: the Fed held (28 Jul) with no taper signal; the ECB (22 Jul) pushed out hikes under its new strategy; the MNB hiked 30bp to 1.20% (27 Jul); CNB's Nidetzky sees hikes at every meeting; German July flash CPI 3.8% (29 Jul)."
+  },
+  "calendar": {
+   "plan_text": "MoF Q3 plan (30 Jun): 1-2 sale auctions (PLN 4-13bn) and 3-4 switches buying back bonds maturing in 2021-22; annual calendar slots 5 Aug, 19 Aug, 2 Sep, 16 Sep (sale or switch). July: switch on 9 Jul - PLN 5.47bn sold (OK0423 0.48bn, PS1026 1.61bn, WZ1126 1.45bn, WZ1131 1.87bn, DS0432 0.06bn) vs 5.25bn bought back (PS0721 3.66bn, DS1021 0.78bn, PS0422 0.81bn); sale on 23 Jul - PLN 6.50bn (range cut to 4.0-6.5bn on 21 Jul) vs 8.83bn demand: PS1026 4.59bn at 1.126%, WZ1126 0.80bn, WZ1131 0.43bn, DS0432 0.36bn at 1.687%, OK0423 0.33bn at 0.322%; plus 0.29bn additional. PS0721 matured on 25 Jul (PLN ~11.7bn returned 26 Jul). Financing ~79% of 2021 needs. The August supply plan is not yet published (due ~30 Jul). BGK: FPC0328/FPC0631 sold on 14 Jul (1.22bn, demand 1.72bn) and 28 Jul (1.08bn plus 0.08bn, demand 2.21bn); 2021 FPC cap raised to PLN 39.7bn (reported 13 Jul), ~28.2bn used by 14 Jul incl. the EUR 500m eurobond.",
+   "timing_text": "No regular MoF auction date has been confirmed for August yet: the plan due ~30 Jul will say whether 5 and 19 Aug are sales or switches. With 79% of needs financed and a ~28bn budget surplus after June, net supply should stay light; July covers: switch 1.19 (9 Jul, sale leg), sale 1.36 (23 Jul). The MPC meets on 24 Aug without a decision; the next decision is 8 Sep, and members point to the November projection. The NBP's purchase operations are irregular (last on 16 Jul, 4.4bn).",
+   "events": [
+    {
+     "date": "2021-07-30",
+     "type": "CB",
+     "title": "Euro-area July flash HICP",
+     "note": "Consensus 2.1% (June 1.9%).",
+     "source_date": "Santander daily 29 Jul (calendar)"
+    },
+    {
+     "date": "2021-07-30",
+     "type": "Data",
+     "title": "GUS July flash CPI",
+     "note": "Consensus 4.7% y/y (Santander 4.6%); June 4.4%.",
+     "source_date": "Santander daily 29 Jul (calendar)"
+    },
+    {
+     "date": "2021-07-30",
+     "type": "MoF",
+     "title": "MoF August supply plan (expected)",
+     "note": "Monthly plans come out on the last working day of the month (pattern); not yet published.",
+     "source_date": "MoF practice"
+    },
+    {
+     "date": "2021-08-02",
+     "type": "Data",
+     "title": "Manufacturing PMI (July)",
+     "note": "June 59.4 (record).",
+     "source_date": "IHS Markit schedule"
+    },
+    {
+     "date": "2021-08-05",
+     "type": "CB",
+     "title": "BoE decision and Monetary Policy Report",
+     "note": "Bank Rate 0.10%.",
+     "source_date": "BoE MPC dates 2021"
+    },
+    {
+     "date": "2021-08-05",
+     "type": "CB",
+     "title": "CNB decision",
+     "note": "Repo 0.50% after the 23 Jun hike; Nidetzky (28 Jul) sees hikes at each meeting.",
+     "source_date": "CNB 2021 schedule"
+    },
+    {
+     "date": "2021-08-05",
+     "type": "MoF",
+     "title": "No MoF auction",
+     "note": "August plan (30 Jul): the 5 Aug slot is not used.",
+     "source_date": "MoF 2021 auction calendar (31 Dec 2020)"
+    },
+    {
+     "date": "2021-08-06",
+     "type": "Data",
+     "title": "US payrolls (July)",
+     "note": "",
+     "source_date": "BLS schedule"
+    },
+    {
+     "date": "2021-08-10",
+     "type": "Data",
+     "title": "CZ and HU July CPI",
+     "note": "June: CZ 2.8%, HU 5.3%.",
+     "source_date": "CZSO/KSH calendars"
+    },
+    {
+     "date": "2021-08-11",
+     "type": "Data",
+     "title": "US July CPI",
+     "note": "June 5.4% (core 4.5%).",
+     "source_date": "BLS schedule"
+    },
+    {
+     "date": "2021-08-13",
+     "type": "Data",
+     "title": "GUS final July CPI and Q2 GDP flash",
+     "note": "Q1 GDP -0.9% y/y.",
+     "source_date": "GUS 2021 release calendar"
+    },
+    {
+     "date": "2021-08-16",
+     "type": "Data",
+     "title": "NBP core inflation (July)",
+     "note": "June 3.5%.",
+     "source_date": "NBP schedule"
+    },
+    {
+     "date": "2021-08-16",
+     "type": "Politics",
+     "title": "EC deadline on the CJEU Disciplinary Chamber ruling",
+     "note": "Jourova (20 Jul): otherwise the EC asks the CJEU for fines.",
+     "source_date": "EC, 20 Jul"
+    },
+    {
+     "date": "2021-08-18",
+     "type": "CB",
+     "title": "FOMC minutes (27-28 Jul)",
+     "note": "",
+     "source_date": "Fed calendar"
+    },
+    {
+     "date": "2021-08-18",
+     "type": "Data",
+     "title": "GUS wages and employment (July)",
+     "note": "June: wages +9.8%, employment +2.8%.",
+     "source_date": "GUS 2021 release calendar"
+    },
+    {
+     "date": "2021-08-19",
+     "type": "Data",
+     "title": "GUS industry and PPI (July)",
+     "note": "June: +18.4% y/y, PPI 7.0%.",
+     "source_date": "GUS 2021 release calendar"
+    },
+    {
+     "date": "2021-08-19",
+     "type": "MoF",
+     "title": "MoF switch auction",
+     "note": "Sells OK0423, PS1026, WZ1126, WZ1131, DS0432; buys back DS1021, PS0422, OK0722.",
+     "source_date": "MoF offer, 17 Aug"
+    },
+    {
+     "date": "2021-08-20",
+     "type": "Data",
+     "title": "GUS retail sales and construction (July)",
+     "note": "June: retail +8.6% real, construction +4.4%.",
+     "source_date": "GUS 2021 release calendar"
+    },
+    {
+     "date": "2021-08-24",
+     "type": "CB",
+     "title": "MNB decision",
+     "note": "Base rate 1.20% after +30bp on 27 Jul.",
+     "source_date": "MNB 2021 schedule"
+    },
+    {
+     "date": "2021-08-24",
+     "type": "Data",
+     "title": "GUS unemployment rate (July)",
+     "note": "June 5.9%.",
+     "source_date": "GUS 2021 release calendar"
+    },
+    {
+     "date": "2021-08-24",
+     "type": "MPC",
+     "title": "MPC meeting (non-decision)",
+     "note": "No rate decision scheduled.",
+     "source_date": "NBP 2021 MPC schedule (10 Dec 2020)"
+    },
+    {
+     "date": "2021-08-26",
+     "type": "CB",
+     "title": "Jackson Hole symposium (26-28 Aug)",
+     "note": "Taper signals watched.",
+     "source_date": "Kansas City Fed"
+    },
+    {
+     "date": "2021-08-27",
+     "type": "Rating",
+     "title": "Fitch scheduled review of Poland",
+     "note": "A- stable (19 Mar).",
+     "source_date": "Agency calendars (reported 1 May)"
+    },
+    {
+     "date": "2021-08-31",
+     "type": "Data",
+     "title": "GUS August flash CPI and Q2 GDP details",
+     "note": "",
+     "source_date": "GUS 2021 release calendar"
+    },
+    {
+     "date": "2021-09-01",
+     "type": "Data",
+     "title": "Manufacturing PMI (August)",
+     "note": "",
+     "source_date": "IHS Markit schedule"
+    },
+    {
+     "date": "2021-09-02",
+     "type": "Legal",
+     "title": "Supreme Court session on FX-mortgage questions",
+     "note": "Risk for banks and the zloty.",
+     "source_date": "Santander daily 26 Jul"
+    },
+    {
+     "date": "2021-09-02",
+     "type": "MoF",
+     "title": "MoF auction calendar slot (sale or switch)",
+     "note": "",
+     "source_date": "MoF 2021 auction calendar (31 Dec 2020)"
+    },
+    {
+     "date": "2021-09-08",
+     "type": "MPC",
+     "title": "MPC decision",
+     "note": "Next decision meeting.",
+     "source_date": "NBP 2021 MPC schedule (10 Dec 2020)"
+    }
+   ]
+  },
+  "core_policy": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "bank": "NBP",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 8 Jul 2021 (0.10% since 29 May 2020)",
+     "next": "24 Aug (no decision); 8 Sep 2021",
+     "stance": "On hold; a minority (3) voted +15bp in June",
+     "tone": "wait",
+     "pricing": "FRAs ~40bp of hikes within 12M (29 Jul close)"
+    },
+    "Euro area": {
+     "bank": "ECB depo",
+     "rate": -0.5,
+     "rate_disp": "-0.50",
+     "last": "held 22 Jul (new forward guidance after the strategy review)",
+     "next": "9 Sep 2021",
+     "stance": "Easing; PEPP EUR 1,850bn to at least end-March 2022",
+     "tone": "go",
+     "pricing": "ECB (22 Jul) kept DFR -0.50% with new guidance: no hike until inflation reaches 2% well ahead of the horizon and durably; no tightening priced; Bund -0.45%."
+    },
+    "United States": {
+     "bank": "Fed",
+     "rate": 0.125,
+     "rate_disp": "0-0.25",
+     "last": "held 28 Jul (QE USD 120bn/month; standing repo facilities set up)",
+     "next": "21-22 Sep 2021",
+     "stance": "On hold; taper debated, no timetable",
+     "tone": "wait",
+     "pricing": "Fed on hold at 0-0.25% after 28 Jul; no taper timing given, an 'extremely dovish Fed' seen as priced (PAP 29 Jul); UST10 ~1.26-1.28%."
+    },
+    "United Kingdom": {
+     "bank": "BoE",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 24 Jun (8-1 on QE; APF GBP 895bn)",
+     "next": "5 Aug 2021",
+     "stance": "On hold",
+     "tone": "wait",
+     "pricing": "BoE (24 Jun) at 0.10%, QE GBP895bn; hold expected on 5 Aug with higher inflation forecasts; gilt 10Y ~0.57%."
+    },
+    "Czechia": {
+     "bank": "CNB",
+     "rate": 0.5,
+     "rate_disp": "0.50",
+     "last": "hiked 23 Jun (+25bp to 0.50%)",
+     "next": "5 Aug 2021",
+     "stance": "Hiking; Nidetzky (28 Jul): hikes at every meeting conceivable",
+     "tone": "avoid",
+     "pricing": "further tightening priced (Santander, 22 Jul)"
+    },
+    "Hungary": {
+     "bank": "MNB",
+     "rate": 1.2,
+     "rate_disp": "1.20",
+     "last": "hiked 27 Jul (+30bp to 1.20%; 10-15bp expected)",
+     "next": "24 Aug 2021",
+     "stance": "Hiking",
+     "tone": "avoid",
+     "pricing": "more hikes expected"
+    }
+   }
+  },
+  "core_cpi": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "v": 4.4,
+     "m": "Jun (core 3.5)"
+    },
+    "Euro area": {
+     "v": 1.9,
+     "m": "Jun"
+    },
+    "United States": {
+     "v": 5.4,
+     "m": "Jun (core 4.5)"
+    },
+    "United Kingdom": {
+     "v": 2.5,
+     "m": "Jun"
+    },
+    "Czechia": {
+     "v": 2.8,
+     "m": "Jun"
+    },
+    "Hungary": {
+     "v": 5.3,
+     "m": "Jun"
+    },
+    "Germany": {
+     "v": 3.8,
+     "m": "Jul flash (HICP 3.1)"
+    }
+   }
+  },
+  "core_policy_note": "Real rate = policy rate - latest CPI. Fed rate = midpoint of the range. Later releases used where published by the info cut-off (GUS, Eurostat, BLS, ONS, CZSO, KSH, Destatis).",
+  "core_text": "Regime: post-FOMC calm (no taper signal on 28 Jul) and a dovish ECB under its new strategy, while CEE central banks tighten; the NBP is at 0.10% (next decision 8 Sep) while FRAs price roughly 40bp of NBP hikes; the ECB held at -0.50% on 22 Jul, the Fed at 0-0.25% on 28 Jul, the CNB (0.50%) decides on 5 Aug and the MNB is at 1.20% after a 27 Jul hike. Poland's 5Y CDS was 46bp and the 10Y spread to Bunds 218bp (Santander daily, 29 Jul close). Dovish Fed; US GDP miss; German CPI 3.8% (29 Jul)."
+ },
+ "quasi_takeaways": [
+  "<b>BGK FPC and PFR lines yield ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs; the NBP also buys them.",
+  "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). For buy-and-hold books the guarantee makes the pickup attractive; liquidity is the cost.",
+  "<b>Supply:</b> BGK sold PLN 1.08bn of FPC0328/FPC0631 on 28 Jul plus 0.08bn additional; the 2021 FPC cap was raised to PLN 39.7bn.",
+  "<b>Use auctions, not Catalyst:</b> trades are small lots and some lines go weeks without a print."
+ ],
+ "audit_updates": {
+  "MoF auctions & switch results": {
+   "as_of": "23 Jul 2021 sale",
+   "published": "auction days",
+   "source": "MoF wholesale-bond database; MoF/PAP communiques (first dated mention)",
+   "note": "August plan not yet published. MoF offers are used only from their first dated mention."
+  },
+  "NBP rates, MPC comments, 2021 MPC schedule": {
+   "as_of": "8 Jul 2021 decision (hold); comments to 29 Jul",
+   "published": "<= 29 Jul",
+   "source": "NBP/MPC; PAP and press interviews (first dated mention)",
+   "note": "No MPC decision meeting in August (24 Aug non-decision meeting)."
+  },
+  "CPI, core CPI, GDP, NBP projection": {
+   "as_of": "Jun 2021 CPI; core Jun; Q1 GDP; NBP July projection",
+   "published": "15 Jul",
+   "source": "GUS, NBP",
+   "note": ""
+  },
+  "Ratings & 2021 review calendar": {
+   "as_of": "to 29 Jul",
+   "published": "agency releases",
+   "source": "S&P, Fitch, Moody's, Scope; MoF; PAP",
+   "note": "S&P A- stable, Moody's A2 stable, Fitch A- stable, Scope A+ stable; next scheduled: Fitch 27 Aug, S&P 1 Oct, Moody's 29 Oct."
+  },
+  "Central banks (ECB, Fed, BoE, CNB, MNB), peer CPI": {
+   "as_of": "decisions and prints published by 29 Jul",
+   "published": "release dates",
+   "source": "ECB, Fed, BoE, CNB, MNB; Eurostat, BLS, ONS, CZSO, KSH, Destatis; PAP, Trading Economics",
+   "note": "No quantified futures pricing found in 2021 window sources: pricing lines are qualitative, with their own dates."
+  },
+  "Bank views": {
+   "as_of": "to 29 Jul",
+   "published": "<= 29 Jul",
+   "source": "Santander daily (archived at erste.pl); PKO, ING, Pekao, mBank, Millennium, BNP via PAP",
+   "note": "Only commentary published by the info cut-off."
+  }
+ },
+ "new_facts_audit": {
+  "input": "New facts 29 Jul 2021",
+  "as_of": "29 Jul",
+  "published": "29 Jul",
+  "source": "PAP feed (strefainwestorow.pl), Santander daily (erste.pl archive), MoF, NBP, GUS, BGK, GPW Benchmark, Eurostat, BLS, Trading Economics, ECB/Fed/BoE/CNB/MNB, rating agencies",
+  "note": "Facts placed in the window they were first published; PAP summary times and PDF upload times are upper bounds."
+ },
+ "hedge_note": "The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative",
+ "info_cutoff_time": "2021-07-29 23:59",
+ "master": "data/snapshots/_inputs/2021-master",
+ "base": {
+  "facts": {
+   "policy": {
+    "nbp_reference": 0.1,
+    "next_mpc_label": "MPC next: 24 Aug (no decision); 8 Sep",
+    "pricing_text": "FRAs at the 29 Jul close (1x4 0.22, 3x6 0.28, 6x9 0.43, 9x12 0.59 vs WIBOR 3M 0.21) price roughly 35-40bp of NBP hikes within 12 months (9x12 +10bp on the day). The MPC held at 0.10% on 8 Jul (decision at 18:15; statement unchanged: elevated inflation seen as transitory, asset purchases continue, FX intervention possible) although the July projection lifted CPI to 3.8-4.4% (2021), 2.5-4.1% (2022) and 2.4-4.3% (2023); Glapinski (9 Jul) set three conditions for tightening (COVID no longer a serious threat, CPI durably above 3.5%, demand-driven inflation) and said purchases must end before or with the first hike; on 19 Jul (DGP) it would be unwise to hike while the pandemic is unclear. June minutes: a +15bp motion failed (for: Gatnar, Zubelewicz, Hardt; disclosed 22 Jul); Gatnar (28 Jul) wants to start with +15bp; Lon (19 and 26 Jul): no move before the November projection, rates may stay unchanged for long. June CPI 4.4% (final, 15 Jul), core 3.5% (16 Jul); July flash due 30 Jul (consensus 4.7%, Santander 4.6%).",
+    "risk_text": "The front end has started to price a hike (9x12 0.59 vs 0.21 WIBOR 3M) while the MPC majority waits for the November projection; risks: the July flash CPI (30 Jul), the zloty near 4.60 per euro amid the rule-of-law dispute with the EC (16 Aug deadline) and the delayed KPO, MNB/CNB hikes, US tapering talk; the 23 Jul sale was solid (6.5bn sold, demand 8.8bn) and 2021 needs are ~79% financed."
+   },
+   "macro": {
+    "cpi": {
+     "v": 4.4,
+     "m": "Jun (GUS final, 15 Jul; flash 30 Jun); core 3.5%"
+    },
+    "projection_text": "NBP July projection (8 Jul, details 12 Jul): CPI 3.8-4.4% in 2021, 2.5-4.1% in 2022, 2.4-4.3% in 2023 (50% bands; central 4.2% / 3.3% / 3.4%), CPI above 3% over the whole horizon and ~3.5% in Q4 2023; GDP 4.1-5.8% / 4.2-6.5% / 4.1-6.5% (central 5.0% / 5.4% / 5.3%), output gap closes in Q3 2021; the KPO adds ~0.4pp to GDP in 2022-23. Q1 GDP -0.9% y/y (GUS, 31 May). June: industry +18.4% y/y, PPI 7.0% (20 Jul), wages +9.8%, employment +2.8% (19 Jul), retail sales +8.6% real (21 Jul), unemployment 5.9% (23 Jul), PMI 59.4 (record, 1 Jul). EC summer interim forecast (7 Jul): GDP 4.8% / 5.2%, inflation 4.2% / 3.1% (2021-22); IMF (27 Jul): GDP 4.6% / 5.2%.",
+    "fiscal_text": "2021 state budget deficit cap PLN 82.3bn; the budget showed a surplus of ~PLN 28bn after June (MoF, 29 Jul; revenue ~234bn, +18.5% y/y; June boosted by the 8.9bn NBP profit transfer), after 9.4bn after May. EC spring forecast (12 May): GG deficit 4.3% of GDP in 2021, 2.3% in 2022, debt 57.1% / 55.1%. Polish Deal: the revised tax bill (26 Jul) costs PLN 8.5bn a year for public finances (central budget 7.2bn, local governments 13.7bn, NFZ +12.4bn), with 6bn to come from tighter tax collection; the family care capital (RKO) draft (22 Jul) costs ~3bn from 2022. KPO submitted on 3 May (~EUR 23.9bn grants, ~12.1bn loans): EC assessment still pending.",
+    "fiscal_risk_text": "2021 gross borrowing needs (PLN 283.6bn) ~79% financed after the 23 Jul sale (MoF); budget accounts PLN 146.8bn at end-June. Q3 plan (30 Jun): 1-2 sale auctions with PLN 4-13bn supply plus 3-4 switches buying back 2021-22 maturities; 9 Jul switch: PLN 5.47bn sold (3.32bn in WZ1126/WZ1131) vs 5.25bn bought back; 23 Jul sale: 6.50bn (max of the 4.0-6.5bn range) vs 8.83bn demand plus 0.29bn additional; PS1026 1.126%, DS0432 1.687%, OK0423 0.322%. The August plan is due at month-end. Ratings: S&P A- stable (review 2 Apr), Moody's A2 stable (30 Apr), Fitch A- stable (19 Mar), Scope A+ stable (no action 16 Jul); next scheduled: Fitch 27 Aug, S&P 1 Oct, Moody's 29 Oct.",
+    "backdrop_text": "The NBP held at 0.10% on 8 Jul despite a higher projection; June CPI 4.4%, core 3.5%; the NBP has bought >PLN 140bn of bonds since March 2020 (~80bn POLGBs, ~60bn BGK/PFR; 16 Jul operation 4.4bn). Ratings: S&P A- stable, Moody's A2 stable, Fitch A- stable. MoF sold 6.5bn on 23 Jul (79% financed); BGK sold 1.08bn FPC0328/FPC0631 plus 0.08bn additional on 28 Jul. 29 Jul: budget surplus ~28bn after June; POLGBs sold off for a second day (10Y DS1030 1.73%, +5bp; 2Y 0.44%), FRAs up to 10bp; EUR/PLN 4.5751 (from ~4.60) after the FOMC; 10Y spread to Bunds 218bp, CDS 46bp. Abroad: the Fed held (28 Jul) with no taper signal; the ECB (22 Jul) pushed out hikes under its new strategy; the MNB hiked 30bp to 1.20% (27 Jul); CNB's Nidetzky sees hikes at every meeting; German July flash CPI 3.8% (29 Jul)."
+   },
+   "calendar": {
+    "plan_text": "MoF Q3 plan (30 Jun): 1-2 sale auctions (PLN 4-13bn) and 3-4 switches buying back bonds maturing in 2021-22; annual calendar slots 5 Aug, 19 Aug, 2 Sep, 16 Sep (sale or switch). July: switch on 9 Jul - PLN 5.47bn sold (OK0423 0.48bn, PS1026 1.61bn, WZ1126 1.45bn, WZ1131 1.87bn, DS0432 0.06bn) vs 5.25bn bought back (PS0721 3.66bn, DS1021 0.78bn, PS0422 0.81bn); sale on 23 Jul - PLN 6.50bn (range cut to 4.0-6.5bn on 21 Jul) vs 8.83bn demand: PS1026 4.59bn at 1.126%, WZ1126 0.80bn, WZ1131 0.43bn, DS0432 0.36bn at 1.687%, OK0423 0.33bn at 0.322%; plus 0.29bn additional. PS0721 matured on 25 Jul (PLN ~11.7bn returned 26 Jul). Financing ~79% of 2021 needs. The August supply plan is not yet published (due ~30 Jul). BGK: FPC0328/FPC0631 sold on 14 Jul (1.22bn, demand 1.72bn) and 28 Jul (1.08bn plus 0.08bn, demand 2.21bn); 2021 FPC cap raised to PLN 39.7bn (reported 13 Jul), ~28.2bn used by 14 Jul incl. the EUR 500m eurobond.",
+    "timing_text": "No regular MoF auction date has been confirmed for August yet: the plan due ~30 Jul will say whether 5 and 19 Aug are sales or switches. With 79% of needs financed and a ~28bn budget surplus after June, net supply should stay light; July covers: switch 1.19 (9 Jul, sale leg), sale 1.36 (23 Jul). The MPC meets on 24 Aug without a decision; the next decision is 8 Sep, and members point to the November projection. The NBP's purchase operations are irregular (last on 16 Jul, 4.4bn).",
+    "events": [
+     {
+      "date": "2021-07-30",
+      "type": "Data",
+      "title": "GUS July flash CPI",
+      "note": "Consensus 4.7% y/y (Santander 4.6%); June 4.4%.",
+      "source_date": "Santander daily 29 Jul (calendar)"
+     },
+     {
+      "date": "2021-07-30",
+      "type": "CB",
+      "title": "Euro-area July flash HICP",
+      "note": "Consensus 2.1% (June 1.9%).",
+      "source_date": "Santander daily 29 Jul (calendar)"
+     },
+     {
+      "date": "2021-07-30",
+      "type": "MoF",
+      "title": "MoF August supply plan (expected)",
+      "note": "Monthly plans come out on the last working day of the month (pattern); not yet published.",
+      "source_date": "MoF practice"
+     },
+     {
+      "date": "2021-08-02",
+      "type": "Data",
+      "title": "Manufacturing PMI (July)",
+      "note": "June 59.4 (record).",
+      "source_date": "IHS Markit schedule"
+     },
+     {
+      "date": "2021-08-05",
+      "type": "MoF",
+      "title": "MoF auction calendar slot (sale or switch)",
+      "note": "Use depends on the August plan.",
+      "source_date": "MoF 2021 auction calendar (31 Dec 2020)"
+     },
+     {
+      "date": "2021-08-05",
+      "type": "CB",
+      "title": "BoE decision and Monetary Policy Report",
+      "note": "Bank Rate 0.10%.",
+      "source_date": "BoE MPC dates 2021"
+     },
+     {
+      "date": "2021-08-05",
+      "type": "CB",
+      "title": "CNB decision",
+      "note": "Repo 0.50% after the 23 Jun hike; Nidetzky (28 Jul) sees hikes at each meeting.",
+      "source_date": "CNB 2021 schedule"
+     },
+     {
+      "date": "2021-08-06",
+      "type": "Data",
+      "title": "US payrolls (July)",
+      "note": "",
+      "source_date": "BLS schedule"
+     },
+     {
+      "date": "2021-08-10",
+      "type": "Data",
+      "title": "CZ and HU July CPI",
+      "note": "June: CZ 2.8%, HU 5.3%.",
+      "source_date": "CZSO/KSH calendars"
+     },
+     {
+      "date": "2021-08-11",
+      "type": "Data",
+      "title": "US July CPI",
+      "note": "June 5.4% (core 4.5%).",
+      "source_date": "BLS schedule"
+     },
+     {
+      "date": "2021-08-13",
+      "type": "Data",
+      "title": "GUS final July CPI and Q2 GDP flash",
+      "note": "Q1 GDP -0.9% y/y.",
+      "source_date": "GUS 2021 release calendar"
+     },
+     {
+      "date": "2021-08-16",
+      "type": "Data",
+      "title": "NBP core inflation (July)",
+      "note": "June 3.5%.",
+      "source_date": "NBP schedule"
+     },
+     {
+      "date": "2021-08-16",
+      "type": "Politics",
+      "title": "EC deadline on the CJEU Disciplinary Chamber ruling",
+      "note": "Jourova (20 Jul): otherwise the EC asks the CJEU for fines.",
+      "source_date": "EC, 20 Jul"
+     },
+     {
+      "date": "2021-08-18",
+      "type": "Data",
+      "title": "GUS wages and employment (July)",
+      "note": "June: wages +9.8%, employment +2.8%.",
+      "source_date": "GUS 2021 release calendar"
+     },
+     {
+      "date": "2021-08-18",
+      "type": "CB",
+      "title": "FOMC minutes (27-28 Jul)",
+      "note": "",
+      "source_date": "Fed calendar"
+     },
+     {
+      "date": "2021-08-19",
+      "type": "Data",
+      "title": "GUS industry and PPI (July)",
+      "note": "June: +18.4% y/y, PPI 7.0%.",
+      "source_date": "GUS 2021 release calendar"
+     },
+     {
+      "date": "2021-08-19",
+      "type": "MoF",
+      "title": "MoF auction calendar slot (sale or switch)",
+      "note": "Use depends on the August plan.",
+      "source_date": "MoF 2021 auction calendar (31 Dec 2020)"
+     },
+     {
+      "date": "2021-08-20",
+      "type": "Data",
+      "title": "GUS retail sales and construction (July)",
+      "note": "June: retail +8.6% real, construction +4.4%.",
+      "source_date": "GUS 2021 release calendar"
+     },
+     {
+      "date": "2021-08-24",
+      "type": "MPC",
+      "title": "MPC meeting (non-decision)",
+      "note": "No rate decision scheduled.",
+      "source_date": "NBP 2021 MPC schedule (10 Dec 2020)"
+     },
+     {
+      "date": "2021-08-24",
+      "type": "CB",
+      "title": "MNB decision",
+      "note": "Base rate 1.20% after +30bp on 27 Jul.",
+      "source_date": "MNB 2021 schedule"
+     },
+     {
+      "date": "2021-08-24",
+      "type": "Data",
+      "title": "GUS unemployment rate (July)",
+      "note": "June 5.9%.",
+      "source_date": "GUS 2021 release calendar"
+     },
+     {
+      "date": "2021-08-26",
+      "type": "CB",
+      "title": "Jackson Hole symposium (26-28 Aug)",
+      "note": "Taper signals watched.",
+      "source_date": "Kansas City Fed"
+     },
+     {
+      "date": "2021-08-27",
+      "type": "Rating",
+      "title": "Fitch scheduled review of Poland",
+      "note": "A- stable (19 Mar).",
+      "source_date": "Agency calendars (reported 1 May)"
+     },
+     {
+      "date": "2021-08-31",
+      "type": "Data",
+      "title": "GUS August flash CPI and Q2 GDP details",
+      "note": "",
+      "source_date": "GUS 2021 release calendar"
+     },
+     {
+      "date": "2021-09-01",
+      "type": "Data",
+      "title": "Manufacturing PMI (August)",
+      "note": "",
+      "source_date": "IHS Markit schedule"
+     },
+     {
+      "date": "2021-09-02",
+      "type": "MoF",
+      "title": "MoF auction calendar slot (sale or switch)",
+      "note": "",
+      "source_date": "MoF 2021 auction calendar (31 Dec 2020)"
+     },
+     {
+      "date": "2021-09-02",
+      "type": "Legal",
+      "title": "Supreme Court session on FX-mortgage questions",
+      "note": "Risk for banks and the zloty.",
+      "source_date": "Santander daily 26 Jul"
+     },
+     {
+      "date": "2021-09-08",
+      "type": "MPC",
+      "title": "MPC decision",
+      "note": "Next decision meeting.",
+      "source_date": "NBP 2021 MPC schedule (10 Dec 2020)"
+     }
+    ]
+   },
+   "core_policy": {
+    "Poland": {
+     "bank": "NBP",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 8 Jul 2021 (0.10% since 29 May 2020)",
+     "next": "24 Aug (no decision); 8 Sep 2021",
+     "stance": "On hold; a minority (3) voted +15bp in June",
+     "tone": "wait",
+     "pricing": "FRAs ~35-40bp of hikes within 12M (29 Jul close)"
+    },
+    "Euro area": {
+     "bank": "ECB depo",
+     "rate": -0.5,
+     "rate_disp": "-0.50",
+     "last": "held 22 Jul (new forward guidance after the strategy review)",
+     "next": "9 Sep 2021",
+     "stance": "Easing; PEPP EUR 1,850bn to at least end-March 2022",
+     "tone": "go",
+     "pricing": "hikes pushed out by years (Santander, 23 Jul)"
+    },
+    "United States": {
+     "bank": "Fed",
+     "rate": 0.125,
+     "rate_disp": "0-0.25",
+     "last": "held 28 Jul (QE USD 120bn/month; standing repo facilities set up)",
+     "next": "21-22 Sep 2021",
+     "stance": "On hold; taper debated, no timetable",
+     "tone": "wait",
+     "pricing": "no taper signal on 28 Jul; no 2021 hike expected"
+    },
+    "United Kingdom": {
+     "bank": "BoE",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 24 Jun (8-1 on QE; APF GBP 895bn)",
+     "next": "5 Aug 2021",
+     "stance": "On hold",
+     "tone": "wait",
+     "pricing": "not found in dated sources"
+    },
+    "Czechia": {
+     "bank": "CNB",
+     "rate": 0.5,
+     "rate_disp": "0.50",
+     "last": "hiked 23 Jun (+25bp to 0.50%)",
+     "next": "5 Aug 2021",
+     "stance": "Hiking; Nidetzky (28 Jul): hikes at every meeting conceivable",
+     "tone": "avoid",
+     "pricing": "further tightening priced (Santander, 22 Jul)"
+    },
+    "Hungary": {
+     "bank": "MNB",
+     "rate": 1.2,
+     "rate_disp": "1.20",
+     "last": "hiked 27 Jul (+30bp to 1.20%; 10-15bp expected)",
+     "next": "24 Aug 2021",
+     "stance": "Hiking",
+     "tone": "avoid",
+     "pricing": "more hikes expected"
+    }
+   },
+   "core_cpi": {
+    "Poland": {
+     "v": 4.4,
+     "m": "Jun (core 3.5)"
+    },
+    "Euro area": {
+     "v": 1.9,
+     "m": "Jun"
+    },
+    "United States": {
+     "v": 5.4,
+     "m": "Jun (core 4.5)"
+    },
+    "United Kingdom": {
+     "v": 2.5,
+     "m": "Jun"
+    },
+    "Czechia": {
+     "v": 2.8,
+     "m": "Jun"
+    },
+    "Hungary": {
+     "v": 5.3,
+     "m": "Jun"
+    },
+    "Germany": {
+     "v": 3.8,
+     "m": "Jul flash (HICP 3.1)"
+    }
+   },
+   "core_policy_note": "Real rate = policy rate - latest CPI. Fed rate = midpoint of the range. Sources: NBP/MPC 8 Jul 2021; ECB 22 Jul 2021; Fed 28 Jul 2021; BoE 24 Jun 2021; CNB 23 Jun 2021; MNB 27 Jul 2021; CPI releases (GUS 15 Jul, Eurostat 16 Jul, BLS 13 Jul, ONS 14 Jul, CZSO 13 Jul, KSH 8 Jul, Destatis flash 29 Jul).",
+   "core_text": "Regime: post-FOMC calm (28 Jul: no taper signal) and a dovish ECB (22 Jul: hikes pushed out under the new symmetric 2% target), while CEE central banks tighten: the MNB hiked 30bp to 1.20% on 27 Jul and the CNB (0.50%) signals more. The NBP held at 0.10% on 8 Jul while FRAs price ~35-40bp of hikes within 12 months; German July flash CPI 3.8% (29 Jul); UST 10Y ~1.26-1.29%, Bund 10Y ~-0.45%. Poland's 5Y CDS 46bp and the 10Y spread to Bunds 218bp (Santander, 29 Jul close).",
+   "audit": null
+  },
+  "market_inputs": {
+   "curve": {
+    "front_anchor": {
+     "tau": 0.25,
+     "rate": null,
+     "weight": 0.5
+    }
+   }
+  },
+  "core_inputs": {
+   "pap_cols": {
+    "d6": 0,
+    "m1": 3,
+    "m12": 5
+   },
+   "swap_note": "",
+   "fx": {},
+   "policy": {}
+  },
+  "quasi_inputs": {
+   "lede": "BGK bonds for the COVID-19 Response Fund (FPC) and PFR (Financial Shield) bonds carry an explicit State Treasury guarantee, i.e. the same credit as POLGBs, and are eligible for NBP purchases. Prices are thin Catalyst closes (29 Jul 2021), so levels are indicative. Spread vs POLGB = yield minus the fitted POLGB curve for the same cash flows; ASW = yield minus PLN IRS.",
+   "takeaways_html": [
+    "<b>BGK FPC and PFR lines yield ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs; the NBP also buys them.",
+    "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). For buy-and-hold books the guarantee makes the pickup attractive; liquidity is the cost.",
+    "<b>Supply:</b> BGK sold PLN 1.08bn of FPC0328/FPC0631 on 28 Jul plus 0.08bn additional; the 2021 FPC cap was raised to PLN 39.7bn.",
+    "<b>Use auctions, not Catalyst:</b> trades are small lots and some lines go weeks without a print."
+   ],
+   "sources": "Catalyst closes of 29 Jul 2021 (see research/curves.json); BGK/PFR terms and issues from the 2021 master (quasi_master.json)."
+  },
+  "floaters": {
+   "cpi_scenarios": {
+    "2.5% (NBP target)": 2.5,
+    "4.0%": 4.0,
+    "5.5%": 5.5
+   },
+   "_sources": "CPI scenarios around the July 2021 NBP projection (CPI 3.8-4.4% in 2021, 2.5-4.1% in 2022) and June CPI 4.4%."
+  }
+ }
+}
