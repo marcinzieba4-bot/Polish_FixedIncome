@@ -47,7 +47,7 @@ def main(asof, snap=None):
     curve = Curve(A["curve_params"])
     irs = irs_curve(A["market_inputs"])
     rows = []
-    issuer = lambda t: "PFR" if t.startswith("PFR") else ("BGK · FWSZ" if t.startswith("FWA") else "BGK · FPC")
+    issuer = lambda t: "PFR" if t.startswith("PF") else ("BGK · FWSZ" if t.startswith("FWA") else "BGK · FPC")
     unpriced = [x for x in QUASI if x[5] is None]  # lines with no Catalyst close known by the cut-off are listed without analytics
     for tk, isin, cpn, mat, out, px, note, auc in QUASI:
         if px is None:
@@ -65,11 +65,11 @@ def main(asof, snap=None):
     for r in rows:
         r["yield"] = r.pop("yield_")
     fl = [dict(ticker=t, issuer=("BGK · FWSZ" if t.startswith("FWA") else "BGK · FPC"), coupon_desc=d, maturity=m, outstanding_bn=o, price=p, yield_=None, polgb_same=None, spread_polgb_bp=None,
-               asw_bp=None, note=f"floater, price {p:.2f}; margin not in our sources") for t, d, m, o, p in FLOATERS]
+               asw_bp=None, note=(f"floater, price {p:.2f}; margin not in our sources" if p is not None else "floater; no Catalyst close known at the cut-off")) for t, d, m, o, p in FLOATERS]
     for r in fl:
         r["yield"] = r.pop("yield_")
     pfr = [dict(ticker=t, issuer="PFR", coupon_desc=f"{c}% fixed", maturity=m, outstanding_bn=o, price=None, yield_=None,
-                polgb_same=None, spread_polgb_bp=None, asw_bp=None, note="no current trades (last prints 2025 / Jan 2026)") for t, c, m, o in PFR]
+                polgb_same=None, spread_polgb_bp=None, asw_bp=None, note=(QI or {}).get("pfr_note", "no current trades (last prints 2025 / Jan 2026)" if not QI else "no Catalyst close known at the cut-off")) for t, c, m, o in PFR]
     for r in pfr:
         r["yield"] = r.pop("yield_")
     pfr += [dict(ticker=t, issuer=issuer(t), coupon_desc=f"{c:g}% fixed", maturity=m, outstanding_bn=o, price=None, polgb_same=None, spread_polgb_bp=None,
