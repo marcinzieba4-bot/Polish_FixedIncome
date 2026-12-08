@@ -1,0 +1,501 @@
+{
+ "report_date": "2021-04-22",
+ "market_cutoff": "2021-04-21",
+ "info_cutoff": "2021-04-21",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.09,
+  "tn": 0.1,
+  "sw": 0.1,
+  "1m": 0.18,
+  "3m": 0.21,
+  "6m": 0.24,
+  "1y": 0.25,
+  "wibid": {
+   "on": -0.08,
+   "tn": -0.09,
+   "sw": -0.06,
+   "1m": -0.01,
+   "3m": 0.01,
+   "6m": 0.04
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf",
+  "src_row_date": "2021-04-21",
+  "src_fetched": "2026-12-08"
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.25,
+   "2": 0.56,
+   "3": 0.84,
+   "4": 1.1,
+   "5": 1.31,
+   "7": null,
+   "8": 1.66,
+   "10": 1.82
+  },
+  "header": "21.04.2021",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 22 Apr 2021, archived at erste.pl",
+  "published": "read from the Santander Codziennik of 22 Apr 2021 (table headed 21.04.2021)",
+  "short": "LSEG bid via the Santander daily",
+  "missing_note": "7Y not available.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available."
+ },
+ "fra": {
+  "1x4": 0.21,
+  "3x6": 0.21,
+  "6x9": 0.24,
+  "9x12": 0.34,
+  "3x9": 0.24,
+  "6x12": 0.34
+ },
+ "cds5y": 37,
+ "pl_bund_10y": 183,
+ "euribor": {
+  "1m": -0.554,
+  "3m": -0.535,
+  "6m": -0.513,
+  "12m": -0.476,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv&startPeriod=2021-03-01&endPeriod=2021-05-10 (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 0.36,
+  "6m": 0.43,
+  "1y": 0.56,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-04-21",
+  "3m": 0.79,
+  "6m": 0.86,
+  "12m": 0.91,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.5567,
+  "usd": 3.795,
+  "chf": 4.1325,
+  "table": "076/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-03-25/2021-05-05/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 101.3,
+   "vol": 510,
+   "traded": true,
+   "last_trade_date": "2021-04-21"
+  },
+  "FPC0630": {
+   "close": 100.0,
+   "vol": 267,
+   "traded": true,
+   "last_trade_date": "2021-04-21"
+  },
+  "FPC0725": {
+   "close": 101.28,
+   "vol": 1531,
+   "traded": true,
+   "last_trade_date": "2021-04-21"
+  },
+  "FPC0733": {
+   "close": 98.48,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-04-19"
+  },
+  "FPC1140": {
+   "close": 99.2,
+   "vol": 20,
+   "traded": true,
+   "last_trade_date": "2021-04-21"
+  },
+  "FPC0328": {
+   "close": 99.29,
+   "vol": 30,
+   "traded": true,
+   "last_trade_date": "2021-04-21"
+  }
+ },
+ "pap": {
+  "date": "21 Apr 2021 closes (PAP/Bloomberg table published 2021-04-22 07:31; US = US Treasury 21 Apr 2021 curve; live US/Japan quotes excluded)",
+  "source": "PAP Biznes / Bloomberg 'Rentowności obligacji wybranych państw' (strefainwestorow.pl)",
+  "audit_note": "Only closes dated 21 Apr 2021 are used (rows printed after the cut-off are replaced by the previous-session column).",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20210422/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.11,
+     0.09,
+     0.08,
+     0.07,
+     0.08,
+     0.62
+    ],
+    "5Y": [
+     0.85,
+     0.85,
+     0.79,
+     0.85,
+     0.41,
+     0.95
+    ],
+    "10Y": [
+     1.57,
+     1.55,
+     1.5,
+     1.51,
+     1.23,
+     1.34
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     1.26,
+     1.26,
+     1.33,
+     1.46,
+     1.04,
+     1.37
+    ],
+    "5Y": [
+     1.78,
+     1.75,
+     1.85,
+     1.88,
+     1.46,
+     1.47
+    ],
+    "10Y": [
+     2.69,
+     2.68,
+     2.67,
+     2.76,
+     2.33,
+     2.44
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     1.04,
+     1.08,
+     1.09,
+     1.07,
+     0.22,
+     0.76
+    ],
+    "5Y": [
+     1.54,
+     1.54,
+     1.61,
+     1.65,
+     0.78,
+     0.92
+    ],
+    "10Y": [
+     1.91,
+     1.89,
+     1.97,
+     2.03,
+     1.32,
+     1.38
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     17.34,
+     17.22,
+     17.48,
+     15.75,
+     14.27,
+     9.42
+    ],
+    "5Y": [
+     17.83,
+     17.79,
+     17.65,
+     14.7,
+     13.14,
+     11.57
+    ],
+    "10Y": [
+     17.65,
+     17.47,
+     17.26,
+     13.6,
+     12.94,
+     12.29
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.6,
+     -0.6,
+     -0.59,
+     -0.61,
+     -0.65,
+     -0.33
+    ],
+    "5Y": [
+     -0.44,
+     -0.43,
+     -0.42,
+     -0.47,
+     -0.54,
+     -0.04
+    ],
+    "10Y": [
+     0.1,
+     0.1,
+     0.12,
+     0.05,
+     -0.18,
+     0.22
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.36,
+     -0.35,
+     -0.33,
+     -0.4,
+     -0.27,
+     1.28
+    ],
+    "5Y": [
+     0.07,
+     0.09,
+     0.1,
+     0.01,
+     0.11,
+     1.74
+    ],
+    "10Y": [
+     0.75,
+     0.78,
+     0.79,
+     0.66,
+     0.69,
+     2.16
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.56,
+     -0.55,
+     -0.55,
+     -0.6,
+     -0.64,
+     0.21
+    ],
+    "5Y": [
+     -0.25,
+     -0.24,
+     -0.23,
+     -0.27,
+     -0.4,
+     0.72
+    ],
+    "10Y": [
+     0.4,
+     0.41,
+     0.43,
+     0.23,
+     0.08,
+     1.16
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.49,
+     -0.48,
+     -0.48,
+     -0.5,
+     -0.5,
+     0.12
+    ],
+    "5Y": [
+     -0.24,
+     -0.23,
+     -0.22,
+     -0.28,
+     -0.32,
+     0.47
+    ],
+    "10Y": [
+     0.39,
+     0.4,
+     0.42,
+     0.35,
+     0.13,
+     1.0
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.7,
+     -0.69,
+     -0.69,
+     -0.7,
+     -0.7,
+     -0.68
+    ],
+    "5Y": [
+     -0.61,
+     -0.61,
+     -0.6,
+     -0.65,
+     -0.7,
+     -0.65
+    ],
+    "10Y": [
+     -0.26,
+     -0.26,
+     -0.26,
+     -0.29,
+     -0.5,
+     -0.48
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.66,
+     -0.65,
+     -0.66,
+     -0.62,
+     -0.61,
+     -0.44
+    ],
+    "5Y": [
+     -0.55,
+     -0.55,
+     -0.54,
+     -0.58,
+     -0.62,
+     -0.25
+    ],
+    "10Y": [
+     0.07,
+     0.08,
+     0.0,
+     -0.05,
+     -0.27,
+     0.08
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.04,
+     0.04,
+     0.06,
+     0.09,
+     -0.11,
+     0.07
+    ],
+    "5Y": [
+     0.32,
+     0.31,
+     0.37,
+     0.39,
+     -0.02,
+     0.17
+    ],
+    "10Y": [
+     0.74,
+     0.73,
+     0.8,
+     0.84,
+     0.33,
+     0.3
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.15,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     0.81,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.57,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "row_stamps": {
+   "Polska 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Polska 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Polska 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Węgry 3-letnie": "not stamped (2021 edition has no stamp column)",
+   "Węgry 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Węgry 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Czechy 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Czechy 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Czechy 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Turcja 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Turcja 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Turcja 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Irlandia 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Irlandia 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Irlandia 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Włochy 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Włochy 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Włochy 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Portugalia 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Portugalia 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Portugalia 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Hiszpania 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Hiszpania 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Hiszpania 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Niemcy 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Niemcy 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Niemcy 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Francja 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Francja 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Francja 10-letnie": "not stamped (2021 edition has no stamp column)",
+   "Wielka Brytania 2-letnie": "not stamped (2021 edition has no stamp column)",
+   "Wielka Brytania 5-letnie": "not stamped (2021 edition has no stamp column)",
+   "Wielka Brytania 10-letnie": "not stamped (2021 edition has no stamp column)"
+  },
+  "published": "2021-04-22 07:31"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210421/dzien-na-fxfi-zloty-moze-sie-oslabiac-a-rentownosci-rosnac",
+  "time": "2021-04-21 16:34",
+  "quote_time": "16:04",
+  "y2": 0.069,
+  "y5": 0.83,
+  "y10": 1.55,
+  "bonds": {
+   "PS0123": null,
+   "OK0423": 0.069,
+   "DS0726": 0.83,
+   "DS1030": 1.55
+  },
+  "eurpln": 4.5587,
+  "usdpln": 3.7971,
+  "note": "Quotes 16:04 (published 16:34); 1 FX/FI piece(s) on C (16:34); the next piece (22.04 17:08) uses \"czwartek 9.31\" as its previous-session column; y2 = OK0423 (2Y benchmark of the PAP FX/FI table since the 6 Apr 09:48 piece, which shows \"-\" for its earlier columns; the 6 Apr 16:18 piece footnotes \"*Dane dla serii PS0123\" on the older column); y5 = DS0726, y10 = DS1030 (unchanged 29 Mar-5 May); bonds keyed by the 2021 benchmark tickers (PS0123/OK0423 both kept, null where not quoted); BondSpot C fixing yields PS0123 0.08, OK0423 0.07, DS0726 0.83, DS1030 1.55; Bloomberg PL C close 0.11/0.85/1.57; Santander EUR/PLN close 4.5562"
+ }
+}
