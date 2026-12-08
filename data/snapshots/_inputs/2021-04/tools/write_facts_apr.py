@@ -91,7 +91,7 @@ def fra_txt(R):
     v = RS[R]; f = v['fra']; w = FX[CUT[R]]['wibor']
     bp = round((f['9x12'] - w['3m']) * 100)
     return (f"FRAs at the {dm(CUT[R])} close (1x4 {f['1x4']:.2f}, 3x6 {f['3x6']:.2f}, 6x9 {f['6x9']:.2f}, 9x12 {f['9x12']:.2f} vs WIBOR 3M {w['3m']:.2f}) "
-            f"price about {bp}bp over WIBOR 3M by the 9x12 horizon, i.e. at most a first small NBP move in 2022, not a cycle.", bp)
+            f"price roughly {bp}bp of NBP hikes within 12 months (9x12 over WIBOR 3M), i.e. at most a first small NBP move in 2022, not a cycle.", bp)
 
 
 def policy(R):

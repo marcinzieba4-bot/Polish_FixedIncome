@@ -38,7 +38,7 @@ def extract(d):
     A = json.loads((d / "analytics.json").read_text())
     g = lambda p: (m.group(1) if (m := re.search(p, t)) else None)
     ix = A["indices"]
-    bm = re.findall(r"POLGB (2|5|10)Y \((\w+)\) ([\d.]+)% ASW ([+−-]?\d+)bp", t)
+    bm = re.findall(r"POLGB (2|5|10)Y \((\w+)\) ([−-]?[\d.]+)% ASW ([+−-]?\d+)bp", t)
     fra = re.search(r"price[ds]? (?:roughly (\d+)bp of NBP (cuts|hikes)|no net NBP move)", t)
     rv = re.search(r"Relative value: sell (\w+) [^)]*\) and buy (\w+) [^)]*\) at similar duration \([^)]*\): ([+−-]?\d+)bp of yield", t)
     carry = re.search(r"best in (\w+) \(([\d.]+)Y\): ([\d.]+)% over 12M on an unchanged curve, \+?(-?[\d.]+)% over repo \((-?\d+)bp per duration year, 12M breakeven (\d+)bp", t)
@@ -47,7 +47,7 @@ def extract(d):
         report=F["report_date"], cutoff=F["market_cutoff"], info=F["info_cutoff"],
         md={k: ix[k]["mod"] for k in list(ix)[:3]}, md_labels=[ix[k]["label"] for k in list(ix)[:3]],
         irs_src=(re.search(r"\(([^)]*)\)", A["market_inputs"]["irs"].get("short_source", "")) or [None, None])[1],
-        y={b[0]: (b[1], float(b[2]), num(b[3])) for b in bm},
+        y={b[0]: (b[1], num(b[2]), num(b[3])) for b in bm},
         nbp=num(g(r"NBP reference ([\d.]+)%")),
         fra=(0 if fra and not fra.group(1) else (int(fra.group(1)) * (-1 if fra.group(2) == "cuts" else 1)) if fra else None),
         funding=num(g(r"Repo \(funding\) ([\d.]+)%")),
@@ -115,6 +115,10 @@ def sgn(v):
 
 YEAR_NOTE = {  # how-to-read notes written for a finished series (kept verbatim); other years get a generated note
     "2026": ("Yields are BondSpot closing fixings of the benchmark bonds (2Y OK0128, 5Y PS0131, 10Y DS1035); ASW = yield − PLN IRS (LSEG bid via the Erste daily); "
+             "“12M FRAs price” is WIBOR 3M minus the 9x12 FRA, i.e. the NBP move priced over a year;\nbest carry = highest coupon + pull-to-par + roll-down over repo per year of duration on an unchanged curve. "
+             "Click a date for the full report (index duration, curve, rich/cheap, floaters &amp; linkers, carry &amp; roll, Poland vs core, auctions, ideas, audit)."),
+    "2021": ("Yields are BondSpot closing fixings of the benchmark bonds (the fixing line nearest to 2, 5 and 10 years; on 30 Dec 2021: 2Y DS1023, 5Y PS1026, 10Y DS1030); "
+             "ASW = yield − PLN IRS (Refinitiv bid via the Santander Bank Polska daily, archived at erste.pl); "
              "“12M FRAs price” is WIBOR 3M minus the 9x12 FRA, i.e. the NBP move priced over a year;\nbest carry = highest coupon + pull-to-par + roll-down over repo per year of duration on an unchanged curve. "
              "Click a date for the full report (index duration, curve, rich/cheap, floaters &amp; linkers, carry &amp; roll, Poland vs core, auctions, ideas, audit)."),
 }
