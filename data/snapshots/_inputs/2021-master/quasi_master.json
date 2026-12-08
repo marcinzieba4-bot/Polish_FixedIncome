@@ -1,0 +1,2992 @@
+{
+ "_source": "BGK FPC (COVID-19 Response Fund) and PFR (Financial Shield) bonds, State Treasury guaranteed, alive in 2021. Terms, every 2020-21 issue (size, demand, settle) with first publication date/time (ISBnews via inwestycje.pl API, ESPI, GPW, PAP; times = upper bounds), Catalyst first-quote dates (gpwcatalyst.pl), BGK/PFR plans and NBP purchase notes. bgk.pl, pfrsa.pl and nbp.pl blocked automated fetches. See research/notes_quasi.md.",
+ "usage": "For report R include a line when first_issue <= C (Catalyst price only from catalyst_listing); outstanding_bn = last outstanding_path cum_bn whose published <= window_to(R). quasi_inputs.json rows: fixed [ticker,isin,coupon,maturity,outstanding_bn,price,note,auction_yield]; floaters [ticker,coupon_desc,maturity,outstanding_bn,price]; pfr [ticker,coupon,maturity,outstanding_bn]. Engine note (E): quasi.py labels floaters 'margin not in our sources' and PFR 'no current trades (last prints 2025 / Jan 2026)' and the takeaways mention 'Pekao became BGK market maker' - 2026 text to generalise. PFR1227/PFR0228 are unlisted EIB placements (no ISIN/Catalyst): keep out of priced rows.",
+ "lines": [
+  {
+   "ticker": "FPC0427",
+   "isin": "PL0000500260",
+   "coupon_type": "fixed",
+   "coupon": 1.875,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2027-04-27",
+   "first_issue": "2020-04-23",
+   "issues": [
+    {
+     "trade_date": "2020-04-23",
+     "settle": "2020-04-27",
+     "size_mln": 13000,
+     "demand_mln": null,
+     "published": "2020-04-23",
+     "time": "14:39",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-13-mld-zl/",
+     "yield_pct": 1.898,
+     "settle_basis": "first coupon period starts 2020-04-27 (obligacje.pl)",
+     "note": "first FPC issue, banks only (Pekao took 3,000); yield 1.898%; ISBnews via bank.pl stamped 20:28"
+    },
+    {
+     "trade_date": "2020-05-08",
+     "settle": null,
+     "size_mln": 8000,
+     "demand_mln": null,
+     "published": "2020-05-08",
+     "time": "17:00",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bank-gospodarstwa-krajowego-sprzedal-obligacje-za-8-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid-19/"
+    },
+    {
+     "trade_date": "2020-05-21",
+     "settle": "2020-05-22",
+     "size_mln": 8950,
+     "demand_mln": null,
+     "published": "2020-05-21",
+     "time": "15:30",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-895-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "BGK ESPI 'emisja 8.950.000 obligacji' on 22 May 2020 (search snippet)"
+    },
+    {
+     "trade_date": "2020-06-04",
+     "settle": "2020-06-05",
+     "size_mln": 3640,
+     "demand_mln": null,
+     "published": "2020-06-04",
+     "time": "15:57",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-851-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "note": "same day as first FPC0630"
+    }
+   ],
+   "catalyst_listing": "2020-04-27",
+   "catalyst_basis": "gpwcatalyst.pl instrument page 'Data pierwszego notowania' 2020-04-27; GPW resolution 313/2020 of 24 Apr 2020 (strefainwestorow.pl/wiadomosci/20200424/...)",
+   "outstanding_end2021_mln": 33590,
+   "outstanding_note": "sum of 2020 issues; NBP-held part not netted",
+   "group": "fpc_fixed",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-04-23",
+     "settle": "2020-04-27",
+     "published": "2020-04-23",
+     "time": "14:39",
+     "cum_bn": 13.0
+    },
+    {
+     "trade_date": "2020-05-08",
+     "settle": null,
+     "published": "2020-05-08",
+     "time": "17:00",
+     "cum_bn": 21.0
+    },
+    {
+     "trade_date": "2020-05-21",
+     "settle": "2020-05-22",
+     "published": "2020-05-21",
+     "time": "15:30",
+     "cum_bn": 29.95
+    },
+    {
+     "trade_date": "2020-06-04",
+     "settle": "2020-06-05",
+     "published": "2020-06-04",
+     "time": "15:57",
+     "cum_bn": 33.59
+    }
+   ]
+  },
+  {
+   "ticker": "FPC0630",
+   "isin": "PL0000500278",
+   "coupon_type": "fixed",
+   "coupon": 2.125,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2030-06-05",
+   "first_issue": "2020-06-04",
+   "issues": [
+    {
+     "trade_date": "2020-06-04",
+     "settle": "2020-06-05",
+     "size_mln": 4870,
+     "demand_mln": null,
+     "published": "2020-06-04",
+     "time": "15:57",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-851-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/"
+    },
+    {
+     "trade_date": "2020-06-17",
+     "settle": "2020-06-19",
+     "size_mln": 4148.453,
+     "demand_mln": null,
+     "published": "2020-06-17",
+     "time": "12:21",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-415-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 46,
+     "additional_published": "2020-06-17",
+     "additional_time": "14:54",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-46-mln-zl/",
+     "note": "first auction organised by NBP as issue agent"
+    },
+    {
+     "trade_date": "2020-07-01",
+     "settle": "2020-07-03",
+     "size_mln": 2302,
+     "demand_mln": null,
+     "published": "2020-07-01",
+     "time": "12:36",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-1185-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "additional_sale_mln": 101,
+     "additional_published": "2020-07-01",
+     "additional_time": "14:32",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-477-mln-zl/",
+     "note": "total demand both series 13,600 (Zima, 17:59)"
+    },
+    {
+     "trade_date": "2020-07-15",
+     "settle": "2020-07-17",
+     "size_mln": 1656.9,
+     "demand_mln": null,
+     "published": "2020-07-15",
+     "time": "12:16",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-791-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 126,
+     "additional_published": "2020-07-15",
+     "additional_time": "14:34",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-1240-mln-zl/"
+    },
+    {
+     "trade_date": "2020-08-26",
+     "settle": "2020-08-28",
+     "size_mln": 4792.69,
+     "demand_mln": null,
+     "published": "2020-08-26",
+     "time": "12:51",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-556-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 121,
+     "additional_published": "2020-08-26",
+     "additional_time": "14:47",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-121-mln-zl/"
+    },
+    {
+     "trade_date": "2020-09-23",
+     "settle": "2020-09-25",
+     "size_mln": 4241.7,
+     "demand_mln": null,
+     "published": "2020-09-23",
+     "time": "12:28",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gospodarka/bgk-sprzedal-obligacje-za-473-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 91,
+     "additional_published": "2020-09-23",
+     "additional_time": "14:45",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-96-mln-zl/"
+    },
+    {
+     "trade_date": "2020-10-28",
+     "settle": "2020-10-30",
+     "size_mln": 1819.86,
+     "demand_mln": null,
+     "published": "2020-10-28",
+     "time": "12:07",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-27-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid-19/",
+     "yield_pct": 1.883,
+     "min_price": 1021.0,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 196,
+     "additional_published": "2020-10-28",
+     "additional_time": "14:43",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-196-mln-zl/",
+     "note": "demand 5,104.1 for FPC0630+FPC0733 combined"
+    },
+    {
+     "trade_date": "2020-11-10",
+     "settle": "2020-11-13",
+     "size_mln": 2425.178,
+     "demand_mln": 2728.178,
+     "published": "2020-11-10",
+     "time": "12:16",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gospodarka/bgk-sprzedal-obligacje-za-24-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid-19/",
+     "yield_pct": 1.974,
+     "min_price": 1013.0,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 157.5,
+     "additional_published": "2020-11-10",
+     "additional_time": "14:36",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-1575-mln-zl/"
+    },
+    {
+     "trade_date": "2020-11-25",
+     "settle": "2020-11-27",
+     "size_mln": 2503.8,
+     "demand_mln": 3395.8,
+     "published": "2020-11-25",
+     "time": "12:11",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-503-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 1.973,
+     "min_price": 1013.0,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 381,
+     "additional_published": "2020-11-25",
+     "additional_time": "14:58",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-4465-mln-zl/"
+    },
+    {
+     "trade_date": "2020-12-09",
+     "settle": "2020-12-11",
+     "size_mln": 1511.2,
+     "demand_mln": 1863.2,
+     "published": "2020-12-09",
+     "time": "12:17",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-216-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.059,
+     "min_price": 1002.51,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 265,
+     "additional_published": "2020-12-09",
+     "additional_time": "14:32",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-316-mln-zl/"
+    },
+    {
+     "trade_date": "2020-12-17",
+     "settle": "2020-12-21",
+     "size_mln": 1427.47,
+     "demand_mln": 1589.47,
+     "published": "2020-12-17",
+     "time": "12:20",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-175-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.019,
+     "min_price": 1009.01,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 235,
+     "additional_published": "2020-12-17",
+     "additional_time": "15:14",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-235-mln-zl/"
+    }
+   ],
+   "catalyst_listing": "2020-06-05",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2020-06-05; GPW resolution 415/2020 of 4 Jun 2020",
+   "note_2021": "not offered at any 2021 auction; NBP bought it in 2021 operations",
+   "group": "fpc_fixed",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-06-04",
+     "settle": "2020-06-05",
+     "published": "2020-06-04",
+     "time": "15:57",
+     "cum_bn": 4.87
+    },
+    {
+     "trade_date": "2020-06-17",
+     "settle": "2020-06-19",
+     "published": "2020-06-17",
+     "time": "12:21",
+     "cum_bn": 9.018
+    },
+    {
+     "trade_date": "2020-07-01",
+     "settle": "2020-07-03",
+     "published": "2020-07-01",
+     "time": "12:36",
+     "cum_bn": 11.32
+    },
+    {
+     "trade_date": "2020-07-15",
+     "settle": "2020-07-17",
+     "published": "2020-07-15",
+     "time": "12:16",
+     "cum_bn": 12.977
+    },
+    {
+     "trade_date": "2020-08-26",
+     "settle": "2020-08-28",
+     "published": "2020-08-26",
+     "time": "12:51",
+     "cum_bn": 17.77
+    },
+    {
+     "trade_date": "2020-09-23",
+     "settle": "2020-09-25",
+     "published": "2020-09-23",
+     "time": "12:28",
+     "cum_bn": 22.012
+    },
+    {
+     "trade_date": "2020-10-28",
+     "settle": "2020-10-30",
+     "published": "2020-10-28",
+     "time": "12:07",
+     "cum_bn": 23.832
+    },
+    {
+     "trade_date": "2020-11-10",
+     "settle": "2020-11-13",
+     "published": "2020-11-10",
+     "time": "12:16",
+     "cum_bn": 26.257
+    },
+    {
+     "trade_date": "2020-11-25",
+     "settle": "2020-11-27",
+     "published": "2020-11-25",
+     "time": "12:11",
+     "cum_bn": 28.761
+    },
+    {
+     "trade_date": "2020-12-09",
+     "settle": "2020-12-11",
+     "published": "2020-12-09",
+     "time": "12:17",
+     "cum_bn": 30.272
+    },
+    {
+     "trade_date": "2020-12-17",
+     "settle": "2020-12-21",
+     "published": "2020-12-17",
+     "time": "12:20",
+     "cum_bn": 31.699
+    }
+   ]
+  },
+  {
+   "ticker": "FPC0725",
+   "isin": "PL0000500286",
+   "coupon_type": "fixed",
+   "coupon": 1.25,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2025-07-03",
+   "first_issue": "2020-07-01",
+   "issues": [
+    {
+     "trade_date": "2020-07-01",
+     "settle": "2020-07-03",
+     "size_mln": 9550,
+     "demand_mln": null,
+     "published": "2020-07-01",
+     "time": "12:36",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-1185-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "additional_sale_mln": 376,
+     "additional_published": "2020-07-01",
+     "additional_time": "14:32",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-477-mln-zl/",
+     "note": "ISBnews text mislabels as FPC0630; 5-year is FPC0725 (additional-sale item and Zima quote: 9.9bn incl. additional)"
+    },
+    {
+     "trade_date": "2020-07-15",
+     "settle": "2020-07-17",
+     "size_mln": 6248.894,
+     "demand_mln": null,
+     "published": "2020-07-15",
+     "time": "12:16",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-791-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 1114,
+     "additional_published": "2020-07-15",
+     "additional_time": "14:34",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-1240-mln-zl/",
+     "note": "ISBnews typo 'FPC0625'"
+    },
+    {
+     "trade_date": "2020-10-07",
+     "settle": "2020-10-09",
+     "size_mln": 2805.8,
+     "demand_mln": 9403.61,
+     "published": "2020-10-07",
+     "time": "12:04",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-28-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid-19/",
+     "yield_pct": 1.028,
+     "min_price": 1010.21,
+     "settle_basis": "ESPI 'Emisja obligacji FPC0725' dated 9 Oct 2020 (search snippet)",
+     "additional_sale_mln": 503,
+     "additional_published": "2020-10-07",
+     "additional_time": "14:44",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-503-mln-zl/",
+     "note": "BGK said this was the last auction of the series (15:52); reopened Sep 2021"
+    },
+    {
+     "trade_date": "2021-09-08",
+     "settle": "2021-09-10",
+     "size_mln": 145,
+     "demand_mln": null,
+     "published": "2021-09-08",
+     "time": "12:25",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-212-mld-zl/",
+     "yield_pct": 1.546,
+     "min_price": 989.1,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "note": "reopened; GPW resolution 870/2021 of 7 Sep 2021 admitted up to 5m more bonds; total auction demand 2,297 all series"
+    },
+    {
+     "trade_date": "2021-09-22",
+     "settle": "2021-09-24",
+     "size_mln": 260.655,
+     "demand_mln": null,
+     "published": "2021-09-22",
+     "time": "15:06",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-066-mld-zl-popyt-075-mld-zl/",
+     "yield_pct": 1.595,
+     "min_price": 987.46,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "note": "total demand 749.255 all series; announcement post 2021-09-20 15:06 wrongly says '8 września' and 'FPC0325'"
+    },
+    {
+     "trade_date": "2021-10-11",
+     "settle": "2021-10-13",
+     "size_mln": 1,
+     "demand_mln": 1,
+     "published": "2021-10-11",
+     "time": "12:09",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-cztery-serie-obligacji-za-588-mln-zl/",
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "note": "PAP-sourced"
+    }
+   ],
+   "catalyst_listing": "2020-07-03",
+   "catalyst_basis": "BGK ESPI 1 Jul 2020: GPW resolution 476/2020 introduces up to 25m bonds from KDPW registration, not earlier than 3 Jul 2020 (gpw.pl komunikat geru_id=355493)",
+   "group": "fpc_fixed",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-07-01",
+     "settle": "2020-07-03",
+     "published": "2020-07-01",
+     "time": "12:36",
+     "cum_bn": 9.55
+    },
+    {
+     "trade_date": "2020-07-15",
+     "settle": "2020-07-17",
+     "published": "2020-07-15",
+     "time": "12:16",
+     "cum_bn": 15.799
+    },
+    {
+     "trade_date": "2020-10-07",
+     "settle": "2020-10-09",
+     "published": "2020-10-07",
+     "time": "12:04",
+     "cum_bn": 18.605
+    },
+    {
+     "trade_date": "2021-09-08",
+     "settle": "2021-09-10",
+     "published": "2021-09-08",
+     "time": "12:25",
+     "cum_bn": 18.75
+    },
+    {
+     "trade_date": "2021-09-22",
+     "settle": "2021-09-24",
+     "published": "2021-09-22",
+     "time": "15:06",
+     "cum_bn": 19.01
+    },
+    {
+     "trade_date": "2021-10-11",
+     "settle": "2021-10-13",
+     "published": "2021-10-11",
+     "time": "12:09",
+     "cum_bn": 19.011
+    }
+   ]
+  },
+  {
+   "ticker": "FPC0733",
+   "isin": "PL0000500294",
+   "coupon_type": "fixed",
+   "coupon": 2.25,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2033-07-21",
+   "first_issue": "2020-07-20",
+   "issues": [
+    {
+     "trade_date": "2020-07-20",
+     "settle": "2020-07-21",
+     "size_mln": 1777.2,
+     "demand_mln": null,
+     "published": "2020-07-20",
+     "time": "14:11",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-1777-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "first coupon period starts 2020-07-21 (obligacje.pl)",
+     "note": "outside the announced 1/15/29 Jul auction calendar; likely placement"
+    },
+    {
+     "trade_date": "2020-08-26",
+     "settle": "2020-08-28",
+     "size_mln": 767.925,
+     "demand_mln": null,
+     "published": "2020-08-26",
+     "time": "12:51",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-556-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 0,
+     "additional_published": "2020-08-26",
+     "additional_time": "14:47",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-121-mln-zl/"
+    },
+    {
+     "trade_date": "2020-09-23",
+     "settle": "2020-09-25",
+     "size_mln": 489.4,
+     "demand_mln": null,
+     "published": "2020-09-23",
+     "time": "12:28",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gospodarka/bgk-sprzedal-obligacje-za-473-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid/",
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 5,
+     "additional_published": "2020-09-23",
+     "additional_time": "14:45",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-96-mln-zl/"
+    },
+    {
+     "trade_date": "2020-10-28",
+     "settle": "2020-10-30",
+     "size_mln": 909.2,
+     "demand_mln": null,
+     "published": "2020-10-28",
+     "time": "12:07",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-27-mld-zl-na-rzecz-funduszu-przeciwdzialania-covid-19/",
+     "yield_pct": 1.976,
+     "min_price": 1030.5,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 0,
+     "additional_published": "2020-10-28",
+     "additional_time": "14:43",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-196-mln-zl/"
+    },
+    {
+     "trade_date": "2020-12-09",
+     "settle": "2020-12-11",
+     "size_mln": 260,
+     "demand_mln": 366,
+     "published": "2020-12-09",
+     "time": "12:17",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-216-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.24,
+     "min_price": 1001.02,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 36,
+     "additional_published": "2020-12-09",
+     "additional_time": "14:32",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-316-mln-zl/"
+    },
+    {
+     "trade_date": "2020-12-17",
+     "settle": "2020-12-21",
+     "size_mln": 52.5,
+     "demand_mln": 52.5,
+     "published": "2020-12-17",
+     "time": "12:20",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-175-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.112,
+     "min_price": 1015.0,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 0,
+     "additional_published": "2020-12-17",
+     "additional_time": "15:14",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-235-mln-zl/"
+    },
+    {
+     "trade_date": "2021-03-10",
+     "settle": "2021-03-12",
+     "size_mln": 255.265,
+     "demand_mln": 805.265,
+     "published": "2021-03-10",
+     "time": "13:13",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-555-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.399,
+     "min_price": 984.2,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 70.1,
+     "additional_published": "2021-03-10",
+     "additional_time": "17:13",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-6712-mln-zl/"
+    },
+    {
+     "trade_date": "2021-03-31",
+     "settle": "2021-04-02",
+     "size_mln": 406,
+     "demand_mln": 531,
+     "published": "2021-03-31",
+     "time": "13:06",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-269-mld-zl-popyt-282-mld-zl/",
+     "yield_pct": 2.495,
+     "min_price": 974.25,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 89.5,
+     "additional_published": "2021-03-31",
+     "additional_time": "19:06",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-3505-mln-zl/"
+    },
+    {
+     "trade_date": "2021-04-15",
+     "settle": "2021-04-19",
+     "size_mln": 306,
+     "demand_mln": 409,
+     "published": "2021-04-15",
+     "time": "12:58",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-173-mld-zl-popyt-209-mld-zl/",
+     "yield_pct": 2.42,
+     "min_price": 982.1,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 15.5,
+     "additional_published": "2021-04-15",
+     "additional_time": "16:50",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-130-mln-zl/"
+    },
+    {
+     "trade_date": "2021-04-27",
+     "settle": "2021-04-29",
+     "size_mln": 31,
+     "demand_mln": null,
+     "published": "2021-04-27",
+     "time": "14:15",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-304-mld-zl-popyt-326-mld-zl/",
+     "yield_pct": 2.38,
+     "min_price": 966.3,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 0,
+     "additional_published": "2021-04-27",
+     "additional_time": "14:58",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-73-mln-zl/",
+     "note": "total demand 3,262.5 all series"
+    },
+    {
+     "trade_date": "2021-09-27",
+     "settle": null,
+     "size_mln": 700,
+     "demand_mln": null,
+     "published": "2021-09-27",
+     "time": "14:08",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-12-letnie-obligacje-o-wartosci-nominalnej-700-mln-zl/",
+     "min_price": 948.67,
+     "note": "non-auction sale under issue letter 4/2020; clean 948.67 + accrued 4.32"
+    },
+    {
+     "trade_date": "2021-10-11",
+     "settle": "2021-10-13",
+     "size_mln": 166,
+     "demand_mln": 170,
+     "published": "2021-10-11",
+     "time": "12:09",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-cztery-serie-obligacji-za-588-mln-zl/",
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 1,
+     "additional_published": "2021-10-11",
+     "additional_time": "14:45",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-116-mln-zl/"
+    },
+    {
+     "trade_date": "2021-11-26",
+     "settle": "2021-11-30",
+     "size_mln": 450,
+     "demand_mln": null,
+     "published": "2021-11-26",
+     "time": "14:53",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-11-letnie-obligacje-za-450-mln-zl/",
+     "min_price": 854.58,
+     "settle_basis": "stated in BGK release",
+     "note": "non-auction sale; clean 854.58 + accrued 8.14"
+    }
+   ],
+   "catalyst_listing": "2020-07-22",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2020-07-22; further admission GPW resolution 934/2020 of 2 Dec 2020 (BGK ESPI 45/2020, 2020-12-03 11:00:45, stockwatch.pl)",
+   "group": "fpc_fixed",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-07-20",
+     "settle": "2020-07-21",
+     "published": "2020-07-20",
+     "time": "14:11",
+     "cum_bn": 1.777
+    },
+    {
+     "trade_date": "2020-08-26",
+     "settle": "2020-08-28",
+     "published": "2020-08-26",
+     "time": "12:51",
+     "cum_bn": 2.545
+    },
+    {
+     "trade_date": "2020-09-23",
+     "settle": "2020-09-25",
+     "published": "2020-09-23",
+     "time": "12:28",
+     "cum_bn": 3.035
+    },
+    {
+     "trade_date": "2020-10-28",
+     "settle": "2020-10-30",
+     "published": "2020-10-28",
+     "time": "12:07",
+     "cum_bn": 3.944
+    },
+    {
+     "trade_date": "2020-12-09",
+     "settle": "2020-12-11",
+     "published": "2020-12-09",
+     "time": "12:17",
+     "cum_bn": 4.204
+    },
+    {
+     "trade_date": "2020-12-17",
+     "settle": "2020-12-21",
+     "published": "2020-12-17",
+     "time": "12:20",
+     "cum_bn": 4.256
+    },
+    {
+     "trade_date": "2021-03-10",
+     "settle": "2021-03-12",
+     "published": "2021-03-10",
+     "time": "13:13",
+     "cum_bn": 4.511
+    },
+    {
+     "trade_date": "2021-03-31",
+     "settle": "2021-04-02",
+     "published": "2021-03-31",
+     "time": "13:06",
+     "cum_bn": 4.917
+    },
+    {
+     "trade_date": "2021-04-15",
+     "settle": "2021-04-19",
+     "published": "2021-04-15",
+     "time": "12:58",
+     "cum_bn": 5.223
+    },
+    {
+     "trade_date": "2021-04-27",
+     "settle": "2021-04-29",
+     "published": "2021-04-27",
+     "time": "14:15",
+     "cum_bn": 5.254
+    },
+    {
+     "trade_date": "2021-09-27",
+     "settle": null,
+     "published": "2021-09-27",
+     "time": "14:08",
+     "cum_bn": 5.954
+    },
+    {
+     "trade_date": "2021-10-11",
+     "settle": "2021-10-13",
+     "published": "2021-10-11",
+     "time": "12:09",
+     "cum_bn": 6.12
+    },
+    {
+     "trade_date": "2021-11-26",
+     "settle": "2021-11-30",
+     "published": "2021-11-26",
+     "time": "14:53",
+     "cum_bn": 6.57
+    }
+   ]
+  },
+  {
+   "ticker": "FPC1140",
+   "isin": "PL0000500302",
+   "coupon_type": "fixed",
+   "coupon": 2.375,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2040-11-27",
+   "first_issue": "2020-11-25",
+   "issues": [
+    {
+     "trade_date": "2020-11-25",
+     "settle": "2020-11-27",
+     "size_mln": 2527.2,
+     "demand_mln": 2532.2,
+     "published": "2020-11-25",
+     "time": "12:11",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-503-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.5,
+     "min_price": 980.5,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 65.5,
+     "additional_published": "2020-11-25",
+     "additional_time": "14:58",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-4465-mln-zl/",
+     "note": "PZU Zycie bought 2,000m nominal (ISBnews 14:48)"
+    },
+    {
+     "trade_date": "2020-12-09",
+     "settle": "2020-12-11",
+     "size_mln": 390,
+     "demand_mln": 425,
+     "published": "2020-12-09",
+     "time": "12:17",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-216-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.5,
+     "min_price": 980.5,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 15,
+     "additional_published": "2020-12-09",
+     "additional_time": "14:32",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-316-mln-zl/"
+    },
+    {
+     "trade_date": "2020-12-17",
+     "settle": "2020-12-21",
+     "size_mln": 273.05,
+     "demand_mln": 273.05,
+     "published": "2020-12-17",
+     "time": "12:20",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-175-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.5,
+     "min_price": 980.5,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 0,
+     "additional_published": "2020-12-17",
+     "additional_time": "15:14",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-235-mln-zl/"
+    },
+    {
+     "trade_date": "2021-03-10",
+     "settle": "2021-03-12",
+     "size_mln": 59.1,
+     "demand_mln": 209.1,
+     "published": "2021-03-10",
+     "time": "13:13",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-555-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 2.501,
+     "min_price": 980.5,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 150.2,
+     "additional_published": "2021-03-10",
+     "additional_time": "17:13",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-6712-mln-zl/"
+    },
+    {
+     "trade_date": "2021-03-31",
+     "settle": "2021-04-02",
+     "size_mln": 172,
+     "demand_mln": 175,
+     "published": "2021-03-31",
+     "time": "13:06",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-269-mld-zl-popyt-282-mld-zl/",
+     "yield_pct": 2.5,
+     "min_price": 980.7,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 0,
+     "additional_published": "2021-03-31",
+     "additional_time": "19:06",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-3505-mln-zl/"
+    },
+    {
+     "trade_date": "2021-04-27",
+     "settle": "2021-04-29",
+     "size_mln": 50,
+     "demand_mln": null,
+     "published": "2021-04-27",
+     "time": "14:15",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-304-mld-zl-popyt-326-mld-zl/",
+     "yield_pct": 2.5,
+     "min_price": 980.7,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 50,
+     "additional_published": "2021-04-27",
+     "additional_time": "14:58",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-73-mln-zl/"
+    },
+    {
+     "trade_date": "2021-05-10",
+     "settle": "2021-05-12",
+     "size_mln": 5,
+     "demand_mln": null,
+     "published": "2021-05-10",
+     "time": "13:38",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-419-mld-zl-popyt-522-mld-zl/",
+     "yield_pct": 2.495,
+     "min_price": 981.6,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 0,
+     "additional_published": "2021-05-10",
+     "additional_time": "15:42",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-2962-mln-zl/"
+    },
+    {
+     "trade_date": "2021-09-08",
+     "settle": "2021-09-10",
+     "size_mln": 170,
+     "demand_mln": null,
+     "published": "2021-09-08",
+     "time": "12:25",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-212-mld-zl/",
+     "yield_pct": 2.643,
+     "min_price": 960.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 58,
+     "additional_published": "2021-09-08",
+     "additional_time": "14:32",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-61-mln-zl/"
+    },
+    {
+     "trade_date": "2021-10-25",
+     "settle": "2021-10-27",
+     "size_mln": 124,
+     "demand_mln": null,
+     "published": "2021-10-25",
+     "time": "12:19",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gospodarka/bgk-sprzedal-obligacje-za-5167-mln-zl/",
+     "yield_pct": 3.382,
+     "min_price": 860.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 0,
+     "additional_published": "2021-10-25",
+     "additional_time": "14:56",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-41-mln-zl/"
+    },
+    {
+     "trade_date": "2021-11-08",
+     "settle": "2021-11-10",
+     "size_mln": 100,
+     "demand_mln": 304.5,
+     "published": "2021-11-08",
+     "time": "12:24",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-3045-mln-zl-popyt/",
+     "yield_pct": 3.601,
+     "min_price": 833.1,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 1,
+     "additional_published": "2021-11-08",
+     "additional_time": "14:42",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-8-mln-zl/",
+     "note": "demand 304.5 is total for FPC0631+FPC1140"
+    }
+   ],
+   "catalyst_listing": "2020-11-27",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2020-11-27; GPW resolution 905/2020 of 25 Nov 2020; 245/2021 of 9 Mar 2021",
+   "group": "fpc_fixed",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-11-25",
+     "settle": "2020-11-27",
+     "published": "2020-11-25",
+     "time": "12:11",
+     "cum_bn": 2.527
+    },
+    {
+     "trade_date": "2020-12-09",
+     "settle": "2020-12-11",
+     "published": "2020-12-09",
+     "time": "12:17",
+     "cum_bn": 2.917
+    },
+    {
+     "trade_date": "2020-12-17",
+     "settle": "2020-12-21",
+     "published": "2020-12-17",
+     "time": "12:20",
+     "cum_bn": 3.19
+    },
+    {
+     "trade_date": "2021-03-10",
+     "settle": "2021-03-12",
+     "published": "2021-03-10",
+     "time": "13:13",
+     "cum_bn": 3.249
+    },
+    {
+     "trade_date": "2021-03-31",
+     "settle": "2021-04-02",
+     "published": "2021-03-31",
+     "time": "13:06",
+     "cum_bn": 3.421
+    },
+    {
+     "trade_date": "2021-04-27",
+     "settle": "2021-04-29",
+     "published": "2021-04-27",
+     "time": "14:15",
+     "cum_bn": 3.471
+    },
+    {
+     "trade_date": "2021-05-10",
+     "settle": "2021-05-12",
+     "published": "2021-05-10",
+     "time": "13:38",
+     "cum_bn": 3.476
+    },
+    {
+     "trade_date": "2021-09-08",
+     "settle": "2021-09-10",
+     "published": "2021-09-08",
+     "time": "12:25",
+     "cum_bn": 3.646
+    },
+    {
+     "trade_date": "2021-10-25",
+     "settle": "2021-10-27",
+     "published": "2021-10-25",
+     "time": "12:19",
+     "cum_bn": 3.77
+    },
+    {
+     "trade_date": "2021-11-08",
+     "settle": "2021-11-10",
+     "published": "2021-11-08",
+     "time": "12:24",
+     "cum_bn": 3.87
+    }
+   ]
+  },
+  {
+   "ticker": "FPC0328",
+   "isin": "PL0000500310",
+   "coupon_type": "fixed",
+   "coupon": 1.75,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2028-03-12",
+   "maturity_note": "list emisyjny says 12 Mar 2028 (Sunday); obligacje.pl payment date 2028-03-13",
+   "first_issue": "2021-03-10",
+   "issues": [
+    {
+     "trade_date": "2021-03-10",
+     "settle": "2021-03-12",
+     "size_mln": 5234.035,
+     "demand_mln": 6838.285,
+     "published": "2021-03-10",
+     "time": "13:13",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-555-mld-zl-na-rzecz-funduszu-przeciwdzial-covid-19/",
+     "yield_pct": 1.825,
+     "min_price": 995.1,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 450.9,
+     "additional_published": "2021-03-10",
+     "additional_time": "17:13",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-6712-mln-zl/",
+     "note": "new series announced 2021-02-26 15:07"
+    },
+    {
+     "trade_date": "2021-03-31",
+     "settle": "2021-04-02",
+     "size_mln": 2115.4,
+     "demand_mln": 2115.4,
+     "published": "2021-03-31",
+     "time": "13:06",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-269-mld-zl-popyt-282-mld-zl/",
+     "yield_pct": 1.925,
+     "min_price": 998.7,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 261,
+     "additional_published": "2021-03-31",
+     "additional_time": "19:06",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-3505-mln-zl/"
+    },
+    {
+     "trade_date": "2021-04-15",
+     "settle": "2021-04-19",
+     "size_mln": 1424.837,
+     "demand_mln": 1676.837,
+     "published": "2021-04-15",
+     "time": "12:58",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-173-mld-zl-popyt-209-mld-zl/",
+     "yield_pct": 1.89,
+     "min_price": 991.0,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 114.5,
+     "additional_published": "2021-04-15",
+     "additional_time": "16:50",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-130-mln-zl/"
+    },
+    {
+     "trade_date": "2021-04-27",
+     "settle": "2021-04-29",
+     "size_mln": 2955.5,
+     "demand_mln": 3100.5,
+     "published": "2021-04-27",
+     "time": "14:15",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-304-mld-zl-popyt-326-mld-zl/",
+     "yield_pct": 1.891,
+     "min_price": 991.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 23,
+     "additional_published": "2021-04-27",
+     "additional_time": "14:58",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-73-mln-zl/",
+     "note": "auction moved from 28 Apr (announced 2021-04-23 12:12); demand 3,100.5 per Bankier/PAP snippet, ISBnews gives 3,262.5 total"
+    },
+    {
+     "trade_date": "2021-06-07",
+     "settle": "2021-06-09",
+     "size_mln": 671.75,
+     "demand_mln": null,
+     "published": "2021-06-07",
+     "time": "12:37",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-195-mld-zl-popyt-236-mld-zl/",
+     "yield_pct": 2.151,
+     "min_price": 975.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 296,
+     "additional_published": "2021-06-07",
+     "additional_time": "15:03",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-328-mln-zl/",
+     "note": "total demand 2,358.374 both series"
+    },
+    {
+     "trade_date": "2021-06-30",
+     "settle": "2021-07-02",
+     "size_mln": 329.246,
+     "demand_mln": null,
+     "published": "2021-06-30",
+     "time": "12:51",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-143-mld-zl-popyt-155-mld-zl/",
+     "yield_pct": 2.154,
+     "min_price": 975.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 113,
+     "additional_published": "2021-06-30",
+     "additional_time": "14:51",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-1459-mln-zl/",
+     "note": "total demand 1,547.846 both series"
+    },
+    {
+     "trade_date": "2021-07-14",
+     "settle": "2021-07-16",
+     "size_mln": 519.65,
+     "demand_mln": null,
+     "published": "2021-07-14",
+     "time": "12:52",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-122-mld-zl/",
+     "yield_pct": 2.155,
+     "min_price": 975.1,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 38.5,
+     "additional_published": "2021-07-14",
+     "additional_time": "15:03",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-160-mln-zl/",
+     "note": "total demand 1,723.193 both series"
+    },
+    {
+     "trade_date": "2021-07-28",
+     "settle": "2021-07-30",
+     "size_mln": 132.2,
+     "demand_mln": null,
+     "published": "2021-07-28",
+     "time": "12:26",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-108-mld-zl/",
+     "yield_pct": 1.912,
+     "min_price": 990.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 10,
+     "additional_published": "2021-07-28",
+     "additional_time": "16:21",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-753-mln-zl/",
+     "note": "total demand 2,205.9 both series"
+    },
+    {
+     "trade_date": "2021-08-11",
+     "settle": "2021-08-13",
+     "size_mln": 155,
+     "demand_mln": null,
+     "published": "2021-08-11",
+     "time": "14:39",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-6005-mln-zl-popyt-127-mld-zl/",
+     "yield_pct": 2.095,
+     "min_price": 978.96,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 25,
+     "additional_published": "2021-08-11",
+     "additional_time": "18:19",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-111-mln-zl/",
+     "note": "total demand 1,270.5 both series"
+    },
+    {
+     "trade_date": "2021-09-08",
+     "settle": "2021-09-10",
+     "size_mln": 477.5,
+     "demand_mln": null,
+     "published": "2021-09-08",
+     "time": "12:25",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-212-mld-zl/",
+     "yield_pct": 2.199,
+     "min_price": 973.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 0,
+     "additional_published": "2021-09-08",
+     "additional_time": "14:32",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-61-mln-zl/",
+     "note": "total demand 2,297 all series"
+    },
+    {
+     "trade_date": "2021-09-22",
+     "settle": "2021-09-24",
+     "size_mln": 213,
+     "demand_mln": null,
+     "published": "2021-09-22",
+     "time": "15:06",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-066-mld-zl-popyt-075-mld-zl/",
+     "yield_pct": 2.243,
+     "min_price": 970.57,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "note": "total demand 749.255 all series"
+    },
+    {
+     "trade_date": "2021-10-11",
+     "settle": "2021-10-13",
+     "size_mln": 10,
+     "demand_mln": 60,
+     "published": "2021-10-11",
+     "time": "12:09",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-cztery-serie-obligacji-za-588-mln-zl/",
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 0,
+     "additional_published": "2021-10-11",
+     "additional_time": "14:45",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-116-mln-zl/"
+    },
+    {
+     "trade_date": "2021-10-25",
+     "settle": "2021-10-27",
+     "size_mln": 50,
+     "demand_mln": null,
+     "published": "2021-10-25",
+     "time": "12:19",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gospodarka/bgk-sprzedal-obligacje-za-5167-mln-zl/",
+     "yield_pct": 2.953,
+     "min_price": 931.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 0,
+     "additional_published": "2021-10-25",
+     "additional_time": "14:56",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-41-mln-zl/",
+     "note": "total demand 530.2 all series"
+    }
+   ],
+   "catalyst_listing": "2021-03-11",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2021-03-11 (before 12 Mar settlement: treat as admission date); GPW resolution 239/2021 of 8 Mar 2021 (not earlier than 10 Mar); BGK ESPI 4/2021 2021-03-09 16:22:07 (stockwatch.pl)",
+   "group": "fpc_fixed",
+   "outstanding_path": [
+    {
+     "trade_date": "2021-03-10",
+     "settle": "2021-03-12",
+     "published": "2021-03-10",
+     "time": "13:13",
+     "cum_bn": 5.234
+    },
+    {
+     "trade_date": "2021-03-31",
+     "settle": "2021-04-02",
+     "published": "2021-03-31",
+     "time": "13:06",
+     "cum_bn": 7.349
+    },
+    {
+     "trade_date": "2021-04-15",
+     "settle": "2021-04-19",
+     "published": "2021-04-15",
+     "time": "12:58",
+     "cum_bn": 8.774
+    },
+    {
+     "trade_date": "2021-04-27",
+     "settle": "2021-04-29",
+     "published": "2021-04-27",
+     "time": "14:15",
+     "cum_bn": 11.73
+    },
+    {
+     "trade_date": "2021-06-07",
+     "settle": "2021-06-09",
+     "published": "2021-06-07",
+     "time": "12:37",
+     "cum_bn": 12.402
+    },
+    {
+     "trade_date": "2021-06-30",
+     "settle": "2021-07-02",
+     "published": "2021-06-30",
+     "time": "12:51",
+     "cum_bn": 12.731
+    },
+    {
+     "trade_date": "2021-07-14",
+     "settle": "2021-07-16",
+     "published": "2021-07-14",
+     "time": "12:52",
+     "cum_bn": 13.25
+    },
+    {
+     "trade_date": "2021-07-28",
+     "settle": "2021-07-30",
+     "published": "2021-07-28",
+     "time": "12:26",
+     "cum_bn": 13.383
+    },
+    {
+     "trade_date": "2021-08-11",
+     "settle": "2021-08-13",
+     "published": "2021-08-11",
+     "time": "14:39",
+     "cum_bn": 13.538
+    },
+    {
+     "trade_date": "2021-09-08",
+     "settle": "2021-09-10",
+     "published": "2021-09-08",
+     "time": "12:25",
+     "cum_bn": 14.015
+    },
+    {
+     "trade_date": "2021-09-22",
+     "settle": "2021-09-24",
+     "published": "2021-09-22",
+     "time": "15:06",
+     "cum_bn": 14.228
+    },
+    {
+     "trade_date": "2021-10-11",
+     "settle": "2021-10-13",
+     "published": "2021-10-11",
+     "time": "12:09",
+     "cum_bn": 14.238
+    },
+    {
+     "trade_date": "2021-10-25",
+     "settle": "2021-10-27",
+     "published": "2021-10-25",
+     "time": "12:19",
+     "cum_bn": 14.288
+    }
+   ]
+  },
+  {
+   "ticker": "FPC0631",
+   "isin": "PL0000500328",
+   "coupon_type": "floating",
+   "coupon": null,
+   "margin": 0.5,
+   "index": "WIBOR 6M",
+   "freq": 2,
+   "coupon_dates": "12 Jun / 12 Dec; first period 2021-05-12 to 2021-12-12 (obligacje.pl)",
+   "maturity": "2031-06-12",
+   "first_issue": "2021-05-10",
+   "issues": [
+    {
+     "trade_date": "2021-05-10",
+     "settle": "2021-05-12",
+     "size_mln": 4183.67,
+     "demand_mln": null,
+     "published": "2021-05-10",
+     "time": "13:38",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-419-mld-zl-popyt-522-mld-zl/",
+     "min_price": 991.15,
+     "additional_sale_mln": 296.2,
+     "additional_published": "2021-05-10",
+     "additional_time": "15:42",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-2962-mln-zl/",
+     "note": "first floating FPC; total demand 5,221.87 incl. FPC1140; ISBnews offer post says settlement '2 maja' (typo, 12 May)"
+    },
+    {
+     "trade_date": "2021-05-24",
+     "settle": "2021-05-26",
+     "size_mln": 2095.8,
+     "demand_mln": 2545.8,
+     "published": "2021-05-24",
+     "time": "12:29",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-21-mld-zl-popyt-555-mld-zl/",
+     "min_price": 986.5,
+     "settle_basis": "stated in BGK offer announcement",
+     "additional_sale_mln": 107,
+     "additional_published": "2021-05-24",
+     "additional_time": "15:18",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-107-mln-zl/",
+     "note": "headline says demand 5.55bn, body 2,545.8"
+    },
+    {
+     "trade_date": "2021-06-07",
+     "settle": "2021-06-09",
+     "size_mln": 1274.424,
+     "demand_mln": null,
+     "published": "2021-06-07",
+     "time": "12:37",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-195-mld-zl-popyt-236-mld-zl/",
+     "min_price": 986.6,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 32,
+     "additional_published": "2021-06-07",
+     "additional_time": "15:03",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-328-mln-zl/"
+    },
+    {
+     "trade_date": "2021-06-30",
+     "settle": "2021-07-02",
+     "size_mln": 1103.6,
+     "demand_mln": null,
+     "published": "2021-06-30",
+     "time": "12:51",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-143-mld-zl-popyt-155-mld-zl/",
+     "min_price": 986.65,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 32.9,
+     "additional_published": "2021-06-30",
+     "additional_time": "14:51",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-1459-mln-zl/"
+    },
+    {
+     "trade_date": "2021-07-14",
+     "settle": "2021-07-16",
+     "size_mln": 703.543,
+     "demand_mln": null,
+     "published": "2021-07-14",
+     "time": "12:52",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-122-mld-zl/",
+     "min_price": 986.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 121.5,
+     "additional_published": "2021-07-14",
+     "additional_time": "15:03",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-160-mln-zl/"
+    },
+    {
+     "trade_date": "2021-07-28",
+     "settle": "2021-07-30",
+     "size_mln": 951,
+     "demand_mln": null,
+     "published": "2021-07-28",
+     "time": "12:26",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-108-mld-zl/",
+     "min_price": 986.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 65.3,
+     "additional_published": "2021-07-28",
+     "additional_time": "16:21",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-753-mln-zl/"
+    },
+    {
+     "trade_date": "2021-08-11",
+     "settle": "2021-08-13",
+     "size_mln": 445.5,
+     "demand_mln": null,
+     "published": "2021-08-11",
+     "time": "14:39",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-6005-mln-zl-popyt-127-mld-zl/",
+     "min_price": 985.5,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 86,
+     "additional_published": "2021-08-11",
+     "additional_time": "18:19",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-111-mln-zl/"
+    },
+    {
+     "trade_date": "2021-09-08",
+     "settle": "2021-09-10",
+     "size_mln": 1330.5,
+     "demand_mln": null,
+     "published": "2021-09-08",
+     "time": "12:25",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-212-mld-zl/",
+     "min_price": 986.01,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 3,
+     "additional_published": "2021-09-08",
+     "additional_time": "14:32",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-61-mln-zl/"
+    },
+    {
+     "trade_date": "2021-09-22",
+     "settle": "2021-09-24",
+     "size_mln": 187.6,
+     "demand_mln": null,
+     "published": "2021-09-22",
+     "time": "15:06",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-066-mld-zl-popyt-075-mld-zl/",
+     "min_price": 986.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)"
+    },
+    {
+     "trade_date": "2021-10-11",
+     "settle": "2021-10-13",
+     "size_mln": 411,
+     "demand_mln": 461,
+     "published": "2021-10-11",
+     "time": "12:09",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-cztery-serie-obligacji-za-588-mln-zl/",
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 10.6,
+     "additional_published": "2021-10-11",
+     "additional_time": "14:45",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-116-mln-zl/"
+    },
+    {
+     "trade_date": "2021-10-25",
+     "settle": "2021-10-27",
+     "size_mln": 324.7,
+     "demand_mln": null,
+     "published": "2021-10-25",
+     "time": "12:19",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gospodarka/bgk-sprzedal-obligacje-za-5167-mln-zl/",
+     "min_price": 981.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 41,
+     "additional_published": "2021-10-25",
+     "additional_time": "14:56",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-41-mln-zl/"
+    },
+    {
+     "trade_date": "2021-11-08",
+     "settle": "2021-11-10",
+     "size_mln": 204.5,
+     "demand_mln": null,
+     "published": "2021-11-08",
+     "time": "12:24",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-3045-mln-zl-popyt/",
+     "min_price": 975.0,
+     "settle_basis": "T+2 per BGK auction rules (inferred, not stated in source)",
+     "additional_sale_mln": 7,
+     "additional_published": "2021-11-08",
+     "additional_time": "14:42",
+     "additional_source_url": "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-8-mln-zl/"
+    }
+   ],
+   "catalyst_listing": "2021-05-11",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2021-05-11; GPW resolution 497/2021 of 7 May 2021 (strefainwestorow 2021-05-07 14:04, not earlier than 10 May); BGK ESPI 9/2021 2021-05-07 14:50 (fxmag.pl)",
+   "margin_basis": "obligacje.pl series page 'WIBOR 6M + 0.5%' (static term) and press 'WIBOR 6M plus 0,5 pkt proc.'; list emisyjny 2/2021 not read (bgk.pl 403)",
+   "group": "fpc_floating",
+   "outstanding_path": [
+    {
+     "trade_date": "2021-05-10",
+     "settle": "2021-05-12",
+     "published": "2021-05-10",
+     "time": "13:38",
+     "cum_bn": 4.184
+    },
+    {
+     "trade_date": "2021-05-24",
+     "settle": "2021-05-26",
+     "published": "2021-05-24",
+     "time": "12:29",
+     "cum_bn": 6.279
+    },
+    {
+     "trade_date": "2021-06-07",
+     "settle": "2021-06-09",
+     "published": "2021-06-07",
+     "time": "12:37",
+     "cum_bn": 7.554
+    },
+    {
+     "trade_date": "2021-06-30",
+     "settle": "2021-07-02",
+     "published": "2021-06-30",
+     "time": "12:51",
+     "cum_bn": 8.657
+    },
+    {
+     "trade_date": "2021-07-14",
+     "settle": "2021-07-16",
+     "published": "2021-07-14",
+     "time": "12:52",
+     "cum_bn": 9.361
+    },
+    {
+     "trade_date": "2021-07-28",
+     "settle": "2021-07-30",
+     "published": "2021-07-28",
+     "time": "12:26",
+     "cum_bn": 10.312
+    },
+    {
+     "trade_date": "2021-08-11",
+     "settle": "2021-08-13",
+     "published": "2021-08-11",
+     "time": "14:39",
+     "cum_bn": 10.758
+    },
+    {
+     "trade_date": "2021-09-08",
+     "settle": "2021-09-10",
+     "published": "2021-09-08",
+     "time": "12:25",
+     "cum_bn": 12.088
+    },
+    {
+     "trade_date": "2021-09-22",
+     "settle": "2021-09-24",
+     "published": "2021-09-22",
+     "time": "15:06",
+     "cum_bn": 12.276
+    },
+    {
+     "trade_date": "2021-10-11",
+     "settle": "2021-10-13",
+     "published": "2021-10-11",
+     "time": "12:09",
+     "cum_bn": 12.687
+    },
+    {
+     "trade_date": "2021-10-25",
+     "settle": "2021-10-27",
+     "published": "2021-10-25",
+     "time": "12:19",
+     "cum_bn": 13.011
+    },
+    {
+     "trade_date": "2021-11-08",
+     "settle": "2021-11-10",
+     "published": "2021-11-08",
+     "time": "12:24",
+     "cum_bn": 13.216
+    }
+   ]
+  },
+  {
+   "ticker": "PFR0324",
+   "isin": "PLPFR0000019",
+   "coupon_type": "fixed",
+   "coupon": 1.375,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2024-03-29",
+   "first_issue": "2020-04-27",
+   "issues": [
+    {
+     "trade_date": "2020-04-27",
+     "settle": "2020-04-27",
+     "size_mln": 16325,
+     "demand_mln": null,
+     "published": "2020-04-27",
+     "time": "13:48",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-sprzedal-w-pierwszej-emisji-koronaobligacji-papiery-za-163-mld-zl/",
+     "issue_price_per_1m": 998890,
+     "settle_basis": "first coupon period starts 2020-04-27 (obligacje.pl)",
+     "note": "first PFR Financial Shield issue; programme up to PLN 100bn; banks (Pekao 6,000, BNP 1,000)"
+    }
+   ],
+   "catalyst_listing": "2020-05-28",
+   "catalyst_basis": "Catalyst debut 28 May 2020 announced by GPW (ISBnews 2020-05-27 14:42, https://inwestycje.pl/gielda/koronaobligacje-pfr-zadebiutuja-na-catalyst-we-czwartek/); ASO (alternative) Catalyst segment per obligacje.pl",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-04-27",
+     "settle": "2020-04-27",
+     "published": "2020-04-27",
+     "time": "13:48",
+     "cum_bn": 16.325
+    }
+   ]
+  },
+  {
+   "ticker": "PFR0325",
+   "isin": "PLPFR0000027",
+   "coupon_type": "fixed",
+   "coupon": 1.625,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2025-03-31",
+   "first_issue": "2020-05-08",
+   "issues": [
+    {
+     "trade_date": "2020-05-08",
+     "settle": "2020-05-08",
+     "size_mln": 18500,
+     "demand_mln": null,
+     "published": "2020-05-08",
+     "time": "15:50",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-sprzedal-koronaobligacje-o-wartosci-nominalnej-185-mld-zl/",
+     "issue_price_per_1m": 995870,
+     "settle_basis": "first coupon period starts 2020-05-08 (obligacje.pl)"
+    }
+   ],
+   "catalyst_listing": "2020-05-28",
+   "catalyst_basis": "Catalyst debut 28 May 2020 announced by GPW (ISBnews 2020-05-27 14:42, https://inwestycje.pl/gielda/koronaobligacje-pfr-zadebiutuja-na-catalyst-we-czwartek/)",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-05-08",
+     "settle": "2020-05-08",
+     "published": "2020-05-08",
+     "time": "15:50",
+     "cum_bn": 18.5
+    }
+   ]
+  },
+  {
+   "ticker": "PFR0925",
+   "isin": "PLPFR0000035",
+   "coupon_type": "fixed",
+   "coupon": 1.625,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2025-09-22",
+   "first_issue": "2020-05-22",
+   "issues": [
+    {
+     "trade_date": "2020-05-22",
+     "settle": "2020-05-22",
+     "size_mln": 15175,
+     "demand_mln": null,
+     "published": "2020-05-22",
+     "time": "15:58",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-sprzedal-koronaobligacje-o-wartosci-nominalnej-152-mld-zl/",
+     "issue_price_per_1m": 997340,
+     "settle_basis": "first coupon period starts 2020-05-22 (obligacje.pl)"
+    }
+   ],
+   "catalyst_listing": "2020-05-28",
+   "catalyst_basis": "Catalyst debut 28 May 2020 announced by GPW (ISBnews 2020-05-27 14:42, https://inwestycje.pl/gielda/koronaobligacje-pfr-zadebiutuja-na-catalyst-we-czwartek/)",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-05-22",
+     "settle": "2020-05-22",
+     "published": "2020-05-22",
+     "time": "15:58",
+     "cum_bn": 15.175
+    }
+   ]
+  },
+  {
+   "ticker": "PFR0627",
+   "isin": "PLPFR0000043",
+   "coupon_type": "fixed",
+   "coupon": 1.75,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2027-06-07",
+   "first_issue": "2020-06-05",
+   "issues": [
+    {
+     "trade_date": "2020-06-05",
+     "settle": "2020-06-05",
+     "size_mln": 10000,
+     "demand_mln": null,
+     "published": "2020-06-05",
+     "time": "18:19",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-sprzedal-koronaobligacje-o-wartosci-nominalnej-12-mld-zl/",
+     "issue_price_per_1m": 992320,
+     "settle_basis": "first coupon period starts 2020-06-05 (obligacje.pl)",
+     "note": "banks took all; terms announced 2020-06-05 14:22 (id 41363)"
+    }
+   ],
+   "catalyst_listing": "2020-07-27",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2020-07-27",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-06-05",
+     "settle": "2020-06-05",
+     "published": "2020-06-05",
+     "time": "18:19",
+     "cum_bn": 10.0
+    }
+   ]
+  },
+  {
+   "ticker": "PFR0330",
+   "isin": "PLPFR0000050",
+   "coupon_type": "fixed",
+   "coupon": 2.0,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2030-03-05",
+   "first_issue": "2020-06-05",
+   "issues": [
+    {
+     "trade_date": "2020-06-05",
+     "settle": "2020-06-05",
+     "size_mln": 2000,
+     "demand_mln": null,
+     "published": "2020-06-05",
+     "time": "18:19",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-sprzedal-koronaobligacje-o-wartosci-nominalnej-12-mld-zl/",
+     "issue_price_per_1m": 996540,
+     "settle_basis": "first coupon period starts 2020-06-05 (obligacje.pl)",
+     "note": "taken by PZU Zycie (yield 2.04%)"
+    },
+    {
+     "trade_date": "2021-02-03",
+     "settle": null,
+     "size_mln": 1250,
+     "demand_mln": null,
+     "published": "2021-02-03",
+     "time": "15:24",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-po-dzisiejszej-emisji-laczna-wartosc-koronaobligacji-719-mld-zl/",
+     "issue_price_per_1m": 1023315.07,
+     "note": "tap as series PFR0330B (same ISIN per obligacje.pl); terms announced 2021-02-03 13:21 ISBnews / PAP 12:42 (strefainwestorow); result via Borys tweet"
+    }
+   ],
+   "catalyst_listing": "2021-03-23",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2021-03-23",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-06-05",
+     "settle": "2020-06-05",
+     "published": "2020-06-05",
+     "time": "18:19",
+     "cum_bn": 2.0
+    },
+    {
+     "trade_date": "2021-02-03",
+     "settle": null,
+     "published": "2021-02-03",
+     "time": "15:24",
+     "cum_bn": 3.25
+    }
+   ]
+  },
+  {
+   "ticker": "PFR0927",
+   "isin": "PLPFR0000076",
+   "coupon_type": "fixed",
+   "coupon": 1.5,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2027-09-30",
+   "first_issue": "2020-12-14",
+   "issues": [
+    {
+     "trade_date": "2020-12-14",
+     "settle": "2020-12-14",
+     "size_mln": 2000,
+     "demand_mln": null,
+     "published": "2020-12-14",
+     "time": "12:18",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-oferuje-7-letnie-koronaobligacje-o-wartosci-2-mld-zl/",
+     "issue_price_per_1m": 999990,
+     "settle_basis": "first coupon period starts 2020-12-14 (obligacje.pl)",
+     "note": "announced on the day 12:18; result (yield 1.516%, domestic banks) 2020-12-15 09:15 (id 59493)"
+    }
+   ],
+   "catalyst_listing": "2021-03-23",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2021-03-23",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-12-14",
+     "settle": "2020-12-14",
+     "published": "2020-12-14",
+     "time": "12:18",
+     "cum_bn": 2.0
+    }
+   ]
+  },
+  {
+   "ticker": "PF10927",
+   "alt_ticker": "PFR092027",
+   "isin": "PLPFR0000084",
+   "coupon_type": "fixed",
+   "coupon": 1.375,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2027-09-30",
+   "first_issue": "2020-12-23",
+   "issues": [
+    {
+     "trade_date": "2020-12-23",
+     "settle": "2020-12-23",
+     "size_mln": 900,
+     "demand_mln": null,
+     "published": "2020-12-23",
+     "time": null,
+     "basis": "bankier.pl (PAP) headline 'PFR sprzedał obligacje za 900 mln zł, aby pozyskać środki dla PLL LOT' (article id 8026279); page 403, time not read; date from 'w środę' + first coupon period 2020-12-23 (obligacje.pl)",
+     "source_url": "https://www.bankier.pl/wiadomosc/PFR-sprzedal-obligacje-za-900-mln-zl-aby-pozyskac-srodki-dla-PLL-LOT-8026279.html",
+     "issue_price_per_1m": 992980,
+     "note": "LOT support; implied by PFR total 71.9bn after 3 Feb 2021"
+    }
+   ],
+   "catalyst_listing": "2021-03-23",
+   "catalyst_basis": "stockwatch.pl PF10927 'Data pierwszego notowania' 2021-03-23 (search snippet); obligacje.pl market GPW ASO",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-12-23",
+     "settle": "2020-12-23",
+     "published": "2020-12-23",
+     "time": null,
+     "cum_bn": 0.9
+    }
+   ]
+  },
+  {
+   "ticker": "PFR1227",
+   "isin": null,
+   "isin_note": "probably PLPFR0000068 (gap in ISIN sequence) - unverified",
+   "coupon_type": "fixed",
+   "coupon": 1.4,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2027-12-10",
+   "first_issue": "2020-12-14",
+   "issues": [
+    {
+     "trade_date": "2020-12-14",
+     "settle": "2020-12-10",
+     "size_mln": 500,
+     "demand_mln": null,
+     "published": "2020-12-14",
+     "time": "15:06",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-wyemitowal-obligacje-o-wartosci-nom-500-mln-zl-ktore-w-calosci-objal-ebi/",
+     "settle_basis": "issue letter: paid by 10 Dec 2020",
+     "note": "private placement to EIB; issue letter published 2020-12-03 15:18 (id 58533) with payment by 10 Dec"
+    }
+   ],
+   "catalyst_listing": null,
+   "catalyst_basis": "not found on gpwcatalyst.pl ('Brak danych'); EIB-held, treat as unlisted",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2020-12-14",
+     "settle": "2020-12-10",
+     "published": "2020-12-14",
+     "time": "15:06",
+     "cum_bn": 0.5
+    }
+   ]
+  },
+  {
+   "ticker": "PFR0827",
+   "isin": "PLPFR0000092",
+   "coupon_type": "fixed",
+   "coupon": 1.375,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2027-08-30",
+   "first_issue": "2021-01-15",
+   "issues": [
+    {
+     "trade_date": "2021-01-15",
+     "settle": "2021-01-15",
+     "size_mln": 5250,
+     "demand_mln": null,
+     "published": "2021-01-15",
+     "time": "15:07",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-sprzedal-obligacje-za-525-mld-zl/",
+     "issue_price_per_1m": 998760,
+     "settle_basis": "first coupon period starts 2021-01-15 (obligacje.pl)",
+     "note": "terms announced 2021-01-15 12:55 (id 62100); result via Borys tweet"
+    }
+   ],
+   "catalyst_listing": "2021-03-23",
+   "catalyst_basis": "gpwcatalyst.pl 'Data pierwszego notowania' 2021-03-23",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2021-01-15",
+     "settle": "2021-01-15",
+     "published": "2021-01-15",
+     "time": "15:07",
+     "cum_bn": 5.25
+    }
+   ]
+  },
+  {
+   "ticker": "PFR0228",
+   "isin": null,
+   "coupon_type": "fixed",
+   "coupon": 1.3,
+   "margin": null,
+   "freq": 1,
+   "maturity": "2028-02-05",
+   "first_issue": "2021-02-05",
+   "issues": [
+    {
+     "trade_date": "2021-02-05",
+     "settle": "2021-02-05",
+     "size_mln": 1000,
+     "demand_mln": null,
+     "published": "2021-01-29",
+     "time": "15:11",
+     "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+     "source_url": "https://inwestycje.pl/gielda/pfr-wyemituje-obligacje-7-letnie-o-wartosci-do-1-mld-zl-obejmie-je-ebi/",
+     "settle_basis": "issue letter: payment by 5 Feb 2021",
+     "note": "EIB private placement 'up to' 1,000m; announced 2021-01-29 15:11 (issue letter); execution amount not confirmed in a dated source (EIB VP on 2021-02-24 said EIB took tranches worth 2bn in early Feb)"
+    }
+   ],
+   "catalyst_listing": null,
+   "catalyst_basis": "EIB-held; no Catalyst page found (biznesradar PRF0228 is an unrelated PragmaGO bond)",
+   "group": "pfr",
+   "outstanding_path": [
+    {
+     "trade_date": "2021-02-05",
+     "settle": "2021-02-05",
+     "published": "2021-01-29",
+     "time": "15:11",
+     "cum_bn": 1.0
+    }
+   ]
+  }
+ ],
+ "quasi_inputs_row_templates": {
+  "fixed": [
+   [
+    "FPC0427",
+    "PL0000500260",
+    1.875,
+    "2027-04-27",
+    "<outstanding_bn as of C>",
+    "<Catalyst close at C>",
+    "<price note>",
+    "<last auction yield or null>"
+   ],
+   [
+    "FPC0630",
+    "PL0000500278",
+    2.125,
+    "2030-06-05",
+    "<outstanding_bn as of C>",
+    "<Catalyst close at C>",
+    "<price note>",
+    "<last auction yield or null>"
+   ],
+   [
+    "FPC0725",
+    "PL0000500286",
+    1.25,
+    "2025-07-03",
+    "<outstanding_bn as of C>",
+    "<Catalyst close at C>",
+    "<price note>",
+    "<last auction yield or null>"
+   ],
+   [
+    "FPC0733",
+    "PL0000500294",
+    2.25,
+    "2033-07-21",
+    "<outstanding_bn as of C>",
+    "<Catalyst close at C>",
+    "<price note>",
+    "<last auction yield or null>"
+   ],
+   [
+    "FPC1140",
+    "PL0000500302",
+    2.375,
+    "2040-11-27",
+    "<outstanding_bn as of C>",
+    "<Catalyst close at C>",
+    "<price note>",
+    "<last auction yield or null>"
+   ],
+   [
+    "FPC0328",
+    "PL0000500310",
+    1.75,
+    "2028-03-12",
+    "<outstanding_bn as of C>",
+    "<Catalyst close at C>",
+    "<price note>",
+    "<last auction yield or null>"
+   ]
+  ],
+  "floaters": [
+   [
+    "FPC0631",
+    "WIBOR 6M + 0.50%",
+    "2031-06-12",
+    "<outstanding_bn>",
+    "<Catalyst close at C>"
+   ]
+  ],
+  "pfr": [
+   [
+    "PFR0324",
+    1.375,
+    "2024-03-29",
+    "<outstanding_bn>"
+   ],
+   [
+    "PFR0325",
+    1.625,
+    "2025-03-31",
+    "<outstanding_bn>"
+   ],
+   [
+    "PFR0925",
+    1.625,
+    "2025-09-22",
+    "<outstanding_bn>"
+   ],
+   [
+    "PFR0627",
+    1.75,
+    "2027-06-07",
+    "<outstanding_bn>"
+   ],
+   [
+    "PFR0330",
+    2.0,
+    "2030-03-05",
+    "<outstanding_bn>"
+   ],
+   [
+    "PFR0927",
+    1.5,
+    "2027-09-30",
+    "<outstanding_bn>"
+   ],
+   [
+    "PF10927",
+    1.375,
+    "2027-09-30",
+    "<outstanding_bn>"
+   ],
+   [
+    "PFR1227",
+    1.4,
+    "2027-12-10",
+    "<outstanding_bn>"
+   ],
+   [
+    "PFR0827",
+    1.375,
+    "2027-08-30",
+    "<outstanding_bn>"
+   ],
+   [
+    "PFR0228",
+    1.3,
+    "2028-02-05",
+    "<outstanding_bn>"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "2020-04-08",
+   "time": "14:16",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "RPP/NBP communique: NBP will buy Treasury securities and State-Treasury-guaranteed debt securities on the secondary market in structural OMOs (makes BGK/PFR guaranteed bonds eligible)",
+   "source_url": "https://inwestycje.pl/gospodarka/nbp-bedzie-dalej-prowadzic-transakcje-repo/"
+  },
+  {
+   "date": "2020-04-08",
+   "time": "15:20",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP/PFR",
+   "event": "Glapinski: PFR will issue ST-guaranteed bonds for the Financial Shield; NBP may buy them from banks",
+   "source_url": "https://inwestycje.pl/gielda/pfr-bedzie-emitowal-obligacje-na-tarcze-finansowa-nbp-moze-je-odkupowac-od-bankow/"
+  },
+  {
+   "date": "2020-04-30",
+   "time": "10:33",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "First NBP outright buy incl. quasi: PFR0324, FPC0427 among series bought (13.18bn total)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-132-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2020-05-13",
+   "time": "17:14",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy: PFR0324 760, PFR0325 4,495 (as first reported), FPC0427 4,074.6",
+   "source_url": "https://inwestycje.pl/gielda/narodowy-bank-polski-skupil-obligacje-za-943-mld-zl-w-operacji-outright-buy/",
+   "correction_note": "a correction of the PFR0325 amount (to 3,495) followed; its publication date was not established - do not use before a dated mention"
+  },
+  {
+   "date": "2020-05-27",
+   "time": "14:42",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "GPW/PFR",
+   "event": "GPW: PFR bonds PFR0324, PFR0325, PFR0925 debut on Catalyst Thu 28 May 2020",
+   "source_url": "https://inwestycje.pl/gielda/koronaobligacje-pfr-zadebiutuja-na-catalyst-we-czwartek/"
+  },
+  {
+   "date": "2020-05-28",
+   "time": "09:07",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 27 May 2020: PFR0325 1,011, PFR0925 5,278, FPC0427 7,999.2",
+   "source_url": "https://inwestycje.pl/gielda/narodowy-bank-polski-skupil-obligacje-za-143-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2020-06-10",
+   "time": "17:56",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy: FPC0427 1,861.34, PFR0627 4,490, FPC0630 1,964.5",
+   "source_url": "https://inwestycje.pl/gielda/narodowy-bank-polski-skupil-obligacje-za-864-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2020-06-24",
+   "time": "16:20",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy: FPC0630 1,990.4 and PFR0325",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-241-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2020-07-08",
+   "time": "16:25",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy: FPC0725 2,686.76, PFR0627 150, FPC0630 1,537",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-514-mld-zl-mld-zl-popyt-584-mld-zl/"
+  },
+  {
+   "date": "2020-07-22",
+   "time": "15:11",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy: FPC0725 367.83, FPC0630 1,044.7",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-16-mld-zl-popyt-233-mld-zl/"
+  },
+  {
+   "date": "2020-08-19",
+   "time": "15:11",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy incl. FPC0725 and FPC0630",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-357-mln-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2020-09-16",
+   "time": "15:06",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy: FPC0630 125",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-685-mln-zl-w-operacji-outright-buy-popyt-157-mld-zl/"
+  },
+  {
+   "date": "2020-10-14",
+   "time": "15:14",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy: FPC0630 1,149.9",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-132-mld-zl-w-operacji-outright-buy-popyt-185-mld-zl/"
+  },
+  {
+   "date": "2020-11-19",
+   "time": "10:56",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "Borys: expects ~PLN 5bn bond issue around Feb 2021 for new SME shield",
+   "source_url": "https://inwestycje.pl/gielda/pfr-spodziewamy-sie-emisji-obligacji-na-ok-5-mld-zl-w-lutym-2021/"
+  },
+  {
+   "date": "2020-11-26",
+   "time": "12:52",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "Borys: Shield 2.0 bond issues ~PLN 20bn through ~April 2021, first ~5bn in January; tenors 3-10y",
+   "source_url": "https://inwestycje.pl/gospodarka/pfr-emisje-obligacji-dla-tarczy-2-0-to-ok-20-mld-zl-rusza-od-stycznia/"
+  },
+  {
+   "date": "2020-12-03",
+   "time": "11:00",
+   "basis": "ESPI timestamp (stockwatch.pl 2020-12-03 11:00:45)",
+   "issuer": "BGK",
+   "event": "BGK ESPI 45/2020: GPW resolution 934/2020 introduces up to 7.4bn FPC0733 to regulated market",
+   "source_url": "https://www.stockwatch.pl/komunikaty-spolek/bank-gospodarstwa-krajowego,wprowadzenie-obligacji-bgk-na-rzecz-funduszu-2020-12-03,espi,20201203_110045_0000206701"
+  },
+  {
+   "date": "2020-12-03",
+   "time": "15:18",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR1227 issue letter: up to 500m, 1.4%, mat 10 Dec 2027, EIB to subscribe",
+   "source_url": "https://inwestycje.pl/gospodarka/pfr-wyemituje-obligacje-7-letnie-o-wartosci-do-500-mln-zl-obejmie-je-ebi/"
+  },
+  {
+   "date": "2020-12-14",
+   "time": "12:18",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR0927 2bn 7y issue today, price 999,990, 1.5%",
+   "source_url": "https://inwestycje.pl/gielda/pfr-oferuje-7-letnie-koronaobligacje-o-wartosci-2-mld-zl/"
+  },
+  {
+   "date": "2020-12-14",
+   "time": "15:06",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR1227 500m issued, fully taken by EIB",
+   "source_url": "https://inwestycje.pl/gielda/pfr-wyemitowal-obligacje-o-wartosci-nom-500-mln-zl-ktore-w-calosci-objal-ebi/"
+  },
+  {
+   "date": "2020-12-15",
+   "time": "09:15",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR raised 2.5bn in 2 issues (PFR0927 2bn at 1.516% yield + EIB 0.5bn); cumulative PFR issuance 64.5bn",
+   "source_url": "https://inwestycje.pl/gielda/pfr-pozyskal-w-sumie-25-mld-zl-z-dwoch-emisji-obligacji/"
+  },
+  {
+   "date": "2020-12-16",
+   "time": "15:18",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy: FPC0630 1,144.42 (yield 1.97%)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-166-mld-zl-w-operacji-outright-buy-popyt-205-mld-zl/"
+  },
+  {
+   "date": "2020-12-31",
+   "time": "12:13",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "No FPC auctions in January 2021; February calendar due 29 Jan",
+   "source_url": "https://inwestycje.pl/gielda/bgk-nie-planuje-w-i-sprzedazy-obligacji-na-rzecz-funduszu-przeciw-covid-19/"
+  },
+  {
+   "date": "2021-01-14",
+   "time": "14:35",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "Borys: 5bn issue tomorrow; next issues most likely early February",
+   "source_url": "https://inwestycje.pl/gielda/pfr-kolejne-emisje-obligacji-najprawdopodobniej-w-lutym/"
+  },
+  {
+   "date": "2021-01-15",
+   "time": "12:55",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR0827 5.25bn 7y issue today, price 998,760, 1.375% (LOT support, large-firm shield, Shield 2.0)",
+   "source_url": "https://inwestycje.pl/gielda/pfr-wyemituje-dzis-7-letnie-obligacje-o-wartosci-525-mld-zl/"
+  },
+  {
+   "date": "2021-01-15",
+   "time": "15:07",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR0827 5.25bn issue completed (Borys tweet)",
+   "source_url": "https://inwestycje.pl/gielda/pfr-sprzedal-obligacje-za-525-mld-zl/"
+  },
+  {
+   "date": "2021-01-20",
+   "time": "14:52",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 20 Jan 2021: PFR0827 929 (yield 1.39%) - first NBP purchase of a 2021 PFR issue",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-149-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2021-01-29",
+   "time": "15:02",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "No FPC auctions in February 2021; March calendar due 26 Feb",
+   "source_url": "https://inwestycje.pl/gielda/bgk-nie-planuje-w-ii-sprzedazy-obligacji-na-rzecz-funduszu-przeciw-covid-19/"
+  },
+  {
+   "date": "2021-01-29",
+   "time": "15:11",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR0228 issue letter: up to 1bn, 1.3%, mat 5 Feb 2028, EIB to subscribe, payment by 5 Feb",
+   "source_url": "https://inwestycje.pl/gielda/pfr-wyemituje-obligacje-7-letnie-o-wartosci-do-1-mld-zl-obejmie-je-ebi/"
+  },
+  {
+   "date": "2021-02-03",
+   "time": "12:42",
+   "basis": "strefainwestorow.pl (PAP Biznes) timestamp",
+   "issuer": "PFR",
+   "event": "PAP: PFR to issue PFR0330B 1.25bn today; declared PFR issuance 72.9bn incl. planned 1bn EIB issue on 5 Feb",
+   "source_url": "https://strefainwestorow.pl/wiadomosci/20210203/pfr-wyemituje-w-srode-9-letnie-obligacje-za-125-mld-zl-list-emisyjny-opis"
+  },
+  {
+   "date": "2021-02-03",
+   "time": "13:21",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR0330B 1.25bn 9y tap today, price 1,023,315.07, 2%",
+   "source_url": "https://inwestycje.pl/gielda/pfr-oferuje-9-letnie-koronaobligacje-o-wartosci-125-mld-zl/"
+  },
+  {
+   "date": "2021-02-03",
+   "time": "15:24",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "PFR0330B issued; cumulative PFR bonds >71.9bn (Borys tweet)",
+   "source_url": "https://inwestycje.pl/gielda/pfr-po-dzisiejszej-emisji-laczna-wartosc-koronaobligacji-719-mld-zl/"
+  },
+  {
+   "date": "2021-02-03",
+   "time": "19:34",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "Pawlak: two more issues within 10 days incl. 5 Feb with EIB",
+   "source_url": "https://inwestycje.pl/gielda/pfr-planujemy-2-kolejne-emisje-obligacji-w-najblizszych-10-dniach/"
+  },
+  {
+   "date": "2021-02-05",
+   "time": "11:08",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "BGK board member Cieszynski: no current plans for bond issues financing aid programmes",
+   "source_url": "https://inwestycje.pl/gielda/bgk-nie-planuje-obecnie-emisji-obligacji-finansujacych-programy-pomocowe/"
+  },
+  {
+   "date": "2021-02-17",
+   "time": "16:10",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 17 Feb 2021: no FPC/PFR bought (Treasuries only)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-105-mld-zl-w-operacji-outright-buy-popyt-336-mld-zl/"
+  },
+  {
+   "date": "2021-02-22",
+   "time": "12:30",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "MF/PFR",
+   "event": "MF issued OF0423 zero-coupon 6.6bn to recapitalise PFR (not a PFR bond)",
+   "source_url": "https://inwestycje.pl/gielda/mf-wyemitowalo-zerokuponowe-obligacje-o-wartosci-66-mld-zl-na-rzecz-pfr/"
+  },
+  {
+   "date": "2021-02-24",
+   "time": "13:43",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR/EIB",
+   "event": "EIB VP Czerwinska: EIB took PFR tranches worth 2bn in early Feb; expects another ~2bn PFR issue in February",
+   "source_url": "https://inwestycje.pl/gielda/ebi-spodziewa-sie-objecia-emisji-obligacji-pfr-na-ok-2-mld-zl-w-lutym/"
+  },
+  {
+   "date": "2021-02-26",
+   "time": "15:07",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "March 2021 calendar: auctions 10 Mar and 31 Mar (optional); new series FPC0328 with FPC0733, FPC1140; results by 12:00",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-przetargi-obligacji-na-rzecz-funduszu-przeciwcovid/"
+  },
+  {
+   "date": "2021-03-05",
+   "time": "15:31",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "FPC0328 issue letter: 1.75% fixed, maturity 12 Mar 2028, size 25bn; 2021 cap on all FPC issues PLN 33.2bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-emisje-obligacji-na-max-332-mld-zl-do-konca-biezacego-roku/"
+  },
+  {
+   "date": "2021-03-08",
+   "time": "16:03",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 10 Mar auction FPC0328/FPC0733/FPC1140 min 1bn, settle 12 Mar",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-12-19-letnie-obligacje-za-min-1-mld-zl/"
+  },
+  {
+   "date": "2021-03-09",
+   "time": "16:22",
+   "basis": "ESPI timestamp in stockwatch.pl URL (20210309_162207)",
+   "issuer": "BGK",
+   "event": "BGK ESPI 4/2021: GPW introduces FPC0328, FPC0733, FPC1140 to regulated market",
+   "source_url": "https://www.stockwatch.pl/komunikaty-spolek/bank-gospodarstwa-krajowego,wprowadzenie-obligacji-bgk-na-rzecz-funduszu-2021-03-09,espi,20210309_162207_0000213580"
+  },
+  {
+   "date": "2021-03-17",
+   "time": "17:41",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 17 Mar 2021: FPC0328 1,530.92 (1.82%)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-375-mld-zl-w-operacji-outright-buy-popyt-508-mld-zl/"
+  },
+  {
+   "date": "2021-03-29",
+   "time": "15:56",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 31 Mar auction FPC0328/FPC0733/FPC1140 min 1bn, settle 2 Apr",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-12-19-letnie-obligacje-za-min-1-mld-zl-2/"
+  },
+  {
+   "date": "2021-03-31",
+   "time": "19:08",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "April calendar: auctions 15 and 28 Apr (FPC0328, FPC0733, FPC1140)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-przetargi-obligacji-na-rzecz-funduszu-przeciwcovid-2/"
+  },
+  {
+   "date": "2021-04-13",
+   "time": "15:52",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 15 Apr auction min 1bn, settle 19 Apr",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-12-19-letnie-obligacje-za-min-1-mld-zl-3/"
+  },
+  {
+   "date": "2021-04-14",
+   "time": "16:37",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 14 Apr 2021: FPC0328 254.85 (1.92%), FPC0630 300 (2.16%)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-539-mld-zl-w-operacji-outright-buy-popyt-726-mld-zl/"
+  },
+  {
+   "date": "2021-04-23",
+   "time": "12:12",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Auction moved to 27 Apr from 28 Apr, supply min 1bn (FPC0328, FPC0733, FPC1140)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-przesunal-przetarg-obligacji-na-27-iv-z-28-iv-wartosc-podazy-min-1-mld-zl/"
+  },
+  {
+   "date": "2021-04-29",
+   "time": "18:22",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 29 Apr 2021: FPC0328 127 (1.89%)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-5-mld-zl-w-operacji-outright-buy-popyt-986-mld-zl/"
+  },
+  {
+   "date": "2021-04-30",
+   "time": "16:17",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "May calendar: 10 May (FPC0631 and/or FPC1140) and 24 May (FPC0328, FPC0631, FPC0733, FPC1140)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-przetargi-obligacji-na-rzecz-funduszu-przeciwcovid-10-i-24-v/"
+  },
+  {
+   "date": "2021-05-06",
+   "time": "17:50",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 10 May auction - FPC0631 offered for the first time + FPC1140, min 1bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-10-i-19-letnie-obligacje-za-min-1-mld-zl-na-przetargu-10-maja/"
+  },
+  {
+   "date": "2021-05-07",
+   "time": "14:04",
+   "basis": "strefainwestorow.pl GPW communique timestamp",
+   "issuer": "GPW",
+   "event": "GPW resolution 497/2021: FPC0631 introduced to Catalyst (parallel market) from KDPW registration, not earlier than 10 May 2021",
+   "source_url": "https://strefainwestorow.pl/wiadomosci/20210507/gpw-wprowadzenia-do-obrotu-na-catalyst-obligacji-na-okaziciela-fpc0631"
+  },
+  {
+   "date": "2021-05-07",
+   "time": "14:50",
+   "basis": "fxmag.pl ESPI headline timestamp",
+   "issuer": "BGK",
+   "event": "BGK ESPI 9/2021: FPC0631 introduced to GPW regulated market",
+   "source_url": "https://www.fxmag.pl/artykul/bank-gospodarstwa-krajowego-wprowadzenie-obligacji-bgk-na-rzecz-funduszu-przeciwdzialania-covid-19-fpc0631-do-obrotu-na-rynku-regulowanym-gpw-sa-2021-05-07-1450"
+  },
+  {
+   "date": "2021-05-12",
+   "time": "17:12",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 12 May 2021: FPC0328 134.6 (1.99%), FPC0630 142.56 (2.47%)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-797-mld-zl-w-operacji-outright-buy-popyt-1109-mld-zl/"
+  },
+  {
+   "date": "2021-05-20",
+   "time": "16:59",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 24 May auction FPC0631 min 1bn, settle 26 May",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-10-letnie-obligacje-za-min-1-mld-zl/"
+  },
+  {
+   "date": "2021-05-26",
+   "time": "19:51",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 26 May 2021: only BGK bonds - FPC0328 1,744.2 (1.92%), FPC0630 286.7 (2.61%)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-203-mld-zl-w-operacji-outright-buy-popyt-679-mld-zl/"
+  },
+  {
+   "date": "2021-05-31",
+   "time": "19:27",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "June calendar: 7 Jun (FPC0328, FPC0631) and 30 Jun (basket FPC0328/0631/0733/1140); foreign issue possible",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-przetargi-obligacji-na-rzecz-funduszu-przeciwcovid-7-i-30-czerwca/"
+  },
+  {
+   "date": "2021-06-02",
+   "time": "16:39",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 7 Jun auction FPC0328 + FPC0631 min 1bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-i-10-letnie-obligacje-za-min-1-mld-zl/"
+  },
+  {
+   "date": "2021-06-16",
+   "time": "15:47",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 16 Jun 2021: FPC0328 73 (2.05%), FPC0630 276.54 (2.4%)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-203-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2021-06-28",
+   "time": "15:10",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 30 Jun auction FPC0328 + FPC0631 min 1bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-i-10-letnie-obligacje-za-min-1-mld-zl-2/"
+  },
+  {
+   "date": "2021-06-30",
+   "time": "16:56",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "July calendar: 14 and 28 Jul (FPC0328, FPC0631, FPC0733, FPC1140 + a new FPC series)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-przetargi-obligacji-na-rzecz-funduszu-przeciwcovid-14-i-28-lipca/"
+  },
+  {
+   "date": "2021-07-02",
+   "time": "09:51",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "EUR 500m 10y FPC eurobond priced (0.50% coupon, 0.607% yield, mat 8 Jul 2031) - non-PLN",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferowal-obligacje-o-wartosci-500-mln-euro-przy-ponad-590-mln-euro-popytu/"
+  },
+  {
+   "date": "2021-07-12",
+   "time": "15:03",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 14 Jul auction FPC0328 + FPC0631 min 1bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-i-10-letnie-obligacje-za-min-1-mld-zl-3/"
+  },
+  {
+   "date": "2021-07-16",
+   "time": "15:37",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy (July 2021): FPC0328 85, FPC0630 622.31",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-436-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2021-07-26",
+   "time": "15:27",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 28 Jul auction FPC0328 + FPC0631 min 1bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-i-10-letnie-obligacje-za-min-1-mld-zl-4/"
+  },
+  {
+   "date": "2021-07-30",
+   "time": "15:13",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "August calendar: one auction 11 Aug (FPC0631; basket FPC0328/0733/1140)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-przetarg-obligacji-na-rzecz-funduszu-przeciwcovid/"
+  },
+  {
+   "date": "2021-08-09",
+   "time": "20:25",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 11 Aug auction FPC0328 + FPC0631 min 0.5bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-i-10-letnie-obligacje-za-min-05-mld-zl-na-przetargu-11-sierpnia/"
+  },
+  {
+   "date": "2021-08-18",
+   "time": "18:43",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 18 Aug 2021: FPC0328 5, FPC0630 23.5",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-105-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2021-09-07",
+   "time": null,
+   "basis": "strefainwestorow.pl URL date; time not read",
+   "issuer": "GPW",
+   "event": "GPW resolution 870/2021: admission/introduction of up to 5m additional FPC0725 bonds (reopening)",
+   "source_url": "https://strefainwestorow.pl/wiadomosci/20210907/gpw-w-sprawie-dopuszczenia-i-wprowadzenia-do-obrotu-na-catalyst-obligacji-na"
+  },
+  {
+   "date": "2021-09-08",
+   "time": "09:52",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "PFR",
+   "event": "Government plans to let PFR service interest on shield bonds from unspent proceeds (legislative list)",
+   "source_url": "https://inwestycje.pl/gospodarka/rzad-chce-by-pfr-prowadzil-obsluge-odsetek-od-obligacji-na-tarcze-finansowa/"
+  },
+  {
+   "date": "2021-09-15",
+   "time": "15:52",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 15 Sep 2021: FPC0328 1,100, FPC0630 300",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-183-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2021-09-20",
+   "time": "15:06",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer for the 22 Sep auction (text says '8 września' and 'FPC0325' - copy errors; means FPC0725, FPC0328, FPC0631), min 1bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-4-7-i-10-letnie-obligacje/"
+  },
+  {
+   "date": "2021-09-30",
+   "time": "15:52",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "October calendar: 11 and 25 Oct (FPC0725, FPC0328, FPC0631, FPC0733, FPC1140)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-przetargi-obligacji-na-rzecz-funduszu-przeciwdzialania-covid-19-4/"
+  },
+  {
+   "date": "2021-10-07",
+   "time": "09:58",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "EUR 500m 7y FPC eurobond priced, issue 13 Oct 2021, Luxembourg listing - non-PLN",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferowal-obligacje-o-wartosci-500-mln-euro-przy-ponad-900-mln-euro-popytu/"
+  },
+  {
+   "date": "2021-10-07",
+   "time": "15:02",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 11 Oct auction FPC0725/FPC0328/FPC0631/FPC0733 min 0.5bn; 2021 FPC issuance cap now max PLN 39.7bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-na-przetargu-11-x-zaoferuje-4-serie-obligacji-za-minimum-05-mld-zl/"
+  },
+  {
+   "date": "2021-10-13",
+   "time": "15:35",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 13 Oct 2021: FPC0328 278",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-058-mld-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2021-10-21",
+   "time": "16:03",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 25 Oct auction FPC0328/FPC0631/FPC1140 min 0.5bn",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-10-19-letnie-obligacje-za-min-500-mln-zl/"
+  },
+  {
+   "date": "2021-10-29",
+   "time": "17:10",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "November calendar: 8 and 29 Nov (basket FPC0725/0328/0631/0733/1140)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-przetargi-obligacji/"
+  },
+  {
+   "date": "2021-11-04",
+   "time": "15:25",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Offer: 8 Nov auction FPC0631 + FPC1140 min 250m",
+   "source_url": "https://inwestycje.pl/gielda/bgk-zaoferuje-10-19-letnie-obligacje-za-min-250-mln-zl/"
+  },
+  {
+   "date": "2021-11-17",
+   "time": "15:49",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Outright buy 17 Nov 2021: FPC0328 116.5 (last 2021 operation)",
+   "source_url": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-3665-mln-zl-w-operacji-outright-buy/"
+  },
+  {
+   "date": "2021-11-25",
+   "time": "15:42",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "29 Nov 2021 FPC auction cancelled",
+   "source_url": "https://inwestycje.pl/gielda/bgk-odwolal-przetarg-obligacji/"
+  },
+  {
+   "date": "2021-11-30",
+   "time": "15:57",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "December calendar: optional auction 15 Dec (FPC0725/0328/0631/0733/1140)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-planuje-opcjonalny-przetarg-obligacji/"
+  },
+  {
+   "date": "2021-12-06",
+   "time": "16:23",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "CEO Daszynska-Muzyczka: FPC auctions remain an option, hopes further FPC funding not needed",
+   "source_url": "https://inwestycje.pl/gospodarka/bgk-emisje-obligacji-dla-funduszu-przeciwcovid-pozostana-jako-opcja/"
+  },
+  {
+   "date": "2021-12-09",
+   "time": "16:43",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "NBP",
+   "event": "Glapinski: asset purchases suspended (no further structural operation announced)",
+   "source_url": "https://inwestycje.pl/gospodarka/skup-aktywow-zawieszony-ale-w-razie-potrzeby-moze-byc-wznowiony/"
+  },
+  {
+   "date": "2021-12-13",
+   "time": "15:25",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "issuer": "BGK",
+   "event": "Optional 15 Dec 2021 FPC auction will not take place",
+   "source_url": "https://inwestycje.pl/gielda/przetarg-obligacji-na-rzecz-funduszu-przeciwcovid-15-xii-nie-odbedzie-sie/"
+  }
+ ],
+ "plans": [
+  {
+   "issuer": "BGK",
+   "date": "2021-03-05",
+   "time": "15:31",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "FPC 2021 issuance cap: total nominal of FPC bonds issued 1 Jan-31 Dec 2021 under all issue letters not to exceed PLN 33.2bn (FPC0328 issue letter)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-emisje-obligacji-na-max-332-mld-zl-do-konca-biezacego-roku/"
+  },
+  {
+   "issuer": "BGK",
+   "date": "2021-10-07",
+   "time": "15:02",
+   "basis": "inwestycje.pl republication (PAP-style item); WP post time",
+   "item": "2021 FPC bond issuance to be at most PLN 39.7bn (raised cap)",
+   "source_url": "https://inwestycje.pl/gielda/bgk-na-przetargu-11-x-zaoferuje-4-serie-obligacji-za-minimum-05-mld-zl/"
+  },
+  {
+   "issuer": "BGK",
+   "date": "2020-12-31",
+   "time": "12:13",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "No FPC auctions in January 2021",
+   "source_url": "https://inwestycje.pl/gielda/bgk-nie-planuje-w-i-sprzedazy-obligacji-na-rzecz-funduszu-przeciw-covid-19/"
+  },
+  {
+   "issuer": "BGK",
+   "date": "2021-01-29",
+   "time": "15:02",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "No FPC auctions in February 2021",
+   "source_url": "https://inwestycje.pl/gielda/bgk-nie-planuje-w-ii-sprzedazy-obligacji-na-rzecz-funduszu-przeciw-covid-19/"
+  },
+  {
+   "issuer": "BGK",
+   "date": "2021-04-28",
+   "time": "19:19",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "FPC inflows in 2020 totalled PLN 110.4bn (context, published 28 Apr 2021)",
+   "source_url": "https://inwestycje.pl/gospodarka/bgk-wygenerowal-120-mld-zl-wsparcia-finansowego-dla-gospodarki-w-2020/"
+  },
+  {
+   "issuer": "BGK",
+   "date": "2021-12-06",
+   "time": "16:23",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "Dec 2021: FPC auctions kept as an option; CEO hopes further funding not needed",
+   "source_url": "https://inwestycje.pl/gospodarka/bgk-emisje-obligacji-dla-funduszu-przeciwcovid-pozostana-jako-opcja/"
+  },
+  {
+   "issuer": "PFR",
+   "date": "2020-11-19",
+   "time": "10:56",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "~PLN 5bn issue expected around Feb 2021",
+   "source_url": "https://inwestycje.pl/gielda/pfr-spodziewamy-sie-emisji-obligacji-na-ok-5-mld-zl-w-lutym-2021/"
+  },
+  {
+   "issuer": "PFR",
+   "date": "2020-11-26",
+   "time": "12:52",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "Shield 2.0 bond issuance ~PLN 20bn into ~April 2021, first ~5bn in January 2021",
+   "source_url": "https://inwestycje.pl/gospodarka/pfr-emisje-obligacji-dla-tarczy-2-0-to-ok-20-mld-zl-rusza-od-stycznia/"
+  },
+  {
+   "issuer": "PFR",
+   "date": "2021-01-14",
+   "time": "14:35",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "After 15 Jan 5bn issue, next issues likely early February, depending on payouts",
+   "source_url": "https://inwestycje.pl/gielda/pfr-kolejne-emisje-obligacji-najprawdopodobniej-w-lutym/"
+  },
+  {
+   "issuer": "PFR",
+   "date": "2021-02-03",
+   "time": "19:34",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "Two more issues within 10 days of 3 Feb 2021 incl. 5 Feb EIB issue",
+   "source_url": "https://inwestycje.pl/gielda/pfr-planujemy-2-kolejne-emisje-obligacji-w-najblizszych-10-dniach/"
+  },
+  {
+   "issuer": "PFR",
+   "date": "2020-04-29",
+   "time": "10:03",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+   "item": "Programme size up to PLN 100bn (Shield 1.0); issues every 1-2 weeks ~15bn (2020 context)",
+   "source_url": "https://inwestycje.pl/gielda/kolejne-emisje-koronaobligacji-co-1-2-tygodnie-po-ok-15-mld-zl-poinformowal-prezes-pfr-pawel-borys/"
+  }
+ ],
+ "meta": {
+  "time_zone": "Europe/Warsaw",
+  "default_basis": "inwestycje.pl republication of ISBnews; WordPress post time (Europe/Warsaw). Upper bound: original BGK/PFR release and ISBnews wire may be minutes earlier",
+  "sizes": "PLN m nominal; 'size_mln' = auction/placement amount, 'additional_sale_mln' = same-day sprzedaz dodatkowa (settles with the auction)",
+  "bgk_auction_rules": "bids 11:00 via SkarbNet4 (NBP agent); BGK results by 12:00; additional sale same afternoon (deadline 14:15 in mid-2021 releases); single-price; T+2 settlement"
+ }
+}
