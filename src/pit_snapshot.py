@@ -220,6 +220,10 @@ def main(prev, out, spec_path, raw):
             row[6] = f"Catalyst close {dmy(C)}" + (f" on {x['vol']:g} bond{'s' if x['vol'] != 1 else ''} (stale: treat as indicative)" if x.get("vol") is not None and x["vol"] < 10 else "")
         else:
             row[6] = f"no trade on {dmy(C)}; last Catalyst close {dmy(x['last_trade_date'])} (stale: treat as indicative)"
+    for row in Q.get("floaters", []):  # quasi floaters: [ticker, coupon_desc, maturity, outstanding_bn, price]
+        x = S["fpc"].get(row[0])
+        if x:
+            row[4] = x["close"]
     for k in ("lede", "sources"):
         Q[k] = Q[k].replace(old_label, dmy(C))
     if S.get("quasi_lede"):
