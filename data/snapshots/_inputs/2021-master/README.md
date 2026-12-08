@@ -8,6 +8,7 @@ Status: work in progress (see READY when complete). All dates Warsaw time.
 | `bonds_master.json` | every bond on the BondSpot fixing 20 Aug 2020 - 30 Dec 2021: fixed-rate (`bonds`, bonds_static fields + isin, first_sale, first_fixing, last_fixing, coupon_source, month-end outstanding), WZ/IZ (`floaters_linkers_on_fixing`), and lines sold but never fixed in 2021 (`sold_not_on_fixing`: DS0432, OK0724, WS0447). |
 | `fixing_history_2020-08-24_2021-12-30.json` | `{date: {_tbsp, ticker: [fix_price, fix_yld]}}`, same format as `fixing_history.json`. |
 | `bondspot_fixing_full_2020-08-24_2021-12-30.json` | full fixing rows per session (bid/ask price and yield, fixing price/yield, ISIN). |
+| `floaters_master.json` | WZ lines (Aug 2020 - Dec 2021): coupon periods with MoF notice dates, WIBOR 6M fixings used, settlement-date outstanding; IZ0823 terms + monthly index ratios. Notes in `research/notes_floaters.md`. |
 | `mof_operations_master.json` | every MoF wholesale operation 9 Jul 2020 - 31 Dec 2021 in the `mof_operations_2025H2.json` row schema (+ isin, maturity, coupon, offer_min/max, switch_price on O rows, `published`). No T-bill operations in this period (last T-bill sale 27 Apr 2020; last T-bill matured 31 Mar 2021). |
 
 Operation codes (MoF database): type S = sale, O = buyback leg of a switch. op AS = sale auction, SD = additional sale (sprzedaż
