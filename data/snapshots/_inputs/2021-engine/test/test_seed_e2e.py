@@ -39,18 +39,31 @@ def provisional_masters(master, work):
     BM = json.loads((M / "bonds_master.json").read_text())
     C = "2020-12-29"
     added = []
-    if not list(M.glob("index_portfolios_*.json")):
-        fixed = [b for b in BM["bonds"] if b["maturity"] > "2021-12-31" and (b.get("first_fixing") or "") <= C]
-        units = {b["ticker"]: round(b["outstanding_mln"]["2020-11-30"] * 1000) for b in fixed if b.get("outstanding_mln", {}).get("2020-11-30")}
-        sub = lambda lo, hi: {t: u for t, u in units.items() if lo <= (int(next(b for b in fixed if b["ticker"] == t)["maturity"][:4]) - 2020) <= hi}
+    have = [json.loads(f.read_text()) for f in sorted(M.glob("index_portfolios_*.json"))]
+    if not any(x.get("effective", "9999") <= C for x in have):
+        nxt = min(have, key=lambda x: x["effective"]) if have else None
+        if nxt and any(k.startswith("changes_vs_") for k in nxt):
+            # previous periodic change rebuilt from the next file: undo its unit changes, re-add leavers (outstanding x 1000)
+            ch = next(v for k, v in nxt.items() if k.startswith("changes_vs_"))["TBSP.Index"]
+            units = dict(nxt["indices"]["TBSP.Index"]["units"])
+            for t in ch.get("enter", []):
+                units.pop(t, None)
+            for t, u in ch.get("unit_changes", {}).items():
+                units[t] = u[list(u)[0]]  # value before the change (first key, e.g. "nov")
+            for t in ch.get("leave", []):
+                b = next(b for b in BM["bonds"] if b["ticker"] == t)
+                units[t] = round(b["outstanding_mln"]["2020-11-30"] * 1000)
+            src = "rebuilt from " + nxt["effective"] + " changes block; leavers at MoF outstanding"
+        else:
+            fixed = [b for b in BM["bonds"] if b["maturity"] > "2021-12-31" and (b.get("first_fixing") or "") <= C]
+            units = {b["ticker"]: round(b["outstanding_mln"]["2020-11-30"] * 1000) for b in fixed if b.get("outstanding_mln", {}).get("2020-11-30")}
+            src = "units = MoF outstanding at 30 Nov 2020"
         nul = dict(ytm=None, mac_dur=None, mod_dur=None, maturity=None, coupon=None, n=None, value_mln=None)
-        IP = {"_provisional": "TEST ONLY (engine session E): units = MoF outstanding at 30 Nov 2020, not the GPW Benchmark portfolio",
-              "source_url": "", "published": "2020-11-26", "effective": "2020-11-30", "next_rebalance": "2020-12-30", "official_stats_asof": "2020-11-26",
-              "indices": {"TBSP-R1Y3Y": {"label": "TBSP 1-3Y bucket (replica)", "rule": "Fixed-rate TBSP constituents with 1-3 years to maturity (rule-based replica)", "window": [1, 3], "official": dict(nul), "units": sub(1, 3)},
-                          "TBSP-R1Y4Y": {"label": "TBSP 1-4Y bucket (replica)", "rule": "Fixed-rate TBSP constituents with 1-4 years to maturity (rule-based replica)", "window": [1, 4], "official": dict(nul), "units": sub(1, 4)},
-                          "TBSP.Index": {"label": "TBSP.Index", "rule": "Fixed-rate POLGBs traded on Treasury BondSpot Poland (broad market)", "official": dict(nul), "units": units}}}
+        IP = {"_provisional": "TEST ONLY (engine session E): " + src + "; not the GPW Benchmark communique",
+              "source_url": "", "published": "2020-11-26", "effective": "2020-11-30", "next_rebalance": "2020-12-30", "official_stats_asof": None,
+              "indices": {"TBSP.Index": {"label": "TBSP.Index", "rule": "Fixed-rate and zero-coupon POLGBs on Treasury BondSpot Poland (broad market)", "official": dict(nul), "units": units}}}
         (M / "index_portfolios_2020-11-30.json").write_text(json.dumps(IP, indent=1))
-        added.append("index_portfolios_2020-11-30.json")
+        added.append("index_portfolios_2020-11-30.json (" + src + ")")
     if not (M / "floaters_master.json").exists():
         FLM = {"_provisional": "TEST ONLY: coupons are placeholders, not MoF rate notices", "floaters": {}, "linkers": {}}
         for b in BM["floaters_linkers_on_fixing"]:
@@ -150,6 +163,7 @@ def main():
     day["bubor"]["date"] = "2020-12-30"
     day["irs"]["header"] = "30.12.2020"
     day["new_facts_audit"] = {"input": "New facts 30 Dec 2020 - 3 Jan 2021", "as_of": "30 Dec - 3 Jan", "published": "30 Dec - 3 Jan", "source": "illustrative", "note": ""}
+    day["index_portfolios"] = str(next(M.glob("index_portfolios_2020-12-30.json"), M / "index_portfolios_2020-11-30.json"))  # change effective 30 Dec
     (work / "spec_2021-01-04.json").write_text(json.dumps(day, ensure_ascii=False))
     hist = sorted(M.glob("fixing_history_*.json"))
     shutil.copy(hist[-1], R / "hist.json")

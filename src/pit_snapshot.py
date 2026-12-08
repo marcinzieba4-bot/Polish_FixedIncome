@@ -48,6 +48,27 @@ def dump(p, o, indent=1):
     pathlib.Path(p).write_text(json.dumps(o, indent=indent, ensure_ascii=False))
 
 
+def ensure_replicas(ip, bonds, windows=((1, 3), (1, 4))):
+    """Years without published bucket indices (2021: TBSP.Index only): add rule-based replicas "TBSP 1-3Y bucket" /
+    "TBSP 1-4Y bucket" = TBSP constituents with 1-3 / 1-4 years to maturity at the effective date, TBSP units.
+    No-op when the file already has a bucket index (GPWB-B1Y3Y ...) or replicas."""
+    ix = ip["indices"]
+    if "TBSP.Index" not in ix or any(re.search(r"\d+Y\d+Y", k) or v.get("window") for k, v in ix.items()):
+        return False
+    mat = {b["ticker"]: dt.date.fromisoformat(b["maturity"]) for b in bonds}
+    eff = dt.date.fromisoformat(ip["effective"])
+    tb = ix["TBSP.Index"]["units"]
+    ttm = lambda t: ((mat.get(t) or dt.date(2000 + int(t[4:6]), int(t[2:4]), 25)) - eff).days / 365.25
+    new = {}
+    for lo, hi in windows:
+        new[f"TBSP-R{lo}Y{hi}Y"] = dict(label=f"TBSP {lo}-{hi}Y bucket (replica)", replica=True, window=[lo, hi],
+                                        rule=f"Rule-based replica, not a published index: TBSP.Index constituents with {lo}-{hi} years to maturity at the {dmy(eff)} change, TBSP units",
+                                        official=dict(ytm=None, mac_dur=None, mod_dur=None, maturity=None, coupon=None, n=None, value_mln=None),
+                                        units={t: u for t, u in tb.items() if lo <= ttm(t) <= hi})
+    ip["indices"] = {**new, **ix}
+    return True
+
+
 def repo_stats(repo, fallback=None):
     """fallback: (rate, label) used when the session has no repo trade at all (e.g. WIBOR T/N)."""
     def start_len(t):
@@ -91,6 +112,9 @@ def main(prev, out, spec_path, raw):
     shutil.copy(prev / MOF, out / MOF)
     if S.get("index_portfolios"):  # periodic index change took effect since the previous snapshot
         shutil.copy(S["index_portfolios"], out / "index_portfolios.json")
+    IPX = load(out / "index_portfolios.json")
+    if ensure_replicas(IPX, load(out / "bonds_static.json")["bonds"]):
+        dump(out / "index_portfolios.json", IPX)
     if S.get("bonds_static_add"):  # new fixed-rate line, first seen in the BondSpot fixing of the cut-off
         BS = load(out / "bonds_static.json")
         have = {b["ticker"] for b in BS["bonds"]}

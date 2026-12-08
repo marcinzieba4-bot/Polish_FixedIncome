@@ -86,11 +86,14 @@ def day(s):
 
 
 def outstanding_bn(rec, C):
-    o = rec.get("outstanding_mln")
-    if isinstance(o, dict):
-        ks = [k for k in o if k <= C]
-        return round(o[max(ks)] / 1000, 2) if ks else None
-    return first(rec, "outstanding_bn")
+    for key, scale in (("outstanding_mln", 1000), ("outstanding_bn", 1)):
+        o = rec.get(key)
+        if isinstance(o, dict):
+            ks = [k for k in o if k <= C]
+            return round(o[max(ks)] / scale, 2) if ks else None
+        if o is not None:
+            return round(o / scale, 2)
+    return None
 
 
 # ----------------------------------------------------------------------------------------------- selections
@@ -122,7 +125,8 @@ def select_index(master, C, I, base):
         if x.get("effective", "9999") <= C:
             cand.append((x["effective"], f.name, x))
     if not cand:
-        raise SystemExit(f"no index_portfolios_*.json in {master} with effective <= {C}; give base.index_portfolios")
+        raise SystemExit(f"no index_portfolios_*.json in {master} with effective <= {C}: give base.index_portfolios (repo path or object), "
+                         "e.g. the previous periodic change rebuilt from the next file's changes_vs_* block")
     eff, name, x = max(cand)
     pub = x.get("published") or (x["_source"].get("published") if isinstance(x.get("_source"), dict) else None)
     pub = day(pub)
@@ -153,13 +157,15 @@ def months_of(mat, rec):
     return sorted({mm, (mm + 6 - 1) % 12 + 1})
 
 
-def select_floaters(master, C, base):
+def select_floaters(master, C, I, base):
     FB = copy.deepcopy(base.get("floaters", {}))
     out = dict(floaters={}, linkers={}, polstr_basis=None, nz_running=None, basis_note="", cpi_scenarios={"0.0%": 0.0, "2.0%": 2.0, "4.0%": 4.0},
                _sources="")
     out.update({k: v for k, v in FB.items() if k not in ("floaters", "linkers")})
     p = master / "floaters_master.json"
     notes = []
+    from analytics import add_bdays
+    settle = add_bdays(dt.date.fromisoformat(C), 2).isoformat()
     if p.exists():
         FM = load(p)
         for tk, r in items(FM.get("floaters", FM.get("wz", {}))):
@@ -167,7 +173,9 @@ def select_floaters(master, C, base):
             fs = day(first(r, "first_fixing", "first_sale", "first_issue"))
             if mat <= C or (fs and fs > C):
                 continue
-            per = sorted((x for x in r.get("periods", []) if day(first(x, "start", "period_start")) <= C), key=lambda x: day(first(x, "start", "period_start")))
+            # period in force for the report's settlement (T+2 from C) whose MoF rate notice was published by I
+            per = sorted((x for x in r.get("periods", []) if day(first(x, "start", "period_start")) <= settle
+                          and (day(first(x, "notice_published", "published")) or "0") <= I[:10]), key=lambda x: day(first(x, "start", "period_start")))
             if not per:
                 continue
             cur = per[-1]
@@ -238,7 +246,7 @@ def build(seed_path, out, raw=None, master=None):
         dump(prev / "index_portfolios.json", IP)
         ops = select_ops(master, C, I_full, base)
         dump(prev / "mof_operations.json", ops)
-        FL, fl_notes = select_floaters(master, C, base)
+        FL, fl_notes = select_floaters(master, C, I_full, base)
         dump(prev / "floaters.json", FL)
         Q = select_quasi(master, C, base)
         dump(prev / "quasi_inputs.json", Q)

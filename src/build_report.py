@@ -187,13 +187,16 @@ The full source-and-date audit is at the bottom.</div>
         ("IRS 2Y / 5Y / 10Y", " / ".join(f(mi['irs']['pillars'].get(k)) for k in ("2", "5", "10")), E(mi["irs"].get("asof", ""))),
         ("2s10s / 5s10s", f"{f(s2s10, 0)} / {f(s5s10, 0)}bp", "benchmark bonds"),
         ("CPI (latest)", f"{f(mac.get('cpi', {}).get('v'), 1)}%", E(mac.get("cpi", {}).get("m", ""))),
-        ("Index officials", f"{f(IX[broad]['official'].get('mod_dur'))}", f"{E(IX[broad]['label'].replace('.Index', ''))} MD as of {E(IP['official_stats_asof'])}"),
+        ("Index officials", f"{f(IX[broad]['official'].get('mod_dur'))}", (f"{E(IX[broad]['label'].replace('.Index', ''))} MD as of {E(IP['official_stats_asof'])}" if IP.get("official_stats_asof")
+                                                                            else "no statistics in the communiqué")),
     ]
     w('<div class="tiles">' + "".join(f'<div class="tile"><div class="l">{E(a)}</div><div class="v">{E(b)}</div><div class="d">{c}</div></div>' for a, b, c in tiles) + "</div>")
 
     tb = IX[broad]
     has_off = [c for c in codes if IX[c]["official"].get("mod_dur") is not None]
-    off_txt = (f"GPW Benchmark official at {E(dmy(IP['official_stats_asof']))}: {' / '.join(f(IX[c]['official'].get('mod_dur')) for c in codes)}" if len(has_off) == len(codes) else
+    osa = IP.get("official_stats_asof")
+    off_txt = ("the communiqué carries no index statistics" + ("; the replica buckets are not published indices" if len(codes) > 1 else "") if not osa else
+               f"GPW Benchmark official at {E(dmy(IP['official_stats_asof']))}: {' / '.join(f(IX[c]['official'].get('mod_dur')) for c in codes)}" if len(has_off) == len(codes) else
                (f"GPW Benchmark official at {E(dmy(IP['official_stats_asof']))}: " + ", ".join(f"{E(IX[c]['label'])} {f(IX[c]['official']['mod_dur'])}" for c in has_off) + "; " if has_off else "")
                + "the replica buckets are not published indices, so they have no official statistics")
     replica = [c for c in codes if "replica" in IX[c]["label"].lower() or IP["indices"][c].get("replica")]
@@ -256,7 +259,7 @@ The full source-and-date audit is at the bottom.</div>
   <div class="hero">{f(ix['mod'])}<small>modified duration</small></div>
   <div class="kv">
     <span>Macaulay duration (yrs)</span><b>{f(ix['mac'])} <span class="off">off. {f(of.get('mac_dur'))}</span></b>
-    <span>Mod. duration — official {E(IP['official_stats_asof'])}</span><b>{f(of.get('mod_dur'))}</b>
+    <span>Mod. duration — official {E(IP.get('official_stats_asof') or 'n/a')}</span><b>{f(of.get('mod_dur'))}</b>
     <span>Yield (IRR of cash flows)</span><b>{f(ix['irr'])}%</b>
     <span>Yield (MV-weighted avg)</span><b>{f(ix['ytm'])}% <span class="off">off. {f(of.get('ytm'))}%</span></b>
     <span>Avg maturity (yrs) / coupon</span><b>{f(ix['ttm'])} / {f(ix['coupon'])}%</b>
@@ -276,7 +279,7 @@ The full source-and-date audit is at the bottom.</div>
     w(f"""
 <section class="card" id="indices">
   <h2>Index modified duration <span class="tag">{E(' · '.join(IX[c]['label'].replace('.Index', '') for c in codes))}</span></h2>
-  <p class="lede">Computed bond by bond from the GPW Benchmark portfolios in force after the {E(dmy(IP['effective']))} periodic change (<a href="{E(IP['source_url'])}" rel="noopener">communiqué</a>, holdings as of {E(dmy(IP['official_stats_asof']))}),
+  <p class="lede">Computed bond by bond from the GPW Benchmark portfolios in force after the {E(dmy(IP['effective']))} periodic change (<a href="{E(IP['source_url'])}" rel="noopener">communiqué</a>, {('holdings as of ' + E(dmy(IP['official_stats_asof']))) if IP.get('official_stats_asof') else ('published ' + E(dmy(IP['published'])))}),
   re-weighted at {E(dmy(cutoff))} dirty prices. Next periodic change: {E(dmy(IP['next_rebalance']))}.{(' ' + ', '.join(E(IX[c]['label']) for c in replica) + ': rule-based maturity buckets of the TBSP portfolio (units as in TBSP), not published indices.') if replica else ''}</p>
   <div class="grid3">{''.join(ixcard(c) for c in codes)}</div>
   <div class="note"><b>Next rebalance ({E(dmy(IP['next_rebalance']))}), applying the maturity windows to today's universe:</b>
