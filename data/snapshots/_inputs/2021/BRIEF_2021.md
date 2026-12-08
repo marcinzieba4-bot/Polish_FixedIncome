@@ -79,6 +79,13 @@ Known structural facts at the start of 2021 (verify; dates of changes during 202
   WZ coupons, IZ0823 terms, FPC/PFR lines, supply plans and the 2021 calendar are all in the master. NBP purchase-eligibility
   notices are not in the master: M sessions research NBP purchase operations as dated facts.
 
+- **8 Dec 12:43 UTC, E is READY** (`claude/pfi-2021-engine`, READY at b7e1f2b; read `_inputs/2021-engine/ENGINE_2021.md`).
+  `seed_snapshot.py` + `hindsight.py` added; `polstr: null` supported; repo fallback GC -> WIBOR T/N/O/N (labelled); replica
+  TBSP 1-3Y/1-4Y buckets when the portfolio holds only TBSP.Index; null official stats handled; multi-year archive. 2026 rebuilds
+  byte-identical (23 dates). D was asked to add `index_portfolios_2020-11-30.json` (January's entry seed) and to drop the
+  look-ahead "-19 Feb 2022" from the index rule text: merge the newest master right before you build. Hindsight items that need a
+  later month's snapshot stay null; the coordinator re-runs hindsight for the whole year after the merge.
+
 ## Roles
 
 ### E: engine (branch `claude/pfi-2021-engine`)
