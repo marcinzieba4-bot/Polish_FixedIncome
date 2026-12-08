@@ -9,6 +9,7 @@ Status: work in progress (see READY when complete). All dates Warsaw time.
 | `fixing_history_2020-08-24_2021-12-30.json` | `{date: {_tbsp, ticker: [fix_price, fix_yld]}}`, same format as `fixing_history.json`. |
 | `bondspot_fixing_full_2020-08-24_2021-12-30.json` | full fixing rows per session (bid/ask price and yield, fixing price/yield, ISIN). |
 | `floaters_master.json` | WZ lines (Aug 2020 - Dec 2021): coupon periods with MoF notice dates, WIBOR 6M fixings used, settlement-date outstanding; IZ0823 terms + monthly index ratios. Notes in `research/notes_floaters.md`. |
+| `index_portfolios_YYYY-MM-DD.json` | 13 TBSP.Index periodic changes (effective 30 Dec 2020 ... 30 Dec 2021), exact `index_portfolios.json` schema; key `TBSP.Index` ONLY. Official stats are null (2021 communiqués printed only the portfolio table; `n` = bonds in table). `published_time` = PDF HTTP Last-Modified (17:22-18:47 on the communiqué date, 3rd session before month-end). PDFs + rulebook in `research/index_pdf/`, notes in `research/notes_index.md`. Units reconcile with the MoF outstanding. |
 | `mof_operations_master.json` | every MoF wholesale operation 9 Jul 2020 - 31 Dec 2021 in the `mof_operations_2025H2.json` row schema (+ isin, maturity, coupon, offer_min/max, switch_price on O rows, `published`). No T-bill operations in this period (last T-bill sale 27 Apr 2020; last T-bill matured 31 Mar 2021). |
 
 Operation codes (MoF database): type S = sale, O = buyback leg of a switch. op AS = sale auction, SD = additional sale (sprzedaż
@@ -20,3 +21,11 @@ dodatkowa) after an AS, AZ = switch auction, ZG = non-competitive leg at a switc
 sessions place a result in the window of its first dated mention.
 
 Tools: `tools/` (fetch_fix2.py fetches the BondSpot archive; build_*.py build the files from the MoF database and the archive).
+
+## Sub-indices answer
+GPW Benchmark published NO 1-3Y / 1-4Y (or any other) Treasury sub-index in 2021: every bond-index communiqué Dec 2019 - Jun 2022 is
+"TBSP.Index (Komunikat)" only; GPWB-B1Y3Y/B1Y4Y/B1Y5Y/B3Y5Y/B5Y were launched from the 28 Nov 2022 session (notice cmn_id 1957,
+22 Nov 2022) and GPWB-BWZ first appears in Apr 2023. 2021 reports must show TBSP.Index plus rule-based replicas ("TBSP 1-3Y bucket",
+"TBSP 1-4Y bucket": TBSP constituents with 1-3Y / 1-4Y to maturity, TBSP units), labelled as replicas, not published indices.
+TBSP rules in force (Regulamin 30.04.2020-19.02.2022): fixed-rate and zero-coupon POLGBs with a BondSpot fixing and > PLN 5bn
+outstanding; exit when the last 6 months before maturity begin in the following month; holdings 3rd session before month start.
