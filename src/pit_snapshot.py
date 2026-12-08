@@ -216,6 +216,12 @@ def main(prev, out, spec_path, raw):
 
     # 7) quasi inputs: Catalyst closes
     Q = load(out / "quasi_inputs.json")
+    import refresh_master_rows as rmr  # lazy: it imports seed_snapshot, which imports this module
+    qmaster = rmr.master_for(Q, C)
+    if qmaster:  # 2020-21 master: lines issued/listed by C enter, amounts as published by I (prices from the fpc block below)
+        Q, qch = rmr.refresh_quasi(Q, qmaster, C, I)
+        if qch:
+            print("quasi rows:", "; ".join(qch))
     old_label = dmy(load(prev / "market_inputs.json")["asof"])
     for row in Q["fixed"]:
         x = S["fpc"].get(row[0])
@@ -276,6 +282,8 @@ def main(prev, out, spec_path, raw):
     for a in F["audit"]:
         if a["input"] in auto:
             a.update(auto[a["input"]])
+    if qmaster:  # engine-generated as_of of the index-portfolio / WZ-coupon rows follows the snapshot (audit_updates still win)
+        rmr.refresh_audit(F, load(out / "index_portfolios.json"), FL, C)
     for a in F["audit"]:
         if a["input"] in S.get("audit_updates", {}):
             a.update(S["audit_updates"][a["input"]])

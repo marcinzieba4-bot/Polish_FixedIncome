@@ -261,6 +261,11 @@ def build(seed_path, out, raw=None, master=None):
         FL, fl_notes = select_floaters(master, C, I_full, base)
         dump(prev / "floaters.json", FL)
         Q = select_quasi(master, C, I_full, base)
+        if (master / "quasi_master.json").exists():
+            try:
+                Q["_master"] = str(master.resolve().relative_to(ROOT))
+            except ValueError:
+                Q["_master"] = str(master.resolve())
         dump(prev / "quasi_inputs.json", Q)
         MI = dict(asof=C, policy={}, money_market={}, irs={"pillars": {}}, curve={"front_anchor": {"tau": 0.25, "rate": None, "weight": 0.5}, "source": ""}, macro={})
         for k, v in base.get("market_inputs", {}).items():

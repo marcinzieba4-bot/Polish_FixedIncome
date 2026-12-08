@@ -193,6 +193,18 @@ The full source-and-date audit is at the bottom.</div>
     w('<div class="tiles">' + "".join(f'<div class="tile"><div class="l">{E(a)}</div><div class="v">{E(b)}</div><div class="d">{c}</div></div>' for a, b, c in tiles) + "</div>")
 
     tb = IX[broad]
+    a2 = (aswb.get("2Y") or A["asw_buckets"][0])["avg_asw"]
+    a10 = (aswb.get("10Y") or aswb.get("8-9Y") or A["asw_buckets"][-1])["avg_asw"]
+    shown = [v["avg_asw"] for k, v in aswb.items() if k in ("2Y", "5Y", "8-9Y", "10Y")]
+    if a10 - a2 >= 5 and a10 > 0:
+        asw_txt = "Spread over swaps rises with maturity:\n      the term premium sits in the bonds."
+    elif a10 - a2 >= 5:
+        asw_txt = "Spread over swaps rises with maturity, but bonds yield below swaps along the curve:\n      swaps, not bonds, carry the term premium."
+    elif a10 - a2 <= -5:
+        asw_txt = f"Spread over swaps falls with maturity ({sg(a2, 0)}bp at 2Y, {sg(a10, 0)}bp at 10Y):\n      the front end is the cheap part against swaps."
+    else:
+        asw_txt = (f"Spread over swaps is broadly flat across maturities ({sg(a2, 0)}bp at 2Y, {sg(a10, 0)}bp at 10Y)"
+                   + (", with bonds below swaps." if max(shown or [0]) < 0 else ".") + "\n     ")
     has_off = [c for c in codes if IX[c]["official"].get("mod_dur") is not None]
     osa = IP.get("official_stats_asof")
     off_txt = ("the communiqué carries no index statistics" + ("; the replica buckets are not published indices" if len(codes) > 1 else "") if not osa else
@@ -205,10 +217,22 @@ The full source-and-date audit is at the bottom.</div>
     cyc_txt = ""
     if cyc:
         days_rank = sorted([k for k in cyc if not k.startswith("_") and k != "other"], key=lambda k: -cyc[k]["mean"])
-        cheapest_day = days_rank[0]
-        cyc_txt = (f"In the {len(cyc['_meta']['auctions'])} auctions from {dmy(cyc['_meta']['start'])} to {dmy(cyc['_meta']['end'])} (basket {sg(cyc['_meta']['total_change_bp'], 0)}bp over the window), "
-                   f"the session that cheapened most was {cheapest_day.replace('T+0', 'auction day')} ({sg(cyc[cheapest_day]['mean'], 1)}bp on average, up {cyc[cheapest_day]['up_share'] * 100:.0f}% of the time); "
-                   f"other days averaged {sg(cyc['other']['mean'], 1)}bp.")
+        cheapest_day = days_rank[0] if days_rank else None
+        oth = cyc.get("other", {}).get("mean")
+        head = (f"In the {len(cyc['_meta']['auctions'])} auctions from {dmy(cyc['_meta']['start'])} to {dmy(cyc['_meta']['end'])} (basket {sg(cyc['_meta']['total_change_bp'], 0)}bp over the window), ")
+        if cheapest_day is None:
+            cyc_txt = head + "no session around an auction has enough observations."
+        else:
+            cd = cyc[cheapest_day]
+            stat = f"{sg(cd['mean'], 1)}bp on average, up {cd['up_share'] * 100:.0f}% of the time"
+            if cd["mean"] > 0 and (oth is None or cd["mean"] > oth):
+                cyc_txt = head + f"the session that cheapened most was {cheapest_day.replace('T+0', 'auction day')} ({stat}); other days averaged {sg(oth, 1)}bp."
+            elif cd["mean"] > 0:  # the auction-cycle sessions did not cheapen more than ordinary days
+                cyc_txt = head + (f"no session around the auctions cheapened more than other days: the weakest, {cheapest_day.replace('T+0', 'auction day')}, "
+                                  f"moved {stat}, while other days averaged {sg(oth, 1)}bp.")
+            else:
+                cyc_txt = head + (f"no session around the auctions cheapened on average (best: {cheapest_day.replace('T+0', 'auction day')}, {stat}); "
+                                  f"other days averaged {sg(oth, 1)}bp.")
     fl = FL["floaters"] if FL else []
     wz = [x for x in fl if x["ticker"].startswith("WZ") and x["ttm"] > 0.9]
     wz_best = max(wz, key=lambda x: x["dm_per_sdur"]) if wz else None
@@ -223,8 +247,7 @@ The full source-and-date audit is at the bottom.</div>
     <li><b>Carry + roll per unit of risk is best in {E(best_front['ticker'])}</b> ({f(best_front['ttm'], 1)}Y): {f(best_front['h12']['total'])}% over 12M on an unchanged curve, {sg(best_front['h12']['net'])}% over repo
       ({f(ex_md(best_front), 0)}bp per duration year, 12M breakeven {f(best_front['h12']['breakeven_bp'], 0)}bp). Top three by excess per duration: {', '.join(f"{t} {v:.0f}bp" for t, v in best_md_sector)}.
       The PLN swap curve implies 6M WIBOR ≈ {f(fwd_6x12)}% in six months vs {f(mm['wibor_6m'])}% now and 1y1y ≈ {f(fwd_1y1y)}%. {E(pol.get('pricing_text', ''))}</li>
-    <li><b>Asset swaps:</b> {', '.join(f"{k} {sg(v['avg_asw'], 0)}bp" for k, v in aswb.items() if k in ('2Y', '5Y', '8-9Y', '10Y'))} (yield − PLN IRS). Spread over swaps rises with maturity:
-      the term premium sits in the bonds. {E(mac.get('fiscal_text', ''))}</li>
+    <li><b>Asset swaps:</b> {', '.join(f"{k} {sg(v['avg_asw'], 0)}bp" for k, v in aswb.items() if k in ('2Y', '5Y', '8-9Y', '10Y'))} (yield − PLN IRS). {asw_txt} {E(mac.get('fiscal_text', ''))}</li>
     <li><b>Relative value:</b> {(f"sell {rv[1]['ticker']} ({sg(rv[1]['rc_bp'], 1)}bp vs curve) and buy {rv[2]['ticker']} ({sg(rv[2]['rc_bp'], 1)}bp) at similar duration ({f(rv[1]['mod'])} vs {f(rv[2]['mod'])}): "
       f"{sg((rv[2]['ytm'] - rv[1]['ytm']) * 100, 0)}bp of yield, {f(rv[0], 0)}bp of it pure rich/cheap.") if rv else 'no clean same-duration switch.'}
       Cheapest lines: {', '.join(f"{b['ticker']} {sg(b['rc_bp'], 1)}" for b in cheap[:3])}bp; richest: {', '.join(f"{b['ticker']} {sg(b['rc_bp'], 1)}" for b in rich[:3])}bp.
@@ -283,7 +306,7 @@ The full source-and-date audit is at the bottom.</div>
   re-weighted at {E(dmy(cutoff))} dirty prices. Next periodic change: {E(dmy(IP['next_rebalance']))}.{(' ' + ', '.join(E(IX[c]['label']) for c in replica) + ': rule-based maturity buckets of the TBSP portfolio (units as in TBSP), not published indices.') if replica else ''}</p>
   <div class="grid3">{''.join(ixcard(c) for c in codes)}</div>
   <div class="note"><b>Next rebalance ({E(dmy(IP['next_rebalance']))}), applying the maturity windows to today's universe:</b>
-{''.join(f"    {E(IX[c]['label'])}: out {E(', '.join(projs[c][0]) or 'none')}, in {E(', '.join(projs[c][1]) or 'none')} → MD {f(IX[c]['mod'])} → ~{f(projs[c][2])}.{chr(10)}" for c in projs)}    Entrants are bought by trackers into the rebalance; leavers are sold.</div>
+{''.join(f"    {E(IX[c]['label'])}: out {E(', '.join(projs[c][0]) or 'none')}, in {E(', '.join(projs[c][1]) or 'none')} → MD {f(IX[c]['mod'])} → ~{f(projs[c][2])}.{chr(10)}" for c in projs)}    {'Replica buckets are not tracked by funds; for TBSP.Index trackers, entrants' if replica else 'Entrants'} are bought by trackers into the rebalance; leavers are sold.</div>
   <h3>Contribution to duration, by constituent</h3>
   <div class="tabs" id="ixTabs" role="group" aria-label="Choose index"></div>
   <div class="legend"><span><i style="background:var(--s1)"></i>Weight × modified duration</span></div>
