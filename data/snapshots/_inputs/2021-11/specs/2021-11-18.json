@@ -1,0 +1,521 @@
+{
+ "report_date": "2021-11-18",
+ "market_cutoff": "2021-11-17",
+ "info_cutoff": "2021-11-17",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.95,
+  "tn": 1.07,
+  "sw": 1.25,
+  "1m": 1.41,
+  "3m": 1.65,
+  "6m": 1.98,
+  "1y": 2.4,
+  "wibid": {
+   "on": 0.65,
+   "tn": 0.77,
+   "sw": 1.05,
+   "1m": 1.21,
+   "3m": 1.45,
+   "6m": 1.78
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf",
+  "src_row_date": "2021-11-17",
+  "src_fetched": "2026-12-08",
+  "source_label": "GPW Benchmark WIBOR/WIBID reference rates (2021 annual table), cross-checked with the Santander daily"
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 2.8,
+   "2": 3.08,
+   "3": 3.16,
+   "4": 3.16,
+   "5": 3.14,
+   "7": null,
+   "8": 3.06,
+   "10": 3.05
+  },
+  "header": "17.11.2021",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 18 Nov 2021, archived at erste.pl",
+  "published": "read from the Santander Codziennik of 18 Nov 2021 (table headed 17.11.2021)",
+  "short": "LSEG bid via the Santander daily",
+  "missing_note": "7Y not published.",
+  "side_note": "Bid side (Santander footnote: interbank buy rates at the end of the day), so roughly 1-2bp below mid.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not published."
+ },
+ "fra": {
+  "1x4": 2.36,
+  "3x6": 2.98,
+  "6x9": 3.25,
+  "9x12": 3.26,
+  "3x9": 3.18,
+  "6x12": 3.41
+ },
+ "cds5y": 53,
+ "pl_bund_10y": 339,
+ "euribor": {
+  "1m": -0.567,
+  "3m": -0.567,
+  "6m": -0.538,
+  "12m": -0.489,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 3.17,
+  "6m": 3.43,
+  "1y": 3.7,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021 (no fixing on 2021-11-17, CZ holiday Struggle for Freedom and Democracy Day; values = 2021-11-16 fixing)"
+ },
+ "bubor": {
+  "date": "2021-11-17",
+  "3m": 2.45,
+  "6m": 2.69,
+  "12m": 3.01,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.6614,
+  "usd": 4.1204,
+  "chf": 4.4232,
+  "table": "222/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-10-25/2021-11-30/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 91.5,
+   "vol": 84,
+   "traded": true,
+   "last_trade_date": "2021-11-17"
+  },
+  "FPC0630": {
+   "close": 89.7,
+   "vol": 4,
+   "traded": true,
+   "last_trade_date": "2021-11-17"
+  },
+  "FPC0725": {
+   "close": 92.99,
+   "vol": 326,
+   "traded": true,
+   "last_trade_date": "2021-11-17"
+  },
+  "FPC0733": {
+   "close": 89.02,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-15"
+  },
+  "FPC1140": {
+   "close": 85.0,
+   "vol": 20,
+   "traded": true,
+   "last_trade_date": "2021-11-17"
+  },
+  "FPC0328": {
+   "close": 91.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-16"
+  },
+  "FPC0631": {
+   "close": 97.6,
+   "vol": 10000,
+   "traded": true,
+   "last_trade_date": "2021-11-17"
+  },
+  "PFR0324": {
+   "close": 102.19,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2020-08-04"
+  },
+  "PFR0325": {
+   "close": 99.2,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-10-07"
+  },
+  "PFR0925": {
+   "close": 96.73,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-10-22"
+  },
+  "PFR0627": {
+   "close": 99.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "PFR0330": {
+   "close": 97.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-06"
+  },
+  "PFR0927": {
+   "close": 99.89,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-17"
+  },
+  "PF10927": {
+   "close": 99.29,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-17"
+  },
+  "PFR0827": {
+   "close": 99.87,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-17"
+  }
+ },
+ "pap": {
+  "date": "17 Nov 2021 closes (PAP/Bloomberg table published 2021-11-18 06:46; US = US Treasury 17 Nov 2021 curve; live US/Japan quotes excluded)",
+  "source": "PAP/Bloomberg 'Rentowności obligacji wybranych państw' table on strefainwestorow.pl (morning of the report); US from the US Treasury curve",
+  "audit_note": "Only closes dated the cut-off day; rows printed live on the report morning are excluded; stale holiday rows are kept as printed and flagged in the research notes.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20211118/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     2.89,
+     2.84,
+     2.88,
+     1.63,
+     0.4,
+     0.02
+    ],
+    "5Y": [
+     3.18,
+     3.02,
+     2.98,
+     2.16,
+     1.07,
+     0.42
+    ],
+    "10Y": [
+     3.15,
+     2.94,
+     2.87,
+     2.59,
+     1.72,
+     1.2
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     3.56,
+     3.36,
+     2.97,
+     2.53,
+     1.93,
+     1.04
+    ],
+    "5Y": [
+     3.81,
+     3.66,
+     3.34,
+     3.04,
+     2.13,
+     1.5
+    ],
+    "10Y": [
+     4.03,
+     3.94,
+     3.87,
+     3.69,
+     2.79,
+     2.14
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     3.29,
+     3.3,
+     3.29,
+     2.48,
+     1.71,
+     0.02
+    ],
+    "5Y": [
+     3.01,
+     3.02,
+     3.0,
+     2.49,
+     1.84,
+     0.7
+    ],
+    "10Y": [
+     2.7,
+     2.7,
+     2.69,
+     2.43,
+     1.84,
+     1.19
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     17.09,
+     17.09,
+     16.93,
+     17.78,
+     17.93,
+     13.4
+    ],
+    "5Y": [
+     18.99,
+     18.92,
+     18.65,
+     19.04,
+     17.27,
+     12.26
+    ],
+    "10Y": [
+     18.97,
+     18.78,
+     18.54,
+     19.05,
+     16.8,
+     12.8
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.6,
+     -0.66,
+     -0.6,
+     -0.63,
+     -0.64,
+     -0.63
+    ],
+    "5Y": [
+     -0.4,
+     -0.4,
+     -0.41,
+     -0.39,
+     -0.57,
+     -0.59
+    ],
+    "10Y": [
+     0.23,
+     0.21,
+     0.19,
+     0.2,
+     -0.09,
+     -0.25
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.26,
+     -0.26,
+     -0.27,
+     -0.48,
+     -0.49,
+     -0.39
+    ],
+    "5Y": [
+     0.19,
+     0.19,
+     0.16,
+     0.08,
+     -0.09,
+     0.06
+    ],
+    "10Y": [
+     0.98,
+     0.97,
+     0.94,
+     0.87,
+     0.57,
+     0.64
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.76,
+     -0.76,
+     -0.75,
+     -0.76,
+     -0.68,
+     -0.67
+    ],
+    "5Y": [
+     -0.35,
+     -0.33,
+     -0.33,
+     -0.39,
+     -0.53,
+     -0.43
+    ],
+    "10Y": [
+     0.39,
+     0.38,
+     0.37,
+     0.35,
+     0.12,
+     0.04
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.62,
+     -0.61,
+     -0.63,
+     -0.59,
+     -0.61,
+     -0.57
+    ],
+    "5Y": [
+     -0.25,
+     -0.25,
+     -0.24,
+     -0.29,
+     -0.42,
+     -0.37
+    ],
+    "10Y": [
+     0.49,
+     0.48,
+     0.46,
+     0.46,
+     0.23,
+     0.08
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.73,
+     -0.73,
+     -0.7,
+     -0.68,
+     -0.74,
+     -0.72
+    ],
+    "5Y": [
+     -0.56,
+     -0.56,
+     -0.54,
+     -0.52,
+     -0.73,
+     -0.74
+    ],
+    "10Y": [
+     -0.25,
+     -0.24,
+     -0.25,
+     -0.17,
+     -0.47,
+     -0.56
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.79,
+     -0.79,
+     -0.74,
+     -0.68,
+     -0.7,
+     -0.67
+    ],
+    "5Y": [
+     -0.35,
+     -0.35,
+     -0.33,
+     -0.31,
+     -0.51,
+     -0.66
+    ],
+    "10Y": [
+     0.11,
+     0.11,
+     0.11,
+     0.17,
+     -0.12,
+     -0.33
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.57,
+     0.61,
+     0.58,
+     0.58,
+     0.15,
+     -0.03
+    ],
+    "5Y": [
+     0.71,
+     0.76,
+     0.72,
+     0.77,
+     0.3,
+     0.01
+    ],
+    "10Y": [
+     0.96,
+     0.99,
+     0.93,
+     1.11,
+     0.56,
+     0.32
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.52,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     1.24,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.6,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "published": "2021-11-18 06:46"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20211117/dzien-na-fxfi-zloty-bedzie-slabszy-rentownosci-w-gore",
+  "time": "2021-11-17 17:19",
+  "quote_time": "17:00",
+  "y2": 2.856,
+  "y5": 3.15,
+  "y10": 3.11,
+  "bonds": {
+   "DS1023": 2.856,
+   "PS1026": 3.15,
+   "DS0432": 3.11
+  },
+  "eurpln": 4.6552,
+  "usdpln": 4.1159,
+  "note": "Quotes 17:00 (published 17:19); 2 FX/FI pieces on C (09:30, 17:19); the next piece (18.11 09:53) uses \"środa 17.00\" as its previous-session column. y2 = DS1023, y5 = PS1026, y10 = DS0432: the 2Y/5Y/10Y benchmarks of the 2021 PAP FX/FI table (every piece read, 16 Nov - 1 Dec). bonds carries these 2021 tickers (the 2026 keys OK0128/PS0131/DS1035 did not exist). Bloomberg PL C close minus this quote +3/+3/+4bp; Santander EUR/PLN close 4.6561 (+9 pips vs this quote; the quote lies inside the Santander session min-max 4.6460-4.6638)"
+ }
+}
