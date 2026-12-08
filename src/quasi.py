@@ -47,28 +47,40 @@ def main(asof, snap=None):
     curve = Curve(A["curve_params"])
     irs = irs_curve(A["market_inputs"])
     rows = []
+    issuer = lambda t: "PFR" if t.startswith("PF") else ("BGK · FWSZ" if t.startswith("FWA") else "BGK · FPC")
+    unpriced = [x for x in QUASI if x[5] is None]  # lines with no Catalyst close known by the cut-off are listed without analytics
     for tk, isin, cpn, mat, out, px, note, auc in QUASI:
+        if px is None:
+            continue
         b = Bond(tk, isin, cpn, dt.date.fromisoformat(mat))
         y = b.yield_from_clean(px, settle) * 100
         fit_dirty = curve.price(b, settle)
         pol = b.yield_from_clean(fit_dirty - b.accrued(settle), settle) * 100
         T = b.ttm(settle)
         long_end = T > 11
-        rows.append(dict(ticker=tk, issuer="BGK · FPC", coupon_desc=f"{cpn:g}% fixed",
+        rows.append(dict(ticker=tk, issuer=issuer(tk), coupon_desc=f"{cpn:g}% fixed",
                          maturity=mat, ttm=T, outstanding_bn=out, price=px, yield_=y, polgb_same=pol, spread_polgb_bp=(y - pol) * 100,
                          asw_bp=(y - irs(T)) * 100, mod=b.risk(y / 100, settle)["mod"], auction_yield=auc,
                          note=note + ("; POLGB curve extrapolated past 10Y - spread indicative" if long_end else "")))
     for r in rows:
         r["yield"] = r.pop("yield_")
     fl = [dict(ticker=t, issuer=("BGK · FWSZ" if t.startswith("FWA") else "BGK · FPC"), coupon_desc=d, maturity=m, outstanding_bn=o, price=p, yield_=None, polgb_same=None, spread_polgb_bp=None,
-               asw_bp=None, note=f"floater, price {p:.2f}; margin not in our sources") for t, d, m, o, p in FLOATERS]
+               asw_bp=None, note=((f"floater, price {p:.2f}; " + (f"coupon {d}, DM not computed" if "+" in d else "margin not in our sources")) if p is not None
+                     else (f"floater ({d}); no Catalyst close known at the cut-off" if "+" in d else "floater; no Catalyst close known at the cut-off"))) for t, d, m, o, p in FLOATERS]
     for r in fl:
         r["yield"] = r.pop("yield_")
     pfr = [dict(ticker=t, issuer="PFR", coupon_desc=f"{c}% fixed", maturity=m, outstanding_bn=o, price=None, yield_=None,
-                polgb_same=None, spread_polgb_bp=None, asw_bp=None, note="no current trades (last prints 2025 / Jan 2026)") for t, c, m, o in PFR]
+                polgb_same=None, spread_polgb_bp=None, asw_bp=None, note=(QI or {}).get("pfr_note", "no current trades (last prints 2025 / Jan 2026)" if not QI else "no Catalyst close known at the cut-off")) for t, c, m, o in PFR]
     for r in pfr:
         r["yield"] = r.pop("yield_")
-    fixed = [r for r in rows if r["ttm"] <= 11]
+    pfr += [dict(ticker=t, issuer=issuer(t), coupon_desc=f"{c:g}% fixed", maturity=m, outstanding_bn=o, price=None, polgb_same=None, spread_polgb_bp=None,
+                 asw_bp=None, note=n or "no Catalyst close known at the cut-off", **{"yield": None}) for t, _, c, m, o, _, n, _ in unpriced]
+    fixed = [r for r in rows if r["ttm"] <= 11] or rows
+    if not fixed:  # nothing priced: keep the section with the unpriced lines only
+        Q = dict(asof=asof.isoformat(), lede=(QI or {}).get("lede", ""), bonds=fl + pfr, avg_spread_bp=None, takeaways_html=[], sources=(QI or {}).get("sources", ""))
+        ((snap / "quasi.json") if snap else (DATA / "quasi.json")).write_text(json.dumps(Q, indent=1, ensure_ascii=False))
+        print("no priced quasi line")
+        return
     avg_sp = sum(r["spread_polgb_bp"] for r in fixed) / len(fixed)
     fresh = [r for r in fixed if "stale" not in r["note"]] or fixed
     best = max(fresh, key=lambda r: r["spread_polgb_bp"])
