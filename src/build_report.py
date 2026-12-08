@@ -31,6 +31,11 @@ def sg(x, d=2):
     return ("+" if r > 0 else "−" if r < 0 else "") + f"{abs(r):.{d}f}"
 
 
+def rng(lo, hi):
+    """'3.42-3.48' for a positive range; '-0.12 to -0.03' once a bound is negative (2020-21 yields)."""
+    return f"{f(lo)}-{f(hi)}" if min(lo, hi) >= 0 else f"{f(lo)} to {f(hi)}"
+
+
 def load(p):
     p = pathlib.Path(p)
     return json.loads(p.read_text()) if p.exists() else None
@@ -38,6 +43,16 @@ def load(p):
 
 def dmy(iso):
     return dt.date.fromisoformat(iso).strftime("%d %b %Y").lstrip("0")
+
+
+def ix_window(code, ix):
+    """(lo, hi) maturity window of a bucket index (GPWB 1-3Y, a "TBSP 1-3Y bucket" replica ...) or None for a broad index.
+    Taken from the portfolio file's "window" field, else from the code (B1Y3Y) or the label (1-3Y)."""
+    import re
+    if ix.get("window"):
+        return tuple(ix["window"])
+    m = re.search(r"(\d+)Y(\d+)Y", code) or re.search(r"(\d+)-(\d+)Y", ix.get("label", ""))
+    return (int(m.group(1)), int(m.group(2))) if m else None
 
 
 SCEN_LABEL = {
@@ -54,7 +69,7 @@ def main(snap: pathlib.Path):
     F = load(snap / "facts.json") or {}
     IP = load(snap / "index_portfolios.json")
     cyc = load(snap / "auction_cycle.json")
-    ops = load(snap / "mof_operations_2025H2.json") or []
+    ops = load(snap / "mof_operations.json") or load(snap / "mof_operations_2025H2.json") or []
     hist = load(snap / "fixing_history.json") or {}
     FL = load(snap / "fl.json")
     K = load(snap / "core.json")
@@ -107,9 +122,12 @@ def main(snap: pathlib.Path):
     aswb = {b["bucket"]: b for b in A["asw_buckets"]}
     sub1 = [b for b in A["bonds"] if b["ttm"] < 1.0]
 
-    # index rebalance projection (rules: 1-3Y / 1-4Y maturity windows at the next periodic change)
+    # index rebalance projection (rules: maturity windows of the bucket indices at the next periodic change)
     nxt = dt.date.fromisoformat(IP["next_rebalance"])
-    tb_units = IP["indices"]["TBSP.Index"]["units"]
+    codes = list(IX)
+    win = {c: ix_window(c, IP["indices"][c]) for c in codes}
+    broad = "TBSP.Index" if "TBSP.Index" in IX else next((c for c in codes if not win[c]), codes[-1])
+    tb_units = IP["indices"][broad]["units"]
 
     def proj(code, lo, hi):
         units = dict(IP["indices"][code]["units"])
@@ -124,8 +142,7 @@ def main(snap: pathlib.Path):
         tot = sum(mv.values())
         return out, inn, sum(mv[t] / tot * B[t]["mod"] for t in mv)
 
-    p13 = proj("GPWB-B1Y3Y", 1, 3)
-    p14 = proj("GPWB-B1Y4Y", 1, 4)
+    projs = {c: proj(c, *win[c]) for c in codes if win[c]}
 
     # ---------------- JS payload
     hist_series = {}
@@ -145,7 +162,7 @@ def main(snap: pathlib.Path):
 <header class="top">
   <div>
     <h1>Polish fixed income desk — {E(dmy(report_date))}</h1>
-    <p class="sub">Point-in-time report: POLGB curve, index duration (GPWB 1-3Y, GPWB 1-4Y, TBSP.Index), asset swaps, rich/cheap, floaters &amp; linkers, carry &amp; roll, Poland vs core, auction timing and trade ideas.</p>
+    <p class="sub">Point-in-time report: POLGB curve, index duration ({E(', '.join(IX[c]['label'] for c in codes))}), asset swaps, rich/cheap, floaters &amp; linkers, carry &amp; roll, Poland vs core, auction timing and trade ideas.</p>
     <div class="meta">Market data: close of {E(dmy(cutoff))} (last session before the report date) · information published by {E(dmy(info_cut))} · settlement {E(A['settle'])} · private page, not indexed</div>
   </div>
   <button class="theme-btn" id="themeBtn" type="button">Dark mode</button>
@@ -170,11 +187,18 @@ The full source-and-date audit is at the bottom.</div>
         ("IRS 2Y / 5Y / 10Y", " / ".join(f(mi['irs']['pillars'].get(k)) for k in ("2", "5", "10")), E(mi["irs"].get("asof", ""))),
         ("2s10s / 5s10s", f"{f(s2s10, 0)} / {f(s5s10, 0)}bp", "benchmark bonds"),
         ("CPI (latest)", f"{f(mac.get('cpi', {}).get('v'), 1)}%", E(mac.get("cpi", {}).get("m", ""))),
-        ("Index officials", f"{f(IX['TBSP.Index']['official']['mod_dur'])}", f"TBSP MD as of {E(IP['official_stats_asof'])}"),
+        ("Index officials", f"{f(IX[broad]['official'].get('mod_dur'))}", f"{E(IX[broad]['label'].replace('.Index', ''))} MD as of {E(IP['official_stats_asof'])}"),
     ]
     w('<div class="tiles">' + "".join(f'<div class="tile"><div class="l">{E(a)}</div><div class="v">{E(b)}</div><div class="d">{c}</div></div>' for a, b, c in tiles) + "</div>")
 
-    t13, t14, tb = IX["GPWB-B1Y3Y"], IX["GPWB-B1Y4Y"], IX["TBSP.Index"]
+    tb = IX[broad]
+    has_off = [c for c in codes if IX[c]["official"].get("mod_dur") is not None]
+    off_txt = (f"GPW Benchmark official at {E(dmy(IP['official_stats_asof']))}: {' / '.join(f(IX[c]['official'].get('mod_dur')) for c in codes)}" if len(has_off) == len(codes) else
+               (f"GPW Benchmark official at {E(dmy(IP['official_stats_asof']))}: " + ", ".join(f"{E(IX[c]['label'])} {f(IX[c]['official']['mod_dur'])}" for c in has_off) + "; " if has_off else "")
+               + "the replica buckets are not published indices, so they have no official statistics")
+    replica = [c for c in codes if "replica" in IX[c]["label"].lower() or IP["indices"][c].get("replica")]
+    reb = ";\n      ".join(f"{win[c][0]}-{win[c][1]}Y {('loses ' + ', '.join(projs[c][0])) if projs[c][0] else 'keeps its members'}{(' and adds ' + ', '.join(projs[c][1])) if projs[c][1] else ''} → MD ≈ {f(projs[c][2])}"
+                          for c in projs)
     cyc_txt = ""
     if cyc:
         days_rank = sorted([k for k in cyc if not k.startswith("_") and k != "other"], key=lambda k: -cyc[k]["mean"])
@@ -191,10 +215,8 @@ The full source-and-date audit is at the bottom.</div>
 <div class="bottomline" id="bottom">
   <h2>Bottom line — {E(dmy(report_date))}</h2>
   <ol>
-    <li><b>Modified duration:</b> GPWB 1-3Y <b>{f(t13['mod'])}</b>, GPWB 1-4Y <b>{f(t14['mod'])}</b>, TBSP.Index <b>{f(tb['mod'])}</b> at the {E(dmy(cutoff))} close
-      (GPW Benchmark official at {E(dmy(IP['official_stats_asof']))}: {f(t13['official']['mod_dur'])} / {f(t14['official']['mod_dur'])} / {f(tb['official']['mod_dur'])}). Cash-flow yields {f(t13['irr'])}% / {f(t14['irr'])}% / {f(tb['irr'])}%.
-      At the {E(dmy(IP['next_rebalance']))} rebalance: 1-3Y {('loses ' + ', '.join(p13[0])) if p13[0] else 'keeps its members'}{(' and adds ' + ', '.join(p13[1])) if p13[1] else ''} → MD ≈ {f(p13[2])};
-      1-4Y {('loses ' + ', '.join(p14[0])) if p14[0] else 'keeps its members'}{(' and adds ' + ', '.join(p14[1])) if p14[1] else ''} → MD ≈ {f(p14[2])}.</li>
+    <li><b>Modified duration:</b> {', '.join(f"{E(IX[c]['label'])} <b>{f(IX[c]['mod'])}</b>" for c in codes)} at the {E(dmy(cutoff))} close
+      ({off_txt}). Cash-flow yields {' / '.join(f(IX[c]['irr']) + '%' for c in codes)}.{(chr(10) + '      At the ' + E(dmy(IP['next_rebalance'])) + ' rebalance: ' + reb + '.') if projs else ''}</li>
     <li><b>Carry + roll per unit of risk is best in {E(best_front['ticker'])}</b> ({f(best_front['ttm'], 1)}Y): {f(best_front['h12']['total'])}% over 12M on an unchanged curve, {sg(best_front['h12']['net'])}% over repo
       ({f(ex_md(best_front), 0)}bp per duration year, 12M breakeven {f(best_front['h12']['breakeven_bp'], 0)}bp). Top three by excess per duration: {', '.join(f"{t} {v:.0f}bp" for t, v in best_md_sector)}.
       The PLN swap curve implies 6M WIBOR ≈ {f(fwd_6x12)}% in six months vs {f(mm['wibor_6m'])}% now and 1y1y ≈ {f(fwd_1y1y)}%. {E(pol.get('pricing_text', ''))}</li>
@@ -203,7 +225,7 @@ The full source-and-date audit is at the bottom.</div>
     <li><b>Relative value:</b> {(f"sell {rv[1]['ticker']} ({sg(rv[1]['rc_bp'], 1)}bp vs curve) and buy {rv[2]['ticker']} ({sg(rv[2]['rc_bp'], 1)}bp) at similar duration ({f(rv[1]['mod'])} vs {f(rv[2]['mod'])}): "
       f"{sg((rv[2]['ytm'] - rv[1]['ytm']) * 100, 0)}bp of yield, {f(rv[0], 0)}bp of it pure rich/cheap.") if rv else 'no clean same-duration switch.'}
       Cheapest lines: {', '.join(f"{b['ticker']} {sg(b['rc_bp'], 1)}" for b in cheap[:3])}bp; richest: {', '.join(f"{b['ticker']} {sg(b['rc_bp'], 1)}" for b in rich[:3])}bp.
-      Sub-1Y paper yields {f(min(b['ytm'] for b in sub1))}-{f(max(b['ytm'] for b in sub1))}% vs repo {f(fund)}%.</li>
+      Sub-1Y paper yields {rng(min(b['ytm'] for b in sub1), max(b['ytm'] for b in sub1))}% vs repo {f(fund)}%.</li>
     <li><b>Timing:</b> {E(cyc_txt)} {E(F.get('calendar', {}).get('timing_text', ''))}</li>""")
     if FL and wz_best:
         w(f"""
@@ -233,10 +255,10 @@ The full source-and-date audit is at the bottom.</div>
   <div class="name">{E(ix['label'])}</div><div class="rule">{E(ix['rule'])} · {ix['n']} bonds · PLN {ix['mv_bn']:.0f}bn index MV</div>
   <div class="hero">{f(ix['mod'])}<small>modified duration</small></div>
   <div class="kv">
-    <span>Macaulay duration (yrs)</span><b>{f(ix['mac'])} <span class="off">off. {f(of['mac_dur'])}</span></b>
-    <span>Mod. duration — official {E(IP['official_stats_asof'])}</span><b>{f(of['mod_dur'])}</b>
+    <span>Macaulay duration (yrs)</span><b>{f(ix['mac'])} <span class="off">off. {f(of.get('mac_dur'))}</span></b>
+    <span>Mod. duration — official {E(IP['official_stats_asof'])}</span><b>{f(of.get('mod_dur'))}</b>
     <span>Yield (IRR of cash flows)</span><b>{f(ix['irr'])}%</b>
-    <span>Yield (MV-weighted avg)</span><b>{f(ix['ytm'])}% <span class="off">off. {f(of['ytm'])}%</span></b>
+    <span>Yield (MV-weighted avg)</span><b>{f(ix['ytm'])}% <span class="off">off. {f(of.get('ytm'))}%</span></b>
     <span>Avg maturity (yrs) / coupon</span><b>{f(ix['ttm'])} / {f(ix['coupon'])}%</b>
     <span>Convexity</span><b>{f(ix['conv'], 1)}</b>
     <span>DV01 per PLN 1m</span><b>PLN {ix['dv01_per_mn']:.0f}</b>
@@ -253,14 +275,12 @@ The full source-and-date audit is at the bottom.</div>
         f"<td>{sg(IX[c]['scenarios'][s]['instant'])}%</td><td>{f(IX[c]['scenarios'][s]['twelve_m'])}%</td>" for c in IX) + "</tr>" for s in scen_names)
     w(f"""
 <section class="card" id="indices">
-  <h2>Index modified duration <span class="tag">GPWB 1-3Y · GPWB 1-4Y · TBSP</span></h2>
+  <h2>Index modified duration <span class="tag">{E(' · '.join(IX[c]['label'].replace('.Index', '') for c in codes))}</span></h2>
   <p class="lede">Computed bond by bond from the GPW Benchmark portfolios in force after the {E(dmy(IP['effective']))} periodic change (<a href="{E(IP['source_url'])}" rel="noopener">communiqué</a>, holdings as of {E(dmy(IP['official_stats_asof']))}),
-  re-weighted at {E(dmy(cutoff))} dirty prices. Next periodic change: {E(dmy(IP['next_rebalance']))}.</p>
-  <div class="grid3">{ixcard('GPWB-B1Y3Y')}{ixcard('GPWB-B1Y4Y')}{ixcard('TBSP.Index')}</div>
+  re-weighted at {E(dmy(cutoff))} dirty prices. Next periodic change: {E(dmy(IP['next_rebalance']))}.{(' ' + ', '.join(E(IX[c]['label']) for c in replica) + ': rule-based maturity buckets of the TBSP portfolio (units as in TBSP), not published indices.') if replica else ''}</p>
+  <div class="grid3">{''.join(ixcard(c) for c in codes)}</div>
   <div class="note"><b>Next rebalance ({E(dmy(IP['next_rebalance']))}), applying the maturity windows to today's universe:</b>
-    GPWB 1-3Y: out {E(', '.join(p13[0]) or 'none')}, in {E(', '.join(p13[1]) or 'none')} → MD {f(t13['mod'])} → ~{f(p13[2])}.
-    GPWB 1-4Y: out {E(', '.join(p14[0]) or 'none')}, in {E(', '.join(p14[1]) or 'none')} → MD {f(t14['mod'])} → ~{f(p14[2])}.
-    Entrants are bought by trackers into the rebalance; leavers are sold.</div>
+{''.join(f"    {E(IX[c]['label'])}: out {E(', '.join(projs[c][0]) or 'none')}, in {E(', '.join(projs[c][1]) or 'none')} → MD {f(IX[c]['mod'])} → ~{f(projs[c][2])}.{chr(10)}" for c in projs)}    Entrants are bought by trackers into the rebalance; leavers are sold.</div>
   <h3>Contribution to duration, by constituent</h3>
   <div class="tabs" id="ixTabs" role="group" aria-label="Choose index"></div>
   <div class="legend"><span><i style="background:var(--s1)"></i>Weight × modified duration</span></div>
@@ -317,15 +337,16 @@ The full source-and-date audit is at the bottom.</div>
         if Q and Q.get("bonds"):
             qrows = "".join(f"<tr><td class='l'>{E(r['ticker'])}</td><td class='l'>{E(r.get('coupon_desc', ''))}</td><td>{E(r.get('maturity', ''))}</td><td>{f(r.get('price'))}</td><td>{f(r.get('yield'))}</td>"
                             f"<td>{f(r.get('polgb_same'))}</td><td><b>{sg(r.get('spread_polgb_bp'), 0)}</b></td><td>{sg(r.get('asw_bp'), 0)}</td><td class='l' style='white-space:normal;max-width:240px'>{E(r.get('note', ''))}</td></tr>" for r in Q["bonds"])
-            q_html = f"""<h3>Quasi-sovereigns (BGK FPC)</h3><p class="small">{E(Q.get('lede', ''))}</p>
+            q_html = f"""<h3>Quasi-sovereigns ({'BGK FPC, PFR' if any(r['ticker'].startswith('PFR') for r in Q['bonds']) else 'BGK FPC'})</h3><p class="small">{E(Q.get('lede', ''))}</p>
   <div class="tablewrap"><table class="t"><thead><tr><th class="l">Series</th><th class="l">Coupon</th><th>Maturity</th><th>Price</th><th>Yield %</th><th>POLGB same mat. %</th><th>Spread vs POLGB bp</th><th>ASW bp</th><th class="l">Note</th></tr></thead><tbody>{qrows}</tbody></table></div>
   <div class="note"><ul class="tight">{''.join(f'<li>{x}</li>' for x in Q.get('takeaways_html', []))}</ul></div><p class="small">{E(Q.get('sources', ''))}</p>"""
+        nz = FL.get("polstr_basis") is not None  # NZ (POLSTR) floaters exist only from 2024
         w(f"""
 <section class="card" id="floaters">
-  <h2>Floaters (WZ, NZ), linkers (IZ){' &amp; quasi-sovereigns' if q_html else ''} <span class="tag">spread vs duration</span></h2>
-  <p class="lede">WZ pay 6M WIBOR flat (semi-annual); NZ pay compounded POLSTR/WIRON flat. Discount margin (DM) = spread over a 6M WIBOR forward curve bootstrapped from the {E(dmy(cutoff))} PLN swap curve
-  (6M forward ≈ {f(FL['fwd_6m'][1]['f'])}% six months ahead). NZ forwards = WIBOR forwards − {f(FL['polstr_basis'] * 100, 0)}bp ({E(FL.get('basis_note', ''))}). WIBOR-equivalent DM is comparable with fixed ASW.</p>
-  <div class="legend"><span><i class="line" style="background:var(--s1);opacity:.6"></i>Fixed POLGB ASW</span><span><i class="dot" style="background:var(--s2)"></i>WZ DM</span><span><i style="background:var(--s3)"></i>NZ DM (WIBOR-equiv.)</span></div>
+  <h2>Floaters ({'WZ, NZ' if nz else 'WZ'}), linkers (IZ){' &amp; quasi-sovereigns' if q_html else ''} <span class="tag">spread vs duration</span></h2>
+  <p class="lede">WZ pay 6M WIBOR flat (semi-annual){'; NZ pay compounded POLSTR/WIRON flat' if nz else ''}. Discount margin (DM) = spread over a 6M WIBOR forward curve bootstrapped from the {E(dmy(cutoff))} PLN swap curve
+  (6M forward ≈ {f(FL['fwd_6m'][1]['f'])}% six months ahead).{(' NZ forwards = WIBOR forwards − ' + f(FL['polstr_basis'] * 100, 0) + 'bp (' + E(FL.get('basis_note', '')) + ').') if nz else ''} {'WIBOR-equivalent DM' if nz else 'DM'} is comparable with fixed ASW.</p>
+  <div class="legend"><span><i class="line" style="background:var(--s1);opacity:.6"></i>Fixed POLGB ASW</span><span><i class="dot" style="background:var(--s2)"></i>WZ DM</span>{'<span><i style="background:var(--s3)"></i>NZ DM (WIBOR-equiv.)</span>' if nz else ''}</div>
   <div class="chart" id="flChart"></div>
   <div class="tablewrap"><table class="t"><thead><tr><th class="l">Bond</th><th class="l">Index</th><th>Maturity</th><th>Yrs</th><th>Price</th><th>Current cpn %</th><th>DM vs index</th><th>DM WIBOR-eq.</th>
   <th>Spread dur.</th><th>Rate dur.</th><th>Fixed ASW same mat.</th><th>Floater − fixed</th><th>DM per spread-dur. yr</th><th>12M carry vs repo %</th><th class="l">Price</th></tr></thead><tbody>{rows}</tbody></table></div>
@@ -388,35 +409,42 @@ The full source-and-date audit is at the bottom.</div>
 </section>""")
 
     # ---------------- ideas (rule-based)
-    ideas = []
+    ideas, meta = [], []  # meta[i] = (idea type, instruments) for ideas[i]; written to <snap>/ideas.json for hindsight.py
+    meta.append(("carry", [t for t, _ in best_md_sector] + ([best_front["ticker"]] if best_front["ticker"] not in dict(best_md_sector) else [])))
     ideas.append(("go", f"Core: own the best carry-per-risk sector ({', '.join(t for t, _ in best_md_sector)})",
                   f"{best_front['ticker']}: {f(best_front['h12']['total'])}% 12M on an unchanged curve, {sg(best_front['h12']['net'])}% over repo, {f(ex_md(best_front), 0)}bp per duration year, breakeven {f(best_front['h12']['breakeven_bp'], 0)}bp.",
                   "Risk: the forwards (" + f(fwd_6x12) + "% implied 6M WIBOR in 6M) realise or the NBP path changes; " + pol.get("risk_text", "check the next MPC.")))
     if rv:
+        meta.append(("rv_switch", [rv[1]["ticker"], rv[2]["ticker"]]))
         ideas.append(("go", f"RV switch: sell {rv[1]['ticker']}, buy {rv[2]['ticker']}",
                       f"{sg((rv[2]['ytm'] - rv[1]['ytm']) * 100, 0)}bp of yield at similar duration ({f(rv[1]['mod'])} → {f(rv[2]['mod'])}); {f(rv[0], 0)}bp is rich/cheap.",
                       "Risk: residuals can persist (coupon/tax effects, index flows)."))
     irs_max = max(float(k) for k in mi["irs"]["pillars"])
     long_asw = max((b for b in fixed if 5 < b["ttm"] <= irs_max + 0.5 and b["src"] == "fixing"), key=lambda b: b["asw_bp"])
+    meta.append(("asw_long", [long_asw["ticker"]]))
     ideas.append(("wait", f"Asset-swap long in the widest long bond ({long_asw['ticker']}, ASW {sg(long_asw['asw_bp'], 0)}bp)",
                   f"Running carry ≈ ASW + (6M WIBOR − repo) ≈ {f(long_asw['asw_bp'] + (mm['wibor_6m'] - fund) * 100, 0)}bp/yr with little rate duration.",
                   "Risk: fiscal/supply news widens ASW. " + mac.get("fiscal_risk_text", "")))
     if wz_best:
+        meta.append(("floater", [wz_best["ticker"]]))
         ideas.append(("go" if wz_best["vs_fixed_bp"] > 0 else "wait", f"No-duration spread: {wz_best['ticker']}",
                       f"DM {sg(wz_best['dm_bp'], 0)}bp over WIBOR, {f(wz_best['dm_per_sdur'], 0)}bp per spread-duration year, {sg(wz_best['vs_fixed_bp'], 0)}bp vs same-maturity fixed ASW; 12M carry vs repo {sg(wz_best['carry_12m'])}%.",
                       "Risk: spread widening hits floaters too (spread duration ~" + f(wz_best["spread_dur"], 1) + ")."))
     if lk:
         bl = max(lk, key=lambda x: x["vs_nominal_12m"][sc_names[1]] if sc_names else 0)
+        meta.append(("linker", [bl["ticker"], bl["nominal_peer"]]))
         ideas.append(("wait", f"Linker vs nominal: {bl['ticker']}", f"Breakeven {f(bl['breakeven'])}%; on the central CPI scenario it out-carries the nominal neighbour by {sg(bl['vs_nominal_12m'][sc_names[1]])}% over 12M; CPI needed to match ≈{f(bl['nominal_peer_12m'] - bl['real_carry_12m'], 1)}%.",
                       "Risk: CPI undershoots the scenario; wide bid/offer."))
     if K:
         kh = {(h["asset"], h["T"]): h for h in K["hedged"]}
         pick1 = kh[("DE", 1)]["PLN"] - kh[("PL", 1)]["local"]
+        meta.append(("hedged_bund", ["DE 1Y (hedged into PLN)", "PL 1Y"]))
         ideas.append(("go" if pick1 > 0.15 else "avoid", "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
-                      f"1Y Bund hedged ≈{f(kh[('DE', 1)]['PLN'])}% vs 1Y POLGB {f(kh[('PL', 1)]['local'])}% ({sg(pick1 * 100, 0)}bp); sub-1Y POLGBs {f(min(b['ytm'] for b in sub1))}-{f(max(b['ytm'] for b in sub1))}%.",
+                      f"1Y Bund hedged ≈{f(kh[('DE', 1)]['PLN'])}% vs 1Y POLGB {f(kh[('PL', 1)]['local'])}% ({sg(pick1 * 100, 0)}bp); sub-1Y POLGBs {rng(min(b['ytm'] for b in sub1), max(b['ytm'] for b in sub1))}%.",
                       "Hedge from " + K.get("hedge_method", "") + "; verify live forward points before executing."))
     if sub1 and max(b["ytm"] for b in sub1) < fund:
-        ideas.append(("avoid", "Sub-1Y POLGBs", f"Yield {f(min(b['ytm'] for b in sub1))}-{f(max(b['ytm'] for b in sub1))}% below repo {f(fund)}%: negative carry.", "Use T-bills, deposits or the hedged EUR alternative."))
+        meta.append(("sub1y", [b["ticker"] for b in sub1]))
+        ideas.append(("avoid", "Sub-1Y POLGBs", f"Yield {rng(min(b['ytm'] for b in sub1), max(b['ytm'] for b in sub1))}% below repo {f(fund)}%: negative carry.", "Use T-bills, deposits or the hedged EUR alternative."))
     lab = {"go": ("go", "Play"), "wait": ("wait", "Play on entry"), "avoid": ("avoid", "Avoid")}
     w('<section class="card" id="ideas"><h2>What is worth playing <span class="tag">rule-based</span></h2><p class="lede">Generated by fixed rules from the numbers above (best carry per duration, max same-duration rich/cheap gap, widest ASW, best floater DM per spread duration, linker carry, hedged front end, negative-carry screen); risks from dated facts.</p><div class="ideas">'
       + "".join(f'<div class="idea"><div class="hd"><b>{E(t)}</b><span class="status {lab[s][0]}">{lab[s][1]}</span></div><p>{E(b)}</p><p class="risk">{E(r)}</p></div>' for s, t, b, r in ideas)
@@ -444,6 +472,9 @@ The full source-and-date audit is at the bottom.</div>
     out = snap / "dist" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
+    (snap / "ideas.json").write_text(json.dumps(dict(
+        report_date=report_date, market_cutoff=cutoff, funding=fund, wibor_6m=mm["wibor_6m"],
+        ideas=[dict(status=s, idea=t, type=m[0], instruments=m[1], text=b, risk=r) for (s, t, b, r), m in zip(ideas, meta)]), indent=1, ensure_ascii=False))
     print("wrote", out, f"{len(page) / 1024:.0f} KB")
 
 
