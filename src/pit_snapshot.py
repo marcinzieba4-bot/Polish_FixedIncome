@@ -5,23 +5,34 @@ Usage: python src/pit_snapshot.py PREV_DIR OUT_DIR DAY_SPEC.json RAW_DIR
   cut-off: it is truncated here) and core_YYYYMMDD.json (fetch_core_asof.py for the cut-off).
   DAY_SPEC holds the hand-collected, dated inputs: wibor, polstr, irs, fra, euribor, pribor, bubor, fx, fpc,
   pap, mof_ops_add, policy, facts (see README "Point-in-time reports").
+  Years without POLSTR (e.g. 2021): "polstr": null -> the overnight row uses WIBOR O/N and the NZ basis is not touched.
+  MoF operations live in mof_operations.json (older snapshots: mof_operations_2025H2.json; whichever exists is kept).
 
 Point-in-time rules applied here:
   * BondSpot pages show the CURRENT TBSP level -> dropped (bondspot and history);
   * history and core series are cut at the market cut-off; SOFR (published T+1 at 08:00 New York time, i.e.
     after the Warsaw pre-open on the report date) is cut at the day before the cut-off;
   * repo funding = nominal-weighted special repo starting within one day and lasting <= 3 days, from the
-    BondSpot session of the cut-off date.
+    BondSpot session of the cut-off date; with no special repo trade: GC repo, else WIBOR T/N (O/N), labelled.
 """
 import datetime as dt
 import json
 import pathlib
+import re
 import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-STATIC = ["bonds_static.json", "index_portfolios.json", "mof_operations_2025H2.json", "floaters.json", "market_inputs.json",
+MOF_FILES = ("mof_operations.json", "mof_operations_2025H2.json")  # generic name first; the 2026 series uses the old one
+STATIC = ["bonds_static.json", "index_portfolios.json", "floaters.json", "market_inputs.json",
           "core_inputs.json", "quasi_inputs.json", "facts.json"]
+DEFAULT_HEDGE_NOTE = "With NBP cuts priced, the FX-implied PLN rate is likely below WIBOR 1Y, so these pickups are probably an upper bound"
+
+
+def mof_file(d):
+    """Name of the MoF-operations file inside snapshot folder d (generic name preferred, old name accepted)."""
+    d = pathlib.Path(d)
+    return next((n for n in MOF_FILES if (d / n).exists()), MOF_FILES[0])
 
 
 def dmy(d):
@@ -37,7 +48,29 @@ def dump(p, o, indent=1):
     pathlib.Path(p).write_text(json.dumps(o, indent=indent, ensure_ascii=False))
 
 
-def repo_stats(repo):
+def ensure_replicas(ip, bonds, windows=((1, 3), (1, 4))):
+    """Years without published bucket indices (2021: TBSP.Index only): add rule-based replicas "TBSP 1-3Y bucket" /
+    "TBSP 1-4Y bucket" = TBSP constituents with 1-3 / 1-4 years to maturity at the effective date, TBSP units.
+    No-op when the file already has a bucket index (GPWB-B1Y3Y ...) or replicas."""
+    ix = ip["indices"]
+    if "TBSP.Index" not in ix or any(re.search(r"\d+Y\d+Y", k) or v.get("window") for k, v in ix.items()):
+        return False
+    mat = {b["ticker"]: dt.date.fromisoformat(b["maturity"]) for b in bonds}
+    eff = dt.date.fromisoformat(ip["effective"])
+    tb = ix["TBSP.Index"]["units"]
+    ttm = lambda t: ((mat.get(t) or dt.date(2000 + int(t[4:6]), int(t[2:4]), 25)) - eff).days / 365.25
+    new = {}
+    for lo, hi in windows:
+        new[f"TBSP-R{lo}Y{hi}Y"] = dict(label=f"TBSP {lo}-{hi}Y bucket (replica)", replica=True, window=[lo, hi],
+                                        rule=f"Rule-based replica, not a published index: TBSP.Index constituents with {lo}-{hi} years to maturity at the {dmy(eff)} change, TBSP units",
+                                        official=dict(ytm=None, mac_dur=None, mod_dur=None, maturity=None, coupon=None, n=None, value_mln=None),
+                                        units={t: u for t, u in tb.items() if lo <= ttm(t) <= hi})
+    ip["indices"] = {**new, **ix}
+    return True
+
+
+def repo_stats(repo, fallback=None):
+    """fallback: (rate, label) used when the session has no repo trade at all (e.g. WIBOR T/N)."""
     def start_len(t):
         a, b = (int(x) for x in t.split("/"))
         return a, b - a
@@ -55,7 +88,15 @@ def repo_stats(repo):
             rule = f"nearest-start, shortest special repo (start T+{s0}, {n0} days; no trade of <= 3 days)"
     w = lambda rs: sum(r["avg"] * r["nominal_mln"] for r in rs) / sum(r["nominal_mln"] for r in rs) if rs else None
     term = [r["avg"] for r, s, n in spec if n > 3]
-    return dict(funding=w(short), rule=rule, n_short=len(short), gc=w(gc), gc_terms=sorted({r["term"] for r in gc}),
+    funding = w(short)
+    if funding is None:  # no special repo trade at all on the cut-off session: GC, else the money-market fallback
+        if gc:
+            funding, rule = w(gc), "GC repo (no special repo trade on the session)"
+        elif fallback and fallback[0] is not None:
+            funding, rule = fallback[0], f"{fallback[1]} (no repo trade on the session)"
+        else:
+            raise SystemExit("no repo trade on the cut-off session and no WIBOR T/N or O/N in the spec")
+    return dict(funding=funding, rule=rule, n_short=len(short), gc=w(gc), gc_terms=sorted({r["term"] for r in gc}),
                 term_lo=min(term) if term else None, term_hi=max(term) if term else None)
 
 
@@ -67,8 +108,13 @@ def main(prev, out, spec_path, raw):
     out.mkdir(parents=True, exist_ok=True)
     for f in STATIC:
         shutil.copy(prev / f, out / f)
+    MOF = mof_file(prev)
+    shutil.copy(prev / MOF, out / MOF)
     if S.get("index_portfolios"):  # periodic index change took effect since the previous snapshot
         shutil.copy(S["index_portfolios"], out / "index_portfolios.json")
+    IPX = load(out / "index_portfolios.json")
+    if ensure_replicas(IPX, load(out / "bonds_static.json")["bonds"]):
+        dump(out / "index_portfolios.json", IPX)
     if S.get("bonds_static_add"):  # new fixed-rate line, first seen in the BondSpot fixing of the cut-off
         BS = load(out / "bonds_static.json")
         have = {b["ticker"] for b in BS["bonds"]}
@@ -102,7 +148,8 @@ def main(prev, out, spec_path, raw):
     M["asof"] = C
     M["policy"].update(S.get("policy", {}))
     w = S["wibor"]
-    rp = repo_stats(B["repo"])
+    fb = (w["tn"], "WIBOR T/N") if w.get("tn") is not None else ((w["on"], "WIBOR O/N") if w.get("on") is not None else None)
+    rp = repo_stats(B["repo"], fb)
     mm = M["money_market"]
     if w.get("on") is not None:
         on_label = f"WIBOR O/N {w['on']:.2f}"
@@ -112,7 +159,7 @@ def main(prev, out, spec_path, raw):
     mm.update(wibor_1m=w["1m"], wibor_3m=w["3m"], wibor_6m=w["6m"], wibor_1y=w["1y"], wibor_on=w.get("on"),
               overnight_label=on_label, funding_rate=round(rp["funding"], 3), repo_special_on=round(rp["funding"], 3),
               repo_gc=round(rp["gc"], 3) if rp["gc"] else None)
-    lab = f"special {rp['funding']:.2f}"
+    lab = f"special {rp['funding']:.2f}" if rp["n_short"] else f"{rp['rule'].split(' (')[0]} {rp['funding']:.2f}"
     if rp["term_lo"] is not None:
         lab += f", term {rp['term_lo']:.2f}-{rp['term_hi']:.2f}" if rp["term_hi"] != rp["term_lo"] else f", term {rp['term_lo']:.2f}"
     lab += f", GC {rp['gc']:.2f}" if rp["gc"] else ", no GC trade"
@@ -125,20 +172,25 @@ def main(prev, out, spec_path, raw):
                             f"{irs.get('side_note', 'Bid side, so roughly 1-2bp below mid.')} {irs.get('missing_note', '')} PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.").replace("  ", " "),
                     short_source=f"PLN IRS at the {dmy(C)} close ({irs.get('short', 'LSEG bid via Erste')}), WIBOR fixings {dmy(C)}")
     sub = [f for f in B["fixing"] if f["ticker"][:2] in ("OK", "PS", "DS") and (dt.date(2000 + int(f["ticker"][4:6]), int(f["ticker"][2:4]), 25) - dt.date.fromisoformat(C)).days < 365 and f["fix_yld"]]
+    if not sub:  # no fixed-rate line inside a year: use the fixed-rate line(s) inside 18 months
+        sub = [f for f in B["fixing"] if f["ticker"][:2] in ("OK", "PS", "DS", "WS") and (dt.date(2000 + int(f["ticker"][4:6]), int(f["ticker"][2:4]), 25) - dt.date.fromisoformat(C)).days < 548 and f["fix_yld"]]
     anchor = sum(f["fix_yld"] for f in sub) / len(sub)
     M["curve"]["front_anchor"]["rate"] = round(anchor, 3)
     M["curve"]["source"] = (f"NSS zero curve fitted to BondSpot closing fixings of {dmy(C)}; front end anchored at a 3M zero of {anchor:.2f}% = average of sub-1Y fixed POLGB yields ("
                             + ", ".join(f"{f['ticker']} {f['fix_yld']:.2f}%" for f in sub) + ").")
     dump(out / "market_inputs.json", M)
 
-    # 5) floaters: POLSTR basis
+    # 5) floaters: coupon resets, POLSTR basis (only where POLSTR exists)
     FL = load(out / "floaters.json")
-    p = S["polstr"]
+    p = S.get("polstr") or None
     for tk, upd in S.get("floaters_update", {}).items():  # coupon resets (MoF rate notices) once the new period has started
-        FL["floaters"][tk].update(upd)
-    FL["polstr_basis"] = round(w["6m"] - p["value"], 3)
-    FL["basis_note"] = (f"WIBOR 6M {w['6m']:.2f}% ({dmy(C)}) minus POLSTR {p['value']:.2f}% (index date {dmy(p['date'])}, published the next business day; "
-                        f"later index dates are published after the report time and are not used); running NZ period assumed at {FL['nz_running']:.2f}% compounded POLSTR")
+        FL["floaters"].setdefault(tk, {}).update(upd)   # setdefault: a new WZ line can enter with its full record
+    if p and p.get("value") is not None:
+        FL["polstr_basis"] = round(w["6m"] - p["value"], 3)
+        FL["basis_note"] = (f"WIBOR 6M {w['6m']:.2f}% ({dmy(C)}) minus POLSTR {p['value']:.2f}% (index date {dmy(p['date'])}, published the next business day; "
+                            f"later index dates are published after the report time and are not used); running NZ period assumed at {FL['nz_running']:.2f}% compounded POLSTR")
+    else:
+        p = None
     dump(out / "floaters.json", FL)
 
     # 6) core inputs: money, CIP hedge rates, 1Y IBORs
@@ -147,10 +199,12 @@ def main(prev, out, spec_path, raw):
     estr = K["estr"][max(d for d in K["estr"] if d <= C)]
     CI["money"] = {"EUR": {"3m": e["3m"], "6m": e["6m"], "12m": e["12m"], "estr": estr}, "USD": {"3m": ust["3 Mo"], "sofr": sofr}}
     eur1y = round(e["12m"] * 365 / 360, 3)
+    # closing sentence of the hedge method: spec "hedge_note", else carried from the previous snapshot
+    m_prev = re.search(r"1Y T-bill -?[\d.]+%\)\. (.+)$", (CI.get("hedge_rates_1y") or {}).get("method", ""), re.S)
+    hedge_note = S.get("hedge_note") or (m_prev.group(1) if m_prev else DEFAULT_HEDGE_NOTE)
     CI["hedge_rates_1y"] = {"PLN": w["1y"], "EUR": eur1y, "USD": ust["1 Yr"],
                             "method": (f"no market forward points were found, so hedges use covered interest parity on 1Y fixings of {dmy(C)} (WIBOR 1Y {w['1y']:.2f}%, "
-                                       f"EURIBOR 12M {e['12m']:.3f}% ACT/360, 1Y T-bill {ust['1 Yr']:.2f}%). With NBP cuts priced, the FX-implied PLN rate is likely below WIBOR 1Y, "
-                                       "so these pickups are probably an upper bound")}
+                                       f"EURIBOR 12M {e['12m']:.3f}% ACT/360, 1Y T-bill {ust['1 Yr']:.2f}%). {hedge_note}")}
     CI["ibor_1y"] = {"PLN": w["1y"], "EUR": eur1y, "CZK": round(S["pribor"]["1y"] * 365 / 360, 3), "HUF": round(S["bubor"]["12m"] * 365 / 360, 3), "USD": ust["1 Yr"]}
     dump(out / "core_inputs.json", CI)
 
@@ -175,9 +229,9 @@ def main(prev, out, spec_path, raw):
     dump(out / "quasi_inputs.json", Q)
 
     # 8) MoF operations
-    ops = load(out / "mof_operations_2025H2.json")
+    ops = load(out / MOF)
     ops += [o for o in S.get("mof_ops_add", []) if o["date"] <= C and o not in ops]
-    dump(out / "mof_operations_2025H2.json", sorted(ops, key=lambda o: o["date"]))
+    dump(out / MOF, sorted(ops, key=lambda o: o["date"]))
 
     # 9) facts: dates, overrides, standard audit rows
     F = load(out / "facts.json")
@@ -191,17 +245,21 @@ def main(prev, out, spec_path, raw):
     auto = {
         "POLGB prices & yields": dict(as_of=f"{dmy(C)} close", published=dmy(C), note="TBSP.Index level dropped: the page shows the current value."),
         "PLN IRS curve": dict(as_of=f"{dmy(C)} close", published=irs["published"], source=irs["src_label"], note=irs.get("audit_note", "Only the cut-off-day levels are used.")),
-        "WIBOR, POLSTR": dict(as_of=f"{dmy(C)} (WIBOR); {dmy(p['date'])} (POLSTR)", published=f"{dmy(C)} (fixings)", source="GPW Benchmark delayed data",
-                              note=f"POLSTR index dates after {dmy(p['date'])} are published after the report time and are not used."),
+        "WIBOR, POLSTR": (dict(as_of=f"{dmy(C)} (WIBOR); {dmy(p['date'])} (POLSTR)", published=f"{dmy(C)} (fixings)", source="GPW Benchmark delayed data",
+                               note=f"POLSTR index dates after {dmy(p['date'])} are published after the report time and are not used.") if p else
+                          dict(as_of=dmy(C), published=f"{dmy(C)} (fixings)", source=w.get("source_label", "GPW Benchmark (WIBOR/WIBID fixings)"),
+                               note=w.get("audit_note", "WIBOR O/N, T/N, S/W and 1M-1Y fixings of the cut-off day."))),
         "FRA strip": dict(as_of=f"{dmy(C)} close", published=irs["published"], source=irs["src_label"], note=""),
-        "Fixing history (auction study, charts)": dict(as_of=f"25 Aug 2025 - {dmy(C)}"),
+        "Fixing history (auction study, charts)": dict(as_of=f"{dmy(min(H))} - {dmy(C)}"),
         "Bund curve, UST curve, €STR, SOFR": dict(as_of=f"{dmy(C)} (SOFR {dmy(max(K['sofr']))})", published=f"<= {dmy(R)} pre-open",
                                                   source=f"Bundesbank BBSIS, US Treasury, ECB, NY Fed (observations <= {dmy(C)}; SOFR < {dmy(C)}: it is published T+1 at 08:00 New York time)"),
         "EURIBOR, PRIBOR, BUBOR": dict(as_of=f"{dmy(C)} (BUBOR {dmy(S['bubor']['date'])})", published="fixing dates", source="EMMI via Bundesbank; CNB; MNB"),
-        "Cross-country yields": dict(as_of=S["pap"]["date"], published=S["pap"].get("published", ""), source="PAP/Bloomberg table on strefainwestorow.pl; US from the US Treasury curve",
-                                     note="Rows carrying live quotes from the report morning are excluded."),
+        "Cross-country yields": dict(as_of=S["pap"]["date"], published=S["pap"].get("published", ""),
+                                     source=S["pap"].get("source", "PAP/Bloomberg table on strefainwestorow.pl; US from the US Treasury curve"),
+                                     note=S["pap"].get("audit_note", "Rows carrying live quotes from the report morning are excluded.")),
         "BGK FPC prices & plans": dict(as_of=dmy(C), published="Catalyst daily", note="; ".join(f"{t}: {'no trade' if not x.get('traded', True) else 'vol ' + format(x['vol'], 'g')}" for t, x in S["fpc"].items())),
     }
+    auto["WIBOR"] = auto["WIBOR, POLSTR"]  # a snapshot without POLSTR may name the row just "WIBOR"
     for a in F["audit"]:
         if a["input"] in auto:
             a.update(auto[a["input"]])
@@ -213,7 +271,7 @@ def main(prev, out, spec_path, raw):
     if nf:
         F["audit"].insert(len(F["audit"]) - 1, nf)
     dump(out / "facts.json", F)
-    print("snapshot", out, "| funding", round(rp["funding"], 3), rp["rule"], "| GC", rp["gc"], "| anchor", round(anchor, 3), "| polstr basis", FL["polstr_basis"])
+    print("snapshot", out, "| funding", round(rp["funding"], 3), rp["rule"], "| GC", rp["gc"], "| anchor", round(anchor, 3), "| polstr basis", FL.get("polstr_basis"))
 
 
 if __name__ == "__main__":

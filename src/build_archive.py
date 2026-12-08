@@ -2,9 +2,10 @@
 
 Usage: python src/build_archive.py
   - reads every data/snapshots/YYYY-MM-DD/ that has dist/index.html (built by build_report.py)
-  - writes dist/archive/index.html: one row per report (key numbers + link), month sections and two charts
-  - injects a nav bar (previous / archive / next report) into each report's dist/index.html and an
-    "archive" link into dist/dashboard/index.html (idempotent, between <!--pfi-nav--> markers)
+  - writes dist/archive/index.html: one section per series year (newest first: 2026, 2021), each with its month
+    navigation, two charts and one row per report (key numbers + link)
+  - injects a nav bar (previous / archive / next report, staying inside the report's year) into each report's
+    dist/index.html and an "archive" link into dist/dashboard/index.html (idempotent, between <!--pfi-nav--> markers)
 Publish with src/publish_site.py.
 """
 import datetime as dt
@@ -44,7 +45,8 @@ def extract(d):
     asw_idea = re.search(r"Asset-swap long in the widest long bond \((\w+), ASW \+?(-?\d+)bp\)", t)
     return dict(
         report=F["report_date"], cutoff=F["market_cutoff"], info=F["info_cutoff"],
-        md={k: ix[k]["mod"] for k in ("GPWB-B1Y3Y", "GPWB-B1Y4Y", "TBSP.Index")},
+        md={k: ix[k]["mod"] for k in list(ix)[:3]}, md_labels=[ix[k]["label"] for k in list(ix)[:3]],
+        irs_src=(re.search(r"\(([^)]*)\)", A["market_inputs"]["irs"].get("short_source", "")) or [None, None])[1],
         y={b[0]: (b[1], float(b[2]), num(b[3])) for b in bm},
         nbp=num(g(r"NBP reference ([\d.]+)%")),
         fra=(0 if fra and not fra.group(1) else (int(fra.group(1)) * (-1 if fra.group(2) == "cuts" else 1)) if fra else None),
@@ -111,12 +113,33 @@ def sgn(v):
     return "–" if v is None else f"{v:+.0f}".replace("-", "−")
 
 
-def page(rows):
+YEAR_NOTE = {  # how-to-read notes written for a finished series (kept verbatim); other years get a generated note
+    "2026": ("Yields are BondSpot closing fixings of the benchmark bonds (2Y OK0128, 5Y PS0131, 10Y DS1035); ASW = yield − PLN IRS (LSEG bid via the Erste daily); "
+             "“12M FRAs price” is WIBOR 3M minus the 9x12 FRA, i.e. the NBP move priced over a year;\nbest carry = highest coupon + pull-to-par + roll-down over repo per year of duration on an unchanged curve. "
+             "Click a date for the full report (index duration, curve, rich/cheap, floaters &amp; linkers, carry &amp; roll, Poland vs core, auctions, ideas, audit)."),
+}
+
+
+def year_note(year, rows):
+    if year in YEAR_NOTE:
+        return YEAR_NOTE[year]
+    last = rows[-1]
+    bm = ", ".join(f"{k}Y {last['y'][k][0]}" for k in ("2", "5", "10") if k in last["y"])
+    src = sorted({x["irs_src"] for x in rows if x.get("irs_src")})
+    return (f"Yields are BondSpot closing fixings of the benchmark bonds (the fixing line nearest to 2, 5 and 10 years; on {dmy(last['report'])}: {bm}); "
+            f"ASW = yield − PLN IRS ({E('; '.join(src) or 'see each report')}); “12M FRAs price” is WIBOR 3M minus the 9x12 FRA, i.e. the NBP move priced over a year;\n"
+            "best carry = highest coupon + pull-to-par + roll-down over repo per year of duration on an unchanged curve. "
+            "Click a date for the full report (index duration, curve, rich/cheap, floaters &amp; linkers, carry &amp; roll, Poland vs core, auctions, ideas, audit).")
+
+
+def year_section(year, rows):
     by_month = {}
     for x in rows:
         by_month.setdefault(x["report"][:7], []).append(x)
-    first, last = rows[0], rows[-1]
     y10 = lambda x: x["y"].get("10", (None, None, None))
+    md_head = " / ".join(re.sub(r"^(GPWB |TBSP )", "", lab).replace(".Index", "").replace(" bucket (replica)", "*") for lab in rows[-1]["md_labels"])
+    if md_head == "1-3Y / 1-4Y / TBSP" and any("replica" in lab for lab in rows[-1]["md_labels"]):
+        md_head = "1-3Y* / 1-4Y* / TBSP"
     charts = (chart(rows, [dict(name="2Y POLGB", color="--s1", get=lambda x: x["y"].get("2", (0, None))[1]),
                            dict(name="5Y POLGB", color="--s4", get=lambda x: x["y"].get("5", (0, None))[1]),
                            dict(name="10Y POLGB", color="--s2", get=lambda x: y10(x)[1]),
@@ -138,13 +161,30 @@ def page(rows):
             ca = f"{x['carry'][0]} <span class='mut'>({x['carry'][2]}bp)</span>" if x["carry"] else "–"
             rv = f"{x['rv'][0]} → {x['rv'][1]} <span class='mut'>({sgn(x['rv'][2])}bp)</span>" if x["rv"] else "–"
             trs.append(f"<tr><td class='l'><a href='{BASE}/{x['report']}'>{dmy(x['report'], False)}</a><div class='mut'>close {dmy(x['cutoff'], False)}</div></td>"
-                       f"<td>{x['md']['GPWB-B1Y3Y']:.2f} / {x['md']['GPWB-B1Y4Y']:.2f} / {x['md']['TBSP.Index']:.2f}</td><td>{yl}</td><td>{al}</td>"
+                       f"<td>{' / '.join(f'{v:.2f}' for v in x['md'].values())}</td><td>{yl}</td><td>{al}</td>"
                        f"<td>{fmt(x['nbp'])}%</td><td>{fr}</td><td>{fmt(x['funding'])}%</td><td class='l'>{ca}</td><td class='l'>{rv}</td></tr>")
         secs.append(f"""<section class="month" id="m{m}"><h2>{mlabel} <span class="mut">· {len(xs)} reports</span></h2>
-<div class="tw"><table><thead><tr><th class="l">Report</th><th>Mod. duration<br><span class="mut">1-3Y / 1-4Y / TBSP</span></th><th>Yield %<br><span class="mut">2Y / 5Y / 10Y</span></th>
+<div class="tw"><table><thead><tr><th class="l">Report</th><th>Mod. duration<br><span class="mut">{md_head}</span></th><th>Yield %<br><span class="mut">2Y / 5Y / 10Y</span></th>
 <th>ASW bp<br><span class="mut">2Y / 5Y / 10Y</span></th><th>NBP ref</th><th>12M FRAs<br><span class="mut">price</span></th><th>Repo</th><th class="l">Best carry<br><span class="mut">(12M breakeven)</span></th><th class="l">RV switch<br><span class="mut">(yield pick-up)</span></th></tr></thead>
 <tbody>{"".join(trs)}</tbody></table></div></section>""")
     months_nav = "".join(f'<a href="#m{m}">{dt.date.fromisoformat(m + "-01"):%B}</a>' for m in by_month)
+    rep_note = ("<br><span class='mut'>* rule-based maturity buckets of the TBSP portfolio (replicas, not published indices).</span>"
+                if "*" in md_head else "")
+    return f"""<section class="year" id="y{year}"><h2 class="yh">{year} series <span class="mut">· {len(rows)} reports, {dmy(rows[0]['report'])} – {dmy(rows[-1]['report'])}</span></h2>
+<nav class="months" aria-label="Months {year}">{months_nav}</nav>
+<div class="note"><b>How to read the table.</b> {year_note(year, rows)}{rep_note}</div>
+{charts}
+{"".join(reversed(secs))}
+</section>"""
+
+
+def page(groups):
+    """groups: {year: [rows]}; rendered newest year first."""
+    years = sorted(groups, reverse=True)
+    rows = [x for y in sorted(groups) for x in groups[y]]
+    last = groups[years[0]][-1]
+    span = " and ".join(f"{dmy(groups[y][0]['report'])} to {dmy(groups[y][-1]['report'])}" for y in years)
+    years_nav = "".join(f'<a href="#y{y}">{y}</a>' for y in years) if len(years) > 1 else ""
     gen = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -171,6 +211,8 @@ h2 {{ font-size: 18px; margin: 32px 0 10px; }}
 .top-links {{ display: flex; gap: 8px; flex-wrap: wrap; }}
 nav.months {{ display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 0; }}
 nav.months a {{ font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--ink-2); text-decoration: none; }}
+nav.years a {{ font-size: 14px; font-weight: 600; }}
+h2.yh {{ font-size: 22px; margin: 40px 0 0; padding-top: 12px; border-top: 1px solid var(--grid); }}
 .note {{ background: var(--surface-2); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; color: var(--ink-2); margin-top: 16px; }}
 .card {{ background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 12px 14px 6px; margin: 16px 0 0; }}
 figcaption {{ display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; margin-bottom: 4px; }}
@@ -189,14 +231,11 @@ tbody tr:hover {{ background: var(--surface-2); }}
 footer {{ color: var(--muted); font-size: 12px; margin-top: 28px; }}
 </style></head><body><div class="wrap">
 <header><div><h1>Polish fixed income — daily archive</h1>
-<p class="sub">Point-in-time desk reports for every Warsaw session from {dmy(first['report'])} to {dmy(last['report'])}. Each report uses only the previous session's close and facts published by the evening before; benchmarks, switches and trade ideas are chosen by fixed rules, and every report ends with a source-and-date audit.</p>
+<p class="sub">Point-in-time desk reports for every Warsaw session from {span}. Each report uses only the previous session's close and facts published by the evening before; benchmarks, switches and trade ideas are chosen by fixed rules, and every report ends with a source-and-date audit.</p>
 <div class="meta">{len(rows)} reports · private page, not indexed</div></div>
 <div class="top-links"><a class="btn" href="{BASE}">Live dashboard</a><a class="btn" href="{BASE}/{last['report']}">Latest archived report</a><button class="btn" id="themeBtn" type="button">Dark mode</button></div></header>
-<nav class="months" aria-label="Months">{months_nav}</nav>
-<div class="note"><b>How to read the table.</b> Yields are BondSpot closing fixings of the benchmark bonds (2Y OK0128, 5Y PS0131, 10Y DS1035); ASW = yield − PLN IRS (LSEG bid via the Erste daily); “12M FRAs price” is WIBOR 3M minus the 9x12 FRA, i.e. the NBP move priced over a year;
-best carry = highest coupon + pull-to-par + roll-down over repo per year of duration on an unchanged curve. Click a date for the full report (index duration, curve, rich/cheap, floaters &amp; linkers, carry &amp; roll, Poland vs core, auctions, ideas, audit).</div>
-{charts}
-{"".join(reversed(secs))}
+{('<nav class="months years" aria-label="Years">' + years_nav + '</nav>') if years_nav else ''}
+{"".join(year_section(y, groups[y]) for y in years)}
 <footer>Generated {gen}. Not investment advice. Inputs, dated research and tools: repository data/snapshots/_inputs/.</footer>
 </div>
 <script>
@@ -210,10 +249,13 @@ NAV_CSS = ("display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;f
            "background:var(--surface-2);border:1px solid var(--ring)")
 
 
-def nav_html(prev, nxt):
-    p = f'<a href="{BASE}/{prev}">← {dmy(prev)}</a>' if prev else '<span style="color:var(--muted)">← first report</span>'
-    n = f'<a href="{BASE}/{nxt}">{dmy(nxt)} →</a>' if nxt else '<span style="color:var(--muted)">latest report →</span>'
-    return (f'<!--pfi-nav--><nav aria-label="Archive" style="{NAV_CSS}">{p}<span><a href="{BASE}/archive">Daily archive</a> · '
+def nav_html(prev, nxt, year=None, newest=True):
+    """Links stay inside one series year; the end of an older series says so instead of pointing at the next year."""
+    p = f'<a href="{BASE}/{prev}">← {dmy(prev)}</a>' if prev else f'<span style="color:var(--muted)">← first report{" of the " + year + " series" if year and not newest else ""}</span>'
+    n = (f'<a href="{BASE}/{nxt}">{dmy(nxt)} →</a>' if nxt else
+         ('<span style="color:var(--muted)">latest report →</span>' if newest else f'<span style="color:var(--muted)">last report of the {year} series →</span>'))
+    arch = f"{BASE}/archive" + (f"#y{year}" if year and not newest else "")
+    return (f'<!--pfi-nav--><nav aria-label="Archive" style="{NAV_CSS}">{p}<span><a href="{arch}">Daily archive</a> · '
             f'<a href="{BASE}">Live dashboard</a></span>{n}</nav><!--/pfi-nav-->\n')
 
 
@@ -228,14 +270,21 @@ def inject(path, snippet, anchor):
 def main():
     dirs = sorted(d for d in SNAP.iterdir() if re.fullmatch(r"\d{4}-\d\d-\d\d", d.name) and (d / "dist" / "index.html").exists())
     rows = [extract(d) for d in dirs]
+    groups = {}
+    for x in rows:
+        groups.setdefault(x["report"][:4], []).append(x)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page(rows))
-    names = [d.name for d in dirs]
-    for i, d in enumerate(dirs):
-        inject(d / "dist" / "index.html", nav_html(names[i - 1] if i else None, names[i + 1] if i + 1 < len(names) else None), '<div class="wrap" id="app">')
+    OUT.write_text(page(groups))
+    newest = max(groups)
+    for y in groups:
+        names = [x["report"] for x in groups[y]]
+        for i, n in enumerate(names):
+            inject(SNAP / n / "dist" / "index.html", nav_html(names[i - 1] if i else None, names[i + 1] if i + 1 < len(names) else None, y, y == newest),
+                   '<div class="wrap" id="app">')
     dash = ROOT / "dist" / "dashboard" / "index.html"
     if dash.exists():
-        snippet = (f'<!--pfi-nav--><nav aria-label="Archive" style="{NAV_CSS}"><span>Point-in-time daily reports, {dmy(names[0])} – {dmy(names[-1])}</span>'
+        rng = "; ".join(f"{dmy(groups[y][0]['report'])} – {dmy(groups[y][-1]['report'])}" for y in sorted(groups, reverse=True))
+        snippet = (f'<!--pfi-nav--><nav aria-label="Archive" style="{NAV_CSS}"><span>Point-in-time daily reports, {rng}</span>'
                    f'<a href="{BASE}/archive">Open the daily archive →</a></nav><!--/pfi-nav-->\n')
         inject(dash, snippet, '<div class="wrap" id="app">')
     print(f"archive: {len(rows)} reports -> {OUT.relative_to(ROOT)}; nav injected into {len(dirs)} reports" + (" + dashboard" if dash.exists() else ""))

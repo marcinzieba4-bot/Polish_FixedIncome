@@ -27,6 +27,33 @@ PL_HOLIDAYS = {dt.date(2025, 11, 11), dt.date(2025, 12, 24), dt.date(2025, 12, 2
                dt.date(2026, 12, 25), dt.date(2026, 12, 26), dt.date(2027, 1, 1), dt.date(2027, 1, 6)}
 
 
+def _easter(y: int) -> dt.date:
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = divmod(b, 4)
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    mo, day = divmod(h + l_ - 7 * m + 114, 31)
+    return dt.date(y, mo, day + 1)
+
+
+def pl_session_holidays(y: int) -> set:
+    """Weekdays without a Treasury BondSpot session / Polish settlement: statutory holidays plus Good Friday,
+    Christmas Eve and New Year's Eve (no GPW/BondSpot session on those days)."""
+    ea = _easter(y)
+    days = {dt.date(y, 1, 1), dt.date(y, 1, 6), ea - dt.timedelta(days=2), ea + dt.timedelta(days=1), dt.date(y, 5, 1), dt.date(y, 5, 3),
+            ea + dt.timedelta(days=60), dt.date(y, 8, 15), dt.date(y, 11, 1), dt.date(y, 11, 11), dt.date(y, 12, 24), dt.date(y, 12, 25),
+            dt.date(y, 12, 26), dt.date(y, 12, 31)}
+    return {d for d in days if d.weekday() < 5}
+
+
+# years before the explicit 2025-2027 list (the 2021 series and its 2020/2022 neighbours) use the generic rule
+for _y in range(2019, 2025):
+    PL_HOLIDAYS |= pl_session_holidays(_y)
+
+
 def add_bdays(d: dt.date, n: int) -> dt.date:
     while n:
         d += dt.timedelta(days=1)
