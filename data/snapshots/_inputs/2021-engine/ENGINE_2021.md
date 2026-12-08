@@ -143,6 +143,6 @@ month are `null` until that month exists: re-run after the merge (the coordinato
 | 8 | `src/refresh_master_rows.py SNAP_DIR ... [--master DIR] [--dry-run]`: rewrites `quasi_inputs.json` rows from `quasi_master.json` as of the snapshot's C/I (new lines enter, outstanding and auction yield as published by I, existing price/note columns kept, idempotent) and refreshes stale engine-generated as_of values of the "Index portfolios" / "WZ coupons" audit rows. `pit_snapshot` applies the same refresh every day for snapshots the 2020-21 master covers (C in 24 Aug 2020 - 31 Dec 2021, or `quasi_inputs._master` set); spec prices (`fpc`) and `audit_updates` are applied on top. |
 | 9 | Data-driven sentences: the bottom-line ASW slope (rising / rising-but-below-swaps / falling / flat, from the 2Y and 10Y buckets, 5bp threshold) and the auction-timing sentence (says "no session around the auctions cheapened more than other days" when the weakest auction-cycle session does not beat other days, and "no session ... cheapened on average" when none is positive). Replica buckets: the rebalance note no longer says trackers buy them. |
 
-Effect on 2026: items 1-8 leave the 2026 reports byte-identical. Item 9 changes only the 2026 reports where the old fixed sentence
-was false (auction-timing contradiction in about 23 March-2026 reports, and the ASW slope on days when 10Y-2Y < 5bp); see the
-regression log in the coordinator message.
+Effect on 2026 (25-date regression + pit re-runs): byte-identical except the auction-timing sentence in reports where it
+contradicted its own numbers (in the sample: 9 and 13 Mar, 18 Mar, 7 Apr, 23 Apr 2026; ~23 reports in Mar-Apr 2026 overall). The ASW-slope
+sentence did not change in the sample. Month snapshots of branches 01/02/08/10 (82) rebuild analytics..build_report without error.
