@@ -1,0 +1,46 @@
+{
+ "asof": "2021-11-24",
+ "policy": {
+  "nbp_reference": 1.25,
+  "nbp_deposit": 0.75,
+  "nbp_lombard": 1.75,
+  "last_change": "3 Nov 2021 (+75bp to 1.25%, eff. 4 Nov); 6 Oct +40bp",
+  "next_mpc": "2021-12-08"
+ },
+ "money_market": {
+  "wibor_1m": 1.47,
+  "wibor_3m": 1.72,
+  "wibor_6m": 2.09,
+  "wibor_1y": 2.46,
+  "wibor_on": 1.02,
+  "overnight_label": "WIBOR O/N 1.02",
+  "funding_rate": 0.85,
+  "repo_special_on": 0.85,
+  "repo_gc": null,
+  "repo_label": "special 0.85, no GC trade",
+  "source": "WIBOR fixings of 24 Nov 2021 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 24 Nov 2021. Funding = nominal-weighted special repo starting within one day, <= 3 days (0.85%)."
+ },
+ "irs": {
+  "pillars": {
+   "1": 3.01,
+   "2": 3.28,
+   "3": 3.34,
+   "4": 3.37,
+   "5": 3.36,
+   "8": 3.23,
+   "10": 3.21
+  },
+  "asof": "24 Nov 2021 close",
+  "source": "PLN IRS vs 6M WIBOR at the 24 Nov 2021 close: LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 25 Nov 2021, archived at erste.pl (the 25 Nov issue reprints the 23 Nov rate tables under a 24/11 header: 24 Nov levels rebuilt from the 26 Nov daily's change columns, +-1bp, a later page read only for C-dated values; CDS and the 10Y Bund spread not used) (table headed 24.11.2021 (24 Nov levels derived); only the 24 Nov 2021 levels are used). Bid side (Santander footnote: interbank buy rates at the end of the day), so roughly 1-2bp below mid. 7Y not published. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 24 Nov 2021 close (LSEG bid via the Santander daily), WIBOR fixings 24 Nov 2021"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": 1.435,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 24 Nov 2021; front end anchored at a 3M zero of 1.44% = average of sub-1Y fixed POLGB yields (PS0422 1.23%, OK0722 1.64%)."
+ },
+ "macro": {}
+}

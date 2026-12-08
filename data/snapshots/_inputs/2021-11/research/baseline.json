@@ -1,0 +1,1094 @@
+{
+ "_meta": {
+  "agent": "baseline",
+  "report_date": "2021-10-29",
+  "market_cutoff": "2021-10-28",
+  "info_cutoff": "2021-10-28 23:59 Europe/Warsaw (CEST, UTC+2)",
+  "built": "2026-12-08",
+  "rule": "Every item published <= I; 'published' is Warsaw local time; ISBnews/PAP items via inwestycje.pl WordPress post time are upper bounds. Levels dated C may be read from later pages (flagged).",
+  "item_schema": {
+   "item": "str",
+   "value": "str|dict",
+   "published": "YYYY-MM-DD[ HH:MM] or null",
+   "basis": "str",
+   "src": "url"
+  }
+ },
+ "policy": {
+  "summary": "At I the NBP reference rate is 0.50% (lombard 1.00%, deposit 0.00%, rediscount 0.51%, discount 0.52%) after the surprise +40bp hike of 6 Oct 2021 (effective 7 Oct); the basic reserve ratio rises from 0.5% to 2.0% from the 30 Nov maintenance period. Glapinski (7 Oct) declined to call it a cycle or a one-off and saw CPI ~6% to year-end; October minutes (21 Oct) keep decisions data-dependent and see inflation above the July projection. Into the 3 Nov meeting (with the November projection) Gatnar, Lon and, on 28 Oct, Hardt ('we face the need for another hike at the next meeting') lean hawkish; ING and BNP expect a hike (BNP +25bp), WIBOR futures/FRAs price roughly +50bp in November and ~2.5% by end-2022 (Parkiet 19 Oct, ING 26 Oct). Next meetings: 3 Nov and 8 Dec.",
+  "items": [
+   {
+    "item": "NBP decision 6 Oct 2021",
+    "value": "Surprise hike: reference +40bp to 0.50%, lombard +50bp to 1.00%, deposit unchanged 0.00%, rediscount +40bp to 0.51%, discount +40bp to 0.52%; resolution effective 7 Oct 2021. None of 20 economists polled by PAP Biznes expected a change. Statement 16:00; Glapinski conference 7 Oct 15:00.",
+    "published": "2021-10-06 15:31",
+    "basis": "inwestycje.pl republication of a PAP item; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/rpp-nieoczekiwanie-podwyzszyla-stopy-procentowe/"
+   },
+   {
+    "item": "Rates in force at I (28 Oct 23:59)",
+    "value": {
+     "reference": 0.5,
+     "lombard": 1.0,
+     "deposit": 0.0,
+     "rediscount": 0.51,
+     "discount": 0.52,
+     "required_reserve_basic": 0.5,
+     "required_reserve_from_2021-11-30": 2.0,
+     "last_change": "6 Oct 2021 (+40bp ref.), effective 7 Oct 2021",
+     "previous": "reference 0.10% since 29 May 2020"
+    },
+    "published": "2021-10-06 15:31",
+    "basis": "derived from the 6 Oct decision items",
+    "src": "see 6 Oct items"
+   },
+   {
+    "item": "Required reserve ratio",
+    "value": "MPC raised the basic required reserve ratio from 0.5% to 2.0% at the 6 Oct meeting (stated in the October minutes, 21 Oct); NBP resolution 10/2021 applies from the reserve maintained from 30 Nov 2021 (Dz.Urz. NBP; application date from a later-read source, not re-read in a dated pre-I page) .",
+    "published": "2021-10-21 14:05",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/podwyzka-stop-w-pazdzierniku-ograniczy-ryzyko-trwale-podwyzszonej-inflacji/",
+    "flag": "whether the 6 Oct statement itself mentioned the reserve change was not verified (nbp.pl blocked); the 30 Nov application date is from Dz.Urz. NBP (2021 poz. 14), publication time not established"
+   },
+   {
+    "item": "October statement gist (6 Oct, via minutes/press)",
+    "value": "Hike aims to limit the risk of inflation persisting above target in the medium term; inflation to stay elevated short term on external factors; statement deliberately neither announces a cycle nor calls the move one-off (Glapinski 7 Oct). mBank: 'rather a cycle than a one-off'.",
+    "published": "2021-10-06 17:06",
+    "basis": "inwestycje.pl republication of a PAP item; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/podwyzka-stop-przez-rpp-to-raczej-cykl-a-nie-jednorazowe-dostosowanie/"
+   },
+   {
+    "item": "Glapinski 7 Oct conference - not a cycle, not one-off",
+    "value": "'Nie zapowiadamy, ze to bedzie cykl, nie zapowiadamy, ze to nie bedzie cykl'; hike 'bardzo duza'; no second-round effects or wage-price spiral yet; 'na razie bedziemy siedziec i patrzec' at the reaction; would be glad if one-off was enough.",
+    "published": "2021-10-07 17:05",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/nie-zapowiadamy-cyklu-podwyzek-jak-rowniez-jednorazowego-dzialania/"
+   },
+   {
+    "item": "Glapinski 7 Oct - inflation path",
+    "value": "Hike will not lower current inflation (energy, fuel prices outside NBP control); whole inflation path shifted up 'wyzej i dluzej' - known before the November projection; CPI ~6% to year-end.",
+    "published": "2021-10-07 16:58",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/inflacja-bedzie-utrzymywac-sie-na-poziomie-ok-6-do-konca-roku/"
+   },
+   {
+    "item": "Glapinski 7 Oct - rate level",
+    "value": "'Ja bym nie chcial, zeby stopy procentowe generalnie byly bardzo wysokie'; move = return to pre-pandemic (May 2020) parameters.",
+    "published": "2021-10-07 17:07",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/nie-chcialbym-aby-stopy-procentowe-byly-bardzo-wysokie/"
+   },
+   {
+    "item": "September minutes (30 Sep)",
+    "value": "MPC rejected a +15bp motion and a motion to raise the reference rate to 2.00% (lombard 3.00, deposit 1.00, reserve remuneration 1%); majority: adjustment justified if pandemic uncertainty falls and forecasts show inflation above target; November projection important.",
+    "published": "2021-09-30 15:17",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/rpp-odrzucila-we-wrzesniu-wnioski-o-podwyzki-stop-procentowych/"
+   },
+   {
+    "item": "October minutes (21 Oct)",
+    "value": "Members: hike limits risk of entrenched inflation; further decisions depend on incoming data incl. outlook; inflation likely above the July projection in coming quarters and will not return to the band on its own; majority: demand factors alone not causing excessive price growth, some disagreed (core inflation, expectations); exchange-rate channel stressed. Voting record for October NOT published by I (NBP publishes votes with a lag).",
+    "published": "2021-10-21 14:05",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/podwyzka-stop-w-pazdzierniku-ograniczy-ryzyko-trwale-podwyzszonej-inflacji/"
+   },
+   {
+    "item": "Gatnar (MPC) to Reuters",
+    "value": "Another hike possible in November if the November projection shows CPI above 3.5% over 8 quarters; rates may return 'even to 2%', probably a task for the next Council.",
+    "published": "2021-10-11 14:41",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/kolejna-podwyzka-stop-mozliwa-w-listopadzie/"
+   },
+   {
+    "item": "Hardt (MPC) 22 Oct",
+    "value": "Not the moment to raise the inflation target.",
+    "published": "2021-10-22 12:17",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/rpp-to-nie-jest-wlasciwy-moment-na-podnoszenie-celu-inflacyjnego/"
+   },
+   {
+    "item": "Lon (MPC) 25 Oct (wGospodarce)",
+    "value": "October hike will speed the return of inflation to target; size 'odpowiednia'; November vote will depend on how long the new projection keeps CPI above the band and on labour-market paths.",
+    "published": "2021-10-25 09:13",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/rpp-szybkosc-powrotu-inflacji-do-celu-bedzie-wieksza-dzieki-podwyzce-stop/"
+   },
+   {
+    "item": "Kightley (NBP first deputy governor) 27 Oct, Sejm finance committee",
+    "value": "Hike aimed at demand-side entrenchment, not supply inflation; 'Podwyzka stop procentowych i ograniczenie skupu aktywow to jest sciezka dochodzenia do celu'; NBP keeps the 2.5% target (conservative).",
+    "published": "2021-10-27 15:44",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/podniesienie-stop-proc-nie-obnizy-inflacji-podazowej/"
+   },
+   {
+    "item": "NBP blackout rule changed 27 Oct",
+    "value": "Blackout shortened to 5 days before and 1 working day after a decision meeting (was 7 and 2). For the 3 Nov meeting the blackout therefore starts ~29 Oct.",
+    "published": "2021-10-27 12:28",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/nbp-skrocil-blackout-do-5-dni-przed-i-1-dnia-po-posiedzeniu-rpp/"
+   },
+   {
+    "item": "Hardt (MPC) 28 Oct, INE PAN debate - hike needed in November",
+    "value": "'stoimy przed koniecznoscia kontynuacji zaciesniania polityki pienieznej juz na najblizszym posiedzeniu poprzez kolejna podwyzke stopy referencyjnej. Jaka? Bedzie to przedmiotem ozywionej dyskusji'; November projection CPI path materially above July; normalisation 'musi byc kontynuowany'; start of second-round effects; NBP communication must improve.",
+    "published": "2021-10-28 14:46",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/rpp-stoimy-przed-koniecznoscia-podwyzki-stopy-referencyjnej-na-posiedzeniu/",
+    "also": "https://inwestycje.pl/gospodarka/rpp-proces-normalizacji-polityki-pienieznej-musi-byc-kontynuowany/ (13:51)"
+   },
+   {
+    "item": "Hardt (MPC) 1 Oct (Twitter)",
+    "value": "Urgent signal +15bp hike needed; otherwise a stronger reaction later.",
+    "published": "2021-10-01 11:09",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/rpp-wymagana-jest-pilna-sygnalna-podwyzka-stop-proc-o-15-pb/"
+   },
+   {
+    "item": "MPC calendar remaining 2021",
+    "value": "Decision meetings Wed 3 Nov 2021 (November projection considered) and Wed 8 Dec 2021 (one-day meetings). Governor's press conference customarily the day after (4 Nov) - date not announced by I.",
+    "published": "2020-12-10 15:36",
+    "basis": "PAP Biznes via strefainwestorow.pl (master calendar_2021.json)",
+    "src": "https://strefainwestorow.pl/wiadomosci/20201210/w-2021-r-rpp-bedzie-obradowac-raz-w-miesiacu-na-posiedzeniach-jednodniowych"
+   },
+   {
+    "item": "Economists on November MPC - BNP Paribas BP (18 Oct)",
+    "value": "50% base case +25bp in November, pause in December, +75bp in Q1 2022 to 1.5% in March; ~35% probability of a cycle >140bp; 15% milder.",
+    "published": "2021-10-18 13:19",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/rpp-podniesie-stopy-procentowe-o-25-pb-w-listopadzie/"
+   },
+   {
+    "item": "Economists on November MPC - ING BSK weekly (26 Oct)",
+    "value": "Higher November projection should build a majority for another hike next week; expects a hike but Glapinski to cool expectations; 'Stawki rynku pienieznego wskazuja na wzrost stop co najmniej do 2,5% w horyzoncie 2 lat', ING sees ~2%; October CPI forecast 6.4%, December ~7%; EUR/PLN to test 4.63.",
+    "published": "2021-10-26 14:32",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/wyzsza-sciezka-cpi-w-projekcji-xi-skloni-rpp-do-podwyzki/"
+   },
+   {
+    "item": "Economists - Goldman Sachs (18 Oct)",
+    "value": "CPI 6.5% at end-2021, 4.1% avg 2022; further hikes this year in base case but mixed NBP messages add uncertainty.",
+    "published": "2021-10-18 11:39",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/inflacja-siegnie-65-na-koniec-tego-roku/"
+   },
+   {
+    "item": "Market pricing - Parkiet 19 Oct",
+    "value": "WIBOR 3M futures priced a further +50bp in November and the reference rate at ~2.5% by end-2022 (vs ~1.5% expected earlier in October).",
+    "published": "2021-10-19 05:20",
+    "basis": "parkiet.com article timestamp",
+    "src": "https://www.parkiet.com/gospodarka-krajowa/art19409841-rpp-jest-zakladnikiem-rynkowych-oczekiwan"
+   },
+   {
+    "item": "Market pricing - mBank 7 Oct",
+    "value": "FRA 12x15 at 2.12% (10:33, Bloomberg); market sees cycle end just under 2.5%; mBank buys 5Y POLGB, sees 1.5% sufficient.",
+    "published": "2021-10-07 12:22",
+    "basis": "inwestycje.pl republication of a PAP item; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/przy-wycenionym-cyklu-podwyzek-stop-ekonomisci-zalecaja-zakup-5-letnich-obligacji/"
+   },
+   {
+    "item": "Market pricing - FX commentary 26 Oct / 28 Oct",
+    "value": "26 Oct: most market participants assume a cycle with the next hike on 3 Nov. 28 Oct: October move treated as start of a series which is priced, but NBP rhetoric unclear; only three working days to the MPC.",
+    "published": "2021-10-28 10:01",
+    "basis": "inwestycje.pl waluty commentary, post time",
+    "src": "https://inwestycje.pl/waluty/zloty-pozostaje-slaby-ale-deprecjacja-wytraca-tempo/",
+    "also": "https://inwestycje.pl/waluty/kurs-zlotego-spokojny-przed-spodziewanym-silniejszym-wybiciem/ (26 Oct 10:03)"
+   },
+   {
+    "item": "PAP Biznes pre-November MPC survey",
+    "value": "NOT FOUND published by I (PAP/Parkiet surveys for the 3 Nov meeting appear 29 Oct-3 Nov: out).",
+    "published": null,
+    "basis": "gap",
+    "src": ""
+   }
+  ]
+ },
+ "nbp_purchases": {
+  "summary": "NBP's purchase programme is formally alive but fading: monthly outright buys fell from 4.36bn (16 Jul) to 1.05bn (18 Aug), 1.83bn (15 Sep, 1.4bn of it FPC) and 0.58bn (13 Oct; POLGB 0.30bn, FPC0328 0.28bn). Glapinski (7 Oct): the programme 'wygasl ... samo sie to wygasilo' but stays in the arsenal with FX intervention. No November schedule known at I (announced 29 Oct).",
+  "items": [
+   {
+    "item": "Outright buy 13 Oct 2021",
+    "value": "Nominal PLN 578m (settlement 556.4m), demand 1,742m: DS1023 125, PS1026 160, DS1030 15, FPC0328 278 (POLGB 300m, BGK 278m).",
+    "published": "2021-10-13 15:35",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-058-mld-zl-w-operacji-outright-buy/"
+   },
+   {
+    "item": "Outright buy 15 Sep 2021",
+    "value": "Nominal 1,830m (settlement 1,830.74m), demand 3,243.91m: PS1024 45, DS0725 365, PS1026 20, FPC0328 1,100, FPC0630 300; offers in DS0727, WS0428, DS1030 rejected.",
+    "published": "2021-09-15 15:52",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-183-mld-zl-w-operacji-outright-buy/"
+   },
+   {
+    "item": "Outright buy 18 Aug 2021",
+    "value": "Nominal 1,053.5m (settlement 1,028.31m), demand 2,149.25m: OK0423 390, PS1026 430, DS1030 205, FPC0328 5, FPC0630 23.5; DS0725, WS0428 offers rejected.",
+    "published": "2021-08-18 18:43",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-105-mld-zl-w-operacji-outright-buy/"
+   },
+   {
+    "item": "Outright buy 16 Jul 2021",
+    "value": "Nominal 4,364.31m, demand 7,487.37m: PS1024 2,328.5, DS0725 803.5, DS0726 145, PS1026 205, DS0727 145, DS1030 30, FPC0328 85, FPC0630 622.31.",
+    "published": "2021-07-16 15:37",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-436-mld-zl-w-operacji-outright-buy/"
+   },
+   {
+    "item": "Frequency",
+    "value": "One operation per month since June 2021 (16 Jun 2.03bn, 16 Jul 4.36bn, 18 Aug 1.05bn, 15 Sep 1.83bn, 13 Oct 0.58bn); sizes falling. The November schedule (17 Nov) was announced 29 Oct - OUT for I.",
+    "published": "2021-10-13 15:35",
+    "basis": "series of ISBnews result items",
+    "src": "inwestycje.pl outright series",
+    "flag": "NBP October schedule communique (late Sep) not retrieved (nbp.pl blocked); 13 Oct operation confirmed as scheduled by Glapinski on 7 Oct"
+   },
+   {
+    "item": "Glapinski 7 Oct on asset purchases",
+    "value": "'Program skupu aktywow ... wygasl juz jakis czas temu ... Podaz juz jakby zanikla. Niejako samo sie to wygasilo. Ale to wszystko pozostaje oczywiscie w naszym arsenale'; FX interventions also kept available should the zloty move nervously.",
+    "published": "2021-10-07 17:05",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/skup-aktywow-zamarl-ale-pozostaje-w-naszym-arsenale-jak-interwencje/"
+   },
+   {
+    "item": "Hardt 24 Sep",
+    "value": "Signal hike does not require ending QE first - purchases 'naturalnie wygasa' (last tender just over 1bn).",
+    "published": "2021-09-24 10:29",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/sygnalna-podwyzka-stop-nie-wymaga-wczesniejszego-zakonczenia-qe/"
+   },
+   {
+    "item": "Kightley 27 Oct",
+    "value": "Rate hikes and 'ograniczenie skupu aktywow' = the path to the target.",
+    "published": "2021-10-27 15:44",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/podniesienie-stop-proc-nie-obnizy-inflacji-podazowej/"
+   },
+   {
+    "item": "NBP ended bill-of-exchange credit 19 Oct",
+    "value": "Management Board stopped offering banks bill-of-exchange (kredyt wekslowy) credit, effective the same day (instrument available since 10 Apr 2020).",
+    "published": "2021-10-19 18:14",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/biznes/nbp-zaprzestal-oferowania-bankom-kredytu-wekslowego/"
+   },
+   {
+    "item": "NBP 7-day bills",
+    "value": "Weekly money-bill sales PLN 239.74bn (1 Oct), 257.29bn (8 Oct), 253.93bn (22 Oct) - liquidity absorption at the reference rate.",
+    "published": "2021-10-22 13:08",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 'NBP sprzedal 7-dniowe bony pieniezne' items 1, 8, 22 Oct"
+   }
+  ]
+ },
+ "macro": {
+  "summary": "September CPI 5.9% y/y (final, 15 Oct; flash 5.8% on 1 Oct), core 4.2% (18 Oct), PPI 10.2%; activity solid: industry +8.8% y/y, retail +5.1%, wages +8.7%, employment +0.6%, unemployment 5.6%, PMI 53.4 (lowest since Feb). Q2 GDP +11.1% y/y. The NBP July projection (CPI 4.2/3.3/3.4% for 2021-23, GDP 5.0/5.4/5.3%) is stale vs actual inflation; the November projection comes with the 3 Nov decision. October flash CPI is due Fri 29 Oct 10:00 (ING 6.4%). No anti-inflation shield announced by I.",
+  "items": [
+   {
+    "item": "CPI September 2021 (GUS final)",
+    "value": "5.9% y/y, +0.7% m/m (flash 1 Oct: 5.8% y/y, +0.6% m/m; consensus final 5.8%); goods 5.6%, services 6.6%; transport 18.5%, housing+energy 7.2%, food 4.4%.",
+    "published": "2021-10-15 10:16 (GUS 10:00)",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/inflacja-wyniosla-59-r-r-we-wrzesniu/",
+    "flash_src": "https://inwestycje.pl/gospodarka/inflacja-wyniosla-58-r-r-w-ix-wg-wstepnych-danych/"
+   },
+   {
+    "item": "Core CPI September 2021 (NBP)",
+    "value": "4.2% y/y ex food & energy (Aug 3.9%, consensus 4.1%); ex administered 5.5%; ex volatile 4.1%; 15% trimmed mean 4.5%.",
+    "published": "2021-10-18 14:07 (NBP 14:00)",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/inflacja-bazowa-wyniosla-42-we-wrzesniu/"
+   },
+   {
+    "item": "HICP Poland September",
+    "value": "5.6% y/y (Eurostat).",
+    "published": "2021-10-20 11:05",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 20 Oct 11:05"
+   },
+   {
+    "item": "NBP July 2021 projection (central paths)",
+    "value": {
+     "CPI": {
+      "2021": 4.2,
+      "2022": 3.3,
+      "2023": 3.4
+     },
+     "GDP": {
+      "2020": -2.7,
+      "2021": 5.0,
+      "2022": 5.4,
+      "2023": 5.3
+     },
+     "cutoff": "data to 22 Jun 2021",
+     "previous_March": {
+      "CPI": [
+       3.1,
+       2.8,
+       3.2
+      ],
+      "GDP": [
+       4.1,
+       5.4,
+       5.4
+      ]
+     }
+    },
+    "published": "2021-07-12 10:39 (Raport o inflacji); projection first presented with the 8 Jul decision / 9 Jul conference",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/inflacja-cpi-wyniesie-42-w-2021/",
+    "also": "https://inwestycje.pl/gospodarka/pkb-wzrosnie-o-5-w-2021-roku-i-o-54-w-2022-roku/"
+   },
+   {
+    "item": "GDP Q2 2021",
+    "value": "11.1% y/y (final, 31 Aug); domestic demand +12.8%, consumption contribution +8.1pp, net exports -0.7pp.",
+    "published": "2021-08-31 10:27",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/wplyw-popytu-krajowego-na-pkb-wyniosl-118-pkt-w-ii-kw-2021/"
+   },
+   {
+    "item": "Wages & employment September (enterprise sector)",
+    "value": "Average wage +8.7% y/y (PLN 5,841.16; consensus 8.6%); employment +0.6% y/y (-0.1% m/m, 6,347.2k).",
+    "published": "2021-10-19 10:03",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/place-w-firmach-wzrosly-o-87/"
+   },
+   {
+    "item": "Industrial output September",
+    "value": "+8.8% y/y (consensus 8.0%), +11.0% m/m; SA +8.7% y/y, +0.9% m/m; Jan-Sep +15.5%.",
+    "published": "2021-10-20 10:11",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/produkcja-przedsiebiorstw-przemyslowych-wzrosla-o-88-r-r-we-wrzesniu/"
+   },
+   {
+    "item": "PPI September",
+    "value": "+10.2% y/y, +0.7% m/m.",
+    "published": "2021-10-20 10:11",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/ceny-producentow-wzrosly-o-102-r-r-we-wrzesniu/"
+   },
+   {
+    "item": "Retail sales September",
+    "value": "+5.1% y/y constant prices (consensus 5.1%), -2.4% m/m; current prices +11.1%.",
+    "published": "2021-10-21 10:12",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/sprzedaz-detaliczna-ceny-stale-wzrosla-o-51-r-r-we-wrzesniu/"
+   },
+   {
+    "item": "Construction output September",
+    "value": "+4.3% y/y.",
+    "published": "2021-10-21 10:15",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 21 Oct 10:15"
+   },
+   {
+    "item": "Manufacturing PMI September (IHS Markit)",
+    "value": "53.4 (Aug 56.0; consensus 54.8), lowest since February; supply shortages, price pressure.",
+    "published": "2021-10-01 09:49 (release 09:00)",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/wskaznik-pmi-dla-polski-spadl-m-m-do-534-pkt-we-wrzesniu/"
+   },
+   {
+    "item": "Registered unemployment September (GUS)",
+    "value": "5.6% (Aug 5.8%; Sep 2020 6.1%); MRPiPS estimate 5.6% on 6 Oct.",
+    "published": "2021-10-25 10:12",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/stopa-bezrobocia-zarejestrowanego-spadla-do-56-we-wrzesniu/"
+   },
+   {
+    "item": "GUS business climate October",
+    "value": "Economic sentiment indicator 106.6 (28 Oct).",
+    "published": "2021-10-28 11:27",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 28 Oct 11:27"
+   },
+   {
+    "item": "MoF forecasts",
+    "value": "Amended 2021 budget (signed 19 Oct): GDP 4.9%, average CPI 4.3% (was 4.0% / 1.8%). 2022 draft budget (28 Sep): GDP 4.6%, CPI 3.3%. MoF chief economist Czernicki (20 Oct): inflation transitory, falling from 2022, back to target over 'kilka, kilkanascie kwartalow'; forecast revision only in the April 2022 Convergence Programme.",
+    "published": "2021-10-20 10:17",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/cel-inflacyjny-mozemy-osiagnac-za-kilka/"
+   },
+   {
+    "item": "Next releases (known calendar at I)",
+    "value": "Fri 29 Oct 10:00 October flash CPI (GUS); Tue 2 Nov 09:00 October PMI; Wed 3 Nov MPC decision + November projection; ~15 Nov final October CPI and Q3 flash GDP; ~16 Nov October core CPI (NBP); ~19-23 Nov October wages/employment, industry, PPI, retail, construction.",
+    "published": null,
+    "basis": "GUS/NBP standard calendars - exact November dates not re-read from the 2021 GUS calendar",
+    "src": "https://stat.gov.pl/kalendarz-publikacji/",
+    "flag": "verify GUS November 2021 dates"
+   },
+   {
+    "item": "Anti-inflation shield",
+    "value": "No government anti-inflation shield announced by I. Earliest reports found: 'Rzad pracuje nad tarcza antyinflacyjna' (bankier, ~3 Nov) and the package presented 25 Nov 2021 - both OUT. On 6 Oct PM Morawiecki said higher inflation worries him and he hoped for an appropriate NBP reaction (moved EUR/PLN 4.62->4.59).",
+    "published": "2021-10-06 14:01",
+    "basis": "inwestycje.pl waluty commentary",
+    "src": "https://inwestycje.pl/waluty/zloty-umocnil-sie-po-wypowiedzi-premiera-na-temat-inflacji/"
+   },
+   {
+    "item": "Bank forecasts (dated)",
+    "value": "ING (27 Oct): CPI avg 4.8% in 2021 and 2022, 3.8% 2023; ~7% in Dec 2021; GDP 5.4% 2021, ~5% 2022. IMF (12 Oct): Poland GDP 5.1% 2021.",
+    "published": "2021-10-27 13:26",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/podwyzszona-inflacja-utrzyma-sie-dluzej/"
+   }
+  ]
+ },
+ "fiscal": {
+  "summary": "Public finances look strong at I: state budget surplus PLN 47.6bn after September (27 Oct), amended 2021 budget cap PLN 40.5bn (signed 19 Oct), 2021 borrowing needs covered and 2022 ~6% prefinanced with ~PLN 178bn on budget accounts; 2022 draft deficit PLN 30.9bn. Political/EU risk is the soft spot: KPO still unapproved, CJEU fines of EUR 1m/day (27 Oct, Disciplinary Chamber) and EUR 0.5m/day (Turow), dispute after the 7 Oct TK ruling.",
+  "items": [
+   {
+    "item": "Budget execution Jan-Sep 2021",
+    "value": "State budget SURPLUS PLN 47.6bn after September (43.37bn after August); VAT +20% y/y, CIT +20%, PIT +15%; inflation adds ~PLN 4bn revenue this year (Koscinski, Impact'21). DB 28 Oct: revenue 360.1bn (89.0% of plan), spending 312.5bn (64.2%); minister expects a year-end deficit not above PLN 40bn.",
+    "published": "2021-10-27 13:19",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/nadwyzka-w-budzecie-wzrosla-do-476-mld-zl-na-koniec-wrzesnia/",
+    "also": "Deutsche Bank Polska Poland Daily 28 Oct 2021 (PDF CreationDate 2021-10-28 09:28 UTC)"
+   },
+   {
+    "item": "2021 budget amendment",
+    "value": "Signed by the President 19 Oct: revenue PLN 482.985bn, spending 523.493bn, deficit cap PLN 40.508bn (was 82.3bn); GDP 4.9%, CPI 4.3%. Government adopted the draft 21 Sep (deficit 40.4bn).",
+    "published": "2021-10-19 13:02",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/prezydent-podpisal-nowelizacje-ustawy-budzetowej-na-2021-rok/"
+   },
+   {
+    "item": "2021 borrowing needs financing",
+    "value": "MoF (Skuza, comment to the October supply plan, 30 Sep): liquid PLN+FX reserve ~PLN 177bn at end-September; prefinancing of 2022 needs ~6% (i.e. 2021 needs covered). MoF Informacja (Oct) states 2021 needs fully financed as of 30 Sep (first publication date not established).",
+    "published": "2021-09-30 15:33",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/stopien-prefinansowania-potrzeb-pozyczkowych-na-2022-to-ok-6/"
+   },
+   {
+    "item": "MoF cash flows to market",
+    "value": "As of 30 Sep: PLN 12.6bn to market in October (redemptions 8.5bn, interest 4.1bn), 12.8bn to year-end; budget accounts PLN 178.1bn; domestic marketable debt 761bn; remaining 2021 redemptions 31.4bn (wholesale 8.5bn).",
+    "published": "2021-10-06 12:00",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/mf-przekaze-z-budzetu-na-rynek-126-mld-zl-w-x-128-mld-zl-do-konca-roku/"
+   },
+   {
+    "item": "2022 draft budget",
+    "value": "Adopted 28 Sep: deficit cap PLN 30.9bn, revenue 481.4bn, spending 512.4bn, GDP 4.6%, CPI 3.3%; GG deficit 2.8% GDP, GG debt 56.6% GDP (2022). Sejm first reading 14 Oct, sent to committee.",
+    "published": "2021-09-28 14:29",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/rzad-przyjal-projekt-budzetu-2022-rok-z-309-mld-zl-deficytu-46-wzrostu-pkb/"
+   },
+   {
+    "item": "EDP notification 21 Oct",
+    "value": "2020 GG deficit 7.1% GDP (PLN 166.1bn), GG debt 57.4% GDP.",
+    "published": "2021-10-21 10:11",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/gus-skorygowal-szacunek-deficytu-sektora-general-government/"
+   },
+   {
+    "item": "Polish Deal (Polski Lad) tax package",
+    "value": "In Senate at I (Senate committee extended the amendment deadline on 21 Oct; Sejm passed it 1 Oct per public record); final adoption/signature after I.",
+    "published": "2021-10-21 09:48",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 21 Oct 09:48 'Senacka komisja wydluzyla zglaszanie poprawek do pakietu Polskiego Ladu'",
+    "flag": "Sejm 1 Oct passage date and Senate vote date not re-read in dated sources"
+   },
+   {
+    "item": "Excise hikes",
+    "value": "MoF plans higher excise on alcohol and tobacco from 2022 (+~PLN 2bn revenue); Sejm sent the bill to committee 28 Oct.",
+    "published": "2021-10-11 11:09",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 8 Oct 15:46 / 11 Oct 11:09 / 28 Oct 12:56"
+   },
+   {
+    "item": "KPO (EU Recovery plan) status",
+    "value": "Not approved by the European Commission at I (submitted early May; most other plans approved). Government spokesman Muller (8 Oct): no legal grounds to delay; advance payments (13%) due by year-end. S&P (27 Oct): base case PL-EC compromise within a few months, EU funds likely delayed, can be prefinanced domestically.",
+    "published": "2021-10-27 12:17",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/polska-porozumie-sie-z-ke-w-kilka-miesiecy-ale-fundusze-moga-sie-opoznic/",
+    "also": "https://inwestycje.pl/gospodarka/nie-ma-podstaw-by-ke-przedluzala-proces-akceptacji-kpo/"
+   },
+   {
+    "item": "CJEU daily fine 27 Oct",
+    "value": "CJEU vice-president ordered Poland to pay EUR 1m per day for not suspending the Supreme Court Disciplinary Chamber (interim measures of 14 Jul 2021).",
+    "published": "2021-10-27 13:33",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/polska-ma-zaplacic-1-mln-euro-dziennie-za-niezawieszenie-izby-dyscyplinarnej-sadu-najwyzszego/"
+   },
+   {
+    "item": "Turow fine",
+    "value": "CJEU fine EUR 500k/day since 20 Sep for not halting Turow mine; PL-CZ talks failed 30 Sep; 28 Oct: Czech invitation to new talks accepted.",
+    "published": "2021-10-28 11:44",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/otrzymalismy-zaproszenie-do-rozmow-ws-turowa/"
+   },
+   {
+    "item": "Rule of law",
+    "value": "Constitutional Tribunal ruling of 7 Oct (K 3/21) on primacy of EU law - EC 'serious concerns' (8 Oct); PM: Poland recognises EU-law primacy within the Treaties (18 Oct, EP debate 19 Oct).",
+    "published": "2021-10-18 14:40",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 8 Oct 09:18 and 18 Oct 14:40"
+   }
+  ]
+ },
+ "ratings": {
+  "summary": "Poland: S&P A- stable (affirmed 1 Oct), Fitch A- stable (27 Aug), Moody's A2 stable with a scheduled publication on Fri 29 Oct after the close (outcome out of I). No further big-three dates in Nov-Dec 2021.",
+  "items": [
+   {
+    "item": "S&P",
+    "value": "A- / stable (FX LT; local currency A / stable); affirmed 1 Oct 2021 (Friday evening, scheduled).",
+    "published": "2021-10-01 (evening; exact time not read)",
+    "basis": "MoF English news page date (gov.pl) and PAP Biznes English item",
+    "src": "https://www.gov.pl/web/finance/sp-rating-agency-affirmed-polands-credit-rating4",
+    "flag": "local-currency rating A recalled, not re-read"
+   },
+   {
+    "item": "Fitch",
+    "value": "A- / stable; affirmed 27 Aug 2021 (scheduled); 2021 GDP forecast raised to 5.2%.",
+    "published": "2021-08-27 (evening)",
+    "basis": "MoF English news page date (gov.pl)",
+    "src": "https://www.gov.pl/web/finance/fitch-rating-agency-affirmed-polands-credit-rating5"
+   },
+   {
+    "item": "Moody's",
+    "value": "A2 / stable; next scheduled publication Fri 29 Oct 2021 (after close - window of the 2 Nov report; result OUT for I). Previous scheduled date 30 Apr 2021.",
+    "published": "2021 calendar (PAP, spring 2021)",
+    "basis": "secondary (bankier/money.pl recap of the 2021 calendar)",
+    "src": "https://www.bankier.pl/wiadomosc/Agencja-Moody-s-nie-dokonala-aktualizacji-ratingu-Polski-8215259.html",
+    "flag": "the 29 Oct date is known at I from the published calendar; the outcome is not"
+   },
+   {
+    "item": "2021 review calendar",
+    "value": "Autumn round: Fitch 27 Aug (done), S&P 1 Oct (done), Moody's 29 Oct (pending at I). No big-three Polish sovereign dates in Nov-Dec 2021 found.",
+    "published": null,
+    "basis": "secondary",
+    "src": "https://www.money.pl/gospodarka/rating-polski-fitch-wystawil-ocene-i-otworzyl-wiosenna-runde-przegladow-6619773975554752a.html",
+    "flag": "Scope/DBRS not researched"
+   }
+  ]
+ },
+ "supply": {
+  "summary": "MoF Q4 2021: no sale auctions, only switches; the 7 Oct switch was cancelled after the NBP hike, the 21 Oct switch sold PLN 4.24bn (PS1026 2.211%, DS0432 2.664%) against 3.95bn of 2022 buybacks. Next: November plan (~29 Oct) and switches 4/25 Nov. BGK FPC: 11 Oct 0.59bn, 25 Oct 0.52bn (FPC1140 3.38%), cap raised to 39.7bn, EUR 0.5bn eurobond; PFR inactive.",
+  "items": [
+   {
+    "item": "MoF Q4 2021 plan (30 Sep)",
+    "value": "No sale auctions; five switch auctions (7 Oct, 21 Oct, 4 Nov, 25 Nov, 9 Dec), held depending on market and budget conditions, buying back 2022 maturities; possible foreign public issues, IFI inflows, private placements.",
+    "published": "2021-09-30 16:17",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/mf-planuje-5-przetargow-zamiany-bez-przetargow-sprzedazy-obligacji/",
+    "master": "supply_plans.json quarterly 2021Q4 (confirmed)"
+   },
+   {
+    "item": "MoF October plan (30 Sep)",
+    "value": "Switches 7 Oct (settle 11 Oct) and 21 Oct (settle 25 Oct) offering OK0724/PS1026/WZ1126/WZ1131/DS0432 (21 Oct: + possibly other WS/IZ), buying back PS0422, OK0722, WS0922; no sale auctions, no T-bills.",
+    "published": "2021-09-30",
+    "basis": "gov.pl page date (master); PDF CreationDate 2021-09-29 09:36",
+    "src": "https://www.gov.pl/web/finanse/podaz-skarbowych-papierow-wartosciowych-w-pazdzierniku-2021-roku",
+    "master": "supply_plans.json monthly 2021-10 (confirmed)"
+   },
+   {
+    "item": "7 Oct switch CANCELLED",
+    "value": "MoF: 'Minister finansow ... odwoluje przetarg zamiany obligacji w dniu 7 pazdziernika 2021 roku' (morning after the surprise NBP hike). No 7 Oct results exist - consistent with mof_operations_master.json (no 7 Oct row).",
+    "published": "2021-10-07 09:36",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/mf-odwolalo-dzisiejszy-przetarg-zamiany-obligacji/",
+    "flag": "brief listed '7 Oct switch results' - there were none"
+   },
+   {
+    "item": "21 Oct switch results",
+    "value": "Sold PLN 4,242.274m: OK0724 334.983 (yield 1.850%, price 95.082), PS1026 1,370.620 (2.211%, 90.810), WZ1126 806.668 (99.371), WZ1131 1,346.643 (98.400), DS0432 383.360 (2.664%, 91.700); bought back PS0422 2,705.924, OK0722 139.440, WS0922 1,101.800 (total 3,947.164m). Non-competitive: OK0724 0.458, WZ1126 0.647. Previous switch 16 Sep: 3,572.468m.",
+    "published": "2021-10-21 12:13",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/mf-sprzedalo-na-przetargu-zamiany-obligacje-za-424-mld-zl/",
+    "master": "mof_operations_master.json 2021-10-21 rows (match)"
+   },
+   {
+    "item": "Non-market MoF issues (not auctions)",
+    "value": "PP0931 PLN 3.0bn to BFG (22 Sep; reported 23 Sep 16:54); OK0423 PLN 400m for TV licence compensation (1 Oct, 13:09); OK0724 346.014m OB transfer 26 Oct (master; no dated report found).",
+    "published": "2021-10-01 13:09",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 23 Sep 16:54, 1 Oct 13:09"
+   },
+   {
+    "item": "MoF foreign issue",
+    "value": "CNY 3bn panda bond placed in China 13 Oct (18:09).",
+    "published": "2021-10-13 18:09",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 13 Oct 18:09 'MF uplasowalo obligacje w Chinach o wartosci 3 mld juanow'"
+   },
+   {
+    "item": "Retail bonds",
+    "value": "September retail sales PLN 3,796m; Jan-Sep 32.6bn; November retail coupons unchanged vs October (25 Oct).",
+    "published": "2021-10-25 14:56",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 14 Oct 12:45, 25 Oct 14:56"
+   },
+   {
+    "item": "Next MoF steps known at I",
+    "value": "November supply plan due ~29 Oct (quarterly plan lists switches 4 and 25 Nov); nothing published by I.",
+    "published": null,
+    "basis": "Q4 plan",
+    "src": "see Q4 plan"
+   },
+   {
+    "item": "BGK FPC - plan and cap",
+    "value": "October calendar (30 Sep 15:52): auctions 11 and 25 Oct (FPC0725, FPC0328, FPC0631, FPC0733, FPC1140). 7 Oct 15:02: 2021 FPC issuance cap raised to PLN 39.7bn (from 33.2bn).",
+    "published": "2021-10-07 15:02",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/bgk-na-przetargu-11-x-zaoferuje-4-serie-obligacji-za-minimum-05-mld-zl/",
+    "master": "quasi_master.json events/plans"
+   },
+   {
+    "item": "BGK EUR eurobond",
+    "value": "EUR 500m 7y FPC eurobond priced 7 Oct (demand >EUR 900m), issue 13 Oct.",
+    "published": "2021-10-07 09:58",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/bgk-zaoferowal-obligacje-o-wartosci-500-mln-euro-przy-ponad-900-mln-euro-popytu/"
+   },
+   {
+    "item": "BGK FPC 11 Oct auction",
+    "value": "PLN 588m: FPC0725 1, FPC0733 166, FPC0328 10, FPC0631 411; additional sale 11.6m (14:45).",
+    "published": "2021-10-11 12:09",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gielda/bgk-sprzedal-cztery-serie-obligacji-za-588-mln-zl/",
+    "master": "quasi_master.json"
+   },
+   {
+    "item": "BGK FPC 25 Oct auction",
+    "value": "PLN 516.7m: FPC1140 124 (yield 3.382%), FPC0328 50 (2.953%), FPC0631 324.7; additional sale 41m (14:56).",
+    "published": "2021-10-25 12:19",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/bgk-sprzedal-obligacje-za-5167-mln-zl/",
+    "master": "quasi_master.json"
+   },
+   {
+    "item": "BGK FPC September",
+    "value": "8 Sep 2.12bn (FPC0725 145 @1.546%, FPC1140 170 @2.643%, FPC0328 477.5 @2.199%, FPC0631 1,330.5); 22 Sep 0.66bn (FPC0725 @1.595%, FPC0328 @2.243%); 27 Sep FPC0733 700m placement.",
+    "published": "2021-09-22 15:06",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "quasi_master.json lines (inwestycje.pl sources)"
+   },
+   {
+    "item": "PFR",
+    "value": "No PFR bond issues in Sep-Oct 2021 (last: PFR0228 5 Feb 2021); 26 Oct: PFR starts settling/forgiving Shield 2.0 subsidies.",
+    "published": "2021-10-26 12:04",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "quasi_master.json; inwestycje.pl 26 Oct 12:04"
+   }
+  ]
+ },
+ "core": {
+  "summary": "ECB held on 28 Oct (deposit -0.50%, PEPP at a moderately lower pace; PEPP decision in December). Fed 0-0.25% with a November taper expected (FOMC 2-3 Nov). BoE 0.10%, hike priced for Nov/Dec (MPC 4 Nov). CEE tightening: CNB 1.50% (+75bp 30 Sep; next 4 Nov), MNB 1.80% (+15bp 19 Oct; next 16 Nov), NBR 1.50% (+25bp 5 Oct; next 9 Nov). Latest CPI: EA 3.4%, US 5.4%, UK 3.1%, CZ 4.9%, HU 5.5% (all September).",
+  "items": [
+   {
+    "item": "ECB 28 Oct",
+    "value": "Rates unchanged: MRO 0.00%, MLF 0.25%, deposit -0.50%; PEPP net purchases at a 'moderately lower pace' than in Q2-Q3, envelope EUR 1,850bn, until at least end-March 2022; APP EUR 20bn/month. Decision 13:45, press conference 14:30 CEST (Lagarde: PEPP to be decided in December; inflation up for longer but expected to fall in 2022).",
+    "published": "2021-10-28 14:21 (ECB 13:45)",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/ebc-utrzymal-stopy-bez-zmian-nizsze-tempo-zakupow-w-ramach-pepp/",
+    "official": "https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp211028~85474438a4.en.html",
+    "flag": "press-conference remarks summarised from the ECB transcript (published 28 Oct); market-pricing pushback wording not re-read"
+   },
+   {
+    "item": "Fed",
+    "value": "Target 0.00-0.25% (since 15 Mar 2020). 22 Sep FOMC: taper 'may soon be warranted'; SEP median: 2021 0.1%, 2022 0.3% (9 of 18 see a 2022 hike), 2023 1.0%, 2024 1.8%. Next FOMC 2-3 Nov (decision 19:00 Warsaw on 3 Nov) - taper announcement widely expected; Powell (22 Oct): time to taper, not yet to raise rates.",
+    "published": "2021-09-22 20:00 Warsaw",
+    "basis": "Fed press release + SEP (official)",
+    "src": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210922a.htm",
+    "flag": "22 Oct Powell quote recalled, dated source not fetched"
+   },
+   {
+    "item": "BoE",
+    "value": "Bank Rate 0.10%; 23 Sep: 9-0 hold, 7-2 on QE (Ramsden, Saunders for ending gilt purchases early), inflation seen above 4% by year-end. Next MPC 4 Nov (with MPR). Markets priced a November/December hike after Bailey's mid-October comments ('will have to act').",
+    "published": "2021-09-23 13:00 Warsaw",
+    "basis": "BoE Monetary Policy Summary (official)",
+    "src": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/september-2021",
+    "flag": "no dated quantitative OIS pricing statement <=28 Oct collected"
+   },
+   {
+    "item": "CNB",
+    "value": "2W repo 1.50% after +75bp on 30 Sep 2021 (5-2; Dedek, Michl for hold), effective 1 Oct; lombard 2.50%, discount 0.50%. Next meeting Thu 4 Nov 2021 (with new forecast) - NOT 3 Nov.",
+    "published": "2021-09-30 (~14:30 CEST)",
+    "basis": "CNB press release (official)",
+    "src": "https://www.cnb.cz/en/cnb-news/press-releases/CNB-increases-interest-rates-00009",
+    "flag": "brief said 29 Sep hike / 3 Nov meeting: CNB records give 30 Sep and 4 Nov (master calendar agrees)"
+   },
+   {
+    "item": "MNB",
+    "value": "Base rate 1.80% after +15bp on 19 Oct (5th hike), effective 20 Oct; O/N deposit 0.85%, O/N & 1W collateralised lending 2.75%; 1W deposit set at weekly Thursday tenders. Next rate meeting 16 Nov.",
+    "published": "2021-10-19 14:00 CET-ish",
+    "basis": "MNB press release (official)",
+    "src": "https://www.mnb.hu/en/monetary-policy/the-monetary-council/press-releases/2021/press-release-on-the-monetary-council-meeting-of-19-october-2021",
+    "flag": "1W deposit tender rate of 21/28 Oct (believed 1.80%) not verified"
+   },
+   {
+    "item": "NBR",
+    "value": "Policy rate 1.50% after +25bp on 5 Oct 2021 (effective 6 Oct); deposit facility 1.00%, lending facility 2.00%. Next meeting 9 Nov 2021.",
+    "published": "2021-10-05",
+    "basis": "BNR press release (official)",
+    "src": "https://bnro.ro/page.aspx?prid=19979",
+    "flag": "brief said NBR 8 Nov; BNR next board meeting was 9 Nov"
+   },
+   {
+    "item": "CPI euro area",
+    "value": "September HICP 3.4% y/y (flash 1 Oct 11:00, final 20 Oct); October flash due 29 Oct (OUT).",
+    "published": "2021-10-01 11:29",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "inwestycje.pl 1 Oct 11:29, 20 Oct 11:05"
+   },
+   {
+    "item": "CPI US",
+    "value": "September CPI 5.4% y/y, +0.4% m/m; core +0.2% m/m (4.0% y/y).",
+    "published": "2021-10-13 15:28 (BLS 14:30 Warsaw)",
+    "basis": "inwestycje.pl republication of the ISBnews wire; WordPress post time (Europe/Warsaw) = upper bound",
+    "src": "https://inwestycje.pl/gospodarka/inflacja-konsumencka-cpi-w-usa-wyniosla-04-m-m-we-wrzesniu/",
+    "flag": "core 4.0% y/y from BLS, not in the ISBnews item"
+   },
+   {
+    "item": "CPI UK",
+    "value": "September CPI 3.1% y/y (Aug 3.2%).",
+    "published": "2021-10-20 09:00 Warsaw",
+    "basis": "ONS bulletin (official)",
+    "src": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/september2021"
+   },
+   {
+    "item": "CPI Czechia",
+    "value": "September CPI 4.9% y/y.",
+    "published": "2021-10-11",
+    "basis": "CZSO release (page date)",
+    "src": "https://www.czso.cz/csu/czso/ari/consumer-price-indices-inflation-september-2021",
+    "flag": "release date from CZSO calendar, not re-read"
+   },
+   {
+    "item": "CPI Hungary",
+    "value": "September CPI 5.5% y/y.",
+    "published": "2021-10-08",
+    "basis": "KSH first release (page date)",
+    "src": "https://www.ksh.hu/docs/eng/xftp/gyor/far/efar2109.html",
+    "flag": "release date not re-read"
+   },
+   {
+    "item": "CPI Romania",
+    "value": "September CPI 6.3% y/y.",
+    "published": "2021-10-13",
+    "basis": "INS (recalled)",
+    "src": "",
+    "flag": "value/date not re-read"
+   },
+   {
+    "item": "Global narrative 28 Oct",
+    "value": "Hawkish wave: Bank of Canada ended QE and brought forward hike guidance (27 Oct), Brazil +150bp to 7.75% (27 Oct); ECB stays dovish; US Q3 GDP +2.0% q/q saar (28 Oct 14:30).",
+    "published": "2021-10-28 10:01",
+    "basis": "inwestycje.pl XTB commentary (Kwiecien)",
+    "src": "https://inwestycje.pl/waluty/drakonskie-podwyzki-stop/"
+   }
+  ]
+ },
+ "market": {
+  "summary": "At C (28 Oct) the POLGB curve has repriced violently since the 6 Oct hike: fixing DS1023 1.81% (+108bp vs 30 Sep), PS1026 2.36% (+80bp), DS1030 2.73% (+68bp); Datastream benchmarks PL2Y 1.93%, PL5Y 2.37%, PL10Y 2.90% (+71bp in 4 weeks). 28 Oct: front end +8-11bp on the day, 10Y about flat. EUR/PLN 4.6284 (NBP fix), zloty weakest since end-September ahead of the 3 Nov MPC; markets price a November hike and ~2.5% by end-2022.",
+  "items": [
+   {
+    "item": "BondSpot fixing yields 28 Oct (C)",
+    "value": {
+     "DS1023 (2Y)": 1.81,
+     "OK0423": 1.83,
+     "PS1024 (3Y)": 1.99,
+     "PS0425": 2.06,
+     "PS1026 (5Y)": 2.36,
+     "DS0727": 2.4,
+     "DS1029": 2.64,
+     "DS1030 (9Y)": 2.73,
+     "WS0428": 2.49,
+     "note": "DS0432 (10Y benchmark) not on the BondSpot fixing in 2021"
+    },
+    "published": "2021-10-28 (BondSpot fixing, same day)",
+    "basis": "SP/raw/bondspot_20211028.json and master fixing history",
+    "src": "https://www.bondspot.pl/fixing_obligacji?date=20211028&month=10&year=2021"
+   },
+   {
+    "item": "Moves on the fixing (bp, to 28 Oct)",
+    "value": {
+     "DS1023": {
+      "vs_30Sep": 108,
+      "vs_5Oct": 83,
+      "vs_21Oct": 7,
+      "vs_27Oct": 8
+     },
+     "PS1026": {
+      "vs_30Sep": 80,
+      "vs_5Oct": 67,
+      "vs_21Oct": 11,
+      "vs_27Oct": 11
+     },
+     "DS1030": {
+      "vs_30Sep": 68,
+      "vs_5Oct": 61,
+      "vs_21Oct": 15,
+      "vs_27Oct": 4
+     }
+    },
+    "published": "2021-10-28 (computed from BondSpot fixings)",
+    "basis": "computed from master fixing_history_2020-08-24_2021-12-30.json",
+    "src": "master file"
+   },
+   {
+    "item": "Benchmark closes 28 Oct (Datastream via PKO BP)",
+    "value": {
+     "PL2Y": [
+      1.93,
+      "+9bp 1D",
+      "+9 1W",
+      "+110 4W"
+     ],
+     "PL5Y": [
+      2.37,
+      "+8",
+      "+10",
+      "+80"
+     ],
+     "PL10Y": [
+      2.9,
+      "-2",
+      "+15",
+      "+71"
+     ],
+     "DE10Y": -0.15,
+     "US10Y": 1.57,
+     "EURPLN": 4.622,
+     "USDPLN": 3.9584,
+     "CHFPLN": 4.3325
+    },
+    "published": "PKO Dziennik Ekonomiczny 29 Oct (PDF CreationDate 2021-10-29 05:41 UTC) - published AFTER I; used ONLY for levels dated 28 Oct",
+    "basis": "levels dated C read from a later page (allowed)",
+    "src": "https://www.pkobp.pl/media_files/8af14a25-e184-443d-a49a-b1520c32c4f6.pdf"
+   },
+   {
+    "item": "EUR/PLN NBP fixing",
+    "value": {
+     "2021-10-28": 4.6284,
+     "2021-10-27": 4.6165,
+     "2021-10-21": 4.593,
+     "2021-09-30": 4.6329,
+     "USD/PLN 28 Oct": 3.9938,
+     "CHF/PLN 28 Oct": 4.3473,
+     "table": "210/A/NBP/2021"
+    },
+    "published": "2021-10-28 (~11:45-12:00 NBP fixing)",
+    "basis": "api.nbp.pl table A",
+    "src": "https://api.nbp.pl/api/exchangerates/rates/a/eur/2021-09-30/2021-10-28/"
+   },
+   {
+    "item": "Sell-off narrative (published <= I)",
+    "value": "10Y yields up from <1.2% in late January to almost 2.9% at end-October after the surprise October hike (27 Oct). DB 28 Oct morning: POLGB yields +2-3bp across the curve with the weaker zloty, swaps +3-4bp; EUR/PLN seen 4.6150-4.6350. Zloty at the weakest since end-September (EUR/PLN 4.6230 on 27 Oct, CHF/PLN highest since May 2020) ahead of the ECB and the 3 Nov MPC; ING sees EUR/PLN testing 4.63.",
+    "published": "2021-10-28 10:01",
+    "basis": "inwestycje.pl commentaries; DB Poland Daily PDF CreationDate 2021-10-28 09:28 UTC",
+    "src": "https://inwestycje.pl/waluty/zloty-pozostaje-slaby-ale-deprecjacja-wytraca-tempo/",
+    "also": [
+     "https://inwestycje.pl/gielda/oprocentowanie-obligacji-powinno-pojsc-w-gore/",
+     "https://country.db.com/poland/documents/market-commentary/2021/10/daily211028pol.pdf"
+    ]
+   },
+   {
+    "item": "WIG20 28 Oct",
+    "value": "-0.51% (WIG -0.22%), waiting for impulses before month-end and the 1 Nov holiday.",
+    "published": "2021-10-28 20:55",
+    "basis": "inwestycje.pl (DM BOS)",
+    "src": "https://inwestycje.pl/gielda/rynek-czeka-na-nowy-impuls/"
+   }
+  ]
+ },
+ "base_facts_draft": {
+  "policy": {
+   "nbp_reference": 0.5,
+   "next_mpc_label": "MPC next: 3 Nov",
+   "pricing_text": "WIBOR futures/FRAs price a further ~50bp NBP hike on 3 Nov and the reference rate near 2.5% by end-2022 (Parkiet 19 Oct; ING 26 Oct: money-market rates imply at least 2.5% within two years); the MPC surprised with +40bp to 0.50% on 6 Oct.",
+   "risk_text": "Risks: October flash CPI (Fri 29 Oct 10:00; ING 6.4%), the 3 Nov MPC with the November projection (Hardt 28 Oct: another hike needed), Fed taper (3 Nov), BoE (4 Nov); weak zloty (EUR/PLN ~4.63)."
+  },
+  "macro": {
+   "cpi": {
+    "v": 5.9,
+    "m": "Sep (GUS final, 15 Oct; +0.7% m/m); core 4.2%"
+   },
+   "projection_text": "NBP July projection (published 12 Jul): central paths CPI 4.2% / 3.3% / 3.4% (2021-23), GDP 5.0% / 5.4% / 5.3%; the November projection comes with the 3 Nov decision.",
+   "fiscal_text": "Amended 2021 budget deficit cap PLN 40.5bn (signed 19 Oct); state budget surplus PLN 47.6bn after September (27 Oct); 2022 draft deficit cap PLN 30.9bn; 2020 GG deficit 7.1% GDP, debt 57.4% (EDP, 21 Oct).",
+   "fiscal_risk_text": "2021 borrowing needs covered, 2022 ~6% prefinanced, budget accounts PLN 178.1bn at end-September (MoF, 30 Sep/6 Oct); Q4: switches only, 7 Oct switch cancelled, 21 Oct switch sold PLN 4.24bn; CJEU fine EUR 1m/day (27 Oct), KPO not approved.",
+   "backdrop_text": "NBP hiked to 0.50% on 6 Oct (first move since May 2020); asset purchases have faded to 0.58bn (13 Oct). September CPI 5.9%, core 4.2%; Q2 GDP +11.1% y/y. Ratings: S&P A- stable (1 Oct), Fitch A- stable (27 Aug), Moody's A2 stable (review 29 Oct)."
+  },
+  "calendar": {
+   "timing_text": "",
+   "plan_text": "MoF Q4 2021 plan (30 Sep): no sale auctions, five switches (7 Oct - cancelled, 21 Oct, 4 Nov, 25 Nov, 9 Dec) buying back 2022 maturities; November plan due ~29 Oct.",
+   "events": [
+    {
+     "date": "2021-10-29",
+     "type": "GUS",
+     "title": "October flash CPI",
+     "note": "10:00; ING 6.4%",
+     "source_date": "2021-10-26"
+    },
+    {
+     "date": "2021-10-29",
+     "type": "Rating",
+     "title": "Moody's Poland review (after close)",
+     "note": "A2 stable",
+     "source_date": "2021 calendar"
+    },
+    {
+     "date": "2021-11-03",
+     "type": "NBP",
+     "title": "MPC decision + November projection",
+     "note": "reference 0.50%",
+     "source_date": "2020-12-10"
+    },
+    {
+     "date": "2021-11-03",
+     "type": "Fed",
+     "title": "FOMC decision (19:00 Warsaw)",
+     "note": "taper expected",
+     "source_date": "2020-07-02"
+    },
+    {
+     "date": "2021-11-04",
+     "type": "MoF",
+     "title": "Switch auction",
+     "note": "per Q4 plan",
+     "source_date": "2021-09-30"
+    },
+    {
+     "date": "2021-11-04",
+     "type": "BoE",
+     "title": "MPC decision + MPR",
+     "note": "Bank Rate 0.10%",
+     "source_date": "2020-09-17"
+    },
+    {
+     "date": "2021-11-04",
+     "type": "CNB",
+     "title": "CNB decision + forecast",
+     "note": "2W repo 1.50%",
+     "source_date": "2020-12-10"
+    },
+    {
+     "date": "2021-11-09",
+     "type": "NBR",
+     "title": "NBR decision",
+     "note": "1.50%",
+     "source_date": "BNR calendar"
+    },
+    {
+     "date": "2021-11-16",
+     "type": "MNB",
+     "title": "MNB rate decision",
+     "note": "base 1.80%",
+     "source_date": "MNB calendar"
+    },
+    {
+     "date": "2021-11-25",
+     "type": "MoF",
+     "title": "Switch auction",
+     "note": "per Q4 plan",
+     "source_date": "2021-09-30"
+    },
+    {
+     "date": "2021-12-08",
+     "type": "NBP",
+     "title": "MPC decision",
+     "note": "",
+     "source_date": "2020-12-10"
+    }
+   ]
+  },
+  "core_policy": {
+   "Poland": {
+    "bank": "NBP",
+    "rate": 0.5,
+    "rate_disp": "0.50",
+    "last": "hiked 6 Oct 2021 (+40bp, eff. 7 Oct)",
+    "next": "3 Nov 2021",
+    "stance": "Tightening started; cycle not pre-announced",
+    "tone": "go",
+    "pricing": "~+50bp in Nov, ~2.5% by end-2022 (WIBOR futures, 19 Oct)"
+   },
+   "Euro area": {
+    "bank": "ECB depo",
+    "rate": -0.5,
+    "rate_disp": "-0.50",
+    "last": "held 28 Oct 2021 (PEPP moderately lower pace)",
+    "next": "16 Dec 2021",
+    "stance": "Easing; PEPP decision in December",
+    "tone": "wait",
+    "pricing": "not collected"
+   },
+   "United States": {
+    "bank": "Fed",
+    "rate": 0.125,
+    "rate_disp": "0-0.25",
+    "last": "held 22 Sep 2021 (taper 'may soon be warranted')",
+    "next": "2-3 Nov 2021",
+    "stance": "Taper imminent",
+    "tone": "wait",
+    "pricing": "November taper expected"
+   },
+   "United Kingdom": {
+    "bank": "BoE",
+    "rate": 0.1,
+    "rate_disp": "0.10",
+    "last": "held 23 Sep 2021 (9-0; QE 7-2)",
+    "next": "4 Nov 2021",
+    "stance": "On hold; hike in play",
+    "tone": "wait",
+    "pricing": "Nov/Dec hike priced (qualitative)"
+   },
+   "Czechia": {
+    "bank": "CNB",
+    "rate": 1.5,
+    "rate_disp": "1.50",
+    "last": "hiked 30 Sep 2021 (+75bp, 5-2)",
+    "next": "4 Nov 2021",
+    "stance": "Tightening",
+    "tone": "go",
+    "pricing": "not collected"
+   },
+   "Hungary": {
+    "bank": "MNB",
+    "rate": 1.8,
+    "rate_disp": "1.80",
+    "last": "hiked 19 Oct 2021 (+15bp)",
+    "next": "16 Nov 2021",
+    "stance": "Tightening in 15bp steps",
+    "tone": "go",
+    "pricing": "not collected"
+   },
+   "Romania": {
+    "bank": "BNR",
+    "rate": 1.5,
+    "rate_disp": "1.50",
+    "last": "hiked 5 Oct 2021 (+25bp)",
+    "next": "9 Nov 2021",
+    "stance": "Tightening started",
+    "tone": "go",
+    "pricing": "not collected"
+   }
+  },
+  "core_policy_note": "Real rate = policy rate - latest CPI. Fed rate = midpoint of the range. Sources: NBP via ISBnews 6 Oct; ECB 28 Oct; Fed 22 Sep; BoE 23 Sep; CNB 30 Sep; MNB 19 Oct; BNR 5 Oct.",
+  "core_text": "Regime at 28 Oct 2021: global inflation scare (BoC ends QE, Brazil +150bp), ECB still dovish, Fed set to taper on 3 Nov, CEE central banks hiking (CNB +75bp, MNB +15bp steps, NBR +25bp, NBP +40bp); POLGB 2Y-10Y up 70-110bp in four weeks.",
+  "core_cpi": {
+   "Poland": {
+    "v": 5.9,
+    "m": "Sep"
+   },
+   "Euro area": {
+    "v": 3.4,
+    "m": "Sep"
+   },
+   "United States": {
+    "v": 5.4,
+    "m": "Sep"
+   },
+   "United Kingdom": {
+    "v": 3.1,
+    "m": "Sep"
+   },
+   "Czechia": {
+    "v": 4.9,
+    "m": "Sep"
+   },
+   "Hungary": {
+    "v": 5.5,
+    "m": "Sep"
+   },
+   "Romania": {
+    "v": 6.3,
+    "m": "Sep (not re-verified)"
+   }
+  }
+ }
+}

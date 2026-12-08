@@ -2,7 +2,7 @@
  "report_date": "2021-10-29",
  "market_cutoff": "2021-10-28",
  "info_cutoff": "2021-10-28",
- "settlement_note": "normal T+2",
+ "settlement_note": "T+2 = 2 Nov 2021 (1 Nov All Saints' Day: no session)",
  "wibor": {
   "on": 0.26,
   "tn": 0.33,
@@ -518,121 +518,614 @@
   "usdpln": 3.9572,
   "note": "Quotes 16:41 (published 16:54); 2 FX/FI pieces on C on strefainwestorow.pl (09:46, 16:54); the next piece (29.10 09:18) uses \"czwartek 16.41\" as its previous-session column (same quotes). y2 = DS1023, y5 = PS1026, y10 = DS0432: the 2Y/5Y/10Y benchmarks of the 2021 PAP FX/FI quote table, unchanged in every piece 28 Oct-15 Nov (DS1023 printed with 3 decimals in the afternoon pieces, kept as printed); bonds = the same three tickers. Bloomberg PL generic C close 1.84/2.38/2.86 (BBG minus PAP +2/+2/+2bp); Santander EUR/PLN close 4.6231 (+51 pips vs this quote)"
  },
- "info_cutoff_time": "2021-10-28 23:59",
- "master": "data/snapshots/_inputs/2021-master",
  "policy": {
   "nbp_reference": 0.5,
   "nbp_deposit": 0.0,
   "nbp_lombard": 1.0,
   "last_change": "6 Oct 2021 (+40bp to 0.50%, eff. 7 Oct; first move since May 2020)",
-  "next_mpc": "2021-11-02/03"
+  "next_mpc": "2021-11-03"
  },
- "hedge_note": "With NBP hikes priced, the FX-implied PLN rate is likely above WIBOR 1Y and the PLN 1Y rate is moving fast, so treat these pickups as indicative",
+ "quasi_takeaways": [
+  "<b>FPC fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+  "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). For buy-and-hold books the guarantee makes the pickup attractive; liquidity is the cost.",
+  "<b>Supply:</b> no BGK FPC or PFR primary issue announced for November by 28 Oct; NBP purchases of guaranteed bonds have faded (last operation 13 Oct).",
+  "<b>Use the primary market, not Catalyst:</b> trades are small retail lots and most PFR lines go weeks without a print."
+ ],
+ "audit_updates": {
+  "MoF auctions & switch results": {
+   "as_of": "21 Oct 2021 switch",
+   "published": "auction days",
+   "source": "MoF wholesale-bond database (rows whose same-day release ISBnews/PAP confirms: 4 Nov 13:43, 25 Nov 12:27); MoF/PAP communiques",
+   "note": "Q4 plan (30 Sep): switches only. MoF offers are used only from their first dated mention."
+  },
+  "NBP rates, MPC comments, 2021 MPC schedule": {
+   "as_of": "6 Oct 2021 decision (+40bp); comments to 28 Oct",
+   "published": "<= 28 Oct",
+   "source": "NBP/MPC; PAP/ISBnews/Bloomberg/press interviews (first dated mention)",
+   "note": ""
+  },
+  "NBP asset purchases": {
+   "as_of": "to 28 Oct (last operation 13 Oct)",
+   "published": "<= 28 Oct",
+   "source": "NBP communiques via PAP/ISBnews",
+   "note": "nbp.pl not reachable; times from PAP/ISBnews (upper bounds)."
+  },
+  "Bank views": {
+   "as_of": "to 28 Oct",
+   "published": "<= 28 Oct",
+   "source": "PKO, Pekao, ING, mBank, Santander, Millennium, BOS, Credit Agricole, Citi, GS; PAP/ISBnews",
+   "note": "Only commentary published by the info cut-off."
+  },
+  "CPI, core CPI, GDP, NBP projection": {
+   "as_of": "Sep 2021 CPI; core Sep; Q2 GDP; NBP July projection",
+   "published": "15 Oct",
+   "source": "GUS, NBP",
+   "note": ""
+  },
+  "Ratings & 2021 review calendar": {
+   "as_of": "to 28 Oct",
+   "published": "agency releases",
+   "source": "S&P, Fitch, Moody's; MoF; PAP",
+   "note": "S&P A- stable (1 Oct), Fitch A- stable (27 Aug), Moody's A2 stable - review due 29 Oct after the close."
+  },
+  "Central banks (ECB, Fed, BoE, CNB, MNB, BNR), peer CPI": {
+   "as_of": "decisions and prints published by 28 Oct",
+   "published": "release dates",
+   "source": "ECB, Fed, BoE, CNB, MNB, NBR; Eurostat, BLS, ONS, CZSO, KSH, INS; pricing via CME FedWatch, Reuters, Trading Economics",
+   "note": "Market pricing quoted with its own date."
+  }
+ },
  "new_facts_audit": {
   "input": "New facts 28 Oct 2021",
   "as_of": "28 Oct",
   "published": "28 Oct",
-  "source": "PAP feed (strefainwestorow.pl), ISBnews, MoF, NBP, GUS, GPW Benchmark, ECB, Eurostat, BLS, rating agencies, bank research",
-  "note": "Facts placed in the window they were first published; PAP summary times are upper bounds."
+  "source": "PAP feed (strefainwestorow.pl), ISBnews (inwestycje.pl), MoF, NBP, GUS, BGK, GPW Benchmark, Eurostat, BLS, ONS, Trading Economics, Reuters, ECB/Fed/BoE/CNB/MNB/NBR, rating agencies, bank research",
+  "note": "Facts placed in the window they were first published; PAP/ISBnews times are upper bounds."
  },
+ "base_facts": {
+  "policy": {
+   "nbp_reference": 0.5,
+   "next_mpc_label": "MPC next: 3 Nov",
+   "pricing_text": "FRAs at the 28 Oct close (1x4 1.16, 3x6 1.75, 6x9 2.16, 9x12 2.58 vs WIBOR 3M 0.72) price roughly 185bp of NBP hikes within 12 months. The MPC surprised with +40bp to 0.50% on 6 Oct; the one-day 3 Nov meeting brings the November projection (decision ~16:00, Glapiński conference 16:00 the same day). Hardt (28 Oct): a further hike motion likely in November, normalisation must continue; ING (26 Oct): money-market rates imply at least 2.5% within two years. September CPI 5.9%; core 4.2% in September.",
+   "risk_text": "Risks: October flash CPI (29 Oct 10:00; consensus 6.4%), the 3 Nov MPC with the projection (Hardt: another hike needed), the Fed taper (3 Nov), the BoE (4 Nov); the zloty weak at ~4.62 per euro and the KPO dispute."
+  },
+  "macro": {
+   "cpi": {
+    "v": 5.9,
+    "m": "Sep (GUS final, 15 Oct; +0.7% m/m); core 4.2%"
+   },
+   "projection_text": "NBP July projection: central CPI 4.2% / 3.3% / 3.4% (2021-23), GDP 5.0% / 5.4% / 5.3%; the November projection comes with the 3 Nov decision; Q2 GDP 11.1% y/y.",
+   "fiscal_text": "Amended 2021 budget deficit cap PLN 40.5bn; state budget surplus PLN 47.6bn after September (27 Oct); 2022 draft deficit cap PLN 30.9bn; 2020 GG deficit 7.1% of GDP, debt 57.4% (EDP, 21 Oct).",
+   "fiscal_risk_text": "budget accounts PLN 178.1bn at end-September; 2021 needs covered, 2022 ~6% prefinanced; Q4: switches only, no sale auctions or T-bills; CJEU fine EUR 1m/day (27 Oct), KPO not approved. S&P A- stable (1 Oct), Fitch A- stable (27 Aug), Moody's A2 stable - review due 29 Oct after the close.",
+   "backdrop_text": "The NBP hiked 40bp to 0.50% on 6 Oct (next decision 3 Nov); September CPI 5.9%; Q2 GDP 11.1% y/y. Ratings: S&P A- stable, Fitch A- stable, Moody's A2 stable. Hardt (MPC) - a further hike motion likely in November, normalisation must continue, QE uncertainty 'very costly'; NBP set the Glapinski conference for 3 Nov 16:00 (decision day). PAP analysis: October's deliberate surprise hurts NBP credibility. PKO: 10Y should not break 3% before the MPC; KPO dispute and rating-agency attention weigh on PLN (~4.62). Santander: CJEU EUR 1m/day fine (27 Oct), budget surplus 47.6bn after September. Sejm sent the excise bill to committee. Abroad: ECB held (DFR -0.50%), PEPP slower; Lagarde: inflation longer than expected but easing in 2022, lift-off 'as expected by markets' not supported - markets price ~20bp of hikes by end-2022; euro $1.169, Bund ~-0.1%, BTP >1%. BoJ held, cut forecasts. US Q3 GDP 2.0% (2.7% exp.); DE flash CPI 4.5%, ES 5.5%. TTF -10% on Putin's storage order; Brent $84.3. S&P, Nasdaq records. UST10 1.57%."
+  },
+  "calendar": {
+   "plan_text": "MoF Q4 2021 plan (30 Sep): no sale auctions, five switch auctions buying back 2022 maturities (7 Oct - cancelled, 21 Oct, 4 Nov, 25 Nov, 9 Dec); 21 Oct switch: PLN 4.24bn sold. The November plan is due ~29 Oct.",
+   "timing_text": "The 2020-21 rally pattern (auction-day close the cheapest point) does not apply in Q4 2021: there are no sale auctions, only switches that buy back 2022 lines, so net supply is small. Remaining November switches: 4 Nov, 25 Nov. MPC 3 Nov with the November projection: a hike is expected.",
+   "events": [
+    {
+     "date": "2021-10-29",
+     "type": "GUS",
+     "title": "October flash CPI",
+     "note": "10:00; consensus 6.4%",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-10-29",
+     "type": "Rating",
+     "title": "Moody's review of Poland (A2 stable)",
+     "note": "After the close.",
+     "source_date": "2021 rating calendar"
+    },
+    {
+     "date": "2021-11-02",
+     "type": "Data",
+     "title": "Manufacturing PMI (October)",
+     "note": "",
+     "source_date": "IHS Markit calendar"
+    },
+    {
+     "date": "2021-11-03",
+     "type": "MPC",
+     "title": "MPC decision with the November projection; Glapiński conference 16:00",
+     "note": "A hike is expected.",
+     "source_date": "NBP calendar; NBP 28 Oct"
+    },
+    {
+     "date": "2021-11-03",
+     "type": "CB",
+     "title": "FOMC decision (19:00 Warsaw)",
+     "note": "Taper expected.",
+     "source_date": "Fed calendar"
+    },
+    {
+     "date": "2021-11-04",
+     "type": "Auction",
+     "title": "MoF switch auction",
+     "note": "Per the Q4 plan.",
+     "source_date": "MoF Q4 plan, 30 Sep"
+    },
+    {
+     "date": "2021-11-04",
+     "type": "CB",
+     "title": "BoE and CNB decisions",
+     "note": "BoE hike priced.",
+     "source_date": "BoE/CNB calendars"
+    },
+    {
+     "date": "2021-11-05",
+     "type": "Data",
+     "title": "US payrolls (October)",
+     "note": "",
+     "source_date": "BLS calendar"
+    },
+    {
+     "date": "2021-11-08",
+     "type": "NBP",
+     "title": "NBP Inflation Report (projection central path)",
+     "note": "",
+     "source_date": "NBP"
+    },
+    {
+     "date": "2021-11-09",
+     "type": "CB",
+     "title": "NBR decision",
+     "note": "",
+     "source_date": "NBR calendar"
+    },
+    {
+     "date": "2021-11-10",
+     "type": "Data",
+     "title": "US CPI (October)",
+     "note": "",
+     "source_date": "BLS calendar"
+    },
+    {
+     "date": "2021-11-12",
+     "type": "Data",
+     "title": "GUS Q3 GDP flash",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-15",
+     "type": "Data",
+     "title": "GUS final October CPI; NBP September current account",
+     "note": "",
+     "source_date": "GUS/NBP calendars"
+    },
+    {
+     "date": "2021-11-16",
+     "type": "Data",
+     "title": "NBP core inflation (October)",
+     "note": "",
+     "source_date": "NBP calendar"
+    },
+    {
+     "date": "2021-11-16",
+     "type": "CB",
+     "title": "MNB decision",
+     "note": "",
+     "source_date": "MNB calendar"
+    },
+    {
+     "date": "2021-11-17",
+     "type": "NBP",
+     "title": "NBP structural purchase operation (POLGB / guaranteed bonds)",
+     "note": "The only one in November; seen small.",
+     "source_date": "NBP schedule, 29 Oct"
+    },
+    {
+     "date": "2021-11-17",
+     "type": "Data",
+     "title": "UK CPI, euro-area final HICP (October)",
+     "note": "",
+     "source_date": "ONS/Eurostat calendars"
+    },
+    {
+     "date": "2021-11-19",
+     "type": "Data",
+     "title": "GUS October wages and employment",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-22",
+     "type": "Data",
+     "title": "GUS October industry and PPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-23",
+     "type": "Data",
+     "title": "GUS October retail sales and construction",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-24",
+     "type": "CB",
+     "title": "FOMC minutes; US PCE",
+     "note": "",
+     "source_date": "Fed/BEA calendars"
+    },
+    {
+     "date": "2021-11-25",
+     "type": "Auction",
+     "title": "MoF switch auction",
+     "note": "Per the Q4 plan.",
+     "source_date": "MoF Q4 plan, 30 Sep"
+    },
+    {
+     "date": "2021-11-25",
+     "type": "Floater",
+     "title": "WZ May/Nov lines: new coupon period starts",
+     "note": "MoF rate notice due a few days before.",
+     "source_date": "bond terms"
+    },
+    {
+     "date": "2021-11-30",
+     "type": "GUS",
+     "title": "November flash CPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-30",
+     "type": "Index",
+     "title": "GPW Benchmark TBSP periodic change effective",
+     "note": "",
+     "source_date": "GPWB rules"
+    },
+    {
+     "date": "2021-12-08",
+     "type": "MPC",
+     "title": "MPC decision",
+     "note": "",
+     "source_date": "NBP calendar"
+    },
+    {
+     "date": "2021-12-15",
+     "type": "CB",
+     "title": "FOMC decision",
+     "note": "",
+     "source_date": "Fed calendar"
+    },
+    {
+     "date": "2021-12-16",
+     "type": "CB",
+     "title": "ECB and BoE decisions",
+     "note": "",
+     "source_date": "ECB/BoE calendars"
+    }
+   ]
+  },
+  "core_policy": {
+   "Poland": {
+    "bank": "NBP",
+    "rate": 0.5,
+    "rate_disp": "0.50",
+    "last": "hiked 6 Oct 2021 (+40bp, eff. 7 Oct)",
+    "next": "3 Nov 2021",
+    "stance": "Tightening started; cycle not pre-announced",
+    "tone": "go",
+    "pricing": "FRAs ~185bp of hikes within 12M (28 Oct close)"
+   },
+   "Euro area": {
+    "bank": "ECB depo",
+    "rate": -0.5,
+    "rate_disp": "-0.50",
+    "last": "held 28 Oct 2021 (PEPP at a moderately lower pace)",
+    "next": "16 Dec 2021",
+    "stance": "Easing; PEPP decision in December",
+    "tone": "wait",
+    "pricing": "~20bp of hikes priced by end-2022 (journalist at the 28 Oct press conference)"
+   },
+   "United States": {
+    "bank": "Fed",
+    "rate": 0.125,
+    "rate_disp": "0-0.25",
+    "last": "held 22 Sep 2021 (taper 'may soon be warranted')",
+    "next": "2-3 Nov 2021",
+    "stance": "Taper imminent",
+    "tone": "wait",
+    "pricing": "Taper seen starting in November (TE, 28 Oct)"
+   },
+   "United Kingdom": {
+    "bank": "BoE",
+    "rate": 0.1,
+    "rate_disp": "0.10",
+    "last": "held 23 Sep 2021 (9-0; QE 7-2)",
+    "next": "4 Nov 2021",
+    "stance": "On hold; hike in play",
+    "tone": "wait",
+    "pricing": "OIS >50% for a 15bp November hike, from a first hike priced for March 2022 earlier (IHS..."
+   },
+   "Czechia": {
+    "bank": "CNB",
+    "rate": 1.5,
+    "rate_disp": "1.50",
+    "last": "hiked 30 Sep 2021 (+75bp, 5-2)",
+    "next": "4 Nov 2021",
+    "stance": "Tightening",
+    "tone": "go",
+    "pricing": "not collected"
+   },
+   "Hungary": {
+    "bank": "MNB",
+    "rate": 1.8,
+    "rate_disp": "1.80",
+    "last": "hiked 19 Oct 2021 (+15bp)",
+    "next": "16 Nov 2021",
+    "stance": "Tightening in 15bp steps",
+    "tone": "go",
+    "pricing": "not collected"
+   },
+   "Romania": {
+    "bank": "BNR",
+    "rate": 1.5,
+    "rate_disp": "1.50",
+    "last": "hiked 5 Oct 2021 (+25bp)",
+    "next": "9 Nov 2021",
+    "stance": "Tightening started",
+    "tone": "go",
+    "pricing": "not collected"
+   }
+  },
+  "core_cpi": {
+   "Poland": {
+    "v": 5.9,
+    "m": "Sep"
+   },
+   "Euro area": {
+    "v": 3.4,
+    "m": "Sep"
+   },
+   "United States": {
+    "v": 5.4,
+    "m": "Sep"
+   },
+   "United Kingdom": {
+    "v": 3.1,
+    "m": "Sep"
+   },
+   "Czechia": {
+    "v": 4.9,
+    "m": "Sep"
+   },
+   "Hungary": {
+    "v": 5.5,
+    "m": "Sep"
+   },
+   "Romania": {
+    "v": 6.3,
+    "m": "Sep (not re-verified)"
+   }
+  },
+  "core_policy_note": "Real rate = policy rate - latest CPI. Fed rate = midpoint of the range. Sources: NBP 6 Oct; ECB 28 Oct; Fed 22 Sep; BoE 23 Sep; CNB 30 Sep; MNB 19 Oct; BNR 5 Oct. CPI: GUS, Eurostat, BLS, ONS, CZSO, KSH, INS releases published by the info cut-off.",
+  "core_text": "Regime: ECB holds; Lagarde vs hike bets; US GDP 2% (28 Oct). The NBP is at 0.50% (decision 3 Nov) while FRAs price roughly 185bp of NBP hikes; the ECB held at -0.50% on 28 Oct, the Fed decides on tapering on 3 Nov, the BoE (0.10%) and the CNB (1.50%) decide on 4 Nov, the MNB is at 1.80%. Poland's 5Y CDS was 52bp and the 10Y spread to Bunds 305bp (Santander daily, 28 Oct close). Fed pricing: Taper seen starting in November (TE, 28 Oct)."
+ },
+ "info_cutoff_time": "2021-10-28 23:59",
+ "master": "data/snapshots/_inputs/2021-master",
+ "hedge_note": "With NBP hikes priced, the FX-implied PLN rate is likely above WIBOR 1Y and the PLN 1Y rate is moving fast, so treat these pickups as indicative",
  "base": {
   "facts": {
    "policy": {
     "nbp_reference": 0.5,
     "next_mpc_label": "MPC next: 3 Nov",
-    "pricing_text": "WIBOR futures/FRAs price a further ~50bp NBP hike on 3 Nov and the reference rate near 2.5% by end-2022 (Parkiet 19 Oct; ING 26 Oct: money-market rates imply at least 2.5% within two years); the MPC surprised with +40bp to 0.50% on 6 Oct.",
-    "risk_text": "Risks: October flash CPI (Fri 29 Oct 10:00; ING 6.4%), the 3 Nov MPC with the November projection (Hardt 28 Oct: another hike needed), Fed taper (3 Nov), BoE (4 Nov); weak zloty (EUR/PLN ~4.63)."
+    "pricing_text": "FRAs at the 28 Oct close (1x4 1.16, 3x6 1.75, 6x9 2.16, 9x12 2.58 vs WIBOR 3M 0.72) price roughly 185bp of NBP hikes within 12 months. The MPC surprised with +40bp to 0.50% on 6 Oct; the one-day 3 Nov meeting brings the November projection (decision ~16:00, Glapiński conference 16:00 the same day). Hardt (28 Oct): a further hike motion likely in November, normalisation must continue; ING (26 Oct): money-market rates imply at least 2.5% within two years. September CPI 5.9%; core 4.2% in September.",
+    "risk_text": "Risks: October flash CPI (29 Oct 10:00; consensus 6.4%), the 3 Nov MPC with the projection (Hardt: another hike needed), the Fed taper (3 Nov), the BoE (4 Nov); the zloty weak at ~4.62 per euro and the KPO dispute."
    },
    "macro": {
     "cpi": {
      "v": 5.9,
      "m": "Sep (GUS final, 15 Oct; +0.7% m/m); core 4.2%"
     },
-    "projection_text": "NBP July projection (published 12 Jul): central paths CPI 4.2% / 3.3% / 3.4% (2021-23), GDP 5.0% / 5.4% / 5.3%; the November projection comes with the 3 Nov decision.",
-    "fiscal_text": "Amended 2021 budget deficit cap PLN 40.5bn (signed 19 Oct); state budget surplus PLN 47.6bn after September (27 Oct); 2022 draft deficit cap PLN 30.9bn; 2020 GG deficit 7.1% GDP, debt 57.4% (EDP, 21 Oct).",
-    "fiscal_risk_text": "2021 borrowing needs covered, 2022 ~6% prefinanced, budget accounts PLN 178.1bn at end-September (MoF, 30 Sep/6 Oct); Q4: switches only, 7 Oct switch cancelled, 21 Oct switch sold PLN 4.24bn; CJEU fine EUR 1m/day (27 Oct), KPO not approved.",
-    "backdrop_text": "NBP hiked to 0.50% on 6 Oct (first move since May 2020); asset purchases have faded to 0.58bn (13 Oct). September CPI 5.9%, core 4.2%; Q2 GDP +11.1% y/y. Ratings: S&P A- stable (1 Oct), Fitch A- stable (27 Aug), Moody's A2 stable (review 29 Oct)."
+    "projection_text": "NBP July projection: central CPI 4.2% / 3.3% / 3.4% (2021-23), GDP 5.0% / 5.4% / 5.3%; the November projection comes with the 3 Nov decision; Q2 GDP 11.1% y/y.",
+    "fiscal_text": "Amended 2021 budget deficit cap PLN 40.5bn; state budget surplus PLN 47.6bn after September (27 Oct); 2022 draft deficit cap PLN 30.9bn; 2020 GG deficit 7.1% of GDP, debt 57.4% (EDP, 21 Oct).",
+    "fiscal_risk_text": "budget accounts PLN 178.1bn at end-September; 2021 needs covered, 2022 ~6% prefinanced; Q4: switches only, no sale auctions or T-bills; CJEU fine EUR 1m/day (27 Oct), KPO not approved. S&P A- stable (1 Oct), Fitch A- stable (27 Aug), Moody's A2 stable - review due 29 Oct after the close.",
+    "backdrop_text": "The NBP hiked 40bp to 0.50% on 6 Oct (next decision 3 Nov); September CPI 5.9%; Q2 GDP 11.1% y/y. Ratings: S&P A- stable, Fitch A- stable, Moody's A2 stable. Hardt (MPC) - a further hike motion likely in November, normalisation must continue, QE uncertainty 'very costly'; NBP set the Glapinski conference for 3 Nov 16:00 (decision day). PAP analysis: October's deliberate surprise hurts NBP credibility. PKO: 10Y should not break 3% before the MPC; KPO dispute and rating-agency attention weigh on PLN (~4.62). Santander: CJEU EUR 1m/day fine (27 Oct), budget surplus 47.6bn after September. Sejm sent the excise bill to committee. Abroad: ECB held (DFR -0.50%), PEPP slower; Lagarde: inflation longer than expected but easing in 2022, lift-off 'as expected by markets' not supported - markets price ~20bp of hikes by end-2022; euro $1.169, Bund ~-0.1%, BTP >1%. BoJ held, cut forecasts. US Q3 GDP 2.0% (2.7% exp.); DE flash CPI 4.5%, ES 5.5%. TTF -10% on Putin's storage order; Brent $84.3. S&P, Nasdaq records. UST10 1.57%."
    },
    "calendar": {
-    "timing_text": "",
-    "plan_text": "MoF Q4 2021 plan (30 Sep): no sale auctions, five switches (7 Oct - cancelled, 21 Oct, 4 Nov, 25 Nov, 9 Dec) buying back 2022 maturities; November plan due ~29 Oct.",
+    "plan_text": "MoF Q4 2021 plan (30 Sep): no sale auctions, five switch auctions buying back 2022 maturities (7 Oct - cancelled, 21 Oct, 4 Nov, 25 Nov, 9 Dec); 21 Oct switch: PLN 4.24bn sold. The November plan is due ~29 Oct.",
+    "timing_text": "The 2020-21 rally pattern (auction-day close the cheapest point) does not apply in Q4 2021: there are no sale auctions, only switches that buy back 2022 lines, so net supply is small. Remaining November switches: 4 Nov, 25 Nov. MPC 3 Nov with the November projection: a hike is expected.",
     "events": [
      {
       "date": "2021-10-29",
       "type": "GUS",
       "title": "October flash CPI",
-      "note": "10:00; ING 6.4%",
-      "source_date": "2021-10-26"
+      "note": "10:00; consensus 6.4%",
+      "source_date": "GUS calendar"
      },
      {
       "date": "2021-10-29",
       "type": "Rating",
-      "title": "Moody's Poland review (after close)",
-      "note": "A2 stable",
-      "source_date": "2021 calendar"
+      "title": "Moody's review of Poland (A2 stable)",
+      "note": "After the close.",
+      "source_date": "2021 rating calendar"
+     },
+     {
+      "date": "2021-11-02",
+      "type": "Data",
+      "title": "Manufacturing PMI (October)",
+      "note": "",
+      "source_date": "IHS Markit calendar"
      },
      {
       "date": "2021-11-03",
-      "type": "NBP",
-      "title": "MPC decision + November projection",
-      "note": "reference 0.50%",
-      "source_date": "2020-12-10"
+      "type": "MPC",
+      "title": "MPC decision with the November projection; Glapiński conference 16:00",
+      "note": "A hike is expected.",
+      "source_date": "NBP calendar; NBP 28 Oct"
      },
      {
       "date": "2021-11-03",
-      "type": "Fed",
+      "type": "CB",
       "title": "FOMC decision (19:00 Warsaw)",
-      "note": "taper expected",
-      "source_date": "2020-07-02"
+      "note": "Taper expected.",
+      "source_date": "Fed calendar"
      },
      {
       "date": "2021-11-04",
-      "type": "MoF",
-      "title": "Switch auction",
-      "note": "per Q4 plan",
-      "source_date": "2021-09-30"
+      "type": "Auction",
+      "title": "MoF switch auction",
+      "note": "Per the Q4 plan.",
+      "source_date": "MoF Q4 plan, 30 Sep"
      },
      {
       "date": "2021-11-04",
-      "type": "BoE",
-      "title": "MPC decision + MPR",
-      "note": "Bank Rate 0.10%",
-      "source_date": "2020-09-17"
+      "type": "CB",
+      "title": "BoE and CNB decisions",
+      "note": "BoE hike priced.",
+      "source_date": "BoE/CNB calendars"
      },
      {
-      "date": "2021-11-04",
-      "type": "CNB",
-      "title": "CNB decision + forecast",
-      "note": "2W repo 1.50%",
-      "source_date": "2020-12-10"
+      "date": "2021-11-05",
+      "type": "Data",
+      "title": "US payrolls (October)",
+      "note": "",
+      "source_date": "BLS calendar"
+     },
+     {
+      "date": "2021-11-08",
+      "type": "NBP",
+      "title": "NBP Inflation Report (projection central path)",
+      "note": "",
+      "source_date": "NBP"
      },
      {
       "date": "2021-11-09",
-      "type": "NBR",
+      "type": "CB",
       "title": "NBR decision",
-      "note": "1.50%",
-      "source_date": "BNR calendar"
+      "note": "",
+      "source_date": "NBR calendar"
+     },
+     {
+      "date": "2021-11-10",
+      "type": "Data",
+      "title": "US CPI (October)",
+      "note": "",
+      "source_date": "BLS calendar"
+     },
+     {
+      "date": "2021-11-12",
+      "type": "Data",
+      "title": "GUS Q3 GDP flash",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-11-15",
+      "type": "Data",
+      "title": "GUS final October CPI; NBP September current account",
+      "note": "",
+      "source_date": "GUS/NBP calendars"
      },
      {
       "date": "2021-11-16",
-      "type": "MNB",
-      "title": "MNB rate decision",
-      "note": "base 1.80%",
+      "type": "Data",
+      "title": "NBP core inflation (October)",
+      "note": "",
+      "source_date": "NBP calendar"
+     },
+     {
+      "date": "2021-11-16",
+      "type": "CB",
+      "title": "MNB decision",
+      "note": "",
       "source_date": "MNB calendar"
      },
      {
+      "date": "2021-11-17",
+      "type": "NBP",
+      "title": "NBP structural purchase operation (POLGB / guaranteed bonds)",
+      "note": "The only one in November; seen small.",
+      "source_date": "NBP schedule, 29 Oct"
+     },
+     {
+      "date": "2021-11-17",
+      "type": "Data",
+      "title": "UK CPI, euro-area final HICP (October)",
+      "note": "",
+      "source_date": "ONS/Eurostat calendars"
+     },
+     {
+      "date": "2021-11-19",
+      "type": "Data",
+      "title": "GUS October wages and employment",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-11-22",
+      "type": "Data",
+      "title": "GUS October industry and PPI",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-11-23",
+      "type": "Data",
+      "title": "GUS October retail sales and construction",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-11-24",
+      "type": "CB",
+      "title": "FOMC minutes; US PCE",
+      "note": "",
+      "source_date": "Fed/BEA calendars"
+     },
+     {
       "date": "2021-11-25",
-      "type": "MoF",
-      "title": "Switch auction",
-      "note": "per Q4 plan",
-      "source_date": "2021-09-30"
+      "type": "Auction",
+      "title": "MoF switch auction",
+      "note": "Per the Q4 plan.",
+      "source_date": "MoF Q4 plan, 30 Sep"
+     },
+     {
+      "date": "2021-11-25",
+      "type": "Floater",
+      "title": "WZ May/Nov lines: new coupon period starts",
+      "note": "MoF rate notice due a few days before.",
+      "source_date": "bond terms"
+     },
+     {
+      "date": "2021-11-30",
+      "type": "GUS",
+      "title": "November flash CPI",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-11-30",
+      "type": "Index",
+      "title": "GPW Benchmark TBSP periodic change effective",
+      "note": "",
+      "source_date": "GPWB rules"
      },
      {
       "date": "2021-12-08",
-      "type": "NBP",
+      "type": "MPC",
       "title": "MPC decision",
       "note": "",
-      "source_date": "2020-12-10"
+      "source_date": "NBP calendar"
+     },
+     {
+      "date": "2021-12-15",
+      "type": "CB",
+      "title": "FOMC decision",
+      "note": "",
+      "source_date": "Fed calendar"
+     },
+     {
+      "date": "2021-12-16",
+      "type": "CB",
+      "title": "ECB and BoE decisions",
+      "note": "",
+      "source_date": "ECB/BoE calendars"
      }
     ]
    },
@@ -645,17 +1138,17 @@
      "next": "3 Nov 2021",
      "stance": "Tightening started; cycle not pre-announced",
      "tone": "go",
-     "pricing": "~+50bp in Nov, ~2.5% by end-2022 (WIBOR futures, 19 Oct)"
+     "pricing": "FRAs ~185bp of hikes within 12M (28 Oct close)"
     },
     "Euro area": {
      "bank": "ECB depo",
      "rate": -0.5,
      "rate_disp": "-0.50",
-     "last": "held 28 Oct 2021 (PEPP moderately lower pace)",
+     "last": "held 28 Oct 2021 (PEPP at a moderately lower pace)",
      "next": "16 Dec 2021",
      "stance": "Easing; PEPP decision in December",
      "tone": "wait",
-     "pricing": "not collected"
+     "pricing": "~20bp of hikes priced by end-2022 (journalist at the 28 Oct press conference)"
     },
     "United States": {
      "bank": "Fed",
@@ -665,7 +1158,7 @@
      "next": "2-3 Nov 2021",
      "stance": "Taper imminent",
      "tone": "wait",
-     "pricing": "November taper expected"
+     "pricing": "Taper seen starting in November (TE, 28 Oct)"
     },
     "United Kingdom": {
      "bank": "BoE",
@@ -675,7 +1168,7 @@
      "next": "4 Nov 2021",
      "stance": "On hold; hike in play",
      "tone": "wait",
-     "pricing": "Nov/Dec hike priced (qualitative)"
+     "pricing": "OIS >50% for a 15bp November hike, from a first hike priced for March 2022 earlier (IHS..."
     },
     "Czechia": {
      "bank": "CNB",
@@ -708,8 +1201,8 @@
      "pricing": "not collected"
     }
    },
-   "core_policy_note": "Real rate = policy rate - latest CPI. Fed rate = midpoint of the range. Sources: NBP via ISBnews 6 Oct; ECB 28 Oct; Fed 22 Sep; BoE 23 Sep; CNB 30 Sep; MNB 19 Oct; BNR 5 Oct.",
-   "core_text": "Regime at 28 Oct 2021: global inflation scare (BoC ends QE, Brazil +150bp), ECB still dovish, Fed set to taper on 3 Nov, CEE central banks hiking (CNB +75bp, MNB +15bp steps, NBR +25bp, NBP +40bp); POLGB 2Y-10Y up 70-110bp in four weeks.",
+   "core_policy_note": "Real rate = policy rate - latest CPI. Fed rate = midpoint of the range. Sources: NBP 6 Oct; ECB 28 Oct; Fed 22 Sep; BoE 23 Sep; CNB 30 Sep; MNB 19 Oct; BNR 5 Oct. CPI: GUS, Eurostat, BLS, ONS, CZSO, KSH, INS releases published by the info cut-off.",
+   "core_text": "Regime: ECB holds; Lagarde vs hike bets; US GDP 2% (28 Oct). The NBP is at 0.50% (decision 3 Nov) while FRAs price roughly 185bp of NBP hikes; the ECB held at -0.50% on 28 Oct, the Fed decides on tapering on 3 Nov, the BoE (0.10%) and the CNB (1.50%) decide on 4 Nov, the MNB is at 1.80%. Poland's 5Y CDS was 52bp and the 10Y spread to Bunds 305bp (Santander daily, 28 Oct close). Fed pricing: Taper seen starting in November (TE, 28 Oct).",
    "core_cpi": {
     "Poland": {
      "v": 5.9,

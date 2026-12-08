@@ -78,6 +78,9 @@ def spec_for(R, C, I):
         spec['index_portfolios'] = str(REPO / 'data/snapshots/_inputs/2021-master/index_portfolios_2021-10-29.json')
     spec.update(FD.get('_all', {}))
     spec.update(FD.get(R, {}))
+    if R in CURVE_FROM:  # stale carry: the audit rows must show the real as-of of the levels
+        st = dict(as_of="9 Nov 2021 close (STALE: no Santander issue on 12 Nov; 10 Nov levels not available point-in-time)")
+        spec.setdefault('audit_updates', {}).update({'PLN IRS curve': st, 'FRA strip': st})
     return spec
 
 if __name__ == '__main__':
