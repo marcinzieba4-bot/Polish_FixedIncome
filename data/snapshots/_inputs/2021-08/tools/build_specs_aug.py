@@ -25,29 +25,16 @@ def dmy(d):
 
 
 def pap_block(R, C):
+    """PAP/Bloomberg 'Rentownosci obligacji wybranych panstw' edition of R morning (curves agent; rows = C closes, JP/US from the 1D column),
+    with the USA row replaced by the US Treasury C curve (all columns from Treasury closes dated <= C), as in the 2026 series."""
     K = json.load(open(RAW / f"core_{C.replace('-', '')}.json"))
-    v = CV.get(C, {})
-    data, notes = {}, []
-    for name, row in (v.get('pap_rows') or {}).items():
-        name = PLN.get(name, name)
-        if name in ('Polska', 'USA'):
-            continue
-        r = {t: a for t, a in row.items() if t in ('2Y', '3Y', '5Y', '10Y') and isinstance(a, list) and a and a[0] is not None}
-        if r:
-            data[name] = r
-    pl, lb = cm_rows.pl_row(C)
-    data['Polska'] = pl
-    us, _ = cm_rows.us_row(K, C)
-    data['USA'] = us
-    if 'Niemcy' not in data:
-        data['Niemcy'] = cm_rows.de_row(K, C)[0]
-        notes.append("Germany = Bundesbank daily yield-curve estimates")
-    src = (v.get('pap_source') or "dated closes")
-    date = (f"{dmy(C)} closes ({src}; Polska = constant-maturity BondSpot fixing yields of fixed-rate POLGBs (10Y = longest line, DS1030, ~9Y); "
-            f"US = US Treasury {dmy(C)} curve; columns 1D/5D/1M/3M/12M = closes {', '.join(dmy(d) if d else 'n/a' for d in lb[1:])})")
-    return dict(date=date, source=src + "; Polska from the BondSpot fixing; USA from the Treasury curve" + ("; " + "; ".join(notes) if notes else ""),
-                audit_note="Only closes dated on or before the cut-off; live morning quotes excluded.",
-                cols=["close", "1D", "5D", "1M", "3M", "12M"], url=v.get('pap_url', ''), data=data)
+    p = copy.deepcopy(CV[C]['pap'])
+    us, lb = cm_rows.us_row(K, C)
+    p['data']['USA'] = us
+    p['date'] = p['date'].replace('; Japan/US rows live on R: C close from the 1D col', '; Japan row live on R: C close from the 1D col') + f"; US = US Treasury {dmy(C)} curve (lookbacks {', '.join(dmy(d) for d in lb[1:] if d)})"
+    p['source'] = "PAP/Bloomberg table on strefainwestorow.pl (morning edition of the report date; European rows = previous-session closes); US = US Treasury daily curve"
+    p['audit_note'] = "Rows are previous-session closes; live morning quotes (Japan, US) replaced by dated closes."
+    return p
 
 
 def spec_for(R, C, I):
@@ -62,7 +49,7 @@ def spec_for(R, C, I):
     wib = {k: v for k, v in f['wibor'].items() if k != 'note'}
     v = CV.get(C, {})
     fpc = {t: dict(close=x['close'], vol=x.get('vol'), traded=x.get('traded', True), last_trade_date=x.get('last_trade_date'))
-           for t, x in (v.get('fpc') or {}).items() if x and x.get('close') is not None}
+           for t, x in (v.get('fpc') or {}).items() if x and x.get('close') is not None and x.get('last_trade_date')}  # no 2021 session trade: unpriced
     spec = dict(report_date=R, market_cutoff=C, info_cutoff=I, settlement_note="normal T+2", wibor=wib, polstr=None, irs=irs, fra=s['fra'],
                 cds5y=s['cds5y'], pl_bund_10y=s['pl_bund_10y'], euribor=f['euribor'], pribor=f['pribor'], bubor=f['bubor'], fx=f['nbp_fx'], fpc=fpc,
                 pap=pap_block(R, C))

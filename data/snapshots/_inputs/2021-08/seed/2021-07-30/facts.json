@@ -321,10 +321,10 @@
   },
   {
    "input": "Index portfolios",
-   "as_of": "30 Jun 2021 change (holdings None)",
-   "published": "2021-06-28",
-   "source": "GPW Benchmark 'Portfele obligacji' communique",
-   "note": "Indices: TBSP.Index. index_portfolios_2021-06-30.json: periodic change effective 2021-06-30 (latest effective <= 2021-07-29)"
+   "as_of": "30 Jun 2021 change (holdings 25 Jun)",
+   "published": "28 Jun 2021",
+   "source": "GPW Benchmark 'TBSP.Index (Komunikat)' communique",
+   "note": "TBSP.Index only. No 1-3Y/1-4Y sub-index existed in 2021: the 1-3Y/1-4Y columns are rule-based replicas. The 30 Jul change (communique 28 Jul) takes effect after this report's cut-off."
   },
   {
    "input": "PLN IRS curve",
@@ -336,9 +336,9 @@
   {
    "input": "WIBOR",
    "as_of": "29 Jul 2021",
-   "published": "29 Jul 2021 (fixings)",
-   "source": "GPW Benchmark (WIBOR/WIBID fixings)",
-   "note": "WIBOR O/N, T/N, S/W and 1M-1Y fixings of the cut-off day."
+   "published": "29 Jul 2021 (fixings); read from the Santander daily of 30 Jul 2021",
+   "source": "WIBOR fixings (GPW Benchmark) as printed in the Santander Bank Polska daily ('Stawki WIBOR')",
+   "note": "O/N, T/N, S/W and 1M-1Y fixings of the cut-off day; GPW Benchmark's own history was not reachable. WIBID is not printed in the daily (not used)."
   },
   {
    "input": "FRA strip",
@@ -363,10 +363,10 @@
   },
   {
    "input": "WZ coupons",
-   "as_of": "coupons in force at 29 Jul 2021",
-   "published": "",
+   "as_of": "coupons in force (Jan/Jul lines reset 25 Jul, May/Nov lines 25 May; no reset in August)",
+   "published": "22 Jul and 20 May 2021 (MoF notices)",
    "source": "MoF rate notices",
-   "note": "WZ1122 0.25% from 2021-05-25 (MoF notice 2021-05-20); WZ0124 0.25% from 2021-07-25 (MoF notice 2021-07-22); WZ0524 0.25% from 2021-05-25 (MoF notice 2021-05-20); WZ0525 0.25% from 2021-05-25 (MoF notice 2021-05-20); WZ0126 0.25% from 2021-07-25 (MoF notice 2021-07-22); WZ1126 0.25% from 2021-05-25 (MoF notice 2021-05-20); WZ0528 0.25% from 2021-05-25 (MoF notice 2021-05-20); WZ1129 0.25% from 2021-05-25 (MoF notice 2021-05-20); WZ1131 0.25% from 2021-05-25 (MoF notice 2021-05-20)"
+   "note": "All WZ lines pay 0.25% in the current period (WIBOR 6M 0.25%)."
   },
   {
    "input": "Bund curve, UST curve, €STR, SOFR",
@@ -384,17 +384,52 @@
   },
   {
    "input": "Cross-country yields",
-   "as_of": "29 Jul 2021 closes (dated closes; Polska = constant-maturity BondSpot fixing yields of fixed-rate POLGBs (10Y = longest line, DS1030, ~9Y); US = US Treasury 29 Jul 2021 curve; columns 1D/5D/1M/3M/12M = closes 28 Jul 2021, 22 Jul 2021, 29 Jun 2021, 29 Apr 2021, n/a)",
-   "published": "",
-   "source": "dated closes; Polska from the BondSpot fixing; USA from the Treasury curve; Germany = Bundesbank daily yield-curve estimates",
-   "note": "Only closes dated on or before the cut-off; live morning quotes excluded."
+   "as_of": "29 Jul 2021 closes (PAP/Bloomberg table \"Rentowności obligacji wybranych państw\" published 2021-07-30 09:22 with cols from the 2021-07-29 10:06 edition; Japan row live on R: C close from the 1D col); US = US Treasury 29 Jul 2021 curve (lookbacks 28 Jul 2021, 22 Jul 2021, 29 Jun 2021, 29 Apr 2021)",
+   "published": "2021-07-30 09:22",
+   "source": "PAP/Bloomberg table on strefainwestorow.pl (morning edition of the report date; European rows = previous-session closes); US = US Treasury daily curve",
+   "note": "Rows are previous-session closes; live morning quotes (Japan, US) replaced by dated closes."
   },
   {
    "input": "BGK FPC prices & plans",
-   "as_of": "29 Jul 2021",
-   "published": "Catalyst daily",
-   "source": "Catalyst",
+   "as_of": "29 Jul 2021 Catalyst session",
+   "published": "Catalyst daily statistics (gpwcatalyst.pl)",
+   "source": "GPW Catalyst daily statistics files; BGK/PFR releases via PAP/ISBnews",
+   "note": "Lines without a trade on the cut-off carry their last session close (flagged stale); PFR0324, PFR0925, PFR0927, PF10927 and PFR0827 had no 2021 session trade and are listed unpriced."
+  },
+  {
+   "input": "NBP rates, MPC comments, 2021 MPC schedule",
+   "as_of": "8 Jul 2021 decision (hold); comments to 29 Jul",
+   "published": "<= 29 Jul",
+   "source": "NBP/MPC; PAP and press interviews (first dated mention)",
+   "note": "No MPC decision meeting in August (24 Aug non-decision meeting)."
+  },
+  {
+   "input": "CPI, core CPI, GDP, NBP projection",
+   "as_of": "Jun 2021 CPI; core Jun; Q1 GDP; NBP July projection",
+   "published": "15 Jul",
+   "source": "GUS, NBP",
    "note": ""
+  },
+  {
+   "input": "Ratings & 2021 review calendar",
+   "as_of": "to 29 Jul",
+   "published": "agency releases",
+   "source": "S&P, Fitch, Moody's, Scope; MoF; PAP",
+   "note": "S&P A- stable, Moody's A2 stable, Fitch A- stable, Scope A+ stable; next scheduled: Fitch 27 Aug, S&P 1 Oct, Moody's 29 Oct."
+  },
+  {
+   "input": "Central banks (ECB, Fed, BoE, CNB, MNB), peer CPI",
+   "as_of": "decisions and prints published by 29 Jul",
+   "published": "release dates",
+   "source": "ECB, Fed, BoE, CNB, MNB; Eurostat, BLS, ONS, CZSO, KSH, Destatis; PAP, Trading Economics",
+   "note": "No quantified futures pricing found in 2021 window sources: pricing lines are qualitative, with their own dates."
+  },
+  {
+   "input": "Bank views",
+   "as_of": "to 29 Jul",
+   "published": "<= 29 Jul",
+   "source": "Santander daily (archived at erste.pl); PKO, ING, Pekao, mBank, Millennium, BNP via PAP",
+   "note": "Only commentary published by the info cut-off."
   },
   {
    "input": "New facts 29 Jul 2021",
@@ -408,7 +443,7 @@
    "as_of": "",
    "published": "",
    "source": "",
-   "note": ""
+   "note": "POLSTR/WIRON (did not exist); WIBID (not in the daily); 7Y IRS (not quoted); TBSP.Index level (BondSpot page shows the current value); official TBSP statistics (not in the 2021 communiques)."
   }
  ],
  "report_date": "2021-07-30",

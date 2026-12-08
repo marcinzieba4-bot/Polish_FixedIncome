@@ -262,6 +262,8 @@ for i, (R, C, WIN) in enumerate(DAYS):
                         note="O/N, T/N, S/W and 1M-1Y fixings of the cut-off day; GPW Benchmark's own history was not reachable. WIBID is not printed in the daily (not used)."),
           "WZ coupons": dict(as_of="coupons in force (Jan/Jul lines reset 25 Jul, May/Nov lines 25 May; no reset in August)", published="22 Jul and 20 May 2021 (MoF notices)",
                              source="MoF rate notices", note="All WZ lines pay 0.25% in the current period (WIBOR 6M 0.25%)."),
+          "BGK FPC prices & plans": dict(as_of=f"{L} 2021 Catalyst session", published="Catalyst daily statistics (gpwcatalyst.pl)", source="GPW Catalyst daily statistics files; BGK/PFR releases via PAP/ISBnews",
+                                         note="Lines without a trade on the cut-off carry their last session close (flagged stale); PFR0324, PFR0925, PFR0927, PF10927 and PFR0827 had no 2021 session trade and are listed unpriced."),
           "NOT used (unavailable point-in-time)": dict(as_of="", published="", source="",
                                                        note="POLSTR/WIRON (did not exist); WIBID (not in the daily); 7Y IRS (not quoted); TBSP.Index level (BondSpot page shows the current value); official TBSP statistics (not in the 2021 communiques).")}
     nfa = dict(input=f"New facts {WIN} 2021", as_of=WIN, published=WIN,

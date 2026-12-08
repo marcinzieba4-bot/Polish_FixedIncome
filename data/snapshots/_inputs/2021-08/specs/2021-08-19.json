@@ -80,11 +80,70 @@
   "table": "159/A/NBP/2021",
   "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-07-20/2021-09-03/"
  },
- "fpc": {},
+ "fpc": {
+  "FPC0427": {
+   "close": 99.0,
+   "vol": 31,
+   "traded": true,
+   "last_trade_date": "2021-08-18"
+  },
+  "FPC0630": {
+   "close": 98.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-08-17"
+  },
+  "FPC0725": {
+   "close": 99.7,
+   "vol": 18051,
+   "traded": true,
+   "last_trade_date": "2021-08-18"
+  },
+  "FPC0733": {
+   "close": 98.99,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-08-16"
+  },
+  "FPC1140": {
+   "close": 98.0,
+   "vol": 1,
+   "traded": true,
+   "last_trade_date": "2021-08-18"
+  },
+  "FPC0328": {
+   "close": 98.19,
+   "vol": 5,
+   "traded": true,
+   "last_trade_date": "2021-08-18"
+  },
+  "FPC0631": {
+   "close": 98.75,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-08-17"
+  },
+  "PFR0325": {
+   "close": 102.25,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-05-11"
+  },
+  "PFR0627": {
+   "close": 99.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "PFR0330": {
+   "close": 97.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-06"
+  }
+ },
  "pap": {
-  "date": "18 Aug 2021 closes (dated closes; Polska = constant-maturity BondSpot fixing yields of fixed-rate POLGBs (10Y = longest line, DS1030, ~9Y); US = US Treasury 18 Aug 2021 curve; columns 1D/5D/1M/3M/12M = closes 17 Aug 2021, 11 Aug 2021, 19 Jul 2021, 19 May 2021, n/a)",
-  "source": "dated closes; Polska from the BondSpot fixing; USA from the Treasury curve; Germany = Bundesbank daily yield-curve estimates",
-  "audit_note": "Only closes dated on or before the cut-off; live morning quotes excluded.",
+  "date": "18 Aug 2021 closes (PAP/Bloomberg table \"Rentowności obligacji wybranych państw\" published 2021-08-19 07:00; Japan row live on R: C close from the 1D col); US = US Treasury 18 Aug 2021 curve (lookbacks 17 Aug 2021, 11 Aug 2021, 19 Jul 2021, 19 May 2021)",
   "cols": [
    "close",
    "1D",
@@ -93,32 +152,318 @@
    "3M",
    "12M"
   ],
-  "url": "",
+  "url": "https://strefainwestorow.pl/wiadomosci/20210819/rentownosci-obligacji-wybranych-panstw",
   "data": {
    "Polska": {
     "2Y": [
-     0.37,
-     0.37,
-     0.41,
-     0.3,
-     0.21,
-     null
+     0.39,
+     0.4,
+     0.43,
+     0.39,
+     0.25,
+     0.17
     ],
     "5Y": [
-     1.09,
-     1.09,
-     1.18,
-     1.02,
-     1.21,
-     null
+     1.07,
+     1.07,
+     1.16,
+     1.19,
+     1.36,
+     0.79
     ],
     "10Y": [
-     1.55,
-     1.56,
-     1.66,
-     1.49,
-     1.88,
-     null
+     1.72,
+     1.72,
+     1.81,
+     1.65,
+     1.93,
+     1.39
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     1.93,
+     1.93,
+     1.94,
+     1.78,
+     1.8,
+     1.07
+    ],
+    "5Y": [
+     2.14,
+     2.13,
+     2.09,
+     2.07,
+     2.14,
+     1.53
+    ],
+    "10Y": [
+     2.79,
+     2.79,
+     2.87,
+     2.84,
+     3.22,
+     2.23
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     1.72,
+     1.71,
+     1.68,
+     1.4,
+     1.14,
+     0.12
+    ],
+    "5Y": [
+     1.84,
+     1.84,
+     1.78,
+     1.72,
+     1.62,
+     0.71
+    ],
+    "10Y": [
+     1.84,
+     1.84,
+     1.81,
+     1.78,
+     1.82,
+     1.0
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     17.95,
+     17.93,
+     17.5,
+     17.63,
+     17.48,
+     12.84
+    ],
+    "5Y": [
+     17.31,
+     17.27,
+     17.62,
+     17.59,
+     17.78,
+     11.56
+    ],
+    "10Y": [
+     16.79,
+     16.8,
+     16.99,
+     16.72,
+     17.41,
+     12.8
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.65,
+     -0.64,
+     -0.65,
+     -0.59,
+     -0.54,
+     -0.58
+    ],
+    "5Y": [
+     -0.58,
+     -0.57,
+     -0.57,
+     -0.5,
+     -0.28,
+     -0.49
+    ],
+    "10Y": [
+     -0.09,
+     -0.09,
+     -0.07,
+     0.02,
+     0.33,
+     -0.13
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.5,
+     -0.49,
+     -0.49,
+     -0.42,
+     -0.22,
+     -0.15
+    ],
+    "5Y": [
+     -0.11,
+     -0.09,
+     -0.09,
+     0.01,
+     0.32,
+     0.39
+    ],
+    "10Y": [
+     0.55,
+     0.57,
+     0.57,
+     0.71,
+     1.11,
+     0.93
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.69,
+     -0.68,
+     -0.68,
+     -0.62,
+     -0.51,
+     -0.46
+    ],
+    "5Y": [
+     -0.54,
+     -0.53,
+     -0.53,
+     -0.43,
+     -0.14,
+     -0.17
+    ],
+    "10Y": [
+     0.1,
+     0.12,
+     0.12,
+     0.26,
+     0.6,
+     0.34
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.62,
+     -0.61,
+     -0.61,
+     -0.53,
+     -0.49,
+     -0.46
+    ],
+    "5Y": [
+     -0.43,
+     -0.42,
+     -0.41,
+     -0.33,
+     -0.13,
+     -0.26
+    ],
+    "10Y": [
+     0.22,
+     0.23,
+     0.24,
+     0.29,
+     0.6,
+     0.31
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.74,
+     -0.74,
+     -0.75,
+     -0.68,
+     -0.64,
+     -0.66
+    ],
+    "5Y": [
+     -0.74,
+     -0.73,
+     -0.73,
+     -0.64,
+     -0.51,
+     -0.66
+    ],
+    "10Y": [
+     -0.48,
+     -0.47,
+     -0.46,
+     -0.35,
+     -0.1,
+     -0.46
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.71,
+     -0.7,
+     -0.71,
+     -0.65,
+     -0.6,
+     -0.62
+    ],
+    "5Y": [
+     -0.52,
+     -0.51,
+     -0.52,
+     -0.6,
+     -0.44,
+     -0.54
+    ],
+    "10Y": [
+     -0.13,
+     -0.12,
+     -0.13,
+     -0.02,
+     0.29,
+     -0.17
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.14,
+     0.15,
+     0.12,
+     0.12,
+     0.09,
+     -0.04
+    ],
+    "5Y": [
+     0.29,
+     0.3,
+     0.27,
+     0.33,
+     0.39,
+     -0.04
+    ],
+    "10Y": [
+     0.57,
+     0.56,
+     0.57,
+     0.63,
+     0.87,
+     0.22
+    ]
+   },
+   "Japonia": {
+    "2Y": [
+     -0.14,
+     -0.12,
+     -0.12,
+     -0.13,
+     -0.12,
+     -0.11
+    ],
+    "5Y": [
+     -0.13,
+     -0.13,
+     -0.12,
+     -0.12,
+     -0.09,
+     -0.09
+    ],
+    "10Y": [
+     0.02,
+     0.02,
+     0.03,
+     0.02,
+     0.08,
+     0.03
     ]
    },
    "USA": {
@@ -146,34 +491,68 @@
      1.68,
      null
     ]
-   },
-   "Niemcy": {
-    "2Y": [
-     -0.79,
-     -0.79,
-     -0.78,
-     -0.73,
-     -0.67,
-     null
-    ],
-    "5Y": [
-     -0.77,
-     -0.78,
-     -0.75,
-     -0.69,
-     -0.51,
-     null
-    ],
-    "10Y": [
-     -0.53,
-     -0.54,
-     -0.48,
-     -0.41,
-     -0.09,
-     null
-    ]
    }
-  }
+  },
+  "row_stamps": {
+   "Polska 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Polska 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Polska 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Węgry 3-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Węgry 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Węgry 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Czechy 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Czechy 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Czechy 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Turcja 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Turcja 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Turcja 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Irlandia 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Irlandia 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Irlandia 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Włochy 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Włochy 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Włochy 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Portugalia 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Portugalia 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Portugalia 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Hiszpania 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Hiszpania 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Hiszpania 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Niemcy 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Niemcy 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Niemcy 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Francja 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Francja 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Francja 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Wielka Brytania 2-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Wielka Brytania 5-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Wielka Brytania 10-letnie": "not stamped; current col = C close (equals the 1D col of the next edition)",
+   "Japonia 2-letnie": "live on R (07:00 Warsaw = Tokyo session of R): close = 1D col of the R edition; 1D = 1D col of the 2021-08-18 edition; 5D..12M as printed in the R edition (relative to R)",
+   "Japonia 5-letnie": "live on R (07:00 Warsaw = Tokyo session of R): close = 1D col of the R edition; 1D = 1D col of the 2021-08-18 edition; 5D..12M as printed in the R edition (relative to R)",
+   "Japonia 10-letnie": "live on R (07:00 Warsaw = Tokyo session of R): close = 1D col of the R edition; 1D = 1D col of the 2021-08-18 edition; 5D..12M as printed in the R edition (relative to R)",
+   "USA 2-letnie": "live on R (07:00 Warsaw = Asian-session quote): close = 1D col of the R edition; 1D = 1D col of the 2021-08-18 edition; 5D..12M as printed in the R edition (relative to R)",
+   "USA 5-letnie": "live on R (07:00 Warsaw = Asian-session quote): close = 1D col of the R edition; 1D = 1D col of the 2021-08-18 edition; 5D..12M as printed in the R edition (relative to R)",
+   "USA 10-letnie": "live on R (07:00 Warsaw = Asian-session quote): close = 1D col of the R edition; 1D = 1D col of the 2021-08-18 edition; 5D..12M as printed in the R edition (relative to R)"
+  },
+  "published": "2021-08-19 07:00",
+  "source": "PAP/Bloomberg table on strefainwestorow.pl (morning edition of the report date; European rows = previous-session closes); US = US Treasury daily curve",
+  "audit_note": "Rows are previous-session closes; live morning quotes (Japan, US) replaced by dated closes."
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210818/dzien-na-fxfi-eurpln-w-konsolidacji-rentownosci-spw-stabilne",
+  "time": "2021-08-18 17:06",
+  "quote_time": "16:48",
+  "y2": 0.37,
+  "y5": 1.05,
+  "y10": 1.7,
+  "bonds": {
+   "DS1023": 0.37,
+   "DS0726": 1.05,
+   "DS0432": 1.7
+  },
+  "eurpln": 4.5596,
+  "usdpln": 3.8932,
+  "note": "Quotes 16:48 (published 17:06); 2 FX/FI piece(s) on C (09:24, 17:06); the next piece (2021-08-19 09:42) repeats the 16.48 column as its previous-session column. y2 = DS1023, y5 = DS0726, y10 = DS0432 (2021 PAP FX/FI benchmarks, unchanged in every piece 28 Jul-31 Aug; no '*' benchmark-change footnote). bonds keyed by the 2021 PAP benchmarks (the 2026 OK0128/PS0131/DS1035 keys did not exist). Bloomberg PL C close (PAP table) 0.39/1.07/1.72; Santander daily of 2021-08-19 (20210819_163396.pdf, archived at erste.pl) C close: DS1023 0.46, DS0726 1.09, DS0432 1.72; EUR/PLN 4.5568, USD/PLN 3.894 (end-of-day close)"
  },
  "policy": {
   "nbp_reference": 0.1,
@@ -446,6 +825,36 @@
    "published": "<= 18 Aug",
    "source": "Santander daily (archived at erste.pl); PKO, ING, Pekao, mBank, Millennium, BNP via PAP",
    "note": "Only commentary published by the info cut-off."
+  },
+  "Index portfolios": {
+   "as_of": "30 Jul 2021 change (holdings 27 Jul)",
+   "published": "28 Jul 2021 (PDF 17:22)",
+   "source": "GPW Benchmark 'TBSP.Index (Komunikat)' communique",
+   "note": "TBSP.Index only (17 bonds; no entries or exits; PS1026 and OK0423 up, PS0422 down). No 1-3Y/1-4Y sub-index existed in 2021: the 1-3Y/1-4Y columns are rule-based replicas."
+  },
+  "WIBOR": {
+   "as_of": "18 Aug 2021",
+   "published": "18 Aug 2021 (fixings); read from the Santander daily of 19 Aug 2021",
+   "source": "WIBOR fixings (GPW Benchmark) as printed in the Santander Bank Polska daily ('Stawki WIBOR')",
+   "note": "O/N, T/N, S/W and 1M-1Y fixings of the cut-off day; GPW Benchmark's own history was not reachable. WIBID is not printed in the daily (not used)."
+  },
+  "WZ coupons": {
+   "as_of": "coupons in force (Jan/Jul lines reset 25 Jul, May/Nov lines 25 May; no reset in August)",
+   "published": "22 Jul and 20 May 2021 (MoF notices)",
+   "source": "MoF rate notices",
+   "note": "All WZ lines pay 0.25% in the current period (WIBOR 6M 0.25%)."
+  },
+  "BGK FPC prices & plans": {
+   "as_of": "18 Aug 2021 Catalyst session",
+   "published": "Catalyst daily statistics (gpwcatalyst.pl)",
+   "source": "GPW Catalyst daily statistics files; BGK/PFR releases via PAP/ISBnews",
+   "note": "Lines without a trade on the cut-off carry their last session close (flagged stale); PFR0324, PFR0925, PFR0927, PF10927 and PFR0827 had no 2021 session trade and are listed unpriced."
+  },
+  "NOT used (unavailable point-in-time)": {
+   "as_of": "",
+   "published": "",
+   "source": "",
+   "note": "POLSTR/WIRON (did not exist); WIBID (not in the daily); 7Y IRS (not quoted); TBSP.Index level (BondSpot page shows the current value); official TBSP statistics (not in the 2021 communiques)."
   }
  },
  "new_facts_audit": {
