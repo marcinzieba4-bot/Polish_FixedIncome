@@ -1,0 +1,3356 @@
+{
+ "month": "2021-11",
+ "method": "* entry = the report's market cut-off C (the prices the report was built on); horizon H = first BondSpot session on or\n    after R + 1 month / R + 3 months (h1m / h3m); settlement T+2 on both sides (Polish holidays as in analytics.py);\n  * bond total return = (clean_H + accrued_H + coupons paid in between) / (clean_C + accrued_C) - 1, from BondSpot fixings;\n    repo cost = the report's funding rate x days / 365; excess = total return - repo;\n  * idea types (ideas.json \"type\"):\n      carry       long the listed bonds (equal weights): excess return; yield change = average change\n      rv_switch   long the cheap bond, short the rich one: excess = TR(buy) - TR(sell); spread change = change of y(buy) - y(sell)\n      asw_long    long the bond, pay fixed PLN IRS of the same maturity: excess = TR - repo + MD x dIRS + (WIBOR 6M - IRS) x h;\n                  spread change = change of the asset swap (yield - IRS); needs the IRS at H (snapshot or --irs), else null\n      floater     long the WZ line: TR from fixing prices + running coupon x h; DM change from the snapshot at H when present\n      linker      long the IZ line vs its nominal neighbour: TR(IZ) adds indexation at the latest CPI y/y known at H (facts of the\n                  snapshot at H, else the report's CPI) x h; excess = TR(IZ) - TR(nominal)\n      hedged_bund 1Y Bund hedged into PLN vs 1Y POLGB: excess = pickup at entry x h - (1 - h) x (dDE1Y - dPL1Y) (core.json at H)\n      sub1y       long the sub-1Y bonds: excess over repo (the report said avoid)\n  * verdict: excess > +0.10% -> worked for go/wait ideas, < -0.10% -> failed, else flat; for \"avoid\" ideas the sign is\n    reversed (worked = the avoided position lost more than 0.10% vs repo / vs the alternative).",
+ "reports": {
+  "2021-11-02": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-02",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "total_return_pct": -1.9973,
+     "yield_change_bp": 97.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -1.748,
+       "dy_bp": 107.0
+      },
+      "PS0424": {
+       "tr_pct": -1.889,
+       "dy_bp": 93.0
+      },
+      "PS1024": {
+       "tr_pct": -2.355,
+       "dy_bp": 93.0
+      }
+     },
+     "excess_return_pct": -2.0036,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-02",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "total_return_pct": -0.6525,
+     "spread_change_bp": 16.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -3.872,
+       "dy_bp": 69.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -4.524,
+       "dy_bp": 85.00000000000001
+      }
+     },
+     "excess_return_pct": -0.6525,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW −3bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-02",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0126"
+    ],
+    "h1m": {
+     "date": "2021-12-02",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "total_return_pct": -0.591,
+     "price_change": -0.61,
+     "excess_return_pct": -0.5973,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-02",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "note": "linker or nominal neighbour without a BondSpot fixing price at entry or horizon",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-02",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-03": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-03",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "total_return_pct": -1.4903,
+     "yield_change_bp": 76.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -1.397,
+       "dy_bp": 89.0
+      },
+      "PS0424": {
+       "tr_pct": -1.367,
+       "dy_bp": 70.0
+      },
+      "PS1024": {
+       "tr_pct": -1.706,
+       "dy_bp": 70.0
+      }
+     },
+     "excess_return_pct": -1.4966,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-03",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "total_return_pct": -0.4781,
+     "spread_change_bp": 13.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -3.444,
+       "dy_bp": 62.000000000000014
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -3.923,
+       "dy_bp": 75.0
+      }
+     },
+     "excess_return_pct": -0.4781,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW −6bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-03",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0126"
+    ],
+    "h1m": {
+     "date": "2021-12-03",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "total_return_pct": -0.4304,
+     "price_change": -0.45,
+     "excess_return_pct": -0.4367,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-03",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "total_return_pct": -1.3815,
+     "nominal_return_pct": -1.3972,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.996,
+      "indexation_pct": 0.615
+     },
+     "excess_return_pct": 0.0157,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-03",
+     "days": 33,
+     "repo_pct": 0.0063,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-04": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 33,
+     "repo_pct": 0.0108,
+     "total_return_pct": -1.0617,
+     "yield_change_bp": 56.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.879,
+       "dy_bp": 61.0
+      },
+      "PS0424": {
+       "tr_pct": -1.056,
+       "dy_bp": 56.0
+      },
+      "PS1024": {
+       "tr_pct": -1.25,
+       "dy_bp": 53.0
+      }
+     },
+     "excess_return_pct": -1.0726,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 33,
+     "repo_pct": 0.0108,
+     "total_return_pct": -0.5638,
+     "spread_change_bp": 12.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -2.714,
+       "dy_bp": 50.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -3.278,
+       "dy_bp": 62.000000000000014
+      }
+     },
+     "excess_return_pct": -0.5638,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW −13bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 33,
+     "repo_pct": 0.0108,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0126"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 33,
+     "repo_pct": 0.0108,
+     "total_return_pct": -0.2596,
+     "price_change": -0.28,
+     "excess_return_pct": -0.2705,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 33,
+     "repo_pct": 0.0108,
+     "note": "linker or nominal neighbour without a BondSpot fixing price at entry or horizon",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 33,
+     "repo_pct": 0.0108,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-05": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "total_return_pct": -0.2163,
+     "yield_change_bp": 19.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.108,
+       "dy_bp": 19.0
+      },
+      "PS0424": {
+       "tr_pct": -0.282,
+       "dy_bp": 22.0
+      },
+      "PS1024": {
+       "tr_pct": -0.258,
+       "dy_bp": 17.0
+      }
+     },
+     "excess_return_pct": -0.2779,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "total_return_pct": -0.5942,
+     "spread_change_bp": 12.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.962,
+       "dy_bp": 37.000000000000014
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -2.556,
+       "dy_bp": 49.00000000000002
+      }
+     },
+     "excess_return_pct": -0.5942,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW −5bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0126"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "total_return_pct": -0.2617,
+     "price_change": -0.28,
+     "excess_return_pct": -0.3233,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "total_return_pct": -1.3871,
+     "nominal_return_pct": -0.1085,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.946,
+      "indexation_pct": 0.559
+     },
+     "excess_return_pct": -1.2786,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-06",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-08": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-08",
+     "days": 31,
+     "repo_pct": 0.0637,
+     "total_return_pct": -0.1186,
+     "yield_change_bp": 15.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.078,
+       "dy_bp": 17.0
+      },
+      "PS0424": {
+       "tr_pct": -0.107,
+       "dy_bp": 15.0
+      },
+      "PS1024": {
+       "tr_pct": -0.171,
+       "dy_bp": 14.0
+      }
+     },
+     "excess_return_pct": -0.1823,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-08",
+     "days": 31,
+     "repo_pct": 0.0637,
+     "total_return_pct": -0.3402,
+     "spread_change_bp": 8.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.371,
+       "dy_bp": 27.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.711,
+       "dy_bp": 35.00000000000001
+      }
+     },
+     "excess_return_pct": -0.3402,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW −1bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-08",
+     "days": 31,
+     "repo_pct": 0.0637,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-08",
+     "days": 31,
+     "repo_pct": 0.0637,
+     "total_return_pct": -0.089,
+     "price_change": -0.11,
+     "excess_return_pct": -0.1527,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-08",
+     "days": 31,
+     "repo_pct": 0.0637,
+     "total_return_pct": -1.2226,
+     "nominal_return_pct": -0.0781,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.8,
+      "indexation_pct": 0.578
+     },
+     "excess_return_pct": -1.1445,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-08",
+     "days": 31,
+     "repo_pct": 0.0637,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-09": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-09",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -0.0035,
+     "yield_change_bp": 11.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.031,
+       "dy_bp": 12.0
+      },
+      "PS0424": {
+       "tr_pct": 0.006,
+       "dy_bp": 11.0
+      },
+      "PS1024": {
+       "tr_pct": -0.047,
+       "dy_bp": 11.0
+      }
+     },
+     "excess_return_pct": -0.0758,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-09",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -0.1669,
+     "spread_change_bp": 4.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.172,
+       "dy_bp": 24.00000000000002
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.339,
+       "dy_bp": 27.99999999999998
+      }
+     },
+     "excess_return_pct": -0.1669,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW 0bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2021-12-09",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-09",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": 0.2438,
+     "price_change": 0.22,
+     "excess_return_pct": 0.1714,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-09",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -1.0547,
+     "nominal_return_pct": 0.0308,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.67,
+      "indexation_pct": 0.615
+     },
+     "excess_return_pct": -1.0856,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-09",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-10": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-10",
+     "days": 32,
+     "repo_pct": 0.0701,
+     "total_return_pct": -0.1788,
+     "yield_change_bp": 18.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.019,
+       "dy_bp": 14.0
+      },
+      "PS0424": {
+       "tr_pct": -0.18,
+       "dy_bp": 19.0
+      },
+      "PS1024": {
+       "tr_pct": -0.338,
+       "dy_bp": 21.0
+      }
+     },
+     "excess_return_pct": -0.2489,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-10",
+     "days": 32,
+     "repo_pct": 0.0701,
+     "total_return_pct": -0.089,
+     "spread_change_bp": 4.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.848,
+       "dy_bp": 34.999999999999964
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.937,
+       "dy_bp": 39.000000000000014
+      }
+     },
+     "excess_return_pct": -0.089,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW −4bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-10",
+     "days": 32,
+     "repo_pct": 0.0701,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-10",
+     "days": 32,
+     "repo_pct": 0.0701,
+     "total_return_pct": 0.1425,
+     "price_change": 0.12,
+     "excess_return_pct": 0.0723,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-10",
+     "days": 32,
+     "repo_pct": 0.0701,
+     "total_return_pct": -1.4715,
+     "nominal_return_pct": -0.0188,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -2.068,
+      "indexation_pct": 0.596
+     },
+     "excess_return_pct": -1.4527,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-10",
+     "days": 32,
+     "repo_pct": 0.0701,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-12": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-13",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "total_return_pct": 0.3284,
+     "yield_change_bp": -4.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.38,
+       "dy_bp": -8.0
+      },
+      "PS0424": {
+       "tr_pct": 0.274,
+       "dy_bp": -2.0
+      },
+      "PS1024": {
+       "tr_pct": 0.331,
+       "dy_bp": -3.0
+      }
+     },
+     "excess_return_pct": 0.2668,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-13",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "total_return_pct": 0.014,
+     "spread_change_bp": 2.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.486,
+       "dy_bp": 29.000000000000004
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.472,
+       "dy_bp": 31.000000000000007
+      }
+     },
+     "excess_return_pct": 0.014,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −3bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2021-12-13",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-13",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "total_return_pct": 0.0908,
+     "price_change": 0.07,
+     "excess_return_pct": 0.0292,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-13",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "note": "linker or nominal neighbour without a BondSpot fixing price at entry or horizon",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-13",
+     "days": 30,
+     "repo_pct": 0.0616,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-15": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-15",
+     "days": 31,
+     "repo_pct": 0.0679,
+     "total_return_pct": 0.6641,
+     "yield_change_bp": -19.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.676,
+       "dy_bp": -24.0
+      },
+      "PS0424": {
+       "tr_pct": 0.722,
+       "dy_bp": -21.0
+      },
+      "PS1024": {
+       "tr_pct": 0.594,
+       "dy_bp": -13.0
+      }
+     },
+     "excess_return_pct": 0.5961,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-15",
+     "days": 31,
+     "repo_pct": 0.0679,
+     "total_return_pct": 0.0551,
+     "spread_change_bp": 1.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.586,
+       "dy_bp": 31.000000000000007
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.531,
+       "dy_bp": 31.999999999999986
+      }
+     },
+     "excess_return_pct": 0.0551,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −4bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2021-12-15",
+     "days": 31,
+     "repo_pct": 0.0679,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-15",
+     "days": 31,
+     "repo_pct": 0.0679,
+     "total_return_pct": 0.1317,
+     "price_change": 0.11,
+     "excess_return_pct": 0.0637,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-15",
+     "days": 31,
+     "repo_pct": 0.0679,
+     "total_return_pct": -0.8861,
+     "nominal_return_pct": 0.6758,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.464,
+      "indexation_pct": 0.578
+     },
+     "excess_return_pct": -1.5619,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-15",
+     "days": 31,
+     "repo_pct": 0.0679,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-16": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-16",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": 0.7509,
+     "yield_change_bp": -22.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.727,
+       "dy_bp": -26.0
+      },
+      "PS0424": {
+       "tr_pct": 0.796,
+       "dy_bp": -24.0
+      },
+      "PS1024": {
+       "tr_pct": 0.73,
+       "dy_bp": -17.0
+      }
+     },
+     "excess_return_pct": 0.6786,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-16",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": 0.2793,
+     "spread_change_bp": -3.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -0.991,
+       "dy_bp": 20.999999999999996
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -0.712,
+       "dy_bp": 18.000000000000014
+      }
+     },
+     "excess_return_pct": 0.2793,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW 0bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2021-12-16",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-16",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": 0.1631,
+     "price_change": 0.14,
+     "excess_return_pct": 0.0908,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-16",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -0.9845,
+     "nominal_return_pct": 0.7269,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.599,
+      "indexation_pct": 0.615
+     },
+     "excess_return_pct": -1.7114,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-16",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-17": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-17",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": 0.1784,
+     "yield_change_bp": 3.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.226,
+       "dy_bp": 1.0
+      },
+      "PS0424": {
+       "tr_pct": 0.255,
+       "dy_bp": 0.0
+      },
+      "PS1024": {
+       "tr_pct": 0.054,
+       "dy_bp": 8.0
+      }
+     },
+     "excess_return_pct": 0.1061,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-17",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -0.093,
+     "spread_change_bp": 3.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.332,
+       "dy_bp": 27.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.425,
+       "dy_bp": 30.00000000000003
+      }
+     },
+     "excess_return_pct": -0.093,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW −2bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-17",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-17",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": 0.0327,
+     "price_change": 0.01,
+     "excess_return_pct": -0.0396,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-17",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "linker or nominal neighbour without a BondSpot fixing price at entry or horizon",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-17",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-18": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -0.1791,
+     "yield_change_bp": 20.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.213,
+       "dy_bp": 27.0
+      },
+      "PS0424": {
+       "tr_pct": -0.124,
+       "dy_bp": 17.0
+      },
+      "PS1024": {
+       "tr_pct": -0.201,
+       "dy_bp": 17.0
+      }
+     },
+     "excess_return_pct": -0.2515,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -0.2657,
+     "spread_change_bp": 7.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.446,
+       "dy_bp": 29.000000000000004
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.712,
+       "dy_bp": 35.999999999999986
+      }
+     },
+     "excess_return_pct": -0.2657,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW +7bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -0.1677,
+     "price_change": -0.19,
+     "excess_return_pct": -0.2401,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "total_return_pct": -1.2014,
+     "nominal_return_pct": -0.2132,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.816,
+      "indexation_pct": 0.615
+     },
+     "excess_return_pct": -0.9882,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 33,
+     "repo_pct": 0.0723,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-19": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 30,
+     "repo_pct": 0.0658,
+     "total_return_pct": 0.0171,
+     "yield_change_bp": 11.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.07,
+       "dy_bp": 18.0
+      },
+      "PS0424": {
+       "tr_pct": 0.095,
+       "dy_bp": 7.0
+      },
+      "PS1024": {
+       "tr_pct": 0.025,
+       "dy_bp": 8.0
+      }
+     },
+     "excess_return_pct": -0.0487,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 30,
+     "repo_pct": 0.0658,
+     "total_return_pct": -0.4154,
+     "spread_change_bp": 8.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -0.34,
+       "dy_bp": 10.000000000000009
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -0.756,
+       "dy_bp": 18.000000000000014
+      }
+     },
+     "excess_return_pct": -0.4154,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW +17bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 30,
+     "repo_pct": 0.0658,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 30,
+     "repo_pct": 0.0658,
+     "total_return_pct": -0.1798,
+     "price_change": -0.2,
+     "excess_return_pct": -0.2456,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 30,
+     "repo_pct": 0.0658,
+     "total_return_pct": -1.2684,
+     "nominal_return_pct": -0.0697,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.827,
+      "indexation_pct": 0.559
+     },
+     "excess_return_pct": -1.1987,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-20",
+     "days": 30,
+     "repo_pct": 0.0658,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-22": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-22",
+     "days": 34,
+     "repo_pct": 0.0745,
+     "total_return_pct": -0.4468,
+     "yield_change_bp": 32.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.193,
+       "dy_bp": 27.0
+      },
+      "PS0424": {
+       "tr_pct": -0.485,
+       "dy_bp": 35.0
+      },
+      "PS1024": {
+       "tr_pct": -0.662,
+       "dy_bp": 35.0
+      }
+     },
+     "excess_return_pct": -0.5213,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-22",
+     "days": 34,
+     "repo_pct": 0.0745,
+     "total_return_pct": -0.4111,
+     "spread_change_bp": 10.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.716,
+       "dy_bp": 34.00000000000003
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -2.127,
+       "dy_bp": 43.99999999999999
+      }
+     },
+     "excess_return_pct": -0.4111,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW +22bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-22",
+     "days": 34,
+     "repo_pct": 0.0745,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-22",
+     "days": 34,
+     "repo_pct": 0.0745,
+     "total_return_pct": 0.0434,
+     "price_change": 0.02,
+     "excess_return_pct": -0.0311,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-22",
+     "days": 34,
+     "repo_pct": 0.0745,
+     "total_return_pct": -0.305,
+     "nominal_return_pct": -0.1928,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.938,
+      "indexation_pct": 0.633
+     },
+     "excess_return_pct": -0.1123,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-22",
+     "days": 34,
+     "repo_pct": 0.0745,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-23": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-23",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": -0.2412,
+     "yield_change_bp": 23.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.012,
+       "dy_bp": 15.0
+      },
+      "PS0424": {
+       "tr_pct": -0.337,
+       "dy_bp": 29.0
+      },
+      "PS1024": {
+       "tr_pct": -0.399,
+       "dy_bp": 26.0
+      }
+     },
+     "excess_return_pct": -0.3204,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-23",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 0.0835,
+     "spread_change_bp": 1.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -2.102,
+       "dy_bp": 41.000000000000014
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -2.019,
+       "dy_bp": 41.99999999999999
+      }
+     },
+     "excess_return_pct": 0.0835,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW +10bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-23",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-23",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 0.0334,
+     "price_change": 0.01,
+     "excess_return_pct": -0.0458,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-23",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "linker or nominal neighbour without a BondSpot fixing price at entry or horizon",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-23",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-24": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 0.0533,
+     "yield_change_bp": 10.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.189,
+       "dy_bp": 6.0
+      },
+      "PS0424": {
+       "tr_pct": 0.033,
+       "dy_bp": 12.0
+      },
+      "PS1024": {
+       "tr_pct": -0.062,
+       "dy_bp": 13.0
+      }
+     },
+     "excess_return_pct": -0.0259,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": -0.0989,
+     "spread_change_bp": 3.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -0.878,
+       "dy_bp": 19.99999999999997
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -0.977,
+       "dy_bp": 23.0
+      }
+     },
+     "excess_return_pct": -0.0989,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW +20bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0126"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 0.4479,
+     "price_change": 0.42,
+     "excess_return_pct": 0.3687,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 0.485,
+     "nominal_return_pct": 0.1888,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.148,
+      "indexation_pct": 0.633
+     },
+     "excess_return_pct": 0.2962,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-25": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 33,
+     "repo_pct": 0.0768,
+     "total_return_pct": 0.0432,
+     "yield_change_bp": 11.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.129,
+       "dy_bp": 9.0
+      },
+      "PS0424": {
+       "tr_pct": -0.044,
+       "dy_bp": 15.0
+      },
+      "PS1024": {
+       "tr_pct": 0.045,
+       "dy_bp": 9.0
+      }
+     },
+     "excess_return_pct": -0.0337,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 33,
+     "repo_pct": 0.0768,
+     "total_return_pct": -0.0771,
+     "spread_change_bp": 2.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -0.816,
+       "dy_bp": 18.999999999999993
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -0.893,
+       "dy_bp": 20.999999999999996
+      }
+     },
+     "excess_return_pct": -0.0771,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW +19bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 33,
+     "repo_pct": 0.0768,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0126"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 33,
+     "repo_pct": 0.0768,
+     "total_return_pct": 0.4269,
+     "price_change": 0.4,
+     "excess_return_pct": 0.35,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 33,
+     "repo_pct": 0.0768,
+     "total_return_pct": 0.6862,
+     "nominal_return_pct": 0.129,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": 0.071,
+      "indexation_pct": 0.615
+     },
+     "excess_return_pct": 0.5572,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 33,
+     "repo_pct": 0.0768,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-26": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 30,
+     "repo_pct": 0.0699,
+     "total_return_pct": -0.0421,
+     "yield_change_bp": 13.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": 0.097,
+       "dy_bp": 9.0
+      },
+      "PS0424": {
+       "tr_pct": -0.085,
+       "dy_bp": 16.0
+      },
+      "PS1024": {
+       "tr_pct": -0.138,
+       "dy_bp": 15.0
+      }
+     },
+     "excess_return_pct": -0.112,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 30,
+     "repo_pct": 0.0699,
+     "total_return_pct": -0.2371,
+     "spread_change_bp": 5.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -0.922,
+       "dy_bp": 19.99999999999997
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.159,
+       "dy_bp": 25.0
+      }
+     },
+     "excess_return_pct": -0.2371,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW +16bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 30,
+     "repo_pct": 0.0699,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 30,
+     "repo_pct": 0.0699,
+     "total_return_pct": 0.1667,
+     "price_change": 0.0,
+     "excess_return_pct": 0.0968,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 30,
+     "repo_pct": 0.0699,
+     "total_return_pct": 0.8738,
+     "nominal_return_pct": 0.0967,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": 0.315,
+      "indexation_pct": 0.559
+     },
+     "excess_return_pct": 0.7771,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-27",
+     "days": 30,
+     "repo_pct": 0.0699,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-29": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-29",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": -1.2295,
+     "yield_change_bp": 67.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.737,
+       "dy_bp": 58.0
+      },
+      "PS0424": {
+       "tr_pct": -1.336,
+       "dy_bp": 74.0
+      },
+      "PS1024": {
+       "tr_pct": -1.615,
+       "dy_bp": 71.0
+      }
+     },
+     "excess_return_pct": -1.3087,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-29",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": -0.1208,
+     "spread_change_bp": 5.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -3.189,
+       "dy_bp": 61.00000000000003
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -3.31,
+       "dy_bp": 66.00000000000001
+      }
+     },
+     "excess_return_pct": -0.1208,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0727, ASW +13bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0727"
+    ],
+    "h1m": {
+     "date": "2021-12-29",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-29",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 0.3095,
+     "price_change": 0.12,
+     "excess_return_pct": 0.2304,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-29",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 1.0396,
+     "nominal_return_pct": -0.7375,
+     "cpi_used": 6.8,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": 0.406,
+      "indexation_pct": 0.633
+     },
+     "excess_return_pct": 1.777,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-29",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ],
+  "2021-11-30": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2021-12-30",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": -1.078,
+     "yield_change_bp": 61.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.66,
+       "dy_bp": 54.0
+      },
+      "PS0424": {
+       "tr_pct": -1.139,
+       "dy_bp": 65.0
+      },
+      "PS1024": {
+       "tr_pct": -1.434,
+       "dy_bp": 64.0
+      }
+     },
+     "excess_return_pct": -1.1571,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2021-12-30",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 0.1177,
+     "spread_change_bp": 0.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -2.859,
+       "dy_bp": 54.999999999999986
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -2.741,
+       "dy_bp": 54.999999999999986
+      }
+     },
+     "excess_return_pct": 0.1177,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0727, ASW +22bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0727"
+    ],
+    "h1m": {
+     "date": "2021-12-30",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0524",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0524"
+    ],
+    "h1m": {
+     "date": "2021-12-30",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "total_return_pct": 0.2695,
+     "price_change": 0.08,
+     "excess_return_pct": 0.1903,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2021-12-30",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "linker or nominal neighbour without a BondSpot fixing price at entry or horizon",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2021-12-30",
+     "days": 34,
+     "repo_pct": 0.0792,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": null,
+     "note": "no BondSpot fixing at the horizon in the history files"
+    }
+   }
+  ]
+ },
+ "summary": {
+  "by_idea_type": {
+   "carry": {
+    "n": 20,
+    "h1m": {
+     "worked": 4,
+     "failed": 12,
+     "flat": 4,
+     "n/a": 0,
+     "avg_excess_pct": -0.3745
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "statuses": {
+     "go": 20
+    }
+   },
+   "rv_switch": {
+    "n": 20,
+    "h1m": {
+     "worked": 2,
+     "failed": 11,
+     "flat": 7,
+     "n/a": 0,
+     "avg_excess_pct": -0.2027
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "statuses": {
+     "go": 20
+    }
+   },
+   "asw_long": {
+    "n": 20,
+    "h1m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "statuses": {
+     "wait": 20
+    }
+   },
+   "floater": {
+    "n": 20,
+    "h1m": {
+     "worked": 5,
+     "failed": 7,
+     "flat": 8,
+     "n/a": 0,
+     "avg_excess_pct": -0.036
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "statuses": {
+     "go": 20
+    }
+   },
+   "linker": {
+    "n": 20,
+    "h1m": {
+     "worked": 4,
+     "failed": 9,
+     "flat": 1,
+     "n/a": 6,
+     "avg_excess_pct": -0.5079
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "statuses": {
+     "wait": 20
+    }
+   },
+   "hedged_bund": {
+    "n": 20,
+    "h1m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "statuses": {
+     "avoid": 20
+    }
+   }
+  },
+  "notes": [
+   "20 reports scored; excess returns in % of the dirty price; 'avoid' ideas are scored with the sign reversed in avg_excess_pct.",
+   "Hindsight file: uses data published after each report date; never shown inside a report.",
+   "n/a cases: linker or nominal neighbour without a BondSpot fixing price at entry or horizon",
+   "n/a cases: no BondSpot fixing at the horizon in the history files",
+   "n/a cases: no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+   "n/a cases: no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)"
+  ]
+ }
+}

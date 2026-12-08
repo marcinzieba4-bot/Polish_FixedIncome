@@ -1,0 +1,46 @@
+{
+ "asof": "2021-11-23",
+ "policy": {
+  "nbp_reference": 1.25,
+  "nbp_deposit": 0.75,
+  "nbp_lombard": 1.75,
+  "last_change": "3 Nov 2021 (+75bp to 1.25%, eff. 4 Nov); 6 Oct +40bp",
+  "next_mpc": "2021-12-08"
+ },
+ "money_market": {
+  "wibor_1m": 1.46,
+  "wibor_3m": 1.7,
+  "wibor_6m": 2.06,
+  "wibor_1y": 2.45,
+  "wibor_on": 1.03,
+  "overnight_label": "WIBOR O/N 1.03",
+  "funding_rate": 0.85,
+  "repo_special_on": 0.85,
+  "repo_gc": null,
+  "repo_label": "special 0.85, no GC trade",
+  "source": "WIBOR fixings of 23 Nov 2021 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 23 Nov 2021. Funding = nominal-weighted special repo starting within one day, <= 3 days (0.85%)."
+ },
+ "irs": {
+  "pillars": {
+   "1": 2.99,
+   "2": 3.27,
+   "3": 3.35,
+   "4": 3.35,
+   "5": 3.33,
+   "8": 3.22,
+   "10": 3.19
+  },
+  "asof": "23 Nov 2021 close",
+  "source": "PLN IRS vs 6M WIBOR at the 23 Nov 2021 close: LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 24 Nov 2021, archived at erste.pl (table headed 23.11.2021; only the 23 Nov 2021 levels are used). Bid side (Santander footnote: interbank buy rates at the end of the day), so roughly 1-2bp below mid. 7Y not published. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 23 Nov 2021 close (LSEG bid via the Santander daily), WIBOR fixings 23 Nov 2021"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": 1.725,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 23 Nov 2021; front end anchored at a 3M zero of 1.73% = average of sub-1Y fixed POLGB yields (PS0422 1.60%, OK0722 1.85%)."
+ },
+ "macro": {}
+}
