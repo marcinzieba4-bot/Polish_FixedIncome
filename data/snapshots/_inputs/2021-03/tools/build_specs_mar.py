@@ -35,9 +35,14 @@ def market(R, C, I):
     K = json.load(open(RAW / f"core_{C.replace('-', '')}.json"))
     ud = max(d for d in K['ust'] if d <= C); u = K['ust'][ud]
     data['USA'] = {t: [u[k], None, None, None, None, None] for t, k in (('2Y', '2 Yr'), ('5Y', '5 Yr'), ('10Y', '10 Yr'))}
-    pap = dict(date=f"{dmy(C)} closes ({pt.get('label') or pt.get('source') or 'cross-country table'}; US = US Treasury {dmy(ud)} curve)",
-               source=pt.get('source') or pt.get('url', ''), audit_note=pt.get('audit_note') or f"Only closes dated {dmy(C)} or earlier (comparison columns).",
-               cols=["close", "1D", "5D", "1M", "3M", "12M"], url=pt.get('url', ''), data=data, published=pt.get('published', ''))
+    built = str(pt.get('published', '')).startswith('built')
+    lab = (f"no PAP/Bloomberg table was published on {dmy(R)}: rows built from {dmy(C)} closes printed in other editions of the table" if built
+           else f"PAP/Bloomberg table on strefainwestorow.pl published {pt.get('published')}")
+    pap = dict(date=f"{dmy(C)} closes ({lab}; US = US Treasury {dmy(ud)} curve; live quotes excluded)",
+               source="PAP/Bloomberg 'rentowności obligacji wybranych państw' table (strefainwestorow.pl); US from the US Treasury curve",
+               audit_note=("Built table: only values dated " + dmy(C) + " or earlier were read from later editions." if built
+                           else "Rows are the previous-session closes; live rows are excluded."),
+               cols=["close", "1D", "5D", "1M", "3M", "12M"], url='' if built else pt.get('url', ''), data=data, published='' if built else pt.get('published', ''))
     s = v['irs_src']; hdr = dt.date.fromisoformat(C).strftime('%d.%m.%Y')
     irs = dict(pillars=v['irs'], header=hdr, src_label=f"LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of {dmy(R)}, archived at erste.pl",
                published=f"read from the Santander Bank Polska Codziennik of {dmy(R)} (table headed {s['header_date']})", short='Refinitiv bid via the Santander daily',

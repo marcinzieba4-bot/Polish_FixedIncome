@@ -1,0 +1,466 @@
+{
+ "report_date": "2021-03-24",
+ "market_cutoff": "2021-03-23",
+ "info_cutoff": "2021-03-23",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.1,
+  "tn": 0.1,
+  "sw": 0.1,
+  "1m": 0.19,
+  "3m": 0.21,
+  "6m": 0.25,
+  "1y": 0.25,
+  "wibid": {
+   "on": -0.07,
+   "tn": -0.08,
+   "sw": -0.06,
+   "2w": -0.04,
+   "1m": -0.01,
+   "3m": 0.01,
+   "6m": 0.05
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf (GPW Benchmark annual table, scanned; OCR + visual check)",
+  "src_row_date": "2021-03-23",
+  "src_fetched": "2026-12-08"
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.23,
+   "2": 0.42,
+   "3": 0.65,
+   "4": 0.9,
+   "5": 1.11,
+   "7": null,
+   "8": 1.51,
+   "10": 1.69
+  },
+  "header": "23.03.2021",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 24 Mar 2021, archived at erste.pl",
+  "published": "read from the Santander Bank Polska Codziennik of 24 Mar 2021 (table headed 23.03.2021)",
+  "short": "Refinitiv bid via the Santander daily",
+  "missing_note": "7Y not available.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available."
+ },
+ "fra": {
+  "1x4": 0.21,
+  "3x6": 0.22,
+  "6x9": 0.21,
+  "9x12": 0.27,
+  "3x9": 0.26,
+  "6x12": 0.29
+ },
+ "cds5y": null,
+ "pl_bund_10y": 185,
+ "euribor": {
+  "1m": -0.552,
+  "3m": -0.537,
+  "6m": -0.518,
+  "12m": -0.493,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08; last update 2026-12-07)"
+ },
+ "pribor": {
+  "3m": 0.36,
+  "6m": 0.43,
+  "1y": 0.56,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-03-23",
+  "3m": 0.77,
+  "6m": 0.84,
+  "12m": 0.9,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.6073,
+  "usd": 3.8746,
+  "chf": 4.1704,
+  "table": "056/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-02-20/2021-04-02/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 102.27,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-03-19"
+  },
+  "FPC0630": {
+   "close": 100.35,
+   "vol": 679,
+   "traded": true,
+   "last_trade_date": "2021-03-23"
+  },
+  "FPC0725": {
+   "close": 101.21,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-03-22"
+  },
+  "FPC0733": {
+   "close": 99.9,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-03-18"
+  },
+  "FPC1140": {
+   "close": 99.1,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-03-22"
+  },
+  "FPC0328": {
+   "close": 100.15,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-03-22"
+  }
+ },
+ "pap": {
+  "date": "23 Mar 2021 closes (PAP/Bloomberg table on strefainwestorow.pl published 2021-03-24 07:46; US = US Treasury 23 Mar 2021 curve; live quotes excluded)",
+  "source": "PAP/Bloomberg 'rentowności obligacji wybranych państw' table (strefainwestorow.pl); US from the US Treasury curve",
+  "audit_note": "Rows are the previous-session closes; live rows are excluded.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20210324/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.05,
+     0.07,
+     0.06,
+     0.09,
+     0.15,
+     0.89
+    ],
+    "5Y": [
+     0.85,
+     0.81,
+     0.87,
+     0.72,
+     0.49,
+     1.43
+    ],
+    "10Y": [
+     1.5,
+     1.48,
+     1.52,
+     1.35,
+     1.26,
+     1.9
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     1.38,
+     1.42,
+     1.49,
+     1.36,
+     0.72,
+     1.25
+    ],
+    "5Y": [
+     1.82,
+     1.85,
+     1.88,
+     1.7,
+     1.37,
+     1.99
+    ],
+    "10Y": [
+     2.65,
+     2.69,
+     2.72,
+     2.53,
+     2.09,
+     2.78
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     1.07,
+     1.06,
+     1.07,
+     0.94,
+     0.1,
+     1.73
+    ],
+    "5Y": [
+     1.67,
+     1.66,
+     1.62,
+     1.32,
+     0.81,
+     1.51
+    ],
+    "10Y": [
+     2.03,
+     2.03,
+     1.97,
+     1.67,
+     1.28,
+     1.79
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     18.56,
+     15.75,
+     15.81,
+     14.37,
+     14.19,
+     10.82
+    ],
+    "5Y": [
+     18.78,
+     18.53,
+     14.69,
+     13.01,
+     12.76,
+     13.17
+    ],
+    "10Y": [
+     18.27,
+     18.07,
+     13.74,
+     12.66,
+     12.5,
+     13.22
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.63,
+     -0.62,
+     -0.59,
+     -0.56,
+     -0.66,
+     -0.36
+    ],
+    "5Y": [
+     -0.5,
+     -0.48,
+     -0.47,
+     -0.41,
+     -0.59,
+     0.03
+    ],
+    "10Y": [
+     0.01,
+     0.04,
+     0.01,
+     0.05,
+     -0.27,
+     0.24
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.41,
+     -0.39,
+     -0.39,
+     -0.33,
+     -0.4,
+     0.51
+    ],
+    "5Y": [
+     -0.04,
+     0.0,
+     -0.01,
+     0.05,
+     0.02,
+     1.02
+    ],
+    "10Y": [
+     0.6,
+     0.65,
+     0.63,
+     0.64,
+     0.59,
+     1.58
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.63,
+     -0.61,
+     -0.6,
+     -0.57,
+     -0.73,
+     -0.03
+    ],
+    "5Y": [
+     -0.32,
+     -0.28,
+     -0.26,
+     -0.21,
+     -0.43,
+     0.46
+    ],
+    "10Y": [
+     0.17,
+     0.22,
+     0.2,
+     0.25,
+     0.06,
+     0.96
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.51,
+     -0.5,
+     -0.5,
+     -0.47,
+     -0.62,
+     -0.18
+    ],
+    "5Y": [
+     -0.31,
+     -0.28,
+     -0.28,
+     -0.23,
+     -0.39,
+     0.21
+    ],
+    "10Y": [
+     0.29,
+     0.34,
+     0.31,
+     0.36,
+     0.07,
+     0.76
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.71,
+     -0.7,
+     -0.69,
+     -0.68,
+     -0.7,
+     -0.69
+    ],
+    "5Y": [
+     -0.67,
+     -0.65,
+     -0.65,
+     -0.62,
+     -0.72,
+     -0.55
+    ],
+    "10Y": [
+     -0.34,
+     -0.31,
+     -0.34,
+     -0.32,
+     -0.55,
+     -0.38
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.63,
+     -0.63,
+     -0.6,
+     -0.6,
+     -0.65,
+     -0.47
+    ],
+    "5Y": [
+     -0.6,
+     -0.59,
+     -0.58,
+     -0.53,
+     -0.63,
+     -0.19
+    ],
+    "10Y": [
+     -0.09,
+     -0.06,
+     -0.09,
+     -0.06,
+     -0.31,
+     0.11
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.05,
+     0.07,
+     0.09,
+     0.04,
+     -0.12,
+     0.08
+    ],
+    "5Y": [
+     0.33,
+     0.37,
+     0.37,
+     0.28,
+     -0.04,
+     0.21
+    ],
+    "10Y": [
+     0.76,
+     0.81,
+     0.79,
+     0.72,
+     0.29,
+     0.43
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.15,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     0.83,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.63,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "published": "2021-03-24 07:46"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210323/dzien-na-fxfi-trzeba-przyzwyczaic-sie-do-slabszego-zlotego-rentownosci-stabilne",
+  "time": "2021-03-23 16:18",
+  "quote_time": "16:11",
+  "y2": 0.03,
+  "y5": 0.83,
+  "y10": 1.49,
+  "bonds": {
+   "PS0123": 0.03,
+   "DS0726": 0.83,
+   "DS1030": 1.49
+  },
+  "eurpln": 4.6177,
+  "usdpln": 3.8886,
+  "note": "Quotes 16:11 (published 16:18); 1 FX/FI piece(s) on C (16:18); the next piece (24.03 16:14) carries the same EUR/PLN, USD/PLN and bond quotes in its \"wtorek 16.11\" column (bond yields there rounded to 2 dp). y2 = PS0123, y5 = DS0726, y10 = DS1030 (the 2Y/5Y/10Y benchmarks of every PAP FX/FI table 22 Feb - 2 Apr 2021; OK0423 replaces PS0123 from the 6 Apr 2021 morning piece, after this window). bonds = the three quoted tickers (2021 benchmark set; the 2026 template keys OK0128/PS0131/DS1035 do not exist in 2021). Header quirk: the first column of the 23 Mar 16:18 piece is labelled \"poniedziałek 16.11\" (a typo for wtorek; the 24 Mar pieces confirm 16.11 Tuesday quotes)."
+ }
+}

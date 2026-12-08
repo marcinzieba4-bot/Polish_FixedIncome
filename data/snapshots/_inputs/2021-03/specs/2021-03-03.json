@@ -1,0 +1,460 @@
+{
+ "report_date": "2021-03-03",
+ "market_cutoff": "2021-03-02",
+ "info_cutoff": "2021-03-02",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.09,
+  "tn": 0.09,
+  "sw": 0.1,
+  "1m": 0.19,
+  "3m": 0.21,
+  "6m": 0.25,
+  "1y": 0.25,
+  "wibid": {
+   "on": -0.08,
+   "tn": -0.09,
+   "sw": -0.05,
+   "2w": -0.04,
+   "1m": -0.01,
+   "3m": 0.01,
+   "6m": 0.05
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf (GPW Benchmark annual table, scanned; OCR + visual check)",
+  "src_row_date": "2021-03-02",
+  "src_fetched": "2026-12-08"
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.26,
+   "2": 0.53,
+   "3": 0.74,
+   "4": 0.95,
+   "5": 1.15,
+   "7": null,
+   "8": 1.53,
+   "10": 1.71
+  },
+  "header": "02.03.2021",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 3 Mar 2021, archived at erste.pl",
+  "published": "read from the Santander Bank Polska Codziennik of 3 Mar 2021 (table headed 02.03.2021)",
+  "short": "Refinitiv bid via the Santander daily",
+  "missing_note": "7Y not available.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available."
+ },
+ "fra": {
+  "1x4": 0.21,
+  "3x6": 0.23,
+  "6x9": 0.26,
+  "9x12": 0.36,
+  "3x9": 0.3,
+  "6x12": 0.37
+ },
+ "cds5y": null,
+ "pl_bund_10y": 187,
+ "euribor": {
+  "1m": -0.548,
+  "3m": -0.54,
+  "6m": -0.516,
+  "12m": -0.488,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08; last update 2026-12-07)"
+ },
+ "pribor": {
+  "3m": 0.36,
+  "6m": 0.43,
+  "1y": 0.56,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-03-02",
+  "3m": 0.77,
+  "6m": 0.8,
+  "12m": 0.83,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.5345,
+  "usd": 3.7765,
+  "chf": 4.112,
+  "table": "041/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-02-20/2021-04-02/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 102.69,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-03-01"
+  },
+  "FPC0630": {
+   "close": 101.59,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-03-01"
+  },
+  "FPC0725": {
+   "close": 101.6,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-03-01"
+  },
+  "FPC0733": {
+   "close": 103.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-02-22"
+  },
+  "FPC1140": {
+   "close": 105.0,
+   "vol": 3,
+   "traded": true,
+   "last_trade_date": "2021-03-02"
+  }
+ },
+ "pap": {
+  "date": "2 Mar 2021 closes (PAP/Bloomberg table on strefainwestorow.pl published 2021-03-03 07:38; US = US Treasury 2 Mar 2021 curve; live quotes excluded)",
+  "source": "PAP/Bloomberg 'rentowności obligacji wybranych państw' table (strefainwestorow.pl); US from the US Treasury curve",
+  "audit_note": "Rows are the previous-session closes; live rows are excluded.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20210303/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.07,
+     0.06,
+     0.09,
+     0.03,
+     0.09,
+     1.27
+    ],
+    "5Y": [
+     0.82,
+     0.82,
+     0.72,
+     0.56,
+     0.48,
+     1.41
+    ],
+    "10Y": [
+     1.52,
+     1.53,
+     1.35,
+     1.19,
+     1.27,
+     1.66
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     1.52,
+     1.52,
+     1.36,
+     1.05,
+     1.0,
+     0.8
+    ],
+    "5Y": [
+     1.82,
+     1.87,
+     1.7,
+     1.47,
+     1.51,
+     1.5
+    ],
+    "10Y": [
+     2.55,
+     2.57,
+     2.53,
+     2.43,
+     2.2,
+     2.06
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     1.0,
+     1.0,
+     0.94,
+     0.27,
+     0.14,
+     1.83
+    ],
+    "5Y": [
+     1.39,
+     1.39,
+     1.32,
+     0.88,
+     0.87,
+     1.42
+    ],
+    "10Y": [
+     1.76,
+     1.75,
+     1.67,
+     1.4,
+     1.31,
+     1.24
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     14.55,
+     14.55,
+     14.37,
+     14.26,
+     14.2,
+     11.81
+    ],
+    "5Y": [
+     13.46,
+     13.34,
+     13.01,
+     13.0,
+     12.31,
+     12.39
+    ],
+    "10Y": [
+     12.96,
+     12.83,
+     12.66,
+     12.62,
+     12.14,
+     12.34
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.59,
+     -0.57,
+     -0.56,
+     -0.66,
+     -0.66,
+     -0.58
+    ],
+    "5Y": [
+     -0.46,
+     -0.45,
+     -0.41,
+     -0.54,
+     -0.57,
+     -0.46
+    ],
+    "10Y": [
+     0.0,
+     0.01,
+     0.05,
+     -0.16,
+     -0.23,
+     -0.19
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.34,
+     -0.34,
+     -0.33,
+     -0.32,
+     -0.4,
+     -0.03
+    ],
+    "5Y": [
+     0.05,
+     0.05,
+     0.05,
+     0.07,
+     0.06,
+     0.54
+    ],
+    "10Y": [
+     0.68,
+     0.66,
+     0.64,
+     0.65,
+     0.63,
+     1.14
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.57,
+     -0.57,
+     -0.57,
+     -0.67,
+     -0.7,
+     -0.35
+    ],
+    "5Y": [
+     -0.24,
+     -0.23,
+     -0.21,
+     -0.43,
+     -0.42,
+     -0.03
+    ],
+    "10Y": [
+     0.22,
+     0.22,
+     0.25,
+     0.06,
+     0.07,
+     0.36
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.46,
+     -0.46,
+     -0.47,
+     -0.52,
+     -0.57,
+     -0.44
+    ],
+    "5Y": [
+     -0.25,
+     -0.25,
+     -0.23,
+     -0.35,
+     -0.36,
+     -0.2
+    ],
+    "10Y": [
+     0.32,
+     0.32,
+     0.36,
+     0.12,
+     0.1,
+     0.29
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.69,
+     -0.69,
+     -0.68,
+     -0.72,
+     -0.72,
+     -0.82
+    ],
+    "5Y": [
+     -0.64,
+     -0.63,
+     -0.62,
+     -0.71,
+     -0.72,
+     -0.8
+    ],
+    "10Y": [
+     -0.35,
+     -0.33,
+     -0.32,
+     -0.49,
+     -0.52,
+     -0.62
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.6,
+     -0.59,
+     -0.6,
+     -0.62,
+     -0.67,
+     -0.74
+    ],
+    "5Y": [
+     -0.57,
+     -0.57,
+     -0.53,
+     -0.62,
+     -0.63,
+     -0.6
+    ],
+    "10Y": [
+     -0.11,
+     -0.1,
+     -0.06,
+     -0.25,
+     -0.29,
+     -0.3
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.05,
+     0.1,
+     0.04,
+     -0.09,
+     -0.03,
+     0.26
+    ],
+    "5Y": [
+     0.3,
+     0.35,
+     0.28,
+     -0.01,
+     0.03,
+     0.29
+    ],
+    "10Y": [
+     0.69,
+     0.76,
+     0.72,
+     0.35,
+     0.35,
+     0.41
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.13,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     0.67,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.42,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "published": "2021-03-03 07:38"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210302/dzien-na-fxfi-slabe-perspektywy-dla-zlotego-rentownosci-pozostana-wysokie",
+  "time": "2021-03-02 16:24",
+  "quote_time": "16:05",
+  "y2": 0.061,
+  "y5": 0.8,
+  "y10": 1.52,
+  "bonds": {
+   "PS0123": 0.061,
+   "DS0726": 0.8,
+   "DS1030": 1.52
+  },
+  "eurpln": 4.5333,
+  "usdpln": 3.7654,
+  "note": "Quotes 16:05 (published 16:24); 2 FX/FI piece(s) on C (10:01, 16:24); the next piece (03.03 10:01) carries the same EUR/PLN, USD/PLN and bond quotes in its \"wtorek 16.05\" column (bond yields there rounded to 2 dp). y2 = PS0123, y5 = DS0726, y10 = DS1030 (the 2Y/5Y/10Y benchmarks of every PAP FX/FI table 22 Feb - 2 Apr 2021; OK0423 replaces PS0123 from the 6 Apr 2021 morning piece, after this window). bonds = the three quoted tickers (2021 benchmark set; the 2026 template keys OK0128/PS0131/DS1035 do not exist in 2021)."
+ }
+}
