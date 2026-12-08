@@ -128,3 +128,21 @@ month are `null` until that month exists: re-run after the merge (the coordinato
   report and is shown in the index card (rule text). D should drop the end date (the e2e test flags it as a post-2021 date).
 * Hindsight returns are approximations (repo = the report's funding rate; linker indexation = latest known CPI y/y x h; hedged Bund
   via 1Y curve points); they rank ideas, they are not P&L.
+
+## Fix round after the first month runs (coordinator items 1-9)
+
+| # | Change |
+|---|---|
+| 1 | `fpc` entry with `traded: false` and no `last_trade_date`/`close` -> row unpriced, note "no Catalyst trade yet" (no crash). |
+| 2 | Quasi floaters show the master coupon (e.g. "WIBOR 6M + 0.5%"); no DM is computed for them. |
+| 3 | Years without POLSTR: WZ lines without a BondSpot fixing at C are dropped from the DM table and the floater pick (`floaters.json` `fixing_only`). |
+| 4 | Years without POLSTR: the live-desk-only "LSEG generic ASW (6 Nov)" tooltip row and the NZ chart series are removed from the page template (2026 unchanged). |
+| 5 | `seed_snapshot.DEFAULT_AUDIT` = the full 2026 row set with year-neutral names; `pit_snapshot` warns on stderr when an `audit_updates` key matches no row. |
+| 6 | `fetch_core_asof.estr_range` retries with backoff and fails loudly instead of writing an empty €STR series; `pit_snapshot` carries the previous snapshot's €STR (labelled `estr_note`) if the raw series has no value <= C. |
+| 7 | Seed audit row "Index portfolios": no "(holdings None)"; the holdings date is shown only when the file has one. |
+| 8 | `src/refresh_master_rows.py SNAP_DIR ... [--master DIR] [--dry-run]`: rewrites `quasi_inputs.json` rows from `quasi_master.json` as of the snapshot's C/I (new lines enter, outstanding and auction yield as published by I, existing price/note columns kept, idempotent) and refreshes stale engine-generated as_of values of the "Index portfolios" / "WZ coupons" audit rows. `pit_snapshot` applies the same refresh every day for snapshots the 2020-21 master covers (C in 24 Aug 2020 - 31 Dec 2021, or `quasi_inputs._master` set); spec prices (`fpc`) and `audit_updates` are applied on top. |
+| 9 | Data-driven sentences: the bottom-line ASW slope (rising / rising-but-below-swaps / falling / flat, from the 2Y and 10Y buckets, 5bp threshold) and the auction-timing sentence (says "no session around the auctions cheapened more than other days" when the weakest auction-cycle session does not beat other days, and "no session ... cheapened on average" when none is positive). Replica buckets: the rebalance note no longer says trackers buy them. |
+
+Effect on 2026: items 1-8 leave the 2026 reports byte-identical. Item 9 changes only the 2026 reports where the old fixed sentence
+was false (auction-timing contradiction in about 23 March-2026 reports, and the ASW slope on days when 10Y-2Y < 5bp); see the
+regression log in the coordinator message.
