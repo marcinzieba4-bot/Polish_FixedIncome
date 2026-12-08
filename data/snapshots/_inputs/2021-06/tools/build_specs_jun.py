@@ -5,6 +5,7 @@ Rules as in 2026 (build_specs_nov.py), 2021 specifics:
 - Catalyst FPC/PFR closes: lines that never traded since listing (close = reference price) are left out (listed unpriced);
 - PAP/Bloomberg table on strefainwestorow.pl (2021 URL without '-tabela'); US row from the US Treasury curve dated <= C;
 - index portfolio change effective 31 May 2021 loaded by the 1 Jun report (C = 31 May)."""
+import datetime as dt
 import json
 import sys
 import pathlib
@@ -69,6 +70,8 @@ def market(R, C, I):
     for t, x in f['fpc'].items():
         if not x.get('last_trade_date'):
             continue  # never traded since listing: the Catalyst close is only the reference price
+        if (dt.date.fromisoformat(C) - dt.date.fromisoformat(x['last_trade_date'])).days > 60:
+            continue  # last trade more than two months old: not a usable price (listed unpriced)
         fpc[t] = dict(close=x['close'], vol=x['vol'], traded=x['traded'], last_trade_date=x['last_trade_date'])
     pc = dict(pv['pap_close'])
     return dict(report_date=R, market_cutoff=C, info_cutoff=I, settlement_note="normal T+2", wibor=w, polstr=None, irs=irs, fra=v['fra'],
