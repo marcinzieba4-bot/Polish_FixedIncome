@@ -75,4 +75,11 @@ if __name__ == '__main__':
         json.dump(spec, open(out / f"{R}.json", 'w'), indent=1, ensure_ascii=False)
         print(R, spec['market_cutoff'], 'irs', spec['irs']['pillars']['5'], 'fra9x12', spec['fra']['9x12'], 'facts' if R in FD else 'NO FACTS')
     J.mkdir(parents=True, exist_ok=True)
-    json.dump(market('2021-04-30'), open(J / 'seed_market.json', 'w'), indent=1, ensure_ascii=False)
+    seed = market('2021-04-30')
+    json.dump(seed, open(J / 'seed_market.json', 'w'), indent=1, ensure_ascii=False)
+    SB = json.load(open(J / 'seed_base.json'))  # written by write_facts_may.py
+    seed.update(info_cutoff_time='2021-04-29 23:59', master='data/snapshots/_inputs/2021-master', policy=SB['policy'], facts={},
+                new_facts_audit=SB['new_facts_audit'], base=SB['base'])
+    (HERE.parent / 'seed').mkdir(exist_ok=True)
+    json.dump(seed, open(HERE.parent / 'seed/seed_spec_2021-04-30.json', 'w'), indent=1, ensure_ascii=False)
+    print('seed spec written')
