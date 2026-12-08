@@ -1,6 +1,6 @@
 # 2021 master data (session D)
 
-Status: work in progress (see READY when complete). All dates Warsaw time.
+Status: complete first version (READY). Refinements, if any, are appended as new commits. All dates Warsaw time.
 
 | File | Content |
 |---|---|
@@ -31,3 +31,12 @@ GPW Benchmark published NO 1-3Y / 1-4Y (or any other) Treasury sub-index in 2021
 "TBSP 1-4Y bucket": TBSP constituents with 1-3Y / 1-4Y to maturity, TBSP units), labelled as replicas, not published indices.
 TBSP rules in force (Regulamin 30.04.2020-19.02.2022): fixed-rate and zero-coupon POLGBs with a BondSpot fixing and > PLN 5bn
 outstanding; exit when the last 6 months before maturity begin in the following month; holdings 3rd session before month start.
+
+## Known gaps / caveats
+- MoF results: `published` null (same-day assumption); WZ notices: page date only (= day of the 3rd WIBOR 6M fixing used).
+- TBSP.Index 2021 communiqués carry no official statistics: `official` fields null except `n`; engine must compute stats itself.
+- IZ0823 monthly index ratios recomputed from GUS CPI (+-0.00003 vs MoF tables, not retrievable).
+- Quasi: NBP purchase-eligibility notices not fetched (nbp.pl blocked); Sep 2021 BGK offer and 22 Sep additional sale missing; PFR0228 executed size unconfirmed.
+- Supply plans / CB schedules: most times unknown (dates only); ECB and MNB schedule publication dates not found.
+- New fixed-rate lines on the fixing in 2021: OK0423 (first fixing 22 Feb 2021), PS1026 (6 Apr 2021). DS0432, OK0724, WS0447 were sold but never fixed in 2021.
+  Redemptions: PS0421 (last fixing 22 Jan), OK0521 (24 Feb), PS0721 (23 Apr), DS1021 (23 Jul), WZ0121 (last fixing 23 Oct 2020).
