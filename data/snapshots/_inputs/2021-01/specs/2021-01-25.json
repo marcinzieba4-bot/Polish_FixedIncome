@@ -1,0 +1,515 @@
+{
+ "report_date": "2021-01-25",
+ "market_cutoff": "2021-01-22",
+ "info_cutoff": "2021-01-24",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.09,
+  "tn": 0.09,
+  "sw": 0.11,
+  "1m": 0.19,
+  "3m": 0.21,
+  "6m": 0.25,
+  "1y": 0.25,
+  "wibid": {
+   "on": -0.08,
+   "tn": -0.09,
+   "sw": -0.05,
+   "1m": -0.01,
+   "3m": 0.01,
+   "6m": 0.05
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf (page 1, scanned table)",
+  "src_row_date": "2021-01-22",
+  "src_fetched": "2026-12-08",
+  "source_label": "GPW Benchmark WIBOR/WIBID fixings (annual reference-rate PDF), cross-checked against the Santander daily",
+  "audit_note": "WIBOR O/N, T/N, S/W and 1M-1Y fixings of the cut-off day (no 9M fixing since March 2020)."
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.18,
+   "2": 0.27,
+   "3": 0.34,
+   "4": 0.5,
+   "5": 0.65,
+   "7": null,
+   "8": 1.01,
+   "10": 1.19
+  },
+  "header": "22.01.2021",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 25 Jan 2021, archived at erste.pl",
+  "published": "read from the Santander Codziennik of 25 Jan 2021 (table headed 22.01.2021)",
+  "short": "Santander bid (erste.pl archive)",
+  "side_note": "Bid side (\"stawki kupna\"), so roughly 1-2bp below mid.",
+  "missing_note": "7Y not available.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available. FLAG: PL IRS 4Y/5Y printed unchanged (0.50/0.65) 18-26 Jan while other tenors moved: likely not updated."
+ },
+ "fra": {
+  "1x4": 0.18,
+  "3x6": 0.15,
+  "6x9": 0.16,
+  "9x12": 0.18,
+  "3x9": 0.2,
+  "6x12": 0.22
+ },
+ "cds5y": 50,
+ "pl_bund_10y": 174,
+ "euribor": {
+  "1m": -0.557,
+  "3m": -0.54,
+  "6m": -0.525,
+  "12m": -0.498,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 0.36,
+  "6m": 0.4,
+  "1y": 0.49,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-01-22",
+  "3m": 0.75,
+  "6m": 0.76,
+  "12m": 0.78,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.5354,
+  "usd": 3.7255,
+  "chf": 4.2102,
+  "table": "014/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2020-12-21/2021-02-01/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 103.74,
+   "vol": 2368,
+   "traded": true,
+   "last_trade_date": "2021-01-22"
+  },
+  "FPC0630": {
+   "close": 101.93,
+   "vol": 100,
+   "traded": true,
+   "last_trade_date": "2021-01-22"
+  },
+  "FPC0725": {
+   "close": 102.25,
+   "vol": 142,
+   "traded": true,
+   "last_trade_date": "2021-01-22"
+  },
+  "FPC0733": {
+   "close": 102.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-01-15"
+  },
+  "FPC1140": {
+   "close": 102.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-01-21"
+  },
+  "PFR0324": {
+   "close": 102.19,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2020-08-04"
+  },
+  "PFR0325": {
+   "close": 102.1,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2020-06-23"
+  },
+  "PFR0627": {
+   "close": 102.75,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-01-21"
+  }
+ },
+ "pap": {
+  "date": "22 Jan 2021 closes (PAP/Bloomberg table published 2021-01-25 07:34; US = US Treasury 22 Jan 2021 curve; live US/Japan quotes excluded)",
+  "source": "PAP/Bloomberg table 'Rentowności obligacji wybranych państw' on strefainwestorow.pl (2021 edition, no row stamps: rows chain-checked); US from the US Treasury curve",
+  "audit_note": "Rows carrying quotes after the cut-off are reduced to their previous-session column; live US/Japan rows excluded.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20210125/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.07,
+     0.08,
+     0.05,
+     0.15,
+     0.0,
+     1.57
+    ],
+    "5Y": [
+     0.4,
+     0.41,
+     0.36,
+     0.47,
+     0.51,
+     1.95
+    ],
+    "10Y": [
+     1.21,
+     1.23,
+     1.2,
+     1.25,
+     1.26,
+     2.27
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     1.04,
+     1.04,
+     1.03,
+     0.73,
+     1.27,
+     0.37
+    ],
+    "5Y": [
+     1.45,
+     1.46,
+     1.46,
+     1.38,
+     1.75,
+     1.35
+    ],
+    "10Y": [
+     2.28,
+     2.33,
+     2.35,
+     2.09,
+     2.3,
+     2.18
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     0.22,
+     0.22,
+     0.23,
+     0.09,
+     0.04,
+     1.84
+    ],
+    "5Y": [
+     0.79,
+     0.78,
+     0.79,
+     0.82,
+     0.58,
+     1.62
+    ],
+    "10Y": [
+     1.32,
+     1.32,
+     1.34,
+     1.29,
+     1.07,
+     1.73
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     14.22,
+     14.27,
+     14.25,
+     14.19,
+     13.46,
+     10.05
+    ],
+    "5Y": [
+     13.07,
+     13.14,
+     13.23,
+     12.7,
+     12.95,
+     10.31
+    ],
+    "10Y": [
+     12.88,
+     12.94,
+     13.01,
+     12.46,
+     12.8,
+     10.45
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.65,
+     -0.65,
+     -0.68,
+     -0.68,
+     -0.62,
+     -0.46
+    ],
+    "5Y": [
+     -0.55,
+     -0.54,
+     -0.58,
+     -0.62,
+     -0.6,
+     -0.29
+    ],
+    "10Y": [
+     -0.2,
+     -0.18,
+     -0.24,
+     -0.3,
+     -0.21,
+     0.0
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.22,
+     -0.27,
+     -0.33,
+     -0.41,
+     -0.32,
+     0.0
+    ],
+    "5Y": [
+     0.17,
+     0.11,
+     0.05,
+     0.0,
+     0.17,
+     0.7
+    ],
+    "10Y": [
+     0.75,
+     0.69,
+     0.61,
+     0.56,
+     0.8,
+     1.35
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.64,
+     -0.64,
+     -0.66,
+     -0.74,
+     -0.55,
+     -0.36
+    ],
+    "5Y": [
+     -0.41,
+     -0.4,
+     -0.43,
+     -0.45,
+     -0.29,
+     0.01
+    ],
+    "10Y": [
+     0.07,
+     0.08,
+     0.0,
+     0.04,
+     0.2,
+     0.45
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.49,
+     -0.5,
+     -0.51,
+     -0.62,
+     -0.54,
+     -0.36
+    ],
+    "5Y": [
+     -0.32,
+     -0.32,
+     -0.36,
+     -0.42,
+     -0.26,
+     -0.1
+    ],
+    "10Y": [
+     0.12,
+     0.13,
+     0.06,
+     0.05,
+     0.22,
+     0.41
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.71,
+     -0.7,
+     -0.72,
+     -0.74,
+     -0.77,
+     -0.59
+    ],
+    "5Y": [
+     -0.72,
+     -0.7,
+     -0.73,
+     -0.76,
+     -0.77,
+     -0.54
+    ],
+    "10Y": [
+     -0.51,
+     -0.5,
+     -0.54,
+     -0.6,
+     -0.57,
+     -0.26
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.59,
+     -0.61,
+     -0.62,
+     -0.69,
+     -0.69,
+     -0.54
+    ],
+    "5Y": [
+     -0.62,
+     -0.62,
+     -0.65,
+     -0.67,
+     -0.64,
+     -0.36
+    ],
+    "10Y": [
+     -0.28,
+     -0.27,
+     -0.32,
+     -0.35,
+     -0.29,
+     -0.01
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     -0.13,
+     -0.11,
+     -0.13,
+     -0.13,
+     -0.03,
+     0.44
+    ],
+    "5Y": [
+     -0.04,
+     -0.02,
+     -0.04,
+     -0.11,
+     -0.03,
+     0.44
+    ],
+    "10Y": [
+     0.31,
+     0.33,
+     0.29,
+     0.18,
+     0.28,
+     0.64
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.13,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     0.44,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "row_stamps": {
+   "Polska 2-letnie": "not stamped (chain-checked)",
+   "Polska 5-letnie": "not stamped (chain-checked)",
+   "Polska 10-letnie": "not stamped (chain-checked)",
+   "Węgry 3-letnie": "not stamped (chain-checked)",
+   "Węgry 5-letnie": "not stamped (chain-checked)",
+   "Węgry 10-letnie": "not stamped (chain-checked)",
+   "Czechy 2-letnie": "not stamped (chain-checked)",
+   "Czechy 5-letnie": "not stamped (chain-checked)",
+   "Czechy 10-letnie": "not stamped (chain-checked)",
+   "Turcja 2-letnie": "not stamped (chain-checked)",
+   "Turcja 5-letnie": "not stamped (chain-checked)",
+   "Turcja 10-letnie": "not stamped (chain-checked)",
+   "Irlandia 2-letnie": "not stamped (chain-checked)",
+   "Irlandia 5-letnie": "not stamped (chain-checked)",
+   "Irlandia 10-letnie": "not stamped (chain-checked)",
+   "Włochy 2-letnie": "not stamped (chain-checked)",
+   "Włochy 5-letnie": "not stamped (chain-checked)",
+   "Włochy 10-letnie": "not stamped (chain-checked)",
+   "Portugalia 2-letnie": "not stamped (chain-checked)",
+   "Portugalia 5-letnie": "not stamped (chain-checked)",
+   "Portugalia 10-letnie": "not stamped (chain-checked)",
+   "Hiszpania 2-letnie": "not stamped (chain-checked)",
+   "Hiszpania 5-letnie": "not stamped (chain-checked)",
+   "Hiszpania 10-letnie": "not stamped (chain-checked)",
+   "Niemcy 2-letnie": "not stamped (chain-checked)",
+   "Niemcy 5-letnie": "not stamped (chain-checked)",
+   "Niemcy 10-letnie": "not stamped (chain-checked)",
+   "Francja 2-letnie": "not stamped (chain-checked)",
+   "Francja 5-letnie": "not stamped (chain-checked)",
+   "Francja 10-letnie": "not stamped (chain-checked)",
+   "Wielka Brytania 2-letnie": "not stamped (chain-checked)",
+   "Wielka Brytania 5-letnie": "not stamped (chain-checked)",
+   "Wielka Brytania 10-letnie": "not stamped (chain-checked)"
+  },
+  "published": "2021-01-25 07:34"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210122/dzien-na-fxfi-w-przyszlym-tygodniu-zloty-i-rentownosci-stabilne",
+  "time": "2021-01-22 16:36",
+  "quote_time": "16:07",
+  "y2": 0.043,
+  "y5": 0.39,
+  "y10": 1.21,
+  "bonds": {
+   "PS0123": 0.043,
+   "DS0725": 0.39,
+   "DS1030": 1.21
+  },
+  "eurpln": 4.5389,
+  "usdpln": 3.7278,
+  "note": "Quotes 16:07 (published 16:36); 2 FX/FI piece(s) on C (09:38, 16:36); the next piece (25.01.2021 16:24) uses \"piątek 16.07\" as its previous-session column (values identical). y2 = PS0123, y5 = DS0725, y10 = DS1030 (benchmarks of the PAP FX/FI table; bonds dict keyed by these tickers); y2 printed with 3 decimals (\"0,043\"), kept as printed. BondSpot C fixings PS0123/DS0725/DS1030 0.03/0.39/1.2; Santander EUR/PLN close 4.5367; same piece on forsal.pl (8075212, 18:12)."
+ }
+}
