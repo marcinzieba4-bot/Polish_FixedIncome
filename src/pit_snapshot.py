@@ -110,6 +110,14 @@ def main(prev, out, spec_path, raw):
         shutil.copy(prev / f, out / f)
     MOF = mof_file(prev)
     shutil.copy(prev / MOF, out / MOF)
+    import refresh_master_rows as rmr  # lazy: it imports seed_snapshot, which imports this module
+    qmaster = rmr.master_for(load(out / "quasi_inputs.json"), C)
+    if qmaster:  # 2020-21 master: bonds and floaters alive as of C/I (new lines enter, matured ones leave, coupons in force)
+        for fn, fun in (("bonds_static.json", lambda x: rmr.refresh_bonds(x, qmaster, C)), ("floaters.json", lambda x: rmr.refresh_floaters(x, qmaster, C, I))):
+            x, ch = fun(load(out / fn))
+            if ch:
+                dump(out / fn, x)
+                print(f"{fn}:", "; ".join(ch))
     if S.get("index_portfolios"):  # periodic index change took effect since the previous snapshot
         shutil.copy(S["index_portfolios"], out / "index_portfolios.json")
     IPX = load(out / "index_portfolios.json")
@@ -216,8 +224,6 @@ def main(prev, out, spec_path, raw):
 
     # 7) quasi inputs: Catalyst closes
     Q = load(out / "quasi_inputs.json")
-    import refresh_master_rows as rmr  # lazy: it imports seed_snapshot, which imports this module
-    qmaster = rmr.master_for(Q, C)
     if qmaster:  # 2020-21 master: lines issued/listed by C enter, amounts as published by I (prices from the fpc block below)
         Q, qch = rmr.refresh_quasi(Q, qmaster, C, I)
         if qch:
