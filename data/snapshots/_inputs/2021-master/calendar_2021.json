@@ -1,5 +1,5 @@
 {
- "_source": "Polish session calendar derived from the BondSpot fixing archive (a weekday with an empty fixing table = no session). R = report date (pre-open), C = previous session close, I = 23:59 Warsaw on the evening before R, window = publication dates window_from..window_to (Warsaw) new for R. T2_from_R = second session after R. Warsaw CET until 28 Mar 2021 02:00, CEST until 31 Oct 2021 03:00; ny_warsaw_gap_h at C (US DST 14 Mar - 7 Nov 2021).",
+ "_source": "Polish session calendar derived from the BondSpot fixing archive (a weekday with an empty fixing table = no session). R = report date (pre-open), C = previous session close, I = 23:59 Warsaw on the evening before R, window = publication dates window_from..window_to (Warsaw) new for R. T2_from_R = second session after R. Warsaw CET until 28 Mar 2021 02:00, CEST until 31 Oct 2021 03:00; ny_warsaw_gap_h at C (US DST 14 Mar - 7 Nov 2021). Holidays (PL/US/SIFMA/UK/DE/CZ/HU) and central-bank meeting schedules (NBP MPC, ECB, FOMC, CNB, MNB, BoE) as scheduled at the start of 2021 or when first announced, with the schedule's publication date where found (dates only, no outcomes); see research/notes_plans.md.",
  "reports": [
   {
    "R": "2020-12-30",
@@ -3732,7 +3732,527 @@
   "2021-12-29": 2263.31,
   "2021-12-30": 2263.31
  },
- "holidays": null,
- "cb_meetings": null,
- "_pending": "holidays and central-bank meeting schedules are added in the next commit"
+ "holidays": {
+  "PL": [
+   {
+    "date": "2021-01-01",
+    "name": "Nowy Rok"
+   },
+   {
+    "date": "2021-01-06",
+    "name": "Trzech Króli"
+   },
+   {
+    "date": "2021-04-04",
+    "name": "Wielkanoc (Sun)"
+   },
+   {
+    "date": "2021-04-05",
+    "name": "Poniedziałek Wielkanocny"
+   },
+   {
+    "date": "2021-05-01",
+    "name": "Święto Pracy (Sat)"
+   },
+   {
+    "date": "2021-05-03",
+    "name": "Święto Konstytucji 3 Maja"
+   },
+   {
+    "date": "2021-05-23",
+    "name": "Zielone Świątki (Sun)"
+   },
+   {
+    "date": "2021-06-03",
+    "name": "Boże Ciało"
+   },
+   {
+    "date": "2021-08-15",
+    "name": "Wniebowzięcie NMP (Sun)"
+   },
+   {
+    "date": "2021-11-01",
+    "name": "Wszystkich Świętych"
+   },
+   {
+    "date": "2021-11-11",
+    "name": "Święto Niepodległości"
+   },
+   {
+    "date": "2021-12-25",
+    "name": "Boże Narodzenie (Sat)"
+   },
+   {
+    "date": "2021-12-26",
+    "name": "Drugi dzień Świąt (Sun)"
+   },
+   {
+    "date": "2021-04-02",
+    "name": "Good Friday - not a public holiday; GPW/BondSpot (Treasury BondSpot Poland) non-session day",
+    "market_only": true
+   },
+   {
+    "date": "2021-12-24",
+    "name": "Wigilia - not a public holiday in 2021; GPW/BondSpot non-session day",
+    "market_only": true
+   },
+   {
+    "date": "2021-12-31",
+    "name": "New Year's Eve - GPW/BondSpot non-session day",
+    "market_only": true
+   }
+  ],
+  "PL_notes": "Weekday holidays (no PL sessions): 1 Jan, 6 Jan, 5 Apr, 3 May, 3 Jun, 1 Nov, 11 Nov; plus GPW closures 2 Apr, 24 Dec, 31 Dec (from standard GPW calendar; 2021 GPW resolution not re-read in this pass). Employers' extra day off for Saturday holidays (1 May, 25 Dec) is not a market holiday.",
+  "US": [
+   {
+    "date": "2021-01-01",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2021-01-18",
+    "name": "Martin Luther King Jr. Day"
+   },
+   {
+    "date": "2021-02-15",
+    "name": "Presidents Day"
+   },
+   {
+    "date": "2021-05-31",
+    "name": "Memorial Day"
+   },
+   {
+    "date": "2021-06-18",
+    "name": "Juneteenth (observed) - federal holiday created by law signed 2021-06-17; NOT a SIFMA bond-market close in 2021 (bond market open)",
+    "late_addition": true
+   },
+   {
+    "date": "2021-07-05",
+    "name": "Independence Day (observed)"
+   },
+   {
+    "date": "2021-09-06",
+    "name": "Labor Day"
+   },
+   {
+    "date": "2021-10-11",
+    "name": "Columbus Day (SIFMA full close; NYSE open)"
+   },
+   {
+    "date": "2021-11-11",
+    "name": "Veterans Day (SIFMA full close; NYSE open)"
+   },
+   {
+    "date": "2021-11-25",
+    "name": "Thanksgiving"
+   },
+   {
+    "date": "2021-12-24",
+    "name": "Christmas (observed)"
+   },
+   {
+    "date": "2021-12-31",
+    "name": "New Year's Day 2022 observed for federal employees; SIFMA early close only, NYSE open"
+   }
+  ],
+  "US_sifma_full_close": [
+   "2021-01-01",
+   "2021-01-18",
+   "2021-02-15",
+   "2021-05-31",
+   "2021-07-05",
+   "2021-09-06",
+   "2021-10-11",
+   "2021-11-11",
+   "2021-11-25",
+   "2021-12-24"
+  ],
+  "US_bond_early_close": [
+   {
+    "date": "2021-04-02",
+    "time_et": "12:00",
+    "note": "Good Friday; early close (not full) due to BLS employment report"
+   },
+   {
+    "date": "2021-05-28",
+    "time_et": "14:00"
+   },
+   {
+    "date": "2021-07-02",
+    "time_et": "14:00"
+   },
+   {
+    "date": "2021-11-26",
+    "time_et": "14:00"
+   },
+   {
+    "date": "2021-12-23",
+    "time_et": "14:00"
+   },
+   {
+    "date": "2021-12-31",
+    "time_et": "14:00"
+   }
+  ],
+  "US_sources": {
+   "sifma_archive": "https://www.sifma.org/resources/general/us-holiday-archive/",
+   "sifma_2021_recs_published": "2020-12-15 (SIFMA 'Issues 2021 and 2022 Fixed Income Recommendations...', via mondovisione 20201215); individual confirmations issued before each holiday"
+  },
+  "UK": [
+   {
+    "date": "2021-01-01",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2021-04-02",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2021-04-05",
+    "name": "Easter Monday"
+   },
+   {
+    "date": "2021-05-03",
+    "name": "Early May bank holiday"
+   },
+   {
+    "date": "2021-05-31",
+    "name": "Spring bank holiday"
+   },
+   {
+    "date": "2021-08-30",
+    "name": "Summer bank holiday"
+   },
+   {
+    "date": "2021-12-27",
+    "name": "Christmas Day (substitute)"
+   },
+   {
+    "date": "2021-12-28",
+    "name": "Boxing Day (substitute)"
+   }
+  ],
+  "DE": [
+   {
+    "date": "2021-01-01",
+    "name": "Neujahr"
+   },
+   {
+    "date": "2021-04-02",
+    "name": "Karfreitag"
+   },
+   {
+    "date": "2021-04-05",
+    "name": "Ostermontag"
+   },
+   {
+    "date": "2021-05-01",
+    "name": "Tag der Arbeit (Sat)"
+   },
+   {
+    "date": "2021-05-13",
+    "name": "Christi Himmelfahrt (Eurex/Xetra open)"
+   },
+   {
+    "date": "2021-05-24",
+    "name": "Pfingstmontag (Eurex/Xetra open)"
+   },
+   {
+    "date": "2021-10-03",
+    "name": "Tag der Deutschen Einheit (Sun)"
+   },
+   {
+    "date": "2021-12-25",
+    "name": "1. Weihnachtstag (Sat)"
+   },
+   {
+    "date": "2021-12-26",
+    "name": "2. Weihnachtstag (Sun)"
+   }
+  ],
+  "DE_notes": "Eurex (Bund futures) closed 1 Jan, 2 Apr, 5 Apr, 24 Dec, 31 Dec 2021 (standard Eurex calendar; trading on 13 May and 24 May). TARGET2 closed 1 Jan, 2 Apr, 5 Apr, 1 May, 25-26 Dec.",
+  "CZ": [
+   {
+    "date": "2021-01-01",
+    "name": "Nový rok / Den obnovy samostatného českého státu"
+   },
+   {
+    "date": "2021-04-02",
+    "name": "Velký pátek"
+   },
+   {
+    "date": "2021-04-05",
+    "name": "Velikonoční pondělí"
+   },
+   {
+    "date": "2021-05-01",
+    "name": "Svátek práce (Sat)"
+   },
+   {
+    "date": "2021-05-08",
+    "name": "Den vítězství (Sat)"
+   },
+   {
+    "date": "2021-07-05",
+    "name": "Cyril a Metoděj"
+   },
+   {
+    "date": "2021-07-06",
+    "name": "Jan Hus"
+   },
+   {
+    "date": "2021-09-28",
+    "name": "Den české státnosti"
+   },
+   {
+    "date": "2021-10-28",
+    "name": "Vznik Československa"
+   },
+   {
+    "date": "2021-11-17",
+    "name": "Den boje za svobodu a demokracii"
+   },
+   {
+    "date": "2021-12-24",
+    "name": "Štědrý den"
+   },
+   {
+    "date": "2021-12-25",
+    "name": "1. svátek vánoční (Sat)"
+   },
+   {
+    "date": "2021-12-26",
+    "name": "2. svátek vánoční (Sun)"
+   }
+  ],
+  "HU": [
+   {
+    "date": "2021-01-01",
+    "name": "Újév"
+   },
+   {
+    "date": "2021-03-15",
+    "name": "Nemzeti ünnep"
+   },
+   {
+    "date": "2021-04-02",
+    "name": "Nagypéntek"
+   },
+   {
+    "date": "2021-04-05",
+    "name": "Húsvéthétfő"
+   },
+   {
+    "date": "2021-05-01",
+    "name": "Munka ünnepe (Sat)"
+   },
+   {
+    "date": "2021-05-24",
+    "name": "Pünkösdhétfő"
+   },
+   {
+    "date": "2021-08-20",
+    "name": "Államalapítás ünnepe"
+   },
+   {
+    "date": "2021-10-23",
+    "name": "Nemzeti ünnep (Sat)"
+   },
+   {
+    "date": "2021-11-01",
+    "name": "Mindenszentek"
+   },
+   {
+    "date": "2021-12-24",
+    "name": "Rest day (bridge; worked off Sat 11 Dec)"
+   },
+   {
+    "date": "2021-12-25",
+    "name": "Karácsony (Sat)"
+   },
+   {
+    "date": "2021-12-26",
+    "name": "Karácsony (Sun)"
+   },
+   {
+    "date": "2021-12-31",
+    "name": "BSE non-trading day (market only)",
+    "market_only": true
+   }
+  ],
+  "HU_notes": "Sat 2021-12-11 was a statutory working day but BSE/KELER capital-market closed (KELER Work Schedule 2021, published 2020-11-18: https://english.keler.hu/Contacts/Contact us/2020_11_18_KELER-Group-Work-Schedule-2021.pdf).",
+  "basis": "Statutory holidays are fixed by law well before 2021 (known as of any 2021 date) except US Juneteenth (enacted 2021-06-17). Lists compiled from law/standard calendars; market-closure items as noted."
+ },
+ "cb_meetings": {
+  "NBP": {
+   "schedule_published": "2020-12-10",
+   "time": "15:36 (latest)",
+   "basis": "PAP Biznes story via strefainwestorow.pl time-stamped 10.12.2020 15:36 ('podał NBP na stronie internetowej'); nbp.pl itself not reachable (Incapsula 403)",
+   "source_url": "https://strefainwestorow.pl/wiadomosci/20201210/w-2021-r-rpp-bedzie-obradowac-raz-w-miesiacu-na-posiedzeniach-jednodniowych",
+   "dates": [
+    "2021-01-13",
+    "2021-02-03",
+    "2021-03-03",
+    "2021-04-07",
+    "2021-05-05",
+    "2021-06-09",
+    "2021-07-08",
+    "2021-08-24",
+    "2021-09-08",
+    "2021-10-06",
+    "2021-11-03",
+    "2021-12-08"
+   ],
+   "decision_days": [
+    "2021-01-13",
+    "2021-02-03",
+    "2021-03-03",
+    "2021-04-07",
+    "2021-05-05",
+    "2021-06-09",
+    "2021-07-08",
+    "2021-09-08",
+    "2021-10-06",
+    "2021-11-03",
+    "2021-12-08"
+   ],
+   "non_decision": [
+    "2021-08-24"
+   ],
+   "notes": "One-day meetings, once a month; all Wednesdays except Thu 8 Jul and Tue 24 Aug (non-decision). No post-meeting press conferences scheduled (Governor typically held a press conference the following day - not part of published schedule). Inflation projection (Raport o inflacji) months: March, July, November (projection considered at 3 Mar, 8 Jul, 3 Nov meetings; NBP published the March 2021 projection on 8 Mar 2021 per NBP English page; July/November reports dated July/November 2021, exact release dates not verified). Projection-month pattern is standard NBP practice, not stated in the 10.12.2020 schedule itself."
+  },
+  "ECB": {
+   "schedule_published": null,
+   "basis": "schedule publication date not established (ECB publishes GC meeting calendars well over a year ahead; https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html). Dates confirmed from ECB accounts/calendars and decision record.",
+   "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "dates": [
+    "2021-01-21",
+    "2021-03-11",
+    "2021-04-22",
+    "2021-06-10",
+    "2021-07-22",
+    "2021-09-09",
+    "2021-10-28",
+    "2021-12-16"
+   ],
+   "notes": "Dates are the decision/press-conference day (second day of two-day meetings: 20-21 Jan, 10-11 Mar, 21-22 Apr, 9-10 Jun, 21-22 Jul, 8-9 Sep, 27-28 Oct, 15-16 Dec). Decision 13:45 CET, press conference 14:30 CET. Eurosystem/ECB staff projections in Mar, Jun, Sep, Dec. Strategy review outcome announced 8 Jul 2021 (outside the regular meeting calendar). Jan/Mar/Jun/Oct confirmed via ECB accounts/calendars in this pass; Apr/Jul/Sep/Dec from well-known decision dates (not re-verified against the original schedule)."
+  },
+  "FOMC": {
+   "schedule_published": "2020-07-02",
+   "time": "10:00 ET (16:00 Warsaw)",
+   "basis": "Fed press release 'FOMC announces tentative meeting schedule for 2021', 2 Jul 2020, release time 10:00 a.m. EDT",
+   "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200702a.htm",
+   "dates": [
+    "2021-01-26/27",
+    "2021-03-16/17",
+    "2021-04-27/28",
+    "2021-06-15/16",
+    "2021-07-27/28",
+    "2021-09-21/22",
+    "2021-11-02/03",
+    "2021-12-14/15"
+   ],
+   "decision_days": [
+    "2021-01-27",
+    "2021-03-17",
+    "2021-04-28",
+    "2021-06-16",
+    "2021-07-28",
+    "2021-09-22",
+    "2021-11-03",
+    "2021-12-15"
+   ],
+   "sep_meetings": [
+    "2021-03-17",
+    "2021-06-16",
+    "2021-09-22",
+    "2021-12-15"
+   ],
+   "notes": "Statements 14:00 ET = 20:00 Warsaw (19:00 during the US/EU DST mismatch weeks: 17 Mar 2021 -> 19:00 Warsaw; 3 Nov 2021 -> 19:00 Warsaw). Results visible only in next-day reports."
+  },
+  "CNB": {
+   "schedule_published": "2020-12-10",
+   "time": null,
+   "basis": "page date only (CNB news 'Dates of the CNB Board's monetary policy meetings in 2021', 10. 12. 2020; body not extractable). Dates below reconstructed from CNB Board-decision records (held dates) - consistent with schedule but not read from the schedule page itself.",
+   "source_url": "https://www.cnb.cz/en/cnb-news/news/Dates-of-the-CNB-Boards-monetary-policy-meetings-in-2021",
+   "dates": [
+    "2021-02-04",
+    "2021-03-24",
+    "2021-05-06",
+    "2021-06-23",
+    "2021-08-05",
+    "2021-09-30",
+    "2021-11-04",
+    "2021-12-22"
+   ],
+   "forecast_meetings": [
+    "2021-02-04",
+    "2021-05-06",
+    "2021-08-05",
+    "2021-11-04"
+   ],
+   "notes": "Decision announced ~14:30 CET with press conference. New forecast (Monetary Policy Report) quarterly."
+  },
+  "MNB": {
+   "schedule_published": null,
+   "basis": "schedule page undated (mnb.hu 'The Monetary Council's meetings 2021'); publication date not established (typically late in prior year)",
+   "source_url": "https://www.mnb.hu/en/monetary-policy/the-monetary-council/the-monetary-council-s-meetings/the-monetary-council-s-meetings-2021",
+   "dates": [
+    "2021-01-26",
+    "2021-02-23",
+    "2021-03-23",
+    "2021-04-27",
+    "2021-05-25",
+    "2021-06-22",
+    "2021-07-27",
+    "2021-08-24",
+    "2021-09-21",
+    "2021-10-19",
+    "2021-11-16",
+    "2021-12-14"
+   ],
+   "non_rate_setting": [
+    "2021-01-12",
+    "2021-02-09",
+    "2021-03-09",
+    "2021-04-06",
+    "2021-05-11",
+    "2021-06-08",
+    "2021-07-06",
+    "2021-08-10",
+    "2021-09-07",
+    "2021-10-05",
+    "2021-11-02",
+    "2021-11-30"
+   ],
+   "inflation_report_meetings": [
+    "2021-03-23",
+    "2021-06-22",
+    "2021-09-21",
+    "2021-12-14"
+   ],
+   "notes": "Rate-setting = second meeting of the month (Tuesdays), decision 14:00 CET. MNB also ran weekly 1-week deposit tenders (Thursdays) from late Sept 2021 - not part of the published meeting schedule."
+  },
+  "BoE": {
+   "schedule_published": "2020-09-17",
+   "basis": "page date (BoE news 'Monetary Policy Committee dates for 2021' confirmed, 17 Sep 2020; provisional dates first published 19 Dec 2019)",
+   "source_url": "https://www.bankofengland.co.uk/news/2020/september/monetary-policy-committee-dates-for-2021",
+   "dates": [
+    "2021-02-04",
+    "2021-03-18",
+    "2021-05-06",
+    "2021-06-24",
+    "2021-08-05",
+    "2021-09-23",
+    "2021-11-04",
+    "2021-12-16"
+   ],
+   "mpr_dates": [
+    "2021-02-04",
+    "2021-05-06",
+    "2021-08-05",
+    "2021-11-04"
+   ],
+   "notes": "Announcements 12:00 UK time (13:00 Warsaw)."
+  }
+ }
 }
