@@ -17,6 +17,7 @@ CV = json.load(open(SP / 'agent_jul_curves/curves.json'))
 PP = json.load(open(SP / 'agent_jul_pap/pap.json'))
 FD = json.load(open(SP / 'jul/facts_days.json')) if (SP / 'jul/facts_days.json').exists() else {}
 CAL = [r for r in json.load(open(REPO / 'data/snapshots/_inputs/2021-master/calendar_2021.json'))['reports'] if '2021-06-30' <= r['R'] <= '2021-07-30']
+STALE_DAYS = 60  # Catalyst closes older than this are not used (PFR0324: Aug 2020, PFR0627: Feb 2021): the line is listed unpriced
 PLN = dict(PL='Polska', HU='Węgry', CZ='Czechy', TR='Turcja', IE='Irlandia', IT='Włochy', PT='Portugalia', ES='Hiszpania', DE='Niemcy', FR='Francja', UK='Wielka Brytania', JP='Japonia')
 
 
@@ -73,7 +74,8 @@ def market(R, C, I):
     spec = dict(report_date=R, market_cutoff=C, info_cutoff=I, settlement_note='normal T+2',
                 wibor=w, polstr=None, irs=irs, fra=v['fra'], cds5y=v['cds5y'], pl_bund_10y=v['pl_bund_10y'],
                 euribor=f['euribor'], pribor=f['pribor'], bubor=f['bubor'], fx=f['nbp_fx'],
-                fpc={t: dict(close=x['close'], vol=x['vol'], traded=x['traded'], last_trade_date=x.get('last_trade_date')) for t, x in f['fpc'].items()},
+                fpc={t: dict(close=x['close'], vol=x['vol'], traded=x['traded'], last_trade_date=x.get('last_trade_date')) for t, x in f['fpc'].items()
+                     if (dt.date.fromisoformat(C) - dt.date.fromisoformat(x.get('last_trade_date') or C)).days <= STALE_DAYS},
                 pap=pap, pap_close=p['pap_close'])
     return spec
 
