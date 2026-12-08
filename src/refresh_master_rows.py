@@ -7,6 +7,9 @@ For each snapshot (facts.json market_cutoff C / info_cutoff I):
     first issue <= C, alive at C; outstanding = last outstanding_path amount published by I; last auction yield published by I).
     The price and note columns of rows already in the file are kept (fixed: columns 5-6; floaters: column 4); rows that are not
     in the master are kept unless matured.
+  * floaters.json: WZ lines alive with first fixing <= C, coupon period in force (start <= T+2, MoF notice published by I),
+    IZ linkers; matured lines dropped (seed_snapshot rules); other keys (cpi_scenarios ...) kept.
+  * bonds_static.json: fixed-rate lines on the BondSpot fixing by C and alive at C (bonds_static_add extras kept while alive).
   * facts.json audit: "Index portfolios..." as_of follows the snapshot's index_portfolios.json effective date, and "WZ coupons"
     as_of/note follow floaters.json, but only where the row still carries a stale engine-generated value (hand-written text
     from audit_updates is left alone).
@@ -81,6 +84,50 @@ def refresh_quasi(Q, master, C, I):
     return Q2, changes
 
 
+def refresh_floaters(FL, master, C, I):
+    """WZ lines alive with first fixing <= C and the coupon period in force (start <= T+2, notice published by I); IZ linkers;
+    matured lines dropped. Lines the master does not know are kept while alive. Returns (new FL, changes)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from seed_snapshot import select_floaters
+    if not (pathlib.Path(master) / "floaters_master.json").exists():
+        return FL, []
+    fresh, _ = select_floaters(pathlib.Path(master), C, I if len(I) > 10 else I + " 23:59", {})
+    FL2, ch = dict(FL), []
+    for k in ("floaters", "linkers"):
+        old, new = FL.get(k) or {}, dict(fresh[k])
+        for t, v in old.items():
+            if t not in new and v.get("maturity", "9999") > C:
+                new[t] = v
+        for t in sorted(set(old) | set(new)):
+            if t not in old:
+                ch.append(f"{t} enters")
+            elif t not in new:
+                ch.append(f"{t} leaves")
+            elif {x: old[t].get(x) for x in ("coupon", "period_start")} != {x: new[t].get(x) for x in ("coupon", "period_start")}:
+                ch.append(f"{t} coupon {old[t].get('coupon')} -> {new[t].get('coupon')}")
+        FL2[k] = new
+    return FL2, ch
+
+
+def refresh_bonds(BS, master, C):
+    """Fixed-rate lines on the BondSpot fixing by C and alive at C; extra lines (bonds_static_add) kept while alive."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from seed_snapshot import select_bonds
+    if not (pathlib.Path(master) / "bonds_master.json").exists():
+        return BS, []
+    fresh = select_bonds(pathlib.Path(master), C, {})
+    have = {b["ticker"] for b in fresh["bonds"]}
+    extra = [b for b in BS["bonds"] if b["ticker"] not in have and b["maturity"] > C]
+    bonds = sorted(fresh["bonds"] + extra, key=lambda b: b["maturity"])
+    old = {b["ticker"] for b in BS["bonds"]}
+    new = {b["ticker"] for b in bonds}
+    ch = [f"{t} enters" for t in sorted(new - old)] + [f"{t} leaves" for t in sorted(old - new)]
+    BS2 = dict(BS, bonds=bonds)
+    if ch:
+        BS2["_source"] = fresh["_source"]
+    return BS2, ch
+
+
 def refresh_audit(F, IP, FL, C):
     """Refresh engine-generated as_of values of the index-portfolio and WZ-coupon audit rows in place; return changes."""
     changes = []
@@ -92,6 +139,8 @@ def refresh_audit(F, IP, FL, C):
                 ref = IP.get("official_stats_asof") or IP.get("holdings_asof")
                 a["as_of"] = f"{eff} change" + (f" (holdings {dmy(ref)})" if ref else "")
                 a["published"] = " ".join(str(x) for x in (IP.get("published"), IP.get("published_time")) if x)
+                if (a.get("note") or "").startswith("Indices:"):  # engine-generated note of the seed
+                    a["note"] = "Indices: " + ", ".join(v["label"] for v in IP["indices"].values()) + "."
                 changes.append(f"audit Index portfolios -> {a['as_of']}")
         if a["input"] == "WZ coupons" and FL.get("floaters"):
             cur = a.get("as_of") or ""
@@ -110,13 +159,23 @@ def refresh_snapshot(snap, master=None, dry=False):
     Q = json.loads((snap / "quasi_inputs.json").read_text())
     m = pathlib.Path(master) if master else master_for(Q, C)
     out = []
+    FL = json.loads((snap / "floaters.json").read_text())
     if m:
         Q2, ch = refresh_quasi(Q, m, C, I)
-        out += ch
+        out += ["quasi: " + x for x in ch]
         if Q2 != Q and not dry:
             (snap / "quasi_inputs.json").write_text(json.dumps(Q2, indent=1, ensure_ascii=False))
+        FL2, ch = refresh_floaters(FL, m, C, I)
+        out += ["floaters: " + x for x in ch]
+        if FL2 != FL and not dry:
+            (snap / "floaters.json").write_text(json.dumps(FL2, indent=1, ensure_ascii=False))
+        FL = FL2
+        BS = json.loads((snap / "bonds_static.json").read_text())
+        BS2, ch = refresh_bonds(BS, m, C)
+        out += ["bonds: " + x for x in ch]
+        if BS2 != BS and not dry:
+            (snap / "bonds_static.json").write_text(json.dumps(BS2, indent=1, ensure_ascii=False))
     IP = json.loads((snap / "index_portfolios.json").read_text())
-    FL = json.loads((snap / "floaters.json").read_text())
     ch = refresh_audit(F, IP, FL, C) if m else []
     out += ch
     if ch and not dry:
