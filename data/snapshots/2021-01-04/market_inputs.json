@@ -1,0 +1,46 @@
+{
+ "asof": "2020-12-30",
+ "policy": {
+  "nbp_reference": 0.1,
+  "nbp_deposit": 0.0,
+  "nbp_lombard": 0.5,
+  "last_change": "28 May 2020 (-40bp to 0.10%, eff. 29 May)",
+  "next_mpc": "2021-01-13"
+ },
+ "money_market": {
+  "wibor_1m": 0.2,
+  "wibor_3m": 0.21,
+  "wibor_6m": 0.25,
+  "wibor_1y": 0.25,
+  "wibor_on": 0.09,
+  "overnight_label": "WIBOR O/N 0.09",
+  "funding_rate": 0.09,
+  "repo_special_on": 0.09,
+  "repo_gc": null,
+  "repo_label": "WIBOR T/N 0.09, no GC trade",
+  "source": "WIBOR fixings of 30 Dec 2020 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 30 Dec 2020. Funding = nominal-weighted WIBOR T/N (no repo trade on the session) (0.09%)."
+ },
+ "irs": {
+  "pillars": {
+   "1": 0.15,
+   "2": 0.21,
+   "3": 0.32,
+   "4": 0.47,
+   "5": 0.61,
+   "8": 0.92,
+   "10": 1.08
+  },
+  "asof": "30 Dec 2020 close",
+  "source": "PLN IRS vs 6M WIBOR at the 30 Dec 2020 close: LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 4 Jan 2021, archived at erste.pl (table headed 31.12.2020 (printed '12/31/2019'; 30 Dec levels derived); only the 30 Dec 2020 levels are used). Bid side (\"stawki kupna\"), so roughly 1-2bp below mid. 7Y not available. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 30 Dec 2020 close (Santander bid (erste.pl archive)), WIBOR fixings 30 Dec 2020"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": -0.085,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 30 Dec 2020; front end anchored at a 3M zero of -0.08% = average of sub-1Y fixed POLGB yields (PS0421 -0.12%, OK0521 -0.08%, PS0721 -0.03%, DS1021 -0.11%)."
+ },
+ "macro": {}
+}

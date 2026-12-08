@@ -1,0 +1,87 @@
+{
+ "report_date": "2021-01-28",
+ "market_cutoff": "2021-01-27",
+ "funding": -0.08,
+ "wibor_6m": 0.25,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (WS0428, DS0727, DS0726)",
+   "type": "carry",
+   "instruments": [
+    "WS0428",
+    "DS0727",
+    "DS0726",
+    "PS1024"
+   ],
+   "text": "PS1024: 0.57% 12M on an unchanged curve, +0.65% over repo, 18bp per duration year, breakeven 24bp.",
+   "risk": "Risk: the forwards (0.07% implied 6M WIBOR in 6M) realise or the NBP path changes; The FOMC held, no taper talk; a risk-off equity day (S&P -2.6%); risks: the zloty (EUR/PLN 4.55-4.56), the 2020 GDP flash (29 Jan), the February plan and the 3 Feb MPC."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell WS0429, buy WS0428",
+   "type": "rv_switch",
+   "instruments": [
+    "WS0429",
+    "WS0428"
+   ],
+   "text": "+3bp of yield at similar duration (6.77 → 6.53); 13bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (DS1030, ASW +1bp)",
+   "type": "asw_long",
+   "instruments": [
+    "DS1030"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 34bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. 2021 needs ~42% financed after the 22 Jan sale (MoF); FX on budget accounts EUR 8.82bn at end-December. Moody's A2, S&P A-, Fitch A- (stable); reviews: Fitch 19 Mar, S&P 2 Apr, Moody's 30 Apr."
+  },
+  {
+   "status": "go",
+   "idea": "No-duration spread: WZ1129",
+   "type": "floater",
+   "instruments": [
+    "WZ1129"
+   ],
+   "text": "DM +1bp over WIBOR, 0bp per spread-duration year, +6bp vs same-maturity fixed ASW; 12M carry vs repo +0.34%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~8.6)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0823",
+   "type": "linker",
+   "instruments": [
+    "IZ0823",
+    "DS1023"
+   ],
+   "text": "Breakeven 2.98%; on the central CPI scenario it out-carries the nominal neighbour by −0.40% over 12M; CPI needed to match ≈3.0%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈0.06% vs 1Y POLGB -0.07% (+13bp); sub-1Y POLGBs -0.19 to -0.09%.",
+   "risk": "Hedge from no market forward points were found, so hedges use covered interest parity on 1Y fixings of 27 Jan 2021 (WIBOR 1Y 0.25%, EURIBOR 12M -0.505% ACT/360, 1Y T-bill 0.09%). The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative; verify live forward points before executing."
+  },
+  {
+   "status": "avoid",
+   "idea": "Sub-1Y POLGBs",
+   "type": "sub1y",
+   "instruments": [
+    "PS0421",
+    "OK0521",
+    "PS0721",
+    "DS1021"
+   ],
+   "text": "Yield -0.19 to -0.09% below repo -0.08%: negative carry.",
+   "risk": "Use T-bills, deposits or the hedged EUR alternative."
+  }
+ ]
+}
