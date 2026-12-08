@@ -196,7 +196,7 @@ def select_floaters(master, C, I, base):
     return out, notes
 
 
-def select_quasi(master, C, base):
+def select_quasi(master, C, I, base):
     QB = copy.deepcopy(base.get("quasi_inputs", {}))
     Q = dict(fixed=[], floaters=[], pfr=[], lede="", takeaways_html=[], sources="")
     Q.update({k: v for k, v in QB.items() if k != "fixed"})
@@ -207,6 +207,19 @@ def select_quasi(master, C, base):
     if not p.exists():
         return Q
     QM = load(p)
+    if isinstance(QM, dict) and "lines" in QM:  # D's 2021 format: one record per line with issues and an outstanding path
+        for r in QM["lines"]:
+            if not r.get("isin") or r["maturity"] <= C or (day(r.get("first_issue")) or "9999") > C:
+                continue  # unlisted placements (no ISIN), matured or not yet issued
+            path = [x for x in r.get("outstanding_path") or [] if (day(x.get("published")) or "9999") <= I[:10]]
+            out_bn = path[-1]["cum_bn"] if path else None
+            iss = [x for x in r.get("issues") or [] if (day(x.get("published")) or "9999") <= I[:10] and x.get("yield_pct") is not None]
+            if r.get("coupon_type") == "fixed":
+                Q["fixed"].append([r["ticker"], r["isin"], float(r["coupon"]), r["maturity"], out_bn, None, "", iss[-1]["yield_pct"] if iss else None])
+            else:
+                Q["floaters"].append([r["ticker"], f"{r.get('index', 'floating')} + {r.get('margin') or 0:g}%", r["maturity"], out_bn, None])
+        Q["fixed"].sort(key=lambda r: (not r[0].startswith("FPC"), r[3]))
+        return Q
     rows = QM.get("fixed", QM.get("bonds", [])) if isinstance(QM, dict) else QM
     for r in rows:
         if isinstance(r, list):  # quasi_inputs row convention
@@ -248,7 +261,7 @@ def build(seed_path, out, raw=None, master=None):
         dump(prev / "mof_operations.json", ops)
         FL, fl_notes = select_floaters(master, C, I_full, base)
         dump(prev / "floaters.json", FL)
-        Q = select_quasi(master, C, base)
+        Q = select_quasi(master, C, I_full, base)
         dump(prev / "quasi_inputs.json", Q)
         MI = dict(asof=C, policy={}, money_market={}, irs={"pillars": {}}, curve={"front_anchor": {"tau": 0.25, "rate": None, "weight": 0.5}, "source": ""}, macro={})
         for k, v in base.get("market_inputs", {}).items():
