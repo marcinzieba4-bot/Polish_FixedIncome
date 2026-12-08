@@ -114,7 +114,7 @@ def build(R):
                      for t, x in f['fpc'].items() if x.get('close') is not None},
                 pap=pap_block(R, C, v), pap_close=v['pap_close'])
     if R == '2021-01-04':  # periodic TBSP change effective 30 Dec (communique 28 Dec)
-        spec['index_portfolios'] = str(J / 'index_portfolios_2020-12-30.json')
+        spec['index_portfolios'] = str(REPO / 'data/snapshots/_inputs/2021-master/index_portfolios_2020-12-30.json')
     spec.update(FD.get('_all', {}))
     spec.update(FD.get(R, {}))
     return spec
