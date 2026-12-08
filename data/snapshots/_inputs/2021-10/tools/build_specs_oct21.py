@@ -59,8 +59,8 @@ def market(R, C, I):
     fpc = {t: dict(close=x['close'], vol=x['vol'], traded=x['traded'], last_trade_date=x.get('last_trade_date')) for t, x in (CAT.get(C) or {}).items() if x and x.get('close') is not None}
     cp = CP.get(C) or {}
     rows = cp.get('rows', {})
-    pap = dict(date=f"{dmy(C)} closes ({cp.get('label', 'dated closes')}; US = US Treasury {dmy(C)} curve)",
-               source=cp.get('source', ''), audit_note=cp.get('audit_note', f"Only closes dated {dmy(C)} (columns 1D-12M = closes on the earlier dates)."),
+    pap = dict(date=f"{dmy(C)} closes ({cp.get('label', 'table built from closes dated C: Santander daily, Bundesbank, BoE, US Treasury, MoF Japan, ÁKK; no 2021 PAP/Bloomberg table exists')}; US = US Treasury {dmy(C)} curve)",
+               source=cp.get('source', ''), audit_note=cp.get('audit_note', f"Only closes dated {dmy(C)} and earlier (columns 1D-12M = closes on the earlier dates). DE/UK are fitted curves (Bundesbank, BoE), FR/IT/ES/PT/IE 10Y derived from Santander spreads to Bunds; CZ not obtainable."),
                cols=["close", "1D", "5D", "1M", "3M", "12M"], url=cp.get('url', ''),
                data={k: rows[k] for k in SHOWN if k in rows}, published=cp.get('published', ''))
     b = d['bonds']

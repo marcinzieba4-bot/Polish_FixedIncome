@@ -16,14 +16,14 @@
   "6m": 0.31,
   "1y": 0.48,
   "wibid": {
-   "on": null,
-   "tn": null,
-   "sw": null,
-   "1m": null,
-   "3m": null,
-   "6m": null
+   "on": -0.07,
+   "tn": -0.06,
+   "sw": -0.06,
+   "1m": -0.02,
+   "3m": 0.04,
+   "6m": 0.11
   },
-  "src": "WIBOR fixings of 29 Sep 2021 as printed in the Santander Bank Polska Codziennik of 30 Sep 2021 (WIBOR table headed 29.09.2021); WIBID not available",
+  "src": "WIBOR fixings of 29 Sep 2021 as printed in the Santander Bank Polska Codziennik of 30 Sep 2021 (WIBOR table headed 29.09.2021); WIBID: https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf (GPW Benchmark annual table, scanned image; manual transcription of row 2021-09-29; WIBOR cols = Santander daily 0 mismatches)",
   "src_row_date": "2021-09-29",
   "source_label": "GPW Benchmark WIBOR fixings (as printed in the Santander Bank Polska daily of the report morning)",
   "audit_note": "WIBOR O/N, T/N, S/W and 1M-1Y fixings of the cut-off day (9M not printed)."
@@ -84,11 +84,72 @@
   "table": "189/A/NBP/2021",
   "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-09-20/2021-11-05/"
  },
- "fpc": {},
+ "fpc": {
+  "FPC0725": {
+   "close": 98.84,
+   "vol": 843,
+   "traded": true,
+   "last_trade_date": "2021-09-29"
+  },
+  "FPC0427": {
+   "close": 99.59,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-21"
+  },
+  "FPC0328": {
+   "close": 97.3,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-28"
+  },
+  "FPC0630": {
+   "close": 96.2,
+   "vol": 2,
+   "traded": true,
+   "last_trade_date": "2021-09-29"
+  },
+  "FPC0631": {
+   "close": 98.75,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-27"
+  },
+  "FPC0733": {
+   "close": 96.24,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-23"
+  },
+  "FPC1140": {
+   "close": 95.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-27"
+  },
+  "PFR0325": {
+   "close": 100.8,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-21"
+  },
+  "PFR0627": {
+   "close": 99.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "PFR0330": {
+   "close": 97.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-06"
+  }
+ },
  "pap": {
-  "date": "29 Sep 2021 closes (dated closes; US = US Treasury 29 Sep 2021 curve)",
-  "source": "",
-  "audit_note": "Only closes dated 29 Sep 2021 (columns 1D-12M = closes on the earlier dates).",
+  "date": "29 Sep 2021 closes (table built from closes dated C: Santander daily, Bundesbank, BoE, US Treasury, MoF Japan, ÁKK; no 2021 PAP/Bloomberg table exists; US = US Treasury 29 Sep 2021 curve)",
+  "source": "BUILT (no 2021 PAP/Bloomberg table found): PL = Santander BP 'Codziennik' bond table (DS1023/DS0726/DS0432 closes, daily dated C+1, header = C) with BondSpot fixing fallback (generic: fixed-rate line closest to tenor) for columns before 31 Aug 2021; DE = Bundesbank BBSIS Svensson zero-coupon 2/5/10Y (D.I.ZST.ZI.EUR.S1311.B.A604.RxxXX); USA = US Treasury daily par yield curve (home.treasury.gov); UK = BoE GLC nominal spot curve 2/5/10Y (glcnominalddata.zip); JP = MoF JGB constant-maturity (jgbcme_all.csv); HU = AKK benchmark (reference) yields 3/5/10Y (akk.hu getBenchmark API); FR/IT/ES/PT/IE 10Y only = DERIVED: Santander implied Bund (PL 10Y minus PL-Bund spread) + Santander 10Y spread to Bund (bp); CZ, TR and FR/IT/ES/PT/IE 2Y/5Y: null (not obtainable)",
+  "audit_note": "Only closes dated 29 Sep 2021 and earlier (columns 1D-12M = closes on the earlier dates). DE/UK are fitted curves (Bundesbank, BoE), FR/IT/ES/PT/IE 10Y derived from Santander spreads to Bunds; CZ not obtainable.",
   "cols": [
    "close",
    "1D",
@@ -98,7 +159,346 @@
    "12M"
   ],
   "url": "",
-  "data": {},
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.72,
+     0.73,
+     0.57,
+     0.34,
+     0.33,
+     0.04
+    ],
+    "5Y": [
+     1.52,
+     1.53,
+     1.43,
+     1.12,
+     1.39,
+     0.58
+    ],
+    "10Y": [
+     2.14,
+     2.16,
+     1.98,
+     1.64,
+     1.77,
+     1.3
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.73,
+     -0.72,
+     -0.75,
+     -0.77,
+     -0.68,
+     -0.72
+    ],
+    "5Y": [
+     -0.59,
+     -0.57,
+     -0.66,
+     -0.73,
+     -0.58,
+     -0.74
+    ],
+    "10Y": [
+     -0.24,
+     -0.22,
+     -0.34,
+     -0.45,
+     -0.22,
+     -0.56
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.3,
+     0.31,
+     0.25,
+     0.22,
+     0.27,
+     0.11
+    ],
+    "5Y": [
+     1.01,
+     1.02,
+     0.86,
+     0.79,
+     0.89,
+     0.24
+    ],
+    "10Y": [
+     1.55,
+     1.54,
+     1.32,
+     1.31,
+     1.49,
+     0.66
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.305,
+     0.309,
+     0.2,
+     0.132,
+     0.084,
+     -0.077
+    ],
+    "5Y": [
+     0.582,
+     0.592,
+     0.433,
+     0.318,
+     0.371,
+     -0.082
+    ],
+    "10Y": [
+     0.988,
+     0.995,
+     0.793,
+     0.669,
+     0.832,
+     0.216
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     0.13,
+     0.15,
+     0.01,
+     null,
+     null,
+     null
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     0.82,
+     0.86,
+     0.68,
+     null,
+     null,
+     null
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     0.44,
+     0.45,
+     0.32,
+     null,
+     null,
+     null
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     2.24,
+     2.27,
+     2.2,
+     2.13,
+     1.75,
+     1.4
+    ],
+    "5Y": [
+     2.64,
+     2.66,
+     2.58,
+     2.39,
+     2.12,
+     1.83
+    ],
+    "10Y": [
+     3.23,
+     3.29,
+     3.07,
+     2.94,
+     2.86,
+     2.45
+    ]
+   },
+   "Japonia": {
+    "2Y": [
+     -0.125,
+     -0.129,
+     -0.133,
+     -0.133,
+     -0.114,
+     -0.144
+    ],
+    "5Y": [
+     -0.08,
+     -0.081,
+     -0.108,
+     -0.115,
+     -0.092,
+     -0.109
+    ],
+    "10Y": [
+     0.08,
+     0.084,
+     0.044,
+     0.029,
+     0.07,
+     0.031
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     0.34,
+     0.35,
+     0.24,
+     null,
+     null,
+     null
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     0.17,
+     0.19,
+     0.06,
+     null,
+     null,
+     null
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
   "published": ""
  },
  "pap_close": {
