@@ -45,6 +45,14 @@ def irs_block(R, C):
                    missing_note='7Y not available.', audit_note=f"Carried {dmy(c['C'])} levels: no {dmy(C)} table exists (no daily); bid side; 7Y not available.")
         return irs, c['fra'], None, None
     hdr = dt.date.fromisoformat(C).strftime('%d.%m.%Y')
+    if 'RECONSTRUCTED' in (v.get('irs_gap_note') or ''):  # R-dated daily was a stale copy: C levels = next daily's level minus its change column
+        nxt = dmy((dt.date.fromisoformat(C) + dt.timedelta(days=2)).isoformat())
+        irs = dict(pillars=v['irs'], header=f"{hdr} (reconstructed)",
+                   src_label=(f"LSEG/Refinitiv end-of-day interbank bid rates: {dmy(C)} levels reconstructed as the level minus the day's change column of the Santander Bank Polska"
+                              f" daily (Codziennik) of {nxt}, archived at erste.pl (the {dmy(R)} daily repeated the previous day's tables; a later document read only for values dated {dmy(C)})"),
+                   published=f"reconstructed from the Santander Codziennik of {nxt} (table headed {dt.date.fromisoformat(R).strftime('%d.%m.%Y')} minus change)", short='LSEG bid via the Santander daily, reconstructed',
+                   missing_note='7Y not available.', audit_note=f"{dmy(C)} levels reconstructed (level minus change column of the next daily); bid side; CDS not used; 7Y not published.")
+        return irs, v['fra'], None, v['pl_bund_10y']
     irs = dict(pillars=v['irs'], header=hdr, src_label=SRC.format(d=dmy(R)), published=f"read from the Santander Codziennik of {dmy(R)} (table headed {hdr})",
                short='LSEG bid via the Santander daily', missing_note='7Y not available.',
                audit_note='Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not published by the daily.')
