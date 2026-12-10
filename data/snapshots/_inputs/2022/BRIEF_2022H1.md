@@ -83,6 +83,20 @@ Hard rules for every session:
   - `src/hindsight.py 2022-MM`: the default fixing history is `_inputs/2022-master/fixing_history_*.json`; pass the hindsight files with `--hist`/`--irs`.
   - `src/build_archive.py`: year sections 2026 / 2022 / 2021; previous/next links run from 30 Dec 2021 into 3 Jan 2022.
   - Regression vs 408bec5: 2026-01-02, 2026-06-15, 2026-11-26, 2021-01-04, 2021-06-30, 2021-12-29, 2021-12-30 identical (reports and pit re-runs).
+- **10 Dec 14:15 UTC, D is READY** (`claude/pfi-2022-master`, READY 9113a3e, pushed c09bc68; hindsight files done; details in
+  `_inputs/2022-master/README.md`). Coordinator check: the engine hands over from 2021-master to 2022-master at C 2022-01-03 and the
+  master refresh works through June (bonds enter/leave, WZ resets, quasi rows).
+  - First BondSpot fixings: DS0432 7 Feb, PS0527 7 Mar, OK0724 2 May, WZ1127 23 Jun 2022; WS0447 never fixed in H1. PS0422 leaves after maturity.
+  - TBSP changes: 30 Dec 2021, 31 Jan, 28 Feb, 31 Mar, 29 Apr, 31 May, 30 Jun 2022 (DS0432 enters Feb, PS0527 Mar, OK0724 May; WS0922 leaves
+    after Feb, PS0123 after Jun). New Regulamin from 20 Feb 2022: only the closing time changes (17:15 -> 17:20); eligibility unchanged;
+    still no official stats and no sub-indices.
+  - WZ coupons: Jan/Jul lines 3.21% from 25 Jan; May/Nov lines 6.68% from 25 May (each from its MoF notice, as in the master).
+  - **FPC outstanding correction:** the 2021 master left out same-day additional sales (PLN 6.40bn in total); the 2022 master has the
+    corrected path, so FPC amounts step up in the first 2022-master report (R 4 Jan). M01: state this in NOTES.md as a data correction,
+    not a market event. 2021 reports are not changed now.
+  - The BondSpot page's "Wartosc" is the live TBSP value of the fetch day, so `_tbsp` is null in the 2022 master (the engine ignores it).
+  - MoF results keep `published = null` (same-day assumption); place them by their first dated mention as in 2021.
+  - Merge it now: `git fetch origin claude/pfi-2022-master claude/gracious-hamilton-4c5btw && git merge origin/claude/gracious-hamilton-4c5btw origin/claude/pfi-2022-master`.
 
 ## Roles
 
