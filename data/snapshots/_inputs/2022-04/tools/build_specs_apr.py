@@ -1,0 +1,100 @@
+"""Assemble the April 2022 day specs (market part) from research/fixings.json + curves_pap_1/2.json; merge the per-day narrative
+from SP/apr/facts_days.json (write_facts_apr.py). Same rules as build_specs_dec.py (2021):
+- no POLSTR: "polstr": null (overnight row = WIBOR O/N); WIBOR T/N carried in the wibor block;
+- IRS/FRA/CDS/PL-Bund = Santander Bank Polska daily (Codziennik) archived at erste.pl (bid, LSEG/Refinitiv end of day), tables headed C;
+- R 19 Apr (C 14 Apr): the Good Friday daily of 15 Apr carries the 14 Apr tables (the 19 Apr daily is headed 18.04 = holiday prints);
+- R 1 Apr loads the 31 Mar 2022 TBSP portfolio (effective 31 Mar = its C). PS0422 matures 25 Apr (master refresh).
+usage: python build_specs_apr.py [SP]"""
+import json, datetime as dt, pathlib, sys
+REPO = pathlib.Path(__file__).resolve().parents[5]
+IN = REPO / 'data/snapshots/_inputs/2022-04'
+RS = IN / 'research'
+SP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/080821675867/scratchpad')
+J = SP / 'apr'
+sys.path.insert(0, str(REPO / 'src'))
+from analytics import add_bdays  # noqa: E402
+FX = json.load(open(RS / 'fixings.json'))
+CV = {**json.load(open(RS / 'curves_pap_1.json')), **json.load(open(RS / 'curves_pap_2.json'))}
+CAL = {r['R']: r for r in json.load(open(REPO / 'data/snapshots/_inputs/2022-master/calendar_2022H1.json'))['reports']}
+FD = json.load(open(J / 'facts_days.json')) if (J / 'facts_days.json').exists() else {}
+PLN = dict(PL='Polska', HU='Węgry', CZ='Czechy', IE='Irlandia', IT='Włochy', PT='Portugalia', ES='Hiszpania', DE='Niemcy', FR='Francja', UK='Wielka Brytania')  # TR dropped: 10Y row frozen all month
+DAYS = ['2022-03-31', '2022-04-01', '2022-04-04', '2022-04-05', '2022-04-06', '2022-04-07', '2022-04-08', '2022-04-11', '2022-04-12', '2022-04-13', '2022-04-14',
+        '2022-04-19', '2022-04-20', '2022-04-21', '2022-04-22', '2022-04-25', '2022-04-26', '2022-04-27', '2022-04-28', '2022-04-29']
+HOL = ('2022-04-15', '2022-04-18')
+SRC = "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of {d}, archived at erste.pl"
+
+
+def dmy(d):
+    d = dt.date.fromisoformat(d); return f"{d.day} {d:%b %Y}"
+
+
+def bday2(d):
+    d = dt.date.fromisoformat(d); n = 0
+    while n < 2:
+        d += dt.timedelta(days=1); n += d.weekday() < 5
+    return d.isoformat()
+
+
+def daily_date(R):
+    return '2022-04-15' if R == '2022-04-19' else R
+
+
+def irs_block(R, C):
+    v = CV[R]; dd = daily_date(R)
+    hdr = dt.date.fromisoformat(C).strftime('%d.%m.%Y')
+    note = " (Good Friday edition; the 19 Apr daily carries 18 Apr holiday prints)" if dd != R else ""
+    irs = dict(pillars=v['irs'], header=hdr, src_label=SRC.format(d=dmy(dd)) + note, published=f"read from the Santander Codziennik of {dmy(dd)} (table headed {hdr})",
+               short='LSEG bid via the Santander daily', missing_note='7Y not available.',
+               audit_note='Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not published by the daily.')
+    return irs, v['fra'], v['cds5y'], v['pl_bund_10y']
+
+
+if __name__ == '__main__':
+    (J / 'specs').mkdir(parents=True, exist_ok=True)
+    for R in DAYS:
+        cal = CAL[R]; C = cal['C']; I = cal['I'][:10]
+        v = CV[R]; f = FX['by_date'][C]
+        pt = v['pap_table']
+        alts = [k for k in v if k.startswith('pap_table_') and isinstance(v[k], dict) and v[k].get('rows')]
+        if alts and sum(bool(r.get('after_C')) for r in pt['rows'].values()) > 3:
+            pt = v[alts[0]]
+        data, stamps = {}, {}
+        for code, row in pt['rows'].items():
+            if code not in PLN or row.get('live'):
+                continue
+            name = PLN[code]; data[name] = {}
+            for ten in ('2Y', '3Y', '5Y', '10Y'):
+                arr = row.get(ten)
+                if not isinstance(arr, list):
+                    continue
+                arr = list(arr)
+                if row.get('after_C'):
+                    d1 = (row.get('d1') or {}).get('y' + ten[:-1])
+                    arr = [d1, None] + arr[2:]
+                data[name][ten] = arr
+                st = row.get('stamp')
+                stamps[f"{name} {ten[:-1]}-letnie"] = st if isinstance(st, str) else (st[0] if isinstance(st, list) and st else 'not stamped')
+            if not data[name]:
+                data.pop(name)
+        K = json.load(open(J / f"raw/core_{C.replace('-', '')}.json"))
+        ud = max(d for d in K['ust'] if d <= C); u = K['ust'][ud]
+        data['USA'] = {'2Y': [u['2 Yr'], None, None, None, None, None], '5Y': [u['5 Yr'], None, None, None, None, None], '10Y': [u['10 Yr'], None, None, None, None, None]}
+        extra = v.get('pap_extra', '')
+        pap = dict(date=f"{dmy(C)} closes (PAP/Bloomberg table published {pt['published']}{extra}; US = US Treasury {dmy(ud)} curve{'' if ud == C else ' (no Treasury session on ' + dmy(C) + ')'}; live US/Japan quotes excluded)",
+                   source="PAP Biznes/Bloomberg 'Rentowności obligacji wybranych państw' (strefainwestorow.pl) of the report morning; US from the US Treasury par curve",
+                   audit_note=f"Only rows stamped {dmy(C)} (or the previous close where a market was shut) are used; live quotes dropped.",
+                   cols=["close", "1D", "5D", "1M", "3M", "12M"], url=pt['url'], data=data, row_stamps=stamps, published=pt['published'])
+        irs, fra, cds, spr = irs_block(R, C)
+        t2 = add_bdays(dt.date.fromisoformat(C), 2).isoformat()  # settlement of a trade at the C close (engine convention)
+        sn = "normal T+2" if t2 == bday2(C) else f"T+2 = {dmy(t2)} (no session on {', '.join(dmy(x) for x in HOL if C < x < t2)})"
+        spec = dict(report_date=R, market_cutoff=C, info_cutoff=I, settlement_note=sn,
+                    wibor=f['wibor'], polstr=None, irs=irs, fra=fra, cds5y=cds, pl_bund_10y=spr,
+                    euribor=f['euribor'], pribor=f['pribor'], bubor=f['bubor'], fx=f['nbp_fx'],
+                    fpc={t: dict(close=x['close'], vol=x['vol'], traded=x['traded'], last_trade_date=x.get('last_trade_date')) for t, x in f['fpc'].items() if x.get('last_trade_date')},  # PFR lines never traded on Catalyst: listed unpriced by quasi.py
+                    pap=pap, pap_close=v['pap_close'])
+        if R == '2022-04-01':
+            spec['index_portfolios'] = 'data/snapshots/_inputs/2022-master/index_portfolios_2022-03-31.json'
+        spec.update(FD.get('_all', {}))
+        spec.update(FD.get(R, {}))
+        json.dump(spec, open(J / f"specs/{R}.json", 'w'), indent=1, ensure_ascii=False)
+        print(R, C, sn, 'irs', irs['header'], list(irs['pillars'].values())[:3], 'fra', fra.get('1x4'), fra.get('9x12'), 'pap rows', len(data))
