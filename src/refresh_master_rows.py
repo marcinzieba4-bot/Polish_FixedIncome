@@ -13,8 +13,8 @@ For each snapshot (facts.json market_cutoff C / info_cutoff I):
   * facts.json audit: "Index portfolios..." as_of follows the snapshot's index_portfolios.json effective date, and "WZ coupons"
     as_of/note follow floaters.json, but only where the row still carries a stale engine-generated value (hand-written text
     from audit_updates is left alone).
-pit_snapshot.py applies the same refresh every day for snapshots the 2020-21 master covers (C between 24 Aug 2020 and
-31 Dec 2021, or quasi_inputs.json "_master" set); the 2026 series is never touched.
+pit_snapshot.py applies the same refresh every day for snapshots a year master covers (MASTERS below: 2021-master for C between
+24 Aug 2020 and 31 Dec 2021, 2022-master for C in 2022; or quasi_inputs.json "_master" set); the 2026 series is never touched.
 """
 from __future__ import annotations
 
@@ -24,8 +24,20 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DEFAULT_MASTER = ROOT / "data" / "snapshots" / "_inputs" / "2021-master"
-MASTER_SPAN = ("2020-08-24", "2021-12-31")
+_IN = ROOT / "data" / "snapshots" / "_inputs"
+# year masters: (first C, last C, folder). A snapshot whose C falls in a span is refreshed from that folder; a "_master" that names
+# one of these folders but does not cover C (a chain crossing a year end, e.g. 30 Dec 2021 -> 3 Jan 2022) hands over to the one that does.
+MASTERS = (("2020-08-24", "2021-12-31", _IN / "2021-master"), ("2022-01-01", "2022-12-31", _IN / "2022-master"))
+DEFAULT_MASTER = MASTERS[0][2]
+MASTER_SPAN = MASTERS[0][:2]
+
+
+def registered_master(C):
+    """Year master whose span covers C and that exists, else None (the 2026 series)."""
+    for a, b, p in MASTERS:
+        if a <= C <= b and (p / "quasi_master.json").exists():
+            return p
+    return None
 
 
 def dmy(d):
@@ -38,10 +50,11 @@ def master_for(Q, C):
     if Q.get("_master"):
         p = pathlib.Path(Q["_master"])
         p = p if p.is_absolute() else ROOT / p
+        for a, b, m in MASTERS:
+            if p.resolve() == m.resolve() and not a <= C <= b:
+                return registered_master(C)
         return p if (p / "quasi_master.json").exists() else None
-    if MASTER_SPAN[0] <= C <= MASTER_SPAN[1] and (DEFAULT_MASTER / "quasi_master.json").exists():
-        return DEFAULT_MASTER
-    return None
+    return registered_master(C)
 
 
 def refresh_quasi(Q, master, C, I):

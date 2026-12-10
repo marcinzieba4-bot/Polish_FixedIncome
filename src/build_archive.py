@@ -2,9 +2,10 @@
 
 Usage: python src/build_archive.py
   - reads every data/snapshots/YYYY-MM-DD/ that has dist/index.html (built by build_report.py)
-  - writes dist/archive/index.html: one section per series year (newest first: 2026, 2021), each with its month
+  - writes dist/archive/index.html: one section per series year (newest first: 2026, 2022, 2021), each with its month
     navigation, two charts and one row per report (key numbers + link)
-  - injects a nav bar (previous / archive / next report, staying inside the report's year) into each report's
+  - injects a nav bar (previous / archive / next report, following a run of consecutive reports: 2021 runs on into H1 2022,
+    2026 stands alone) into each report's
     dist/index.html and an "archive" link into dist/dashboard/index.html (idempotent, between <!--pfi-nav--> markers)
 Publish with src/publish_site.py.
 """
@@ -254,7 +255,7 @@ NAV_CSS = ("display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;f
 
 
 def nav_html(prev, nxt, year=None, newest=True):
-    """Links stay inside one series year; the end of an older series says so instead of pointing at the next year."""
+    """Links stay inside one run of consecutive reports; the end of an older run says so instead of pointing at a later series."""
     p = f'<a href="{BASE}/{prev}">← {dmy(prev)}</a>' if prev else f'<span style="color:var(--muted)">← first report{" of the " + year + " series" if year and not newest else ""}</span>'
     n = (f'<a href="{BASE}/{nxt}">{dmy(nxt)} →</a>' if nxt else
          ('<span style="color:var(--muted)">latest report →</span>' if newest else f'<span style="color:var(--muted)">last report of the {year} series →</span>'))
@@ -279,11 +280,18 @@ def main():
         groups.setdefault(x["report"][:4], []).append(x)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page(groups))
-    newest = max(groups)
-    for y in groups:
-        names = [x["report"] for x in groups[y]]
-        for i, n in enumerate(names):
-            inject(SNAP / n / "dist" / "index.html", nav_html(names[i - 1] if i else None, names[i + 1] if i + 1 < len(names) else None, y, y == newest),
+    # previous/next links follow a run of consecutive reports (at most 10 days apart): a series that continues into the next
+    # year (2021 -> H1 2022) links across the year end; separate series (2022 -> 2026) do not
+    runs = []
+    for x in rows:
+        d = dt.date.fromisoformat(x["report"])
+        if runs and (d - dt.date.fromisoformat(runs[-1][-1])).days <= 10:
+            runs[-1].append(x["report"])
+        else:
+            runs.append([x["report"]])
+    for run in runs:
+        for i, n in enumerate(run):
+            inject(SNAP / n / "dist" / "index.html", nav_html(run[i - 1] if i else None, run[i + 1] if i + 1 < len(run) else None, n[:4], run is runs[-1]),
                    '<div class="wrap" id="app">')
     dash = ROOT / "dist" / "dashboard" / "index.html"
     if dash.exists():
