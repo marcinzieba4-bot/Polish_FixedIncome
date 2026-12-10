@@ -10,7 +10,8 @@ Usage: python src/seed_snapshot.py SEED_SPEC.json OUT_DIR [RAW_DIR] [--master DI
   RAW_DIR   = holds bondspot_<C>.json (fetch_bondspot.py), core_<C>.json (fetch_core_asof.py) and optionally hist.json
               (fetch_history.py). Without hist.json the master fixing history (fixing_history_*.json) is used.
               May also be given as "raw" in the seed spec (path relative to the repository root).
-  --master  = master-data folder (default: "master" in the seed spec, else data/snapshots/_inputs/2021-master).
+  --master  = master-data folder (default: "master" in the seed spec, else data/snapshots/_inputs/<year of C>-master if it exists,
+              else data/snapshots/_inputs/2021-master).
 
 What is selected from the masters, as of the market cut-off C and the information cut-off I:
   bonds_static.json     fixed-rate lines (bonds_master "bonds") already on the BondSpot fixing by C (first_fixing <= C,
@@ -244,7 +245,8 @@ def build(seed_path, out, raw=None, master=None):
     base = seed.get("base", {})
     C, R, I = seed["market_cutoff"], seed["report_date"], seed["info_cutoff"]
     I_full = seed.get("info_cutoff_time", I)
-    master = pathlib.Path(master or (ROOT / seed["master"] if seed.get("master") else DEFAULT_MASTER))
+    ym = ROOT / "data" / "snapshots" / "_inputs" / f"{C[:4]}-master"  # default: the master of C's year, else 2021-master
+    master = pathlib.Path(master or (ROOT / seed["master"] if seed.get("master") else (ym if (ym / "bonds_master.json").exists() else DEFAULT_MASTER)))
     raw = pathlib.Path(raw or (ROOT / seed["raw"]))
     out = pathlib.Path(out)
     tmp = pathlib.Path(tempfile.mkdtemp(prefix=f"seed_{R}_"))
