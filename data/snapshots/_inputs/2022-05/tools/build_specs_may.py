@@ -35,9 +35,30 @@ def bday2(d):
     return d.isoformat()
 
 
+# R 4 May: the daily's tables are headed 03.05 (Polish holiday; London/NY open); the C = 2 May levels are implied by level minus change
+IMPLIED_0504 = dict(irs={'1': 7.44, '2': 7.21, '3': 6.92, '4': 6.69, '5': 6.49, '7': None, '8': 6.11, '10': 5.96},
+                    fra={'1x4': 7.0, '3x6': 7.64, '6x9': 7.66, '9x12': 7.64, '3x9': 7.86, '6x12': 7.85}, cds5y=92, pl_bund_10y=547)
+
+
 def irs_block(R, C):
     v = CV[R]
+    if all(x is None for x in v['irs'].values()):  # R 2 May: no Santander daily dated 2 May (long weekend): carry the 28 Apr tables
+        c = CV['2022-04-29']; hdr = dt.date.fromisoformat(c['C']).strftime('%d.%m.%Y')
+        why = (f" (no Santander daily was published on 2 May 2022 (long May weekend) and no other bank daily with {dmy(C)} IRS/FRA tables was found;"
+               f" the tables headed {hdr} are carried, so these are {dmy(c['C'])} levels, not {dmy(C)} levels; CDS and the 10Y spread are not used)")
+        irs = dict(pillars=c['irs'], header=f"{hdr} (carried)", src_label=SRC.format(d=dmy('2022-04-29')) + why,
+                   published=f"read from the Santander Codziennik of 29 Apr 2022 (table headed {hdr}; carried)", short='LSEG bid via the Santander daily, carried',
+                   missing_note='7Y not available.', audit_note=f"Carried {dmy(c['C'])} levels: no {dmy(C)} table exists; bid side; 7Y not available.")
+        return irs, c['fra'], None, None
     hdr = dt.date.fromisoformat(C).strftime('%d.%m.%Y')
+    if R == '2022-05-04':
+        o = IMPLIED_0504
+        irs = dict(pillars=o['irs'], header=f"{hdr} (implied)",
+                   src_label=SRC.format(d=dmy(R)) + " (its tables are headed 03.05.2022, the Polish holiday; the 2 May levels are the published levels minus the published one-day changes, +/-1bp rounding)",
+                   published=f"read from the Santander Codziennik of {dmy(R)} (table headed 03.05.2022; {hdr} levels = level minus change)",
+                   short='LSEG bid via the Santander daily (2 May implied)', missing_note='7Y not available.',
+                   audit_note='C-dated levels implied from the 03.05 table (level minus change); bid side; 7Y not published by the daily.')
+        return irs, o['fra'], o['cds5y'], o['pl_bund_10y']
     miss = [k for k, x in v['irs'].items() if x is None]
     mn = (', '.join(f'{k}Y' for k in miss) + ' not available.') if miss else ''
     irs = dict(pillars=v['irs'], header=hdr, src_label=SRC.format(d=dmy(R)), published=f"read from the Santander Codziennik of {dmy(R)} (table headed {hdr})",
