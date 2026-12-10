@@ -5,10 +5,11 @@ Covers 24 Aug 2020 - 30 Jun 2022 (extends `_inputs/2021-master/`, same file set 
 
 | File | Status | Content |
 |---|---|---|
-| `calendar_2022H1.json` | sessions done; holidays/CB pending | 124 report rows (R, C, I, window, T+2, tz, NY gap, entry-seed roles), non-session weekdays, BondSpot fixing sessions 24 Aug 2020 - 14 Oct 2022 |
+| `calendar_2022H1.json` | done | 124 report rows (R, C, I, window, T+2, tz, NY gap, entry-seed roles), non-session weekdays, BondSpot fixing sessions 24 Aug 2020 - 14 Oct 2022; PL/US/UK/DE/CZ/HU 2022 holidays; NBP/ECB/FOMC/CNB/MNB/BoE 2022 schedules as first published + dated changes (notes: `research/notes_calendar.md`) |
 | `fixing_history_2020-08-24_2022-06-30.json` | done | `{date: {_tbsp, ticker: [fix_price, fix_yld]}}`, 465 sessions; 2020-2021 identical to the 2021 master (except `_tbsp`, see below) |
 | `bondspot_fixing_full_2020-08-24_2022-06-30.json` | done | full BondSpot fixing rows per session |
 | `bonds_master.json` | done | every bond on the fixing 24 Aug 2020 - 30 Jun 2022 + lines sold but never fixed |
+| `index_portfolios_YYYY-MM-DD.json` | done | 7 TBSP.Index changes in force for H1 2022 reports: 2021-12-30 (copy of 2021), 2022-01-31, 02-28, 03-31, 04-29, 05-31, 06-30; key TBSP.Index only; official stats null (none printed); `published_time` = PDF HTTP Last-Modified (17:17-18:05). Entries: DS0432 (Feb), PS0527 (Mar), OK0724 (May); exits: WS0922 (after 28 Feb), PS0123 (after 30 Jun); no change of composition in Jan and Apr - see each file's changes_vs. New Regulamin (res. 9/2022 of 21 Jan 2022, in force 20 Feb 2022, on the website by 27 Jan 12:45): only change = closing value 17:15 -> 17:20 (applied from 20 Jan per notice 20 Jan 17:39); eligibility, PLN 5bn threshold, exit rule and holdings date unchanged, so replica buckets keep their rule. No sub-indices in H1 2022. Units match MoF outstanding (settlement basis) except Mar 2022 DS0432/PS0527 (+29 Mar OB transfers counted). Notes: `research/notes_index.md`. |
 | `mof_operations_master.json` | done | every MoF wholesale operation 9 Jul 2020 - 30 Jun 2022 (136 rows; 2020-21 rows identical to the 2021 master), row schema as 2021; `published` null = same-day assumption. No T-bills in the range (Bony_Skarbowe.xls: last sale 27 Apr 2020, next sales from 2025). |
 
 ## New lines / redemptions on the BondSpot fixing in H1 2022 (from the archive scan)
