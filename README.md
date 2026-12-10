@@ -122,6 +122,11 @@ python data/snapshots/_inputs/2021/tools/aggregate_hindsight.py              # y
 The year review (what the reports said vs what happened, scored at 1M and 3M) is
 `data/snapshots/_inputs/2021/HINDSIGHT_2021.md`; hindsight files use later data and are never shown inside a report.
 
+### 2022 second-half series
+
+The July–December 2022 pre-open replay covers 127 Warsaw sessions and follows the same prior-close and publication cutoffs.
+[Rebuild steps, coverage and the half-year review](data/snapshots/_inputs/2022-H2/README.md) are stored with the month inputs.
+
 ### Daily archive
 
 `python src/build_archive.py` builds `dist/archive/index.html` (all point-in-time reports by month with key numbers and two

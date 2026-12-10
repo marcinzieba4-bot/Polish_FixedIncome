@@ -285,8 +285,8 @@ def main(asof: dt.date, snapdir=None):
         print({k: round(v, 2) if isinstance(v, float) else v for k, v in x.items()})
     print("hist", hs[0], hs[-1], len(hs))
     for r in swapped:
-        print(f"{r['code']} {r['tenor']:>3} y={r['y']:.2f} swap={r['swap']:.2f} ASW={r['asw']:6.0f} (1m {r['asw_1m']:5.0f}, 12m {r['asw_12m']:5.0f}) "
-              f"toPLN={r['to_pln']:.2f} toEUR={r['to_eur']:.2f} vsPL={r['vs_pl_bp']:6.0f}")
+        print(f"{r['code']} {r['tenor']:>3} y={r['y']:.2f} swap={r['swap']:.2f} ASW={r['asw']:6.0f} (1m {r['asw_1m']}, 12m {r['asw_12m']}) "
+              f"toPLN={r['to_pln']:.2f} toEUR={r['to_eur']:.2f} vsPL={r['vs_pl_bp']}")
 
 
 if __name__ == "__main__":

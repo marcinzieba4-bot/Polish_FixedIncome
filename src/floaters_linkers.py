@@ -189,11 +189,24 @@ def main(asof: dt.date, snap=None):
         be = ((1 + n / 100) / (1 + ry / 100) - 1) * 100
         # nearest nominal for the 12M comparison
         near = min(fixed, key=lambda x: abs(x["ttm"] - T))
-        real_carry = (b.clean_from_yield(ry / 100, add_months(settle, 12)) - clean + rc) / (clean + b.accrued(settle)) * 100
-        sc = {k: real_carry + v for k, v in cpi_sc.items()}
+        horizon = add_months(settle, 12)
+        dirty = clean + b.accrued(settle)
+        if b.maturity <= horizon:
+            # At redemption the real principal and coupon are paid; assume zero
+            # reinvestment thereafter. Inflation exposure ends at redemption.
+            payoff = sum(amount for _, _, amount in b.flows(settle))
+            real_carry = (payoff / dirty - 1) * 100
+            exposure = (b.maturity - settle).days / (horizon - settle).days
+        else:
+            real_carry = (b.clean_from_yield(ry / 100, horizon) - clean + rc) / dirty * 100
+            exposure = 1.0
+        sc = {k: real_carry + ((1 + v / 100) ** exposure - 1) * 100 for k, v in cpi_sc.items()}
+        realized_cpi_needed = near["h12"]["total"] - real_carry
+        annual_cpi_needed = ((1 + realized_cpi_needed / 100) ** (1 / exposure) - 1) * 100
         lk.append(dict(ticker=tk, maturity=mat, ttm=T, real_coupon=rc, clean=clean, src=src, bid_ask=ba, outstanding_bn=out_bn,
                        real_yield=ry, real_mod=r["mod"], nominal_fit=n, breakeven=be, nominal_peer=near["ticker"],
                        nominal_peer_12m=near["h12"]["total"], real_carry_12m=real_carry, total_12m=sc,
+                       cpi_needed_12m=annual_cpi_needed, inflation_exposure_years=exposure,
                        vs_nominal_12m={k: v - near["h12"]["total"] for k, v in sc.items()},
                        be_bid_ask_bp=(ba / r["mod"] * 100) if ba else None))
 

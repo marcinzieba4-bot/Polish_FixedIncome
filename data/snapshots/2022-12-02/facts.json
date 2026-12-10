@@ -1,0 +1,90 @@
+{
+ "report_date": "2022-12-02",
+ "market_cutoff": "2022-12-01",
+ "info_cutoff": "2022-12-01",
+ "policy": {
+  "nbp_reference": 6.75,
+  "pricing_text": "12M FRAs price roughly 68bp of NBP cuts."
+ },
+ "macro": {
+  "cpi": {
+   "v": 17.4,
+   "m": "2022-11 (flash)"
+  }
+ },
+ "calendar": {
+  "events": []
+ },
+ "audit": [
+  {
+   "input": "POLGB fixing and session",
+   "as_of": "2022-12-01",
+   "published": "2022-12-01",
+   "source": "https://www.bondspot.pl/fixing_obligacji?date=20221201&month=12&year=2022&type=2",
+   "note": "Second fixing and final session checked against document dates. Current TBSP sidebar excluded."
+  },
+  {
+   "input": "Index portfolios",
+   "as_of": "2022-11-30",
+   "published": "2022-11-28",
+   "source": "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfele_obligacji_2022_11_28.pdf",
+   "note": "Latest verified portfolio in force and known by the information cut-off."
+  },
+  {
+   "input": "MoF auctions",
+   "as_of": "2022-12-01",
+   "published": "same-day assumption",
+   "source": "https://www.gov.pl/web/finanse/bony-i-obligacje-hurtowe1",
+   "note": "Historical transaction rows only through the cut-off. Same-day release assumed where timestamp unavailable."
+  },
+  {
+   "input": "PLN IRS, FRA and WIBOR",
+   "as_of": "2022-12-01",
+   "published": "2022-12-02",
+   "source": "https://www.erste.pl/regulation_file_server/time20221202085921/download?id=164813&lang=pl_PL",
+   "note": "Only the explicitly dated prior-close table is used. Archive upload: 2022-12-02T08:59:21"
+  },
+  {
+   "input": "NBP reference",
+   "as_of": "2022-11-09",
+   "published": "2022-11-09",
+   "source": "https://strefainwestorow.pl/wiadomosci/20221109/rpp-utrzymala-wszystkie-stopy-procentowe-nbp-na-niezmienionym-poziomie",
+   "note": "The Monetary Policy Council kept all NBP rates unchanged. The reference rate remained 6.75%."
+  },
+  {
+   "input": "Poland CPI",
+   "as_of": "2022-11 (flash)",
+   "published": "2022-11-30 10:02",
+   "source": "https://strefainwestorow.pl/wiadomosci/20221130/inflacja-w-listopadzie-wyniosla-rdr-174-proc-a-mdm-07-proc-gus",
+   "note": "GUS flash: November CPI rose 17.4% year on year and 0.7% month on month. The PAP consensus had been 18.0% and 1.1%, respectively."
+  },
+  {
+   "input": "EURIBOR",
+   "as_of": "2022-12-01",
+   "published": "2022-12-01",
+   "source": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "PRIBOR",
+   "as_of": "2022-12-01",
+   "published": "2022-12-01",
+   "source": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2022",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "BUBOR",
+   "as_of": "2022-12-01",
+   "published": "2022-12-01",
+   "source": "https://www.mnb.hu/letoltes/bubor2.xls",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "Catalyst BGK/PFR closes",
+   "as_of": "2022-12-01",
+   "published": "2022-12-01",
+   "source": "https://gpwcatalyst.pl/pub/CATALYST/statystyki/statystyki_dzienne/catalyst_20221201.xls",
+   "note": "Only dated trades through the close. Carried last trades are marked with their original date."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "asof": "2022-07-19",
+ "money_market": {
+  "wibor_3m": 7.01,
+  "wibor_6m": 7.3,
+  "wibor_1y": 7.45,
+  "funding_rate": 6.1,
+  "overnight_label": "WIBOR O/N 6.33",
+  "repo_label": "special repo starting within one day, <= 3 days",
+  "source": "BondSpot session and Santander dated table, 2022-07-19"
+ },
+ "irs": {
+  "pillars": {
+   "1": 7.6,
+   "2": 7.37,
+   "3": 6.96,
+   "4": 6.64,
+   "5": 6.46,
+   "8": 6.22,
+   "10": 6.23
+  },
+  "asof": "2022-07-19",
+  "source": "https://www.erste.pl/regulation_file_server/time20220720090326/download?id=164434&lang=pl_PL",
+  "short_source": "2022-07-19 (Refinitiv via Santander)"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": 6.46,
+   "weight": 0.5
+  },
+  "source": "NSS fit to BondSpot; front anchor from dated short POLGB fixings"
+ },
+ "policy": {
+  "nbp_reference": 6.5,
+  "pricing_text": "12M FRAs price roughly 50bp of NBP hikes."
+ }
+}

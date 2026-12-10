@@ -82,6 +82,11 @@ def main(asof, snap=None):
         print("no priced quasi line")
         return
     avg_sp = sum(r["spread_polgb_bp"] for r in fixed) / len(fixed)
+    if QI:
+        Q = dict(asof=asof.isoformat(), lede=QI["lede"], bonds=rows + fl + pfr,
+                 avg_spread_bp=avg_sp, takeaways_html=QI.get("takeaways_html", []), sources=QI["sources"])
+        (snap / "quasi.json").write_text(json.dumps(Q, indent=1, ensure_ascii=False))
+        return
     fresh = [r for r in fixed if "stale" not in r["note"]] or fixed
     best = max(fresh, key=lambda r: r["spread_polgb_bp"])
     widest_asw = max(fixed, key=lambda r: r["asw_bp"])
