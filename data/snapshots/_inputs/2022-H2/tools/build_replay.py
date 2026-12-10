@@ -358,7 +358,7 @@ def archive_row(fact, bench, analysis, fra, funding, irs, ideas):
                 carry=carry, rv=rv, asw_idea=None)
 
 
-def build(root, engine, master, output, month_filter):
+def build(root, engine, master, output, month_filter, requested_reports=(), recovered=None):
     sys.path.insert(0, str(engine / 'src'))
     import analytics
     import auction_study
@@ -402,6 +402,8 @@ def build(root, engine, master, output, month_filter):
         prior = report_date
         if month_filter and report_date.month != month_filter:
             continue
+        if requested_reports and report not in requested_reports:
+            continue
         if cutoff not in market:
             summary.append(dict(report=report, cutoff=cutoff, mode='missing', gaps=['verified BondSpot close absent']))
             continue
@@ -409,6 +411,11 @@ def build(root, engine, master, output, month_filter):
         catalyst_path = root / '08' / 'raw' / f'catalyst_{cutoff.replace("-", "")}.json'
         catalyst = load(catalyst_path) if catalyst_path.is_file() else {}
         row = trusted_market(report, cutoff, santander)
+        recovery = (recovered or {}).get(report)
+        if recovery:
+            if row or recovery['market_cutoff'] != cutoff or not recovery.get('audit_note'):
+                raise ValueError(f'Unexpected recovery override for {report}')
+            row = recovery
         wibor = row.get('wibor', {})
         override = wibor_overrides.get(cutoff, {})
         if override and not wibor:
@@ -442,7 +449,13 @@ def build(root, engine, master, output, month_filter):
                              source='https://www.gov.pl/web/finanse/bony-i-obligacje-hurtowe1',
                              note='Historical transaction rows only through the cut-off. Same-day release assumed where timestamp unavailable.'),
                     ])
-        if row:
+        if recovery:
+            fact['audit'].append(dict(input='PLN IRS and FRA recovery', as_of=cutoff, published=row['publication_date'],
+                                      source=row['source'], note=row['audit_note']))
+            basis = row.get('wibor_basis') or 'WIBOR reference-date check recorded in the recovery inputs.'
+            fact['audit'].append(dict(input='WIBOR', as_of=cutoff, published=cutoff,
+                                      source=row.get('wibor_source') or override.get('source') or row['source'], note=basis))
+        elif row:
             fact['audit'].append(dict(input='PLN IRS, FRA and WIBOR', as_of=cutoff, published=row['publication_date'],
                                       source=row['source'], note='Only the explicitly dated prior-close table is used. Archive upload: ' + row['archive_stamp']))
         elif wibor:
@@ -493,7 +506,8 @@ def build(root, engine, master, output, month_filter):
                                                     funding_rate=round(funding['funding'], 3),
                                                     overnight_label=f"WIBOR O/N {wibor['on']:.2f}" if wibor.get('on') is not None else '',
                                                     repo_label=funding['rule'], source=f'BondSpot session and Santander dated table, {cutoff}'),
-                      irs=dict(pillars=pln, asof=cutoff, source=row['source'], short_source=f'{cutoff} (Refinitiv via Santander)'),
+                      irs=dict(pillars=pln, asof=cutoff, source=row['source'],
+                               short_source=f'{cutoff} (recovered prior-close data)' if recovery else f'{cutoff} (Refinitiv via Santander)'),
                       curve=dict(front_anchor=dict(tau=.25, rate=anchor, weight=.5), source='NSS fit to BondSpot; front anchor from dated short POLGB fixings'),
                       policy=policy)
             dump(out / 'market_inputs.json', mi)
@@ -527,6 +541,16 @@ def build(root, engine, master, output, month_filter):
             build_report.main(out)
             path = out / 'dist' / 'index.html'
             body = path.read_text().replace('<section class="card" id="auctions">', supplement + '<section class="card" id="auctions">', 1)
+            if recovery:
+                status = 'Estimated prior-close swap inputs' if recovery.get('reconstructed') else 'Recovered prior-close swap inputs'
+                notice = (f'<p class="note"><b>{status}.</b> {html.escape(row["audit_note"])} '
+                          f'{source_link("Source", row["source"])}.</p>')
+                if fra is None:
+                    observed = ', '.join(f'{tenor} at {rate:.2f}%' for tenor, rate in row.get('fra', {}).items())
+                    notice += ('<p class="note">The 9x12 FRA and the NBP pricing estimate that depends on it are unavailable.'
+                               + (f' Other estimated FRA points from the source chart are {html.escape(observed)}.' if observed else '')
+                               + ' Swap rates between published pillars are interpolated. Asset-swap and floater metrics based on those rates are model estimates.</p>')
+                body = body.replace('<nav class="toc"', notice + '<nav class="toc"', 1)
             path.write_text(body)
             mode = 'desk'
         else:
@@ -535,7 +559,10 @@ def build(root, engine, master, output, month_filter):
             (out / 'ideas.json').unlink(missing_ok=True)
             fallback_page(out, engine, fact, bonds, bench, good_indices, supplement, gaps, mark, funding)
             mode = 'market-close'
-        summary.append(dict(report=report, cutoff=cutoff, mode=mode, gaps=gaps))
+        if recovery and mode == 'desk' and fra is None:
+            gaps.append('Prior-close 9x12 FRA unverified')
+        summary.append(dict(report=report, cutoff=cutoff, mode=mode, gaps=gaps,
+                            **({'swap_recovery': 'estimated' if recovery.get('reconstructed') else 'observed'} if recovery and mode == 'desk' else {})))
         ideas = load(out / 'ideas.json')['ideas'] if (out / 'ideas.json').is_file() else []
         index.append(archive_row(fact, bench, a, fra, funding, pln, ideas))
     suffix = f'-{month_filter:02}' if month_filter else ''
@@ -551,8 +578,12 @@ def main():
     parser.add_argument('master', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--month', type=int, choices=range(7, 13))
+    parser.add_argument('--report', action='append', default=[])
+    parser.add_argument('--swap-recovery', type=Path)
     args = parser.parse_args()
-    summary = build(args.research, args.engine, args.master, args.output, args.month)
+    default_recovery = args.research / 'common' / 'swap-recovery.json'
+    recovered = load(args.swap_recovery or default_recovery) if args.swap_recovery or default_recovery.is_file() else {}
+    summary = build(args.research, args.engine, args.master, args.output, args.month, args.report, recovered)
     for mode in ('desk', 'market-close', 'missing'):
         dates = [x['report'] for x in summary if x['mode'] == mode]
         print(mode, len(dates), ', '.join(dates) if mode != 'desk' else '')

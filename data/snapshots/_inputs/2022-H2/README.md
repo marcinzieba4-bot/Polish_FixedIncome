@@ -2,16 +2,9 @@
 
 The six month workstreams produced 127 pre-open reports. Every report uses the prior Warsaw market close, with qualitative releases restricted to 23:59 Warsaw on the evening before the report. Dated historical market tables supply prior-close values. The audit identifies the dates of those observations, the morning editions that reproduce them, and assumptions where official release timestamps were unavailable.
 
-| Month | Desk reports | Market-close reports |
-| --- | ---: | ---: |
-| July | 20 | 1 |
-| August | 21 | 1 |
-| September | 19 | 3 |
-| October | 19 | 2 |
-| November | 18 | 2 |
-| December | 17 | 4 |
+All 127 reports now have swap-dependent analytics. The recovery uses a holiday carry confirmed by GPW Benchmark fixings, prior-session estimates from Santander daily change columns, and December chart estimates validated against directly printed observations. Twelve report pages label their estimated inputs and identify the original source dates. The December 27–29 reports use 2Y, 5Y and 10Y chart estimates plus verified 6M WIBOR. Intermediate rates are interpolated. The 9x12 FRA and derived NBP pricing remain blank on those three reports. Recovery records are in `common/swap-recovery.json` and the validation notes are in `swap-recovery/`.
 
-Market-close reports preserve verified fixed-income prices, durations and dated context. The same-close IRS tables are stale, misdated, or missing for those dates. The affected reports omit projections that require the curve. The November 25 report uses November 23 Catalyst prices because the November 24 workbook first appears after its information cutoff.
+The November 25 report uses November 23 Catalyst prices because the November 24 workbook first appears after its information cutoff.
 
 Until the November 28 report, the 1–3Y and 1–4Y measures are TBSP-based replicas. November 28–30 use the separately published starting official portfolios for those two buckets and the prevailing TBSP portfolio. The December 1 report uses the November regular rebalance. In all cases quotes are marked to the recorded cutoff close.
 

@@ -3,7 +3,8 @@
  "market_cutoff": "2022-09-02",
  "info_cutoff": "2022-09-04",
  "policy": {
-  "nbp_reference": 6.5
+  "nbp_reference": 6.5,
+  "pricing_text": "12M FRAs price roughly 52bp of NBP hikes."
  },
  "macro": {
   "cpi": {
@@ -37,11 +38,18 @@
    "note": "Historical transaction rows only through the cut-off. Same-day release assumed where timestamp unavailable."
   },
   {
+   "input": "PLN IRS and FRA recovery",
+   "as_of": "2022-09-02",
+   "published": "2022-09-06",
+   "source": "https://www.erste.pl/regulation_file_server/time20220906090006/download?id=164590&lang=pl_PL",
+   "note": "PLN IRS and FRA are estimates for the 2022-09-02 close, reconstructed by subtracting the prior-session changes from the following table dated 2022-09-05. The 2022-09-05 issue duplicates earlier IRS/FRA values and was discarded. On independent adjacent printed September observations, the subtraction differed by up to 1 bp. The exact C-dated WIBOR fixings are from GPW Benchmark page 5 and match the inferred change baseline on all eight tenors. No market level or commentary after the market cutoff is shown as a report input."
+  },
+  {
    "input": "WIBOR",
    "as_of": "2022-09-02",
    "published": "2022-09-02",
    "source": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2022.pdf",
-   "note": "Dated original GPW Benchmark fixings reproduced in the annual archive."
+   "note": "All eight dated WIBOR fixings were checked against GPW Benchmark, page 5."
   },
   {
    "input": "NBP reference",
@@ -56,6 +64,34 @@
    "published": "2022-08-31T10:04:00+02:00",
    "source": "https://strefainwestorow.pl/wiadomosci/20220831/inflacja-w-sierpniu-wyniosla-rdr-161-proc-a-mdm-08-proc-gus",
    "note": "Statistics Poland's August flash CPI estimate was 16.1% year on year and 0.8% month on month, above the PAP Biznes poll of 15.5% and 0.2%."
+  },
+  {
+   "input": "EURIBOR",
+   "as_of": "2022-09-02",
+   "published": "2022-09-02",
+   "source": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "PRIBOR",
+   "as_of": "2022-09-02",
+   "published": "2022-09-02",
+   "source": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2022",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "BUBOR",
+   "as_of": "2022-09-02",
+   "published": "2022-09-02",
+   "source": "https://www.mnb.hu/letoltes/bubor2.xls",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "Catalyst BGK/PFR closes",
+   "as_of": "2022-09-02",
+   "published": "2022-09-02",
+   "source": "https://gpwcatalyst.pl/pub/CATALYST/statystyki/statystyki_dzienne/catalyst_20220902.xls",
+   "note": "Only dated trades through the close. Carried last trades are marked with their original date."
   }
  ]
 }

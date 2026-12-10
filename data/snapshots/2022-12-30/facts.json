@@ -3,7 +3,8 @@
  "market_cutoff": "2022-12-29",
  "info_cutoff": "2022-12-29",
  "policy": {
-  "nbp_reference": 6.75
+  "nbp_reference": 6.75,
+  "pricing_text": "12M FRAs price roughly 6bp of NBP hikes."
  },
  "macro": {
   "cpi": {
@@ -37,11 +38,18 @@
    "note": "Historical transaction rows only through the cut-off. Same-day release assumed where timestamp unavailable."
   },
   {
+   "input": "PLN IRS and FRA recovery",
+   "as_of": "2022-12-29",
+   "published": "2023-01-02",
+   "source": "https://www.erste.pl/regulation_file_server/time20230102085935/download?id=164940&lang=pl_PL",
+   "note": "The 2 January 2023 Santander edition quotes the 30 December observation and its change from 29 December. Only the reconstructed 29 December observations enter the report. For each PLN IRS/FRA quote, subtract the printed signed daily change from the printed level at basis-point precision. The previous-day convention is confirmed for all eight official WIBOR tenors on both 29 and 30 December. Across 16 paired December tables, IRS/FRA back-calculation differs from the direct prior quote by at most 1 bp due to rounding. Later market levels, news and commentary are excluded."
+  },
+  {
    "input": "WIBOR",
    "as_of": "2022-12-29",
    "published": "2022-12-29",
    "source": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2022.pdf",
-   "note": "Dated original GPW Benchmark fixings reproduced in the annual archive."
+   "note": "All eight 29 December official GPW Benchmark fixings match the values reconstructed independently from the 30 December printed fixings and daily changes. Annual archive page 7."
   },
   {
    "input": "NBP reference",
@@ -56,6 +64,34 @@
    "published": "2022-12-15 10:02",
    "source": "https://strefainwestorow.pl/wiadomosci/20221215/inflacja-w-listopadzie-wyniosla-rdr-175-proc-a-mdm-07-proc-gus",
    "note": "GUS final: November CPI rose 17.5% year on year, revised from 17.4% in the flash estimate. The monthly increase stayed at 0.7%."
+  },
+  {
+   "input": "EURIBOR",
+   "as_of": "2022-12-29",
+   "published": "2022-12-29",
+   "source": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "PRIBOR",
+   "as_of": "2022-12-29",
+   "published": "2022-12-29",
+   "source": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2022",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "BUBOR",
+   "as_of": "2022-12-29",
+   "published": "2022-12-29",
+   "source": "https://www.mnb.hu/letoltes/bubor2.xls",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "Catalyst BGK/PFR closes",
+   "as_of": "2022-12-29",
+   "published": "2022-12-29",
+   "source": "https://gpwcatalyst.pl/pub/CATALYST/statystyki/statystyki_dzienne/catalyst_20221229.xls",
+   "note": "Only dated trades through the close. Carried last trades are marked with their original date."
   }
  ]
 }
