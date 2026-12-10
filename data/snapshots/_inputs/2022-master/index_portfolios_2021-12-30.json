@@ -1,0 +1,63 @@
+{
+ "_source": "GPW Benchmark 'TBSP.Index (Komunikat)' for the periodic change of 30 Dec 2021 (portfolio after the change, holdings as of 27 Dec 2021; published 28 Dec 2021 - communique page 28.12.2021 (cmn_id=1690), attachment Portfel_TBSP.Index_2021_12_28.pdf CreationDate 28 Dec 12:35:41 CET (Excel export, 1 page: portfolio table only - no statistics page, so official ytm/duration/maturity/coupon/value are null and n is the count of bonds in the table), HTTP Last-Modified 28 Dec 17:41:11 CET). Communique text: 'obligacja opuszczajaca indeks: OK0722; zmiana liczby obligacji serii: PS1026, WS0922'. Changes vs the 30 Nov 2021 portfolio (own parse of Portfel_TBSP.Index_2021_11_26.pdf): OK0722 leaves (TBSP.Index now 15 bonds); unit changes: PS1026 +2,378,458 to 33,624,153, WS0922 -1,070,950 to 19,074,578. Units are as printed by GPWB (not reconciled with the MoF database here). TBSP.Index was the only Treasury bond index GPW Benchmark published at the time (no 1-3Y/1-4Y sub-indices).",
+ "source_url": "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfel_TBSP.Index_2021_12_28.pdf",
+ "published": "2021-12-28",
+ "published_time": "17:41 CET",
+ "published_basis": "Communique page date 2021-12-28 (page shows no time); time = HTTP Last-Modified of the attached PDF (17:41:11 CET; upper bound per the project convention); the PDF CreationDate 12:35:41 CET is the earliest the content existed. No PAP/ESPI copy checked.",
+ "effective": "2021-12-30",
+ "next_rebalance": "2022-01-31",
+ "official_stats_asof": null,
+ "indices": {
+  "TBSP.Index": {
+   "label": "TBSP.Index",
+   "rule": "Fixed-rate and zero-coupon POLGBs on Treasury BondSpot Poland (broad market): entry when a TBSP.Price 2nd-session fixing exists on the holdings date and nominal outstanding > PLN 5bn; exit when the 6-month residual-maturity period starts in the following calendar month; units = number of bonds (PLN 1,000 face) outstanding on the holdings date (Regulamin TBSP.Index, version in force from 30 Apr 2020, pt 4.4.2)",
+   "official": {
+    "ytm": null,
+    "mac_dur": null,
+    "mod_dur": null,
+    "maturity": null,
+    "coupon": null,
+    "n": 15,
+    "value_mln": null
+   },
+   "units": {
+    "DS1029": 47343374,
+    "DS0726": 46304794,
+    "DS0725": 38428531,
+    "WS0428": 35207558,
+    "PS0123": 32685378,
+    "PS1024": 33759090,
+    "PS0424": 32053130,
+    "DS0727": 31971360,
+    "PS1026": 33624153,
+    "DS1030": 33329746,
+    "DS1023": 26786861,
+    "PS0425": 28664203,
+    "OK0423": 21855179,
+    "WS0922": 19074578,
+    "WS0429": 8680338
+   }
+  }
+ },
+ "changes_vs_2021-11-30": {
+  "TBSP.Index": {
+   "enter": [],
+   "leave": [
+    "OK0722"
+   ],
+   "unit_changes": {
+    "PS1026": {
+     "nov": 31245695,
+     "dec": 33624153,
+     "diff": 2378458
+    },
+    "WS0922": {
+     "nov": 20145528,
+     "dec": 19074578,
+     "diff": -1070950
+    }
+   }
+  }
+ },
+ "next_rebalance_note": "2022-01-31 = last session of Jan 2022 (Regulamin pt 4.4.3-4.4.4: changes take effect from the first trading day of the month, holdings as of the 3rd trading day before the month starts, published at least 2 trading days before); derived from the rule and the session calendar, not from any 2022 communique"
+}
