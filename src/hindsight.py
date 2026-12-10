@@ -1,9 +1,9 @@
 """Hindsight scoring of the rule-based ideas of one month of point-in-time reports (kept apart from the reports).
 
-Usage: python src/hindsight.py 2021-MM [--snaps data/snapshots] [--hist FILE ...] [--irs FILE] [--out DIR] [--md]
+Usage: python src/hindsight.py YYYY-MM [--snaps data/snapshots] [--hist FILE ...] [--irs FILE] [--out DIR] [--md]
   2021-MM  month whose reports are scored (every data/snapshots/2021-MM-DD/ with ideas.json, written by build_report.py)
   --hist   BondSpot fixing history {date: {ticker: [fix_price, fix_yield]}} covering R .. R+3M. Default: the master history
-           data/snapshots/_inputs/2021-master/fixing_history_*.json; give extra files (e.g. Jan-Mar 2022 for the
+           data/snapshots/_inputs/<year>-master/fixing_history_*.json (2021-master if absent); give extra files (e.g. Jan-Mar 2022 for the
            October-December reports, fetched with src/fetch_history.py) - they are merged, later files win.
   --irs    optional {date: {"pillars": {"1": x, "2": y, ...}, "wibor_6m": z}} PLN IRS closes for horizon dates that have no
            snapshot (e.g. 2022); otherwise the IRS of the snapshot whose market cut-off is the horizon date is used.
@@ -223,7 +223,8 @@ def main():
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     snaps = pathlib.Path(opt("--snaps", ROOT / "data" / "snapshots"))
     hist = {}
-    hfiles = sorted((ROOT / "data/snapshots/_inputs/2021-master").glob("fixing_history_*.json")) + [pathlib.Path(a[i + 1]) for i, x in enumerate(a) if x == "--hist"]
+    ym = ROOT / "data/snapshots/_inputs" / f"{month[:4]}-master"  # the month's year master, else 2021-master
+    hfiles = sorted((ym if ym.exists() else ROOT / "data/snapshots/_inputs/2021-master").glob("fixing_history_*.json")) + [pathlib.Path(a[i + 1]) for i, x in enumerate(a) if x == "--hist"]
     for f in hfiles:
         for d, row in load(f).items():
             hist.setdefault(d, {}).update({k: v for k, v in row.items() if not k.startswith("_")})
