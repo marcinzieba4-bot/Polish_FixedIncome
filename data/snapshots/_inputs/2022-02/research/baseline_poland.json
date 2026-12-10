@@ -1,0 +1,623 @@
+{
+ "meta": {
+  "as_of": "2022-01-30 23:59 CET (I of the seed report R 2022-01-31, C 2022-01-28)",
+  "built": "2026-12-10",
+  "agent": "plfacts1 (February 2022)",
+  "rule": "only items published on or before 30 Jan 2022 23:59 Warsaw time; later-dated pages read only to confirm values dated earlier",
+  "notes": "/tmp/claude-0/s/792411463440/scratchpad/agent_feb_plfacts1/notes_plfacts1.md"
+ },
+ "nbp_rates_in_force": {
+  "value": {
+   "reference": 2.25,
+   "lombard": 2.75,
+   "deposit": 1.75,
+   "rediscount": 2.3,
+   "discount": 2.35,
+   "required_reserve_ratio": 2.0,
+   "reserve_remuneration": "at the reference rate (2.25%)",
+   "effective": "rates from 5 Jan 2022 (MPC resolution of 4 Jan); reserve ratio 2.0% since the maintenance period starting 30 Nov 2021 (decided 6 Oct 2021)",
+   "note": "Brief's going-in values confirmed: reference 2.25%, deposit 1.75%, lombard 2.75% (+50bp each on 4 Jan); rediscount 2.30%, discount 2.35%. Previous step 8 Dec 2021: reference 1.75, lombard 2.25, deposit 1.25, rediscount 1.80, discount 1.85 (effective 9 Dec). Cycle since Oct 2021: 0.10 -> 0.50 -> 1.25 -> 1.75 -> 2.25."
+  },
+  "published": "2022-01-04 16:13",
+  "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound (NBP release ~16:00; statement 16:30)",
+  "src": [
+   "https://inwestycje.pl/gospodarka/rpp-podniosla-stopy-proc-o-50-pb-referencyjna-wzrosla-do-225/"
+  ]
+ },
+ "mpc_decisions": [
+  {
+   "value": {
+    "date": "2021-12-08",
+    "move": "reference +50bp to 1.75% (lombard 2.25%, deposit 1.25%, rediscount 1.80%, discount 1.85%)",
+    "consensus": "+50bp (PAP) - in line",
+    "statement": "decisions in coming months aimed at bringing inflation to target in the medium term; assessment of total tightening to depend on incoming data on inflation, GDP and the labour market. Glapinski 9 Dec: current pace maintained if conditions unchanged; NBP suspends bond purchases.",
+    "effective": "2021-12-09"
+   },
+   "published": "2021-12-08 16:19",
+   "basis": "ISBnews on inwestycje.pl (per the December 2021 research, facts_poland_1.json)",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+   ]
+  },
+  {
+   "value": {
+    "date": "2022-01-04",
+    "move": "reference +50bp to 2.25% (lombard 2.75%, deposit 1.75%, rediscount 2.30%, discount 2.35%)",
+    "consensus": "+50bp (ISBnews/PAP consensus) - in line; meeting moved from 12 Jan to 4 Jan (PAP 23 Dec)",
+    "statement": "\"In the longer term inflation will decline, helped by the expected fading of some global shocks and NBP rate hikes. However, with continued recovery, a favourable labour market and probably longer-lasting external shocks, the risk of inflation above target in the monetary-policy horizon persists. To limit this risk... the Council decided to raise NBP rates again\"; hikes also to curb inflation expectations; total tightening data-dependent (inflation, GDP, labour market).",
+    "effective": "2022-01-05",
+    "note": "One-day meeting, decision ~16:00, statement 16:30; Glapinski conference Wed 5 Jan 15:00. Minutes of this meeting not yet published (December minutes came 7 Jan)."
+   },
+   "published": "2022-01-04 16:13 (statement 16:42)",
+   "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/rpp-podniosla-stopy-proc-o-50-pb-referencyjna-wzrosla-do-225/",
+    "https://inwestycje.pl/gospodarka/rpp-podwyzka-stop-ma-ograniczyc-ryzyko-przestrzelenia-celu-w-horyzoncie-polityki-pienieznej/"
+   ]
+  }
+ ],
+ "mpc_communication_to_30_jan": [
+  {
+   "value": "NBP preliminary forecast (Glapinski to Business Insider, 30 Dec): 2022 average CPI 7.6% (2021 5.1%), peak 8.3% in June 2022, 6.2% in December 2022 - prepared 20 Dec, before shield 2.0; includes the URE energy-tariff decisions.",
+   "published": "2021-12-30 09:04",
+   "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/glapinski-srednioroczna-inflacja-wyniesie-76-w-2022/"
+   ]
+  },
+  {
+   "value": "Glapinski conference 5 Jan: would urge 'certainly one more' 50bp hike given the current forecast (rolling); reference rate at 3% would not harm the economy (view of most of the MPC); 'if growth improves, even up to 4% we may not harm' (mainly unemployment); NBP 2021 profit >10bn.",
+   "published": "2022-01-05 16:33",
+   "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/glapinski-przy-obecnej-sytuacji-namawialbym-do-jeszcze-jednej-podwyzki-stop-o-50-pb/"
+   ]
+  },
+  {
+   "value": "Minutes of the 8 Dec meeting (published 7 Jan; ISBnews labels them '4 January' - flagged): decisions in coming months aimed at bringing inflation to target; some members stressed persistent uncertainty. (The January-meeting minutes are due 10 Feb.)",
+   "published": "2022-01-07 15:23",
+   "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound; meeting date per the December research (minutes PDF created 7 Jan 13:23)",
+   "src": [
+    "https://inwestycje.pl/gospodarka/rpp-decyzje-nadal-beda-nakierowane-na-obnizenie-inflacji-do-celu-nbp/"
+   ]
+  },
+  {
+   "value": "MPC turnover: Senate elected Ludwik Kotecki (51 votes) and Przemyslaw Litwiniuk (59) on 12 Jan to replace Gatnar and Kropiwnicki (terms ended 25 Jan; new terms from 26 Jan; first meeting 8 Feb). Kotecki (3, 4, 25, 26 Jan): CPI may exceed 10% this year (January possibly double-digit), the new MPC's first task is to 'tame demand pressure', rates up 'until it works', no great tightening yet. Sejm seats of Ancyparowicz and Lon expire 9 Feb: PiS candidates Ostrowska (withdrew 25 Jan) and Janczyk (19 Jan: rates 'adequate', favours 'not too expensive money', NBP must weigh unemployment); Janczyk vote dropped from the 26-27 Jan sitting, next Sejm sitting 8-9 Feb. Presidential appointees Hardt and Zubelewicz end on 20 Feb. Kropiwnicki became adviser to the NBP Governor (26 Jan).",
+   "published": "2022-01-12 21:10 .. 2022-01-27 09:14",
+   "basis": "PAP/ISBnews item times (each = upper bound)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220112/senat-powolal-l-koteckiego-i-p-litwiniuka-do-rpp",
+    "https://strefainwestorow.pl/wiadomosci/20220125/pierwszym-zadaniem-nowej-rpp-bedzie-okielznanie-presji-popytowej-kotecki-rpp",
+    "https://strefainwestorow.pl/wiadomosci/20220126/styczniowa-inflacja-moze-byc-dwucyfrowa-a-jej-podwyzszona-dynamika-pozostanie-do",
+    "https://strefainwestorow.pl/wiadomosci/20220119/kandydat-do-rpp-janczyk-jest-zwolennikiem-niezbyt-drogiego-kosztu-pieniadza-opis",
+    "https://strefainwestorow.pl/wiadomosci/20220126/sejm-nie-rozpatrzy-w-czwartek-punktu-obrad-dot-powolania-czlonka-rpp-w-janczyk-0",
+    "https://inwestycje.pl/gospodarka/jerzy-kropiwnicki-bedzie-pelnil-funkcje-doradcy-prezesa-nbp/"
+   ]
+  },
+  {
+   "value": "Dissent/debate: Lon (17 Jan, 24 Jan, wGospodarce) - 'perhaps worth' holding rates in February; Hardt & Gatnar (Rzeczpospolita, 18 Jan) - NBP should review its monetary-policy strategy (MPC vs Board competences, tolerance of negative real rates, reserve requirements); Hardt (25 Jan) - the MPC, not the Board, should decide on bond purchases; FX pass-through to CPI has risen; Gatnar (25 Jan) - rates must rise to slightly above 3% to avoid a wage-price spiral.",
+   "published": "2022-01-17 09:49 .. 2022-01-26 09:06",
+   "basis": "PAP item times / Santander 26 Jan",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220117/podczas-posiedzenia-rpp-w-lutym-byc-moze-warto-podjac-decyzje-o-utrzymaniu-stop",
+    "https://strefainwestorow.pl/wiadomosci/20220118/nbp-powinien-przeprowadzic-przeglad-strategii-polityki-pienieznej-na-wzor-ebc",
+    "https://inwestycje.pl/gospodarka/rpp-rada-powinna-decydowac-o-skupie-obligacji/",
+    "https://www.erste.pl/regulation_file_server/time20220126094100/download?id=163891&lang=pl_PL"
+   ]
+  },
+  {
+   "value": "Glapinski to Bloomberg (Fri 21 Jan evening, after the local close): rates should rise MORE than the market currently prices and the hiking cycle should be extended, citing strong December industry and wage data; earlier (5 Jan) he saw at least 3%, possibly 4%. Market reaction Mon 24 Jan: POLGB yields +12-24bp, IRS +10-30bp, top FRA (6x9) 4.46% (Santander 25 Jan).",
+   "published": "2022-01-24 09:16",
+   "basis": "Santander Bank Polska daily (Codziennik), archived at erste.pl; PDF CreationDate = upper bound (first dated mention found; the Bloomberg piece itself not retrieved)",
+   "src": [
+    "https://www.erste.pl/regulation_file_server/time20220124093147/download?id=163881&lang=pl_PL",
+    "https://www.erste.pl/regulation_file_server/time20220125092557/download?id=163890&lang=pl_PL"
+   ]
+  },
+  {
+   "value": "Ancyparowicz (Bloomberg, last meeting in February): MPC likely to hike another 50bp in February, keep a similar pace; 2022 marked by hikes; shield effects temporary; January CPI may have exceeded 9%; 2021 GDP ~6%.",
+   "published": "2022-01-27 13:12",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220127/w-lutym-rpp-prawdopodobnie-zdecyduje-sie-na-kolejna-podwyzke-stop-proc-o-50-pb"
+   ]
+  },
+  {
+   "value": "Next MPC: ONE-DAY decision meeting Tue 8 Feb 2022 (PAP 12 Jan, ISBnews 17/27 Jan); Glapinski's conference date not yet announced (usually next day). Brief's '8 Feb' confirmed.",
+   "published": "2022-01-12 21:10",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220112/senat-powolal-l-koteckiego-i-p-litwiniuka-do-rpp",
+    "https://inwestycje.pl/gospodarka/sejm-nie-zajmie-sie-powolaniem-w-janczyka-na-czlonka-rpp-na-biezacym-posiedzeniu/"
+   ]
+  }
+ ],
+ "nbp_projection_nov2021": {
+  "value": {
+   "cpi_50pct_ranges": {
+    "2021": "4.8-4.9%",
+    "2022": "5.1-6.5%",
+    "2023": "2.7-4.6%"
+   },
+   "cpi_central": {
+    "2021": 4.9,
+    "2022": 5.8,
+    "2023": 3.6
+   },
+   "gdp_50pct_ranges": {
+    "2021": "4.9-5.8%",
+    "2022": "3.8-5.9%",
+    "2023": "3.8-6.1%"
+   },
+   "gdp_central": {
+    "2021": 5.3,
+    "2022": 4.9,
+    "2023": 4.9
+   },
+   "path": "November projection (latest; next in March 2022): CPI peak ~7% in Q1 2022, back in band in Q2 2023. Superseded in communication by the preliminary NBP forecast of 20 Dec (Glapinski 30 Dec): 2022 CPI 7.6% average, 8.3% peak in June, 6.2% in December.",
+   "assumptions": "unchanged rates (reference 0.50%), data cut-off 21 Oct 2021; NBP survey of professional forecasters (17 Jan 2022): 2022 CPI 7.4% (50% band 6.1-8.4%), GDP 4.3%, reference rate 3.0% end-2022; 2023 CPI 4.4%"
+  },
+  "published": "2021-11-03 16:26 (ranges); 2021-11-08 10:32 (central paths); 2021-12-30 09:04 (preliminary forecast); 2022-01-17 10:09 (SPF)",
+  "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound / PAP exact time",
+  "src": [
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/baseline_poland.json",
+   "https://inwestycje.pl/gospodarka/glapinski-srednioroczna-inflacja-wyniesie-76-w-2022/",
+   "https://strefainwestorow.pl/wiadomosci/20220117/w-22-cpi-wyniesie-74-proc-wzrost-pkb-43-proc-a-stopa-proc-30-proc-ankieta-nbp"
+  ]
+ },
+ "nbp_asset_purchases": {
+  "value": {
+   "status": "SUSPENDED: Glapinski 9 Dec 2021 - no further structural bond purchases ('we stop'), can be restarted; last outright buy 17 Nov 2021 (PLN 366.5m). No purchase in December or January.",
+   "nbp_29_nov_communique": "Weekly 7-day NBP bills on Fridays (T+0) - 28 Jan: 227.96bn at 2.25%; structural operations only if market conditions require; end-of-maintenance fine-tuning since 30 Dec 2021.",
+   "totals": "Since March 2020: PLN 144.03bn nominal (Treasuries 82.1bn, BGK 42.1bn, PFR 19.8bn).",
+   "glapinski": "Hardt (25 Jan): the MPC should decide on purchases (a minority view; he and Gatnar voted against the 2022 'Monetary policy guidelines' for that reason)."
+  },
+  "published": "2022-01-28 14:27",
+  "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound; suspension per the December 2021 research",
+  "src": [
+   "https://inwestycje.pl/gielda/nbp-sprzedal-7-dniowe-bony-pieniezne-za-22796-mld-zl/",
+   "https://inwestycje.pl/gospodarka/rpp-rada-powinna-decydowac-o-skupie-obligacji/",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+  ]
+ },
+ "data_latest": [
+  {
+   "value": {
+    "release": "CPI flash December (GUS)",
+    "actual": "8.6% y/y, +0.9% m/m (food 8.6%, energy 14.3%, fuels 32.9%) - highest since 2000",
+    "consensus": "below the print - 'again above expectations' (Ebury via ISBnews 10 Jan; Santander 10 Jan headline); pre-release forecasts ~8.2% (ISBnews 3 Jan)",
+    "next": "final December 14 Jan (done); JANUARY: no end-January flash (see flash_cpi_expectation_jan)"
+   },
+   "published": "2022-01-07 10:00 (ISBnews 10:08)",
+   "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/inflacja-wyniosla-86-w-xii/"
+   ]
+  },
+  {
+   "value": {
+    "release": "CPI final December (GUS)",
+    "actual": "8.6% y/y, +0.9% m/m (goods 9.0%, services 7.6%)",
+    "consensus": "8.6% (flash)",
+    "next": "January CPI with the 2022 basket reweighting - date not confirmed in sources dated <=30 Jan"
+   },
+   "published": "2022-01-14 10:00 (PAP 10:05)",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220114/inflacja-w-grudniu-wyniosla-rdr-86-proc-a-mdm-09-proc-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Core inflation December (NBP)",
+    "actual": "ex food & energy 5.3% y/y (Nov 4.7%); ex administered 8.5%; ex most volatile 6.7%; 15% trimmed 6.4%",
+    "consensus": "5.2%",
+    "next": "January core the day after January CPI"
+   },
+   "published": "2022-01-17 14:00 (PAP 14:02)",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220117/inflacja-bazowa-w-grudniu-wyniosla-53-proc-wobec-47-proc-przed-miesiacem-nbp"
+   ]
+  },
+  {
+   "value": {
+    "release": "GDP Q3 2021 (GUS, 2nd estimate)",
+    "actual": "5.3% y/y",
+    "consensus": "5.1% flash",
+    "next": "2021 annual flash Mon 31 Jan 10:00 (GUS notice 26 Jan; PAP survey 5.5%, Q4 6.6%; Santander 5.8%); Q4 flash mid-February"
+   },
+   "published": "2021-11-30 10:00",
+   "basis": "per the December 2021 research; next-release date PAP 26 Jan 13:43",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220126/gus-poda-w-poniedzialek-31-stycznia-wstepne-dane-o-pkb-w-2021-roku"
+   ]
+  },
+  {
+   "value": {
+    "release": "Wages / employment December (GUS, enterprise sector)",
+    "actual": "average wage +11.2% y/y (PLN 6,644.39), employment +0.5% y/y",
+    "consensus": "wages 9.0%, employment 0.6% (PAP Biznes)",
+    "next": "January ~18 Feb (Santander calendar later; typical slot)"
+   },
+   "published": "2022-01-21 10:00 (PAP 10:08)",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220121/wynagrodzenie-w-sektorze-przedsiebiorstw-w-grudniu-wzroslo-o-112-proc-rdr-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Industrial output / PPI / construction December (GUS)",
+    "actual": "output +16.7% y/y (-2.9% m/m; sa +13.7%); PPI +14.2% y/y (+0.8% m/m); construction +3.1% y/y",
+    "consensus": "output 13.0%, PPI 13.5%, construction 9.0% (PAP Biznes)",
+    "next": "January industry/PPI ~18-21 Feb (typical slot)"
+   },
+   "published": "2022-01-21 10:00 (PAP 10:05-10:08)",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220121/produkcja-przemyslowa-w-grudniu-rdr-wzrosla-o-167-proc-gus",
+    "https://strefainwestorow.pl/wiadomosci/20220121/ceny-produkcji-przemyslowej-w-grudniu-rdr-wzrosly-o-142-proc-gus",
+    "https://strefainwestorow.pl/wiadomosci/20220121/produkcja-budowlano-montazowa-w-grudniu-rdr-wzrosla-o-31-proc-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Retail sales December (GUS)",
+    "actual": "constant prices +8.0% y/y (+14.9% m/m), current prices +16.9%",
+    "consensus": "9.6% (PAP Biznes); Santander 8.9%",
+    "next": "January ~22-23 Feb (typical slot)"
+   },
+   "published": "2022-01-24 10:00 (PAP 10:07)",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220124/sprzedaz-detaliczna-w-cenach-stalych-w-grudniu-wzrosla-o-80-proc-rdr-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Registered unemployment December (GUS)",
+    "actual": "5.4% (Nov 5.4%), 895.2k",
+    "consensus": "5.4% (MRiPS estimate of 7 Jan)",
+    "next": "MRiPS January estimate early February; GUS January ~23 Feb"
+   },
+   "published": "2022-01-26 10:00 (PAP 10:03)",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220126/stopa-bezrobocia-w-grudniu-wyniosla-54-proc-wobec-54-proc-w-listopadzie-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Manufacturing PMI December (IHS Markit)",
+    "actual": "56.1 (Nov 54.4) - strongest improvement since July",
+    "consensus": "54.1",
+    "next": "January PMI Tue 1 Feb 09:00 (Santander table: market 56.4, Santander 56.7)"
+   },
+   "published": "2022-01-03 09:00 (ISBnews 09:33)",
+   "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/wskaznik-pmi-dla-polski-wzrosl-m-m-do-561-pkt-w-grudniu/"
+   ]
+  },
+  {
+   "value": {
+    "release": "Current account November (NBP)",
+    "actual": "EUR -1,112m",
+    "consensus": "-1,384m (PAP) / -1,400m (ISBnews)",
+    "next": "December C/A Mon 14 Feb 14:00 (typical slot)"
+   },
+   "published": "2022-01-13 14:00 (PAP 14:02)",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220113/deficyt-w-obrotach-biezacych-w-listopadzie-wyniosl-1112-mln-euro-vs-konsensus"
+   ]
+  },
+  {
+   "value": {
+    "release": "M3 December (NBP)",
+    "actual": "+8.9% y/y (PLN 1,985.0bn; +0.7% m/m)",
+    "consensus": "9.3% (Santander table 'market')",
+    "next": "January ~22 Feb"
+   },
+   "published": "2022-01-26 14:00 (PAP 14:03)",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220126/podaz-pieniadza-m3-w-grudniu-21-wzrosla-89-proc-rdr-mdm-wzrosla-o-07-proc-nbp"
+   ]
+  },
+  {
+   "value": {
+    "release": "Consumer surveys January (GUS) / EC December",
+    "actual": "GUS: consumer confidence worse; price-expectations balance 46.8 (Dec 39.3) - 'shift toward clearly higher inflation'",
+    "consensus": null,
+    "next": "EC January ESI and consumer inflation expectations Fri 28 Jan 11:00 (in the R 2022-01-31 window)"
+   },
+   "published": "2022-01-26 10:03",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220126/w-styczniu-przesuniecie-oczekiwan-inflacyjnych-w-kierunku-wyraznie-wyzszej"
+   ]
+  }
+ ],
+ "flash_cpi_expectation_jan": {
+  "value": {
+   "consensus": "No PAP survey yet (no January flash at the usual end-month slot). Forecasts: Pekao >9% y/y peak in January (28 Jan, in-window); economists via ISBnews (14 Jan): 'over 9%, possibly near 10%'; Ancyparowicz (27 Jan): may have exceeded 9%; Kotecki (26 Jan): possibly double-digit. The shield (VAT/excise cuts) lowers 2022 average CPI by ~1.2-3.5pp depending on the source (Kightley, NBP: 2.1pp for the announced shield; PM: peak -1-1.5pp). Release: the January index comes with the annual basket reweighting; no January flash appears in the end-January calendars (Santander 28 Jan calendar for 31 Jan-4 Feb lists GDP and PMI only); GUS publication date not confirmed in sources dated <=30 Jan (see notes).",
+   "drivers": "energy tariffs (URE: electricity ~+24%, gas ~+54% from January - partly offset by shield VAT cuts), food, fuels (VAT 8% only from 1 Feb), core momentum"
+  },
+  "published": "2022-01-14 13:38 / 2022-01-27 13:12",
+  "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound / PAP Biznes via strefainwestorow.pl, exact article time",
+  "src": [
+   "https://inwestycje.pl/gospodarka/inflacja-moze-zblizyc-sie-do-10-w-styczniu/",
+   "https://strefainwestorow.pl/wiadomosci/20220127/w-lutym-rpp-prawdopodobnie-zdecyduje-sie-na-kolejna-podwyzke-stop-proc-o-50-pb",
+   "https://strefainwestorow.pl/wiadomosci/20220126/styczniowa-inflacja-moze-byc-dwucyfrowa-a-jej-podwyzszona-dynamika-pozostanie-do",
+   "https://strefainwestorow.pl/wiadomosci/20220111/ogloszona-do-tej-pory-tarcza-antyinflacyjna-obnizy-cpi-w-22-o-21-pkt-proc"
+  ]
+ },
+ "ratings": {
+  "value": {
+   "S&P": "A-/A-2, outlook stable (last affirmed 1 Oct 2021)",
+   "Fitch": "A-, outlook stable (last affirmed 27 Aug 2021). Lead analyst Ramakrishnan (26 Jan webinar): relations with the EU, incl. the start of the new EU funds, are now the key rating issue, not fiscal; GG deficit 4.3% GDP 2021, 3.1% 2022, debt 55.8% / 53.8%.",
+   "Moody's": "A2, outlook stable. 27 Jan comment: EC's announced possibility of withholding EU budget payments over unpaid TSUE fines (Disciplinary Chamber EUR 1m/day, Turow EUR 0.5m/day) is 'credit negative' - risk to much larger future EU funding and investor sentiment.",
+   "calendar_2022_after_30_jan": "Scheduled sovereign reviews 2022: Fitch 18 Feb and 22 Jul; S&P 1 Apr and 30 Sep; Moody's 29 Apr and 28 Oct (calendars published 20-22 Dec 2021; Santander 28 Jan lists Fitch 18 Feb, S&P 1 Apr, Moody's 29 Apr). First event: Fitch Fri 18 Feb (after the close).",
+   "other": "Bank ratings only in January (Fitch BNP Paribas BP A+, Moody's Millennium/Pekao affirmations); no sovereign action since 2021."
+  },
+  "published": "2022-01-27 09:52 (Moody's comment); 2022-01-26 11:50 (Fitch webinar)",
+  "basis": "PAP Biznes via strefainwestorow.pl, exact article time; 2022 calendars per the December 2021 research (plfacts2 notes: PAP Skrot 20 Dec 18:13, PAP 22 Dec 11:53)",
+  "src": [
+   "https://strefainwestorow.pl/wiadomosci/20220127/zapowiedzi-ke-o-mozliwosci-wstrzymania-wyplaty-srodkow-ue-negatywne-dla-profilu",
+   "https://inwestycje.pl/gospodarka/relacje-z-ue-w-tym-start-korzystania-z-funduszy-najwazniejsze-dla-ratingu-polski/",
+   "https://www.erste.pl/regulation_file_server/time20220128093410/download?id=163893&lang=pl_PL",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/notes_plfacts2.md"
+  ]
+ },
+ "mof": {
+  "borrowing_needs_2022": {
+   "value": "2022 financing: Q1 plan (31 Dec): 3-4 sale auctions for PLN 16-26bn and 2-3 switches (buying back 2022 maturities); T-bills only for liquidity management; possible foreign issues and EUR 3bn SURE loans. Prefinancing of 2022 needs >=40% at end-2021 (Skuza 31 Dec). January: switch 13 Jan and sale 27 Jan (see jan_auctions). Budget accounts end-December 92.4bn; FX on accounts EUR 6.13bn end-December (17 Jan). State Treasury debt end-2021 ~1,138.1bn (domestic 872.7bn, FX 23.3%) (20 Jan); domestic bond debt 761.6bn after the 13 Jan switch (17 Jan). 2022 budget (Sejm, final vote on Senate amendments 27 Jan; awaiting President's signature): deficit 29.9bn, CPI 3.3%, GDP 4.6%.",
+   "published": "2021-12-31 12:32 (Q1 plan) .. 2022-01-27 18:56",
+   "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound / PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://inwestycje.pl/gielda/mf-zaoferuje-obligacje-za-16-26-mld-zl-na-3-4-przetargach-sprzedazy-w-i-kw-2022/",
+    "https://inwestycje.pl/gospodarka/stopien-prefinansowania-potrzeb-pozyczkowych-na-2022-to-wstepnie-40/",
+    "https://strefainwestorow.pl/wiadomosci/20220120/zadluzenie-skarbu-panstwa-na-koniec-grudnia-wynioslo-ok-11381-mld-zl-mf",
+    "https://strefainwestorow.pl/wiadomosci/20220117/zadluzenie-w-obligacjach-po-aukcji-zamiany-wynosi-761628945-mln-zl-mf",
+    "https://inwestycje.pl/gospodarka/sejm-odrzucil-poprawki-senatu-do-budzetu-na-2022/"
+   ]
+  },
+  "jan_auctions": [
+   {
+    "value": {
+     "date": "2022-01-13",
+     "settle": "2022-01-17",
+     "sold_mn": 4067.258,
+     "lines_sold": "OK0724 433.581m; WZ1126 2,061.339m; PS0527 914.315m (NEW 5Y line, fixed 3.75%, mat 25 May 2027 - first sale); WZ1131 52.449m; DS0432 605.574m (prices/yields not in the sources read)",
+     "bought_back_mn": 3859.2,
+     "lines_bought_back": "PS0422 1,886.4m; OK0722 313m; WS0922 487m; WZ1122 1,172.8m (switch prices not retrieved)"
+    },
+    "published": "2022-01-13 13:19",
+    "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound; offer PAP 11 Jan 15:02 (attachment created 11 Jan 11:29)",
+    "src": [
+     "https://inwestycje.pl/gielda/mf-sprzedalo-na-przetargu-zamiany-obligacje-za-406-mld-zl/",
+     "https://strefainwestorow.pl/wiadomosci/20220111/mf-na-przetargu-zamiany-13-stycznia-sprzeda-5-serii-obligacji-odkupi-4-serie"
+    ]
+   },
+   {
+    "value": {
+     "date": "2022-01-27",
+     "settle": "2022-01-31",
+     "sold_mn": 6274.5,
+     "lines_sold": "Main sale 5,999.5m on 7,320m demand (offer 3-6bn, PAP 25 Jan 15:02): OK0724 244m (demand 244m) 3.425%; WZ1126 3,790m (4,358.5m) at 98.81; PS0527 701m (1,060m) 3.998%; WZ1131 200m (235m) at 97.25; DS0432 1,064.5m (1,422.5m) 4.007%. Additional sale 275m (WZ1126 270m, PS0527 5m; ISBnews 16:05). Floaters 63% of the main sale (Santander).",
+     "bought_back_mn": 0.0,
+     "lines_bought_back": "n/a (sale auction)"
+    },
+    "published": "2022-01-27 11:39 (PAP; ISBnews 11:58); additional sale 16:05",
+    "basis": "PAP Biznes via strefainwestorow.pl, exact article time / ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+    "src": [
+     "https://strefainwestorow.pl/wiadomosci/20220127/mf-sprzedalo-na-przetargu-5-serii-obligacji-za-6-mld-zl-przy-popycie-73-mld-zl",
+     "https://inwestycje.pl/gielda/mf-sprzedalo-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-275-mln-zl/",
+     "https://inwestycje.pl/gielda/mf-zaoferuje-obligacje-za-3-6-mld-zl-na-przetargu-sprzedazy-w-czwartek/",
+     "https://www.erste.pl/regulation_file_server/time20220128093410/download?id=163893&lang=pl_PL"
+    ]
+   }
+  ],
+  "february_plan": {
+   "value": "NOT BASELINE: the February 2022 supply plan was published 31 Jan (PAP 15:03, ISBnews 15:10; attached PDF created 29 Jan 21:31 CET but not public before 31 Jan) -> window of R 2022-02-01. As of 30 Jan only the Q1 plan frame was known (3-4 sales for 16-26bn, 2-3 switches in Q1; January used one of each).",
+   "published": "n/a",
+   "basis": "Q1 plan 31 Dec; publication date of the February plan per PAP/ISBnews 31 Jan",
+   "src": [
+    "https://inwestycje.pl/gielda/mf-zaoferuje-obligacje-za-16-26-mld-zl-na-3-4-przetargach-sprzedazy-w-i-kw-2022/"
+   ]
+  },
+  "budget_execution": {
+   "value": "Central budget 2021: surplus 50.38bn after November (MoF 31 Dec); full-year deficit guided at ~25-26bn by Skuza (12 Jan; FinMin Koscinski 10 Jan: ~35bn) vs 40.5bn plan - preliminary December figure due ~mid-February. 2022: budget act passed (deficit cap 29.9bn), PM: amendment 'highly probable' in H2 (11 Jan); PIE sees GG deficit closer to 3.5% GDP vs 2.9% planned. Anti-inflation shield 2.0 (adopted by Sejm 13 Jan, signed 27 Jan): 1 Feb-31 Jul VAT 0% on basic food, 8% on fuels, 0% on gas, 5% on electricity/heat (extended), cost ~11.6bn (VAT) - on top of shield 1.0 (excise/VAT on energy from 20 Dec/1 Jan, energy allowance).",
+   "published": "2022-01-27 09:56 (latest item)",
+   "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/szacujemy-ze-deficyt-budzetowy-wyniesie-ok-25-26-mld-zl-w-2021/",
+    "https://inwestycje.pl/gospodarka/nowelizacja-budzetu-wysoce-prawdopodobna-w-ii-polroczu/",
+    "https://inwestycje.pl/gospodarka/prezydent-podpisal-nowele-czasowo-obnizajaca-vat-m-in-na-zywnosc-gaz-i-paliwa/",
+    "https://inwestycje.pl/gospodarka/obnizki-vat-zapowiadane-w-tarczy-antyinflacyjnej-2-0-to-koszt-116-mld-zl/",
+    "https://inwestycje.pl/gospodarka/deficyt-budzetu-w-2022-moze-siegnac-ok-35-pkb-wobec-29-planu/"
+   ]
+  },
+  "holders_and_retail": {
+   "value": "Retail: December 2021 sales 3,496m (2021 record 43.3bn); February 2022 offer: all rates +0.50pp (OTS 1.00%, DOS 1.50%, TOZ 1.60%, COI 1.80%, EDO 2.20%, ROS 2.00%, ROD 2.50%) and CPI margins +0.25pp (announced 25 Jan 14:32, sales from 1 Feb). Holders: end-November data in the December research (non-residents ~125.7bn); December holders due with the February plan (31 Jan, post-I).",
+   "published": "2022-01-25 14:32",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220125/mf-podnosi-od-lutego-oprocentowanie-obligacji-detalicznych-o-050-proc-komunikat",
+    "https://inwestycje.pl/gielda/sprzedaz-obligacji-detalicznych-spadla-m-m-do-3-496-mln-zl-w-grudniu/"
+   ]
+  }
+ },
+ "bgk_pfr": {
+  "value": {
+   "fpc_tenders": "No FPC (COVID-19 Response Fund) tender in December 2021 (15 Dec optional tender cancelled) or January 2022 (none found in the PAP/ISBnews feeds); BGK's February calendar not yet published by 30 Jan (published 31 Jan - post-I).",
+   "caps_and_totals": "2021 FPC issuance ~33.5bn PLN (cap 39.7bn) + EUR 500m; MinFin Skuza (12 Jan): COVID Fund spending ~50bn in 2021 (92-93bn 2020), lower in 2022.",
+   "outstanding_examples": "FPC0733 6.57bn; FPC0631 13.216bn; FPC1140 3.87bn; FPC0328 14.288bn; FPC0725 19.011bn (2021-master quasi_master.json, end-2021)",
+   "pfr": "No PFR bond issue since Feb 2021; no PFR plan announced.",
+   "nbp": "NBP purchases suspended since 9 Dec 2021 (last FPC0328 116.5m on 17 Nov 2021); BGK 42.1bn and PFR 19.8bn in NBP holdings.",
+   "december": "January/February: no BGK supply; quasi-sovereign curve priced off Treasuries."
+  },
+  "published": "2022-01-12 10:55",
+  "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound; quasi_master for amounts",
+  "src": [
+   "https://inwestycje.pl/gospodarka/wydatki-funduszu-przeciwdzialania-covid-19-wyniosly-50-mld-zl-w-2021/",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-master/quasi_master.json",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+  ]
+ },
+ "gpwb_tbsp": {
+  "value": "TBSP.Index periodic change announced 27 Jan 2022 (Portfel_TBSP.Index_2022_01_27.pdf; holdings 26 Jan): no entries/exits, 15 bonds; only WS0922 -487,000 units to 18,587,578 (13 Jan switch buyback); effective after the 31 Jan session (R 2022-02-01 first on the new portfolio). Until then the 30 Dec 2021 portfolio (OK0722 out, 15 bonds) is in force. PS0527 not in the index. No GPWB Treasury sub-indices in 2022 H1.",
+  "published": "2022-01-27 17:17 (PDF Last-Modified; created 11:20)",
+  "basis": "GPWB PDF (fetched directly; communique page not fetched)",
+  "src": [
+   "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfel_TBSP.Index_2022_01_27.pdf",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-master/index_portfolios_2021-12-30.json"
+  ]
+ },
+ "wz_coupons": {
+  "value": "Jan/Jul WZ lines (WZ0124, WZ0126) reset on 25 Jan 2022 to 3.21% for 25 Jan-25 Jul 2022 (from 0.25%; interest PLN 16.05 per 1000; MoF notice gov.pl page date 20.01.2022; record day 20 Jul, payment 25 Jul). May/Nov lines (WZ1122, WZ0524, WZ0525, WZ1126, WZ0528, WZ1129, WZ1131): 2.02% for 25 Nov 2021-25 May 2022 (notice 22 Nov 2021). Next reset 25 May 2022 (WIBOR 6M ~3.4% at end-January vs 2.02% coupon).",
+  "published": "2022-01-20",
+  "basis": "gov.pl page date only (time not shown)",
+  "src": [
+   "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25012022---25072022",
+   "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25112021---25052022"
+  ]
+ },
+ "market_narrative_to_30_jan": {
+  "value": {
+   "rates": "January sell-off at the short end: after the 4 Jan hike and the 8.6% December CPI, 10Y POLGB ~4% by mid-January (PAP 12 Jan: 'yields around 4%'); dip to 3.85% on 21 Jan (Santander closes DS1023 2.96 / DS0726 3.78 / DS0432 3.85), then Glapinski's 'more than the market prices' (21 Jan evening) lifted yields 12-24bp on 24 Jan; after the hawkish Fed (26 Jan) the curve rose again - Santander closes 27 Jan 3.30/3.98/4.05; PAP 28 Jan 16:08: PS0424 3.392%, PS1026 3.98%, DS0432 4.04% (2Y +49bp w/w). 10Y spread to Bund ~410bp, 5Y CDS 43bp.",
+   "fx": "EUR/PLN fell from ~4.63 (Christmas) to ~4.50-4.52 by mid-January (hikes, stronger risk appetite), then rose to ~4.59 on 24-27 Jan on Ukraine risk-off, the strong USD after the Fed and EU-funds dispute (TSUE ruling on conditionality set for 16 Feb; EC to offset unpaid fines); 28 Jan 16:08 4.5907 (NBP fixing 27 Jan 4.5713). USD/PLN highest this year (~4.06 on 25 Jan per ISBnews; 4.10 at the 28 Jan open per Santander).",
+   "priced_nbp": "FRA (Santander 27 Jan closes): 3x6 4.28%, 6x9 4.60%, 9x12 4.63% vs WIBOR 3M 2.96% - market prices the reference rate ~4% or more by H2 2022. Economists: NBP SPF 3.0% end-2022 (17 Jan), Fitch Solutions 3% (20 Jan), Pekao 4% by mid-year (28 Jan, in-window), Glapinski 'at least 3%, possibly 4%'; February +50bp is the base case (Ancyparowicz, most banks).",
+   "liquidity": "Excess liquidity absorbed by weekly 7-day NBP bills (~228bn on 28 Jan); WIBOR 3M 2.96%, 6M 3.41% (27 Jan); no NBP bond purchases since Nov 2021; MoF supply concentrated in floaters (WZ1126 63% of the 27 Jan sale).",
+   "risks": "Russia-Ukraine (troop build-up, failed US/NATO-Russia talks 10-13 Jan; 24 Jan panic sell-off on the GPW - WIG20 -4.6%; PLN the weakest EM currency on 25 Jan); EU rule-of-law dispute and blocked KPO / possible withholding of EU funds (Moody's 'credit negative'); Fed tightening (March hike signalled 26 Jan); January CPI possibly near 10%; MPC turnover (5 of 10 members change in Jan-Mar)."
+  },
+  "published": "2022-01-28 08:59 (latest item used: Santander 28 Jan; PAP FX/FI 28 Jan 16:22 is in the R 2022-01-31 window)",
+  "basis": "Santander dailies 21-28 Jan (PDF CreationDate); PAP FX/FI; ISBnews",
+  "src": [
+   "https://www.erste.pl/regulation_file_server/time20220124093147/download?id=163881&lang=pl_PL",
+   "https://www.erste.pl/regulation_file_server/time20220125092557/download?id=163890&lang=pl_PL",
+   "https://www.erste.pl/regulation_file_server/time20220128093410/download?id=163893&lang=pl_PL",
+   "https://strefainwestorow.pl/wiadomosci/20220125/dzien-na-fxfi-pln-slabnie-dlug-stabilny-na-rynek-wplywa-geopolityka",
+   "https://inwestycje.pl/waluty/ryzyko-agresji-na-ukraine-ciazy-zlotemu-dolar-najdrozszy-w-tym-roku/",
+   "https://inwestycje.pl/gielda/panika-na-rynkach/",
+   "https://strefainwestorow.pl/wiadomosci/20220127/dzien-na-fxfi-pln-umacnia-sie-wbrew-silniejszemu-usd-silny-wzrost-rentownosci"
+  ]
+ },
+ "calendar_upcoming_as_of_30_jan": [
+  {
+   "date": "2022-01-31",
+   "time": "10:00",
+   "event": "GUS flash 2021 GDP (PAP survey 5.5%, Q4 6.6%)",
+   "basis": "GUS notice (PAP 26 Jan 13:43)"
+  },
+  {
+   "date": "2022-01-31",
+   "time": "afternoon (usual)",
+   "event": "MoF February supply plan; BGK February calendar; MoF December holders",
+   "basis": "usual end-month practice"
+  },
+  {
+   "date": "2022-01-31",
+   "time": null,
+   "event": "TBSP.Index periodic change effective after the session (WS0922 -487k units)",
+   "basis": "GPWB 27 Jan"
+  },
+  {
+   "date": "2022-02-01",
+   "time": "09:00",
+   "event": "IHS Markit manufacturing PMI January (market 56.4)",
+   "basis": "Santander calendar 28 Jan"
+  },
+  {
+   "date": "2022-02-01",
+   "time": null,
+   "event": "Anti-inflation shield 2.0 VAT cuts take effect (to 31 Jul); new retail-bond rates",
+   "basis": "VAT act signed 27 Jan; MoF 25 Jan"
+  },
+  {
+   "date": "2022-02-03",
+   "time": "13:45 / 14:30",
+   "event": "ECB decision; CNB decision; BoE (global agents)",
+   "basis": "central-bank schedules (Santander calendar)"
+  },
+  {
+   "date": "2022-02-04",
+   "time": "14:30",
+   "event": "US payrolls; MRiPS January unemployment estimate (early February)",
+   "basis": "Santander calendar; usual MRiPS slot"
+  },
+  {
+   "date": "2022-02-08",
+   "time": "afternoon",
+   "event": "MPC one-day decision meeting (base case +50bp to 2.75%); Glapinski conference usually next day (not yet announced); first meeting for Kotecki and Litwiniuk, last for Ancyparowicz and Lon",
+   "basis": "PAP 12 Jan; ISBnews 27 Jan"
+  },
+  {
+   "date": "2022-02-08/09",
+   "time": null,
+   "event": "Sejm sitting: election of MPC members for the seats expiring 9 Feb (Janczyk; second candidate pending)",
+   "basis": "ISBnews/PAP 26-27 Jan"
+  },
+  {
+   "date": "2022-02-10",
+   "time": "14:30",
+   "event": "US CPI January (global agents); MPC minutes of the 4 Jan meeting likely around then (December minutes came 3 days after the next meeting)",
+   "basis": "usual slots / pattern"
+  },
+  {
+   "date": "2022-02-14",
+   "time": "14:00",
+   "event": "NBP current account December",
+   "basis": "usual NBP slot"
+  },
+  {
+   "date": "2022-02-16",
+   "time": null,
+   "event": "TSUE ruling on the EU budget conditionality mechanism (PL/HU challenge)",
+   "basis": "Santander 26 Jan"
+  },
+  {
+   "date": "2022-02-18",
+   "time": "after close",
+   "event": "Fitch scheduled review of Poland (A- stable)",
+   "basis": "2022 rating calendars"
+  },
+  {
+   "date": "2022-02 (mid)",
+   "time": "10:00",
+   "event": "GUS January CPI (no end-January flash; date not confirmed in sources <=30 Jan) and Q4 GDP flash; January wages/industry/PPI ~18-21 Feb, retail/unemployment ~22-23 Feb",
+   "basis": "typical slots - not confirmed as of 30 Jan"
+  },
+  {
+   "date": "2022-02-20",
+   "time": null,
+   "event": "Terms of Hardt and Zubelewicz (President's appointees) end",
+   "basis": "PAP"
+  }
+ ],
+ "anti_inflation_shield_2_0": {
+  "value": "Shield 2.0 (PM 11 Jan; Sejm 13 Jan 438-0; Senate amendments rejected 26 Jan; signed 27 Jan): 1 Feb-31 Jul 2022 VAT on basic food 5%->0%, motor fuels 23%->8% (petrol ~-60-70 gr/l), natural gas ->0%, fertilisers ->0%, electricity/heat 5% extended to end-July; cost ~11.6bn in VAT (PM: 15-20bn total). Shield 1.0 (excise/VAT cuts on energy and fuels from 20 Dec/1 Jan, energy allowance). Estimated CPI impact: -1.2 to -2pp on 2022 average (MinFin/NBP Kightley 2.1pp; some banks up to 3-3.5pp for both), with a reversal expected when it expires (end-July).",
+  "published": "2022-01-27 09:56",
+  "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+  "src": [
+   "https://inwestycje.pl/gospodarka/tarcza-antyinflyjna-2-0-obejmie-0-vat-na-zywnosc-i-obnizke-vat-na-paliwo/",
+   "https://inwestycje.pl/gospodarka/sejm-przyjal-tarcze-antyinflacyjna-2-0-obnizajaca-vat-m-in-na-paliwa-zywnosc-i-gaz/",
+   "https://inwestycje.pl/gospodarka/prezydent-podpisal-nowele-czasowo-obnizajaca-vat-m-in-na-zywnosc-gaz-i-paliwa/",
+   "https://strefainwestorow.pl/wiadomosci/20220111/ogloszona-do-tej-pory-tarcza-antyinflacyjna-obnizy-cpi-w-22-o-21-pkt-proc"
+  ]
+ },
+ "geopolitics_russia_ukraine_to_30_jan": {
+  "value": "As of 30 Jan (wording as of then): Russia has massed troops near Ukraine's borders and moved forces to Belarus for joint drills; US/NATO/OSCE talks with Russia (10-13 Jan) brought no breakthrough; the US and allies warn of 'massive' sanctions if Russia invades; Russia denies plans to attack. Markets: Mon 24 Jan panic sell-off (WIG20 -4.6%, PLN and CEE FX weaker, USD/RUB 79, rouble implied vol up) on fears of escalation; on 25 Jan the zloty was the weakest EM currency (also EU-funds dispute); fears eased somewhat after 26 Jan (attention shifted to the Fed) but analysts flag Ukraine as the key risk for PLN (XTB: global capital would leave the region if it escalates). Poland: gas storage 83% full (13 Jan), Ukrainian rail transit restrictions to Poland (Jan). 28 Jan (in the R 2022-01-31 window): National Security Council - 'no direct military threat to Poland'.",
+  "published": "2022-01-27 09:59 (latest baseline item)",
+  "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound / PAP FX/FI",
+  "src": [
+   "https://inwestycje.pl/gielda/panika-na-rynkach/",
+   "https://inwestycje.pl/waluty/ryzyko-agresji-na-ukraine-ciazy-zlotemu-dolar-najdrozszy-w-tym-roku/",
+   "https://strefainwestorow.pl/wiadomosci/20220125/dzien-na-fxfi-pln-slabnie-dlug-stabilny-na-rynek-wplywa-geopolityka",
+   "https://inwestycje.pl/waluty/zloty-stabilny-ale-oslabiony-po-posiedzeniu-fed/",
+   "https://www.erste.pl/regulation_file_server/time20220125092557/download?id=163890&lang=pl_PL"
+  ]
+ }
+}
