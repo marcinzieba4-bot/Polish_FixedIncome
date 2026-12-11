@@ -21,6 +21,7 @@ SP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/2371970
 FX = json.load(open(RS / 'fixings.json'))['by_date']
 CV = {**json.load(open(RS / 'curves_pap_1.json')), **json.load(open(RS / 'curves_pap_2.json'))}
 PL = {**json.load(open(RS / 'facts_poland_1.json'))['digest'], **json.load(open(RS / 'facts_poland_2.json'))['digest']}
+PL = {r: t.replace('FWSZ bonds', 'Armed Forces Support Fund bonds') for r, t in PL.items()}
 G1 = json.load(open(RS / 'facts_global_1.json'))
 G2 = json.load(open(RS / 'facts_global_2.json')) if (RS / 'facts_global_2.json').exists() else {k: {} for k in G1}
 AB = {**G1['digest'], **G2.get('digest', {})}

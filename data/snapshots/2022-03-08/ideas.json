@@ -1,0 +1,73 @@
+{
+ "report_date": "2022-03-08",
+ "market_cutoff": "2022-03-07",
+ "funding": 2.3,
+ "wibor_6m": 4.23,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+   "type": "carry",
+   "instruments": [
+    "DS1023",
+    "PS0424",
+    "PS1024"
+   ],
+   "text": "DS1023: 4.97% 12M on an unchanged curve, +2.67% over repo, 176bp per duration year, breakeven 442bp.",
+   "risk": "Risk: the forwards (6.01% implied 6M WIBOR in 6M) realise or the NBP path changes; Record-weak zloty and a ~50bp front-end crash; FRAs price up to 125bp; risks: the 8 Mar decision (consensus +50bp, banks up to +100bp), Glapiński (9 Mar), the 11 Mar switch."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell PS0425, buy DS0725",
+   "type": "rv_switch",
+   "instruments": [
+    "PS0425",
+    "DS0725"
+   ],
+   "text": "+8bp of yield at similar duration (2.94 → 3.04); 8bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (DS1029, ASW +65bp)",
+   "type": "asw_long",
+   "instruments": [
+    "DS1029"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 258bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. ~55% of 2022 needs financed; accounts PLN 109.2bn at end-February, 112.6bn to transfer to the market, redemptions left PLN 125.4bn (MoF, 7 Mar); NBP asset purchases suspended since December 2021 (none restarted); MoF converts EU funds mainly on the market (2 Mar). S&P A- stable (review 1 Apr; S&P warns of pressure if EU transfers are curtailed); Fitch A- stable (18 Feb); Moody's A2 stable."
+  },
+  {
+   "status": "go",
+   "idea": "No-duration spread: WZ0524",
+   "type": "floater",
+   "instruments": [
+    "WZ0524"
+   ],
+   "text": "DM +49bp over WIBOR, 23bp per spread-duration year, +82bp vs same-maturity fixed ASW; 12M carry vs repo +2.42%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~2.1)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0823",
+   "type": "linker",
+   "instruments": [
+    "IZ0823",
+    "DS1023"
+   ],
+   "text": "Breakeven 6.91%; on the central CPI scenario it out-carries the nominal neighbour by +0.39% over 12M; CPI needed to match ≈7.1%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈3.92% vs 1Y POLGB 4.38% (−47bp); sub-1Y POLGBs 3.60-4.27%.",
+   "risk": "Hedge from no market forward points were found, so hedges use covered interest parity on 1Y fixings of 7 Mar 2022 (WIBOR 1Y 4.34%, EURIBOR 12M -0.352% ACT/360, 1Y T-bill 1.07%). The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative; verify live forward points before executing."
+  }
+ ]
+}

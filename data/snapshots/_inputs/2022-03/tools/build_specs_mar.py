@@ -88,7 +88,7 @@ if __name__ == '__main__':
                     fpc={t: dict(close=x['close'], vol=x['vol'], traded=x['traded'], last_trade_date=x.get('last_trade_date')) for t, x in f['fpc'].items() if x.get('last_trade_date')},  # PFR lines never traded on Catalyst: listed unpriced by quasi.py
                     pap=pap, pap_close=v['pap_close'])
         if R == '2022-03-01':
-            spec['index_portfolios'] = 'data/snapshots/_inputs/2022-master/index_portfolios_2022-02-28.json'
+            spec['index_portfolios'] = 'data/snapshots/_inputs/2022-03/index_portfolios_2022-02-28.json'
         spec.update(FD.get('_all', {}))
         spec.update(FD.get(R, {}))
         json.dump(spec, open(J / f"specs/{R}.json", 'w'), indent=1, ensure_ascii=False)
