@@ -13,7 +13,9 @@ C 30 May, I 30 May 23:59 CEST) is in `seed/2022-05-31/` and is not published. Ju
 3. `tools/run_chain_jun.py` builds the seed, then chains the month (pit_snapshot, analytics, auction_study, floaters_linkers, quasi,
    core_compare, build_report).
 4. `tools/check_jun.py` runs the engine e2e checks plus a reviewed allow-list for dates after June 2022 that were scheduled or announced by
-   the cut-off (MPC 7 Jul, ECB 21 Jul, FOMC 26-27 Jul, BoE 4 Aug, CNB 3 Aug, NBR 6 Jul, June flash CPI 1 Jul, WZ reset 25 Jul, Fitch 22 Jul).
+   the cut-off (MPC 7 Jul, ECB 21 Jul, FOMC 26-27 Jul, BoE 4 Aug, CNB 3 Aug, NBR 6 Jul, June flash CPI 1 Jul, WZ reset 25 Jul, Fitch 22 Jul,
+   shield to 31 Oct). 'FWSZ' (banned by the e2e test for 2026 wording) is allowed from R 23 Jun: the plan was first published 22 Jun 2022.
+   Result: PASS (seed + 21 reports).
 
 ## Research (`research/`, agent outputs in the 2021-12 schemas; read the notes for sources, times, flags)
 - `fixings.json` (notes_fix.md): WIBOR/WIBID O/N-1Y (GPW Benchmark scanned 2022 annual table, read by eye; 192/192 WIBOR values match the
@@ -57,6 +59,8 @@ C 30 May, I 30 May 23:59 CEST) is in `seed/2022-05-31/` and is not published. Ju
 - **CPI wording:** the reports do not say "highest since 1997" (not verified in an in-window source).
 
 ## Flags
+- **TBSP rule text (look-ahead, fixed):** the master's index_portfolios files said the Regulamin version was 'in force 20 Feb 2022 - 27 Nov 2022'
+  (the end date is hindsight). The coordinator fixed it (5acdb43); the seed and all reports were rebuilt after merging.
 - Late Santander archive uploads after the 09:00 open on several R (31 May, 14, 15, 17, 21, 22, 23, 27, 29, 30 Jun): the tables are C closes, used as usual.
 - Santander data slips: R 1 Jun 10Y spread is a copy of the previous day (null); R 6 Jun prints the 2 Jun NBP fixings (NBP used); R 8 Jun
   tables are headed 06/06 but the rate block is 7 Jun (used), FX session block copied (null).
@@ -66,4 +70,9 @@ C 30 May, I 30 May 23:59 CEST) is in `seed/2022-05-31/` and is not published. Ju
 
 ## Hindsight
 `hindsight_2022-06.json` / `.md`, scored with D's hindsight files (`2022-master/hindsight/`: fixings 1 Jul-14 Oct 2022, PLN IRS by date;
-IRS missing 14 Jul, 2 Sep, 16 Sep, 22 Sep). Never shown inside a report.
+IRS missing 14 Jul, 2 Sep, 16 Sep, 22 Sep). Never shown inside a report. Command (the master history is the default; pass only the hindsight
+file after --hist, which takes one file per flag):
+`python src/hindsight.py 2022-06 --hist data/snapshots/_inputs/2022-master/hindsight/fixing_history_2022-07-01_2022-10-14.json --irs
+data/snapshots/_inputs/2022-master/hindsight/irs_horizons_2022-07_2022-10.json --out data/snapshots/_inputs/2022-06 --md`
+Scores: carry 1M 10W/10F, 3M 20W/0F (+1.56%); RV switch 1M 16W/1F, 3M 13W/2F; ASW long (wait) 3M 18W/1F; floater mixed; linker 3M 16W/1F;
+hedged Bund not scored (needs later snapshots, coordinator re-run).
