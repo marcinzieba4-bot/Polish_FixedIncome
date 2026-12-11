@@ -22,8 +22,8 @@ This session built 19 reports (R 1-29 Apr 2022; no session on 15 and 18 Apr) in 
      announced WIBOR replacement from Jan 2023.
    - The e2e yield range (<3%) is dropped: April 2022 yields run 3.8-6.8%.
    - Result: **PASS**.
-5. Hindsight: `src/hindsight.py 2022-04 --hist <master> <hindsight fixings> --irs <hindsight irs> --out _inputs/2022-04 --md`, plus the
-   narrative in `hindsight_2022-04.md`. 3M items stay null until the coordinator re-runs after the merge.
+5. Hindsight: `src/hindsight.py 2022-04 --hist <hindsight fixings> --irs <hindsight irs> --out _inputs/2022-04 --md`, plus the narrative
+   in `hindsight_2022-04.md`.
 
 ## Research (`research/`; agent outputs in the 2021-12 schemas; read the notes for sources, times and flags)
 - `fixings.json` (notes_fix.md)
@@ -92,6 +92,13 @@ This session built 19 reports (R 1-29 Apr 2022; no session on 15 and 18 Apr) in 
 - Repo funding is 3.15-4.20%: BondSpot special-repo trades, below the reference rate after each hike.
 
 ## Hindsight
-`hindsight_2022-04.json` / `.md`.
-- 1M: floater 16W/0F (+0.74%), linker 18W (+0.92%), RV switch 13W/3F (+0.29%), carry 11W/8F (-0.27%).
-- 3M, ASW and hedged-Bund items need the coordinator's re-run.
+`hindsight_2022-04.json` / `.md`. Run with one `--hist` file (the hindsight fixings; the master history is the default).
+
+| Idea | 1M | 3M |
+|---|---|---|
+| RV switch | 13W/3F (+0.29%) | 19W/0F (+0.66%) |
+| ASW long | n.a. | 18W/0F (+1.65%) |
+| Linker | 18W (+0.92%) | 17W (+1.02%) |
+| Floater | 16W/0F (+0.74%) | 6W/12F (+0.05%) |
+| Carry | 11W/8F (-0.27%) | 5W/13F (-0.99%) |
+| Hedged Bund | n.a. | n.a. |

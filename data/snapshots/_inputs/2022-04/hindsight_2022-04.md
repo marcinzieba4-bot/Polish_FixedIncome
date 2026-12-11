@@ -2,15 +2,13 @@
 
 | Idea type | n | 1M worked/failed/flat/n.a. | 1M avg excess % | 3M worked/failed/flat/n.a. | 3M avg excess % |
 |---|---|---|---|---|---|
-| carry | 19 | 11/8/0/0 | -0.2674 | 0/0/0/19 | None |
-| rv_switch | 19 | 13/3/3/0 | 0.2928 | 0/0/0/19 | None |
-| asw_long | 19 | 0/0/0/19 | None | 0/0/0/19 | None |
-| floater | 19 | 16/0/3/0 | 0.7423 | 0/0/0/19 | None |
-| linker | 19 | 18/0/0/1 | 0.9163 | 0/0/0/19 | None |
+| carry | 19 | 11/8/0/0 | -0.2674 | 5/13/1/0 | -0.9854 |
+| rv_switch | 19 | 13/3/3/0 | 0.2928 | 19/0/0/0 | 0.6626 |
+| asw_long | 19 | 0/0/0/19 | None | 18/0/0/1 | 1.6525 |
+| floater | 19 | 16/0/3/0 | 0.7423 | 6/12/1/0 | 0.0465 |
+| linker | 19 | 18/0/0/1 | 0.9163 | 17/0/0/2 | 1.0243 |
 | hedged_bund | 19 | 0/0/0/19 | None | 0/0/0/19 | None |
 
-
-3M scores are still null: they need later snapshots, and the coordinator re-runs hindsight after the merge.
 
 ## What the reports said at the time vs what happened
 
@@ -28,50 +26,52 @@ What happened (hindsight only, from later data):
 - A sharp rally followed in July. By 1 Aug DS0432 was at 5.36% and PS0527 at 5.89%, below most April levels. DS1023 and PS0424 stayed near 6.5%.
 - WZ May/Nov lines reset from 2.02% to 6.68% on 25 May (MoF notice 20 May).
 
-## Scores (BondSpot fixings; repo = each report's funding rate)
+## Scores (BondSpot fixings; repo = each report's funding rate; 3M = early-to-late July, after the mid-June peak)
 
-- **Floater (go): worked, the best idea of the month.**
-  - 1M 16W/0F/3 flat, average +0.74% vs repo.
-  - With WIBOR 6M at 5.2-6.8% and the May/Nov coupon still at 2.02%, the reports' DM view anticipated the 25 May reset.
-  - Floaters avoided the duration loss.
-- **Linker (wait): worked on the numbers.** 1M 18W, average +0.92%: IZ0823 indexation at 11-12% CPI. The rule kept it at "wait", so this was not a call the reports made.
-- **RV switch (go): mostly worked.**
-  - 1M 13W/3F/3 flat, average +0.29%.
-  - Sell DS0727 / buy PS0527 was the most frequent pick and worked on every entry date.
-  - The late-month PS0425/DS0725 and PS1026/PS0527 picks were flat or failed: fitted-curve switches were fragile in a fast-moving curve.
-- **Carry (go): mixed.**
-  - 1M 11W/8F, average -0.27%.
-  - Entries before 12 Apr (2Y yields 5.5-6.2%) lost as the front end sold off a further 50-100bp. Entries after 19 Apr, at 6.4-6.6%, mostly worked at 1M.
-  - The 3M scores (to mid-July, after the June peak) are still pending.
-- **ASW long / hedged Bund:** n.a. at 1M (need later snapshots).
+- **RV switch (go): worked, the most robust idea.**
+  - 1M 13W/3F/3 flat (+0.29%); 3M 19W/0F (+0.66%).
+  - Duration-neutral fitted-curve switches (mostly sell DS0727 / buy PS0527) held up through the June sell-off and the July rally.
+- **ASW long (wait): worked at 3M.**
+  - 18W/0F, +1.65%. Not available at 1M.
+  - Buying the widest long bond (PS0527 / DS0432, ASW +40-90bp) on asset swap paid as the bond-swap spread compressed.
+  - The rule kept it at "wait".
+- **Linker (wait): worked.** 1M 18W (+0.92%); 3M 17W (+1.02%). IZ0823 indexation at 11-15% CPI. This was not a call the reports made.
+- **Floater (go): worked at 1M, faded at 3M.**
+  - 1M 16W/0F/3 flat (+0.74%); 3M 6W/12F (+0.05%).
+  - The 25 May reset (2.02% to 6.68%) was anticipated and paid in the first month.
+  - By July the July rally in fixed-rate bonds and the funding rate eroded the excess.
+- **Carry (go): failed.**
+  - 1M 11W/8F (-0.27%); 3M 5W/13F (-0.99%).
+  - The 2Y sector's carry on an unchanged curve did not cover the further 150bp of hikes (May, June). The front end (DS1023/PS0424) did not
+    join the July rally.
+- **Hedged Bund:** n.a.
 
 ## What was useful
-1. **The FRA-implied path was the right warning.** FRAs priced far more tightening than the consensus. Following them (stay short duration,
-   prefer floaters) paid; the carry rule on an unchanged curve did not, until yields had overshot.
-2. **Floaters ahead of a known coupon reset.** Using WIBOR 6M fixings already published, the reports showed the 25 May step-up from 2.02%.
-   This was the most robust signal of the month.
-3. **Supply and event flags were accurate.** April supply came on schedule (4.58bn on 12 Apr, 7.54bn on 21 Apr, incl. additional sales). The
-   flagged risks (MPC 5 May, CPI flash, the gas cut) were the ones that moved the market. Late-April entries at 6.5%+ in the 2Y sector were
-   good carry entries at 1M.
+1. **Duration-neutral relative value and asset-swap spreads beat outright views.** RV switches (19/19 at 3M) and ASW longs (18/18 at 3M)
+   worked whatever the rate path did. In a market moving 100bp+ a month, they were the ideas to size up.
+2. **The FRA-implied path was the right warning against the carry rule.** FRAs priced far more tightening than the consensus. Carry in the
+   2Y sector lost at both horizons; the engine's carry rule should be read against the FRA path, not on an unchanged curve.
+3. **Floaters ahead of a known coupon reset are a 1-month trade, not a hold.** The 25 May step-up visible in the published WIBOR fixings
+   paid in the first month (16/16 non-flat). After the reset, the edge was gone by July.
 
 ## Reports
 
-- **2022-04-01**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +43bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M flat, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-04**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +47bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M flat, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M n/a, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-05**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +56bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M flat, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-06**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +48bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-07**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +51bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-08**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (DS0432, ASW +69bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-11**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (DS0432, ASW +73bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-12**: Core: own the best carry-per-risk sector (PS0424, DS1023, PS1024) [go] 1M worked, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +82bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-13**: Core: own the best carry-per-risk sector (PS0424, DS1023, PS1024) [go] 1M worked, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +81bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-14**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M n/a; RV switch: sell WS0429, buy WS0428 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +63bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-19**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M worked, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +75bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0525 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-20**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M worked, 3M n/a; RV switch: sell PS0425, buy DS0725 [go] 1M flat, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +87bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0525 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-21**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M worked, 3M n/a; RV switch: sell WS0429, buy WS0428 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +71bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0525 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-22**: Core: own the best carry-per-risk sector (PS0424, DS1023, PS1024) [go] 1M worked, 3M n/a; RV switch: sell PS1026, buy PS0527 [go] 1M failed, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +62bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0126 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-25**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M n/a; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +52bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0126 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
-- **2022-04-26**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M n/a; RV switch: sell PS0425, buy DS0725 [go] 1M flat, 3M n/a; Asset-swap long in the widest long bond (DS0432, ASW +51bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0126 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [go] 1M n/a, 3M n/a
-- **2022-04-27**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M n/a; RV switch: sell PS0425, buy DS0725 [go] 1M failed, 3M n/a; Asset-swap long in the widest long bond (DS0432, ASW +42bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0126 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [go] 1M n/a, 3M n/a
-- **2022-04-28**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M n/a; RV switch: sell PS0425, buy DS0725 [go] 1M failed, 3M n/a; Asset-swap long in the widest long bond (PS0527, ASW +43bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0126 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [go] 1M n/a, 3M n/a
-- **2022-04-29**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M n/a; RV switch: sell PS0425, buy DS0725 [go] 1M flat, 3M n/a; Asset-swap long in the widest long bond (DS0432, ASW +38bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0126 [go] 1M worked, 3M n/a; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-01**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +43bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M flat, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-04**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +47bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M flat, 3M failed; Linker vs nominal: IZ0823 [wait] 1M n/a, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-05**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +56bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M flat, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-06**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +48bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-07**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +51bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M n/a; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-08**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (DS0432, ASW +69bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-11**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (DS0432, ASW +73bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-12**: Core: own the best carry-per-risk sector (PS0424, DS1023, PS1024) [go] 1M worked, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +82bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-13**: Core: own the best carry-per-risk sector (PS0424, DS1023, PS1024) [go] 1M worked, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +81bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0524 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-14**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M failed, 3M failed; RV switch: sell WS0429, buy WS0428 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +63bp) [wait] 1M n/a, 3M n/a; No-duration spread: WZ0524 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-19**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M worked, 3M failed; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +75bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0525 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-20**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M worked, 3M failed; RV switch: sell PS0425, buy DS0725 [go] 1M flat, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +87bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0525 [go] 1M worked, 3M failed; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-21**: Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024) [go] 1M worked, 3M failed; RV switch: sell WS0429, buy WS0428 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +71bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0525 [go] 1M worked, 3M flat; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-22**: Core: own the best carry-per-risk sector (PS0424, DS1023, PS1024) [go] 1M worked, 3M flat; RV switch: sell PS1026, buy PS0527 [go] 1M failed, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +62bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0126 [go] 1M worked, 3M worked; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-25**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M worked; RV switch: sell DS0727, buy PS0527 [go] 1M worked, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +52bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0126 [go] 1M worked, 3M worked; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
+- **2022-04-26**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M worked; RV switch: sell PS0425, buy DS0725 [go] 1M flat, 3M worked; Asset-swap long in the widest long bond (DS0432, ASW +51bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0126 [go] 1M worked, 3M worked; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [go] 1M n/a, 3M n/a
+- **2022-04-27**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M worked; RV switch: sell PS0425, buy DS0725 [go] 1M failed, 3M worked; Asset-swap long in the widest long bond (DS0432, ASW +42bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0126 [go] 1M worked, 3M worked; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [go] 1M n/a, 3M n/a
+- **2022-04-28**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M worked; RV switch: sell PS0425, buy DS0725 [go] 1M failed, 3M worked; Asset-swap long in the widest long bond (PS0527, ASW +43bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0126 [go] 1M worked, 3M worked; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [go] 1M n/a, 3M n/a
+- **2022-04-29**: Core: own the best carry-per-risk sector (PS0424, PS1024, PS0425) [go] 1M worked, 3M worked; RV switch: sell PS0425, buy DS0725 [go] 1M flat, 3M worked; Asset-swap long in the widest long bond (DS0432, ASW +38bp) [wait] 1M n/a, 3M worked; No-duration spread: WZ0126 [go] 1M worked, 3M worked; Linker vs nominal: IZ0823 [wait] 1M worked, 3M worked; PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB [avoid] 1M n/a, 3M n/a
