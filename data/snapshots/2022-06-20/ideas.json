@@ -1,0 +1,73 @@
+{
+ "report_date": "2022-06-20",
+ "market_cutoff": "2022-06-17",
+ "funding": 5.7,
+ "wibor_6m": 7.14,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (PS0424, OK0724, PS1024)",
+   "type": "carry",
+   "instruments": [
+    "PS0424",
+    "OK0724",
+    "PS1024"
+   ],
+   "text": "PS0424: 8.53% 12M on an unchanged curve, +2.83% over repo, 168bp per duration year, breakeven 359bp.",
+   "risk": "Risk: the forwards (9.38% implied 6M WIBOR in 6M) realise or the NBP path changes; Core CPI hit a record 8.5%; EUR/PLN near 4.69; risks: wages/industry/PPI (21 Jun), retail/construction (22 Jun), the CNB (22 Jun), the 23 Jun auction."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell PS1024, buy OK0724",
+   "type": "rv_switch",
+   "instruments": [
+    "PS1024",
+    "OK0724"
+   ],
+   "text": "+24bp of yield at similar duration (2.11 → 1.94); 33bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (DS0727, ASW +51bp)",
+   "type": "asw_long",
+   "instruments": [
+    "DS0727"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 195bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. ~76% of 2022 needs financed; accounts PLN 109.2bn at end-May; FX accounts EUR 6.66bn; NBP paid a PLN 10.4bn profit to the budget; NBP structural purchases suspended since December 2021 (no QT; Szpunar 10 Jun: bonds held to maturity); non-residents +PLN 4.7bn in April to 134.8bn (16.2%); retail bonds PLN 2.35bn in May (new ROR/DOR floaters from June); 10 Jun switch: PLN 4.42bn sold on 6.28bn demand (PS0527 1.06bn at 7.169%, DS0432 1.29bn at 6.928%, DS1030 0.85bn at 6.881%, OK0724 0.34bn at 7.068%, WZ1127 0.79bn, WZ1131 0.08bn) vs 3.41bn bought back (WZ1122 2.24bn, OK0722 0.86bn, WS0922 0.25bn), net +1.00bn. S&P A- stable; Fitch A- stable (14 Jun forecasts: GDP 5.2%, CPI 11.0%, NBP rate 7.0% at end-2022, no rating action); Moody's A2 stable; no review scheduled in June."
+  },
+  {
+   "status": "go",
+   "idea": "No-duration spread: WZ0525",
+   "type": "floater",
+   "instruments": [
+    "WZ0525"
+   ],
+   "text": "DM +74bp over WIBOR, 28bp per spread-duration year, +90bp vs same-maturity fixed ASW; 12M carry vs repo +2.18%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~2.7)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0823",
+   "type": "linker",
+   "instruments": [
+    "IZ0823",
+    "DS1023"
+   ],
+   "text": "Breakeven 9.07%; on the central CPI scenario it out-carries the nominal neighbour by +1.75% over 12M; CPI needed to match ≈9.1%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈6.67% vs 1Y POLGB 7.05% (−38bp); sub-1Y POLGBs 5.53-6.85%.",
+   "risk": "Hedge from no market forward points were found, so hedges use covered interest parity on 1Y fixings of 17 Jun 2022 (WIBOR 1Y 7.31%, EURIBOR 12M 1.124% ACT/360, 1Y T-bill 2.86%). The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative; verify live forward points before executing."
+  }
+ ]
+}
