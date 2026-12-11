@@ -153,7 +153,7 @@ plans, quasi, then hindsight. Commit and push after each group. When everything 
    (yields, ASW, carry, DM), audit table complete. Adapt `_inputs/2021-12/tools/check_dec.py` (allow-list only for dates that were
    scheduled or announced by the cut-off).
 5. Hindsight: `python src/hindsight.py 2022-MM --hist data/snapshots/_inputs/2022-master/fixing_history_2020-08-24_2022-06-30.json
-   data/snapshots/_inputs/2022-master/hindsight/fixing_history_2022-07-01_2022-10-14.json --irs
+   --hist data/snapshots/_inputs/2022-master/hindsight/fixing_history_2022-07-01_2022-10-14.json --irs` (one file per `--hist`; corrected 11 Dec)
    data/snapshots/_inputs/2022-master/hindsight/irs_horizons_2022-07_2022-10.json --out data/snapshots/_inputs/2022-MM --md`
    (items whose horizon falls in a later month of H1 stay null until the coordinator re-runs hindsight after the merge) + a short
    `hindsight_2022-MM.md` (what the reports said at the time vs what happened; what was useful). Never shown inside a report.
