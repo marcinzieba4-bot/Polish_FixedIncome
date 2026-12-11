@@ -14,9 +14,22 @@ for S in snaps:
     for w in ('2026', 'Erste Codziennik', 'NZ0', 'POLSTR', 'WIRON', 'illustrative', 'Illustrative', 'Kotecki, Litwiniuk, Zarzecki', 'credit holidays law signed', 'June flash CPI was'):
         if w in h:
             i = h.find(w); p.append(f"text '{w}': ..." + h[max(0, i - 80): i + 60])
-    # reviewed: dates after June 2022 that were scheduled/announced by the info cut-off (meetings, coupon reset, Fitch review, data slots, CPI targets)
-    ok = re.compile(r"(\b(1|6|7|21|22|25)( |-)?Jul(y)? 2022|26-27 Jul 2022|\b(3|4) Aug 2022|Jul 2022|Q[34] 2023|end-2023|2023|2024|31 Oct|T\+2 = (17|20) Jun 2022|Settlement 2022-0[67])")
-    p = [x for x in p if not (x.startswith('late date') and ok.search(x))]
+    # reviewed: dated text is fine up to the report morning; later dates only if scheduled/announced by the cut-off (MPC/CB meetings,
+    # data releases, auctions, coupon reset, index change, Fitch review, T+2 settlement); month-only mentions are schedules or quoted horizons.
+    SCHED = {f"2022-06-{d:02d}" for d in range(1, 31)} | {"2022-07-01", "2022-07-06", "2022-07-07", "2022-07-21", "2022-07-22", "2022-07-25",
+                                                         "2022-07-26", "2022-07-27", "2022-08-03", "2022-08-04", "2022-10-31"}
+
+    def fine(x):
+        m = re.match(r"late date '(?:(\d{1,2}) )?(\w{3})\w* (20\d\d)'", x)
+        if not m:
+            return False
+        if not m.group(1):
+            return True
+        mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].index(m.group(2)) + 1
+        d = f"{m.group(3)}-{mo:02d}-{int(m.group(1)):02d}"
+        return d <= R or d in SCHED
+    p = [x for x in p if not (x.startswith('late date') and fine(x))]
+    p = [x for x in p if not (x.startswith("text contains 'FWSZ'") and R >= '2022-06-23')]  # FWSZ plan first published 22 Jun 2022 (in window)
     p = [x for x in p if not x.startswith('yields out of range')]  # e2e range set for Jan 2021; June 2022 yields reach ~8%
     p = [x for x in p if not re.search(r"text '2026': .*[A-Z]{2}\d{4} \([\d.]+% 2026-|WZ\d{4} WIBOR 6M 2026-", x)]  # maturity of PS1026/WZ1126/WZ0126 etc.
     for x in p:
