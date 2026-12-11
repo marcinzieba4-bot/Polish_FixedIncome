@@ -1,4 +1,4 @@
-# Hindsight 2022-03 (generated skeleton: add what the reports said at the time vs what happened, and what was useful)
+# Hindsight 2022-03 
 
 | Idea type | n | 1M worked/failed/flat/n.a. | 1M avg excess % | 3M worked/failed/flat/n.a. | 3M avg excess % |
 |---|---|---|---|---|---|
@@ -8,6 +8,27 @@
 | floater | 23 | 3/14/6/0 | -0.276 | 8/14/1/0 | -0.1011 |
 | linker | 23 | 22/0/0/1 | 1.5653 | 22/0/0/1 | 2.3604 |
 | hedged_bund | 23 | 0/0/0/23 | None | 0/0/0/23 | None |
+
+Scored at R+1M / R+3M (first session on or after) with the 2022-master fixing history and the hindsight files (Jul-Oct 2022); excess over repo,
+flat = |excess| < 0.10%. ASW and hedged-Bund items need later snapshots and stay null until the coordinator re-runs hindsight after the merge.
+
+## What the reports said at the time vs what happened
+- **Carry (go every day, 0/23 at both horizons).** The reports put the best carry per unit of risk in the front end (DS1023, PS0424, PS1024), with 12M breakevens of
+  ~100-520bp. FRAs already priced 100-170bp of hikes, yet the reference rate went from 3.50% (8 Mar) to 6.00% by June and front-end yields rose faster than the
+  breakevens. The carry rule takes the forward curve as the base case. In a hiking cycle that keeps beating the forwards, every "go" lost (-2.2% avg 1M, -3.3% 3M).
+- **RV switch (16/4/3 at 1M, 15/8 at 3M).** Early in the month (sell PS0425 / buy DS0725) the switch failed. From 11 Mar it was sell DS0727 / buy PS0527,
+  the new benchmark that MoF kept supplying, which was cheap on the fitted curve after the switch and auction. That switch worked at both horizons on every day: rich/cheap on
+  a newly issued benchmark mean-reverted even in the sell-off.
+- **Floaters (3/14/6 at 1M).** WZ0524/WZ1126 "no-duration spread" failed mostly at 1M: WZ prices fell as DM widened with supply (WZ1127 at both
+  auctions). At 3M some worked as the 25 May reset to 6.68% arrived.
+- **Linker IZ0823 (wait, but 22/0 worked).** The reports marked it "wait" (breakeven 6-8% vs projection CPI 10.8%). Realised CPI (10.9% March, 12.4% April, 13.9% May)
+  beat every breakeven quoted, so the linker was the best instrument of the month. The "wait" tag was too cautious when the breakeven sat below the NBP's own central projection.
+
+## What was useful
+1. FRA-implied hike pricing in the policy box: it showed the market already above consensus (75-125bp before 8 Mar, 165bp+ after the 24 Mar auction), but even that
+   underestimated the cycle. A "pricing vs realised" warning would have flagged duration risk better than the carry tables.
+2. Rich/cheap around MoF supply (the new PS0527 benchmark) was the one consistently profitable rule-based idea.
+3. Breakeven vs the NBP projection (linker) was the clearest mispricing visible point-in-time.
 
 ## Reports
 

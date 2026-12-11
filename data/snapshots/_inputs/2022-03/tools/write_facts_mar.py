@@ -322,7 +322,7 @@ def core_policy(R, x, L):
     H = dict(bank="MNB", rate=4.4 if ge(R, '0323') else 3.4, rate_disp="4.40" if ge(R, '0323') else "3.40",
              last="hiked 22 Mar 2022 (+100bp to 4.40%; 1W deposit rate set weekly above it)" if ge(R, '0323') else "hiked 22 Feb 2022 (+50bp; 1W deposit rate set weekly above it)",
              next="Apr 2022" if ge(R, '0323') else "22 Mar 2022", stance="Hiking; 1W deposit rate raised weekly", tone="avoid",
-             pricing=latest({'0228': "1W deposit 4.60% (24 Feb tender)", '0304': "1W deposit 5.35% (3 Mar)", '0311': "1W deposit 5.85% (10 Mar)"}, R))
+             pricing=latest({'0228': "1W deposit 4.60% (24 Feb tender)", '0304': "1W deposit 5.35% (3 Mar)", '0311': "1W deposit 5.85% (10 Mar)", '0318': "1W deposit 5.85% (held 17 Mar)", '0325': "1W deposit 6.15% (24 Mar)"}, R))
     O = dict(bank="BNR", rate=2.5, rate_disp="2.50", last="hiked 9 Feb 2022 (+50bp to 2.50%)", next="Apr 2022", stance="Hiking", tone="avoid", pricing="not found")
     return {"Poland": P, "Euro area": E, "United States": U, "United Kingdom": K, "Czechia": Z, "Hungary": H, "Romania": O}
 
@@ -334,7 +334,7 @@ def core_cpi(R):
             "United Kingdom": dict(v=6.2, m="Feb") if ge(R, '0324') else dict(v=5.5, m="Jan"),
             "Czechia": dict(v=11.1, m="Feb") if ge(R, '0311') else dict(v=9.9, m="Jan"),
             "Hungary": dict(v=8.3, m="Feb") if ge(R, '0309') else dict(v=7.9, m="Jan"),
-            "Romania": dict(v=8.35, m="Jan")}
+            "Romania": dict(v=8.53, m="Feb") if ge(R, '0314') else dict(v=8.35, m="Jan")}
 
 
 def cp_note(R):
@@ -419,14 +419,14 @@ for R in DAYS:
     cpi['m'] += "; core 6.7%" if ge(R, '0317') else "; core 5.3% (Dec)"
     proj = (PROJ2 if ge(R, '0314') else PROJ1 if ge(R, '0309') else PROJ0) + "; Q4 2021 GDP 7.3% y/y" + (" (second estimate, 28 Feb)" if ge(R, '0301') else " (flash, 15 Feb)") + "."
     macro = dict(cpi=cpi, projection_text=proj, fiscal_text=fiscal_txt(R), fiscal_risk_text=frisk_txt(R),
-                 backdrop_text=base_txt(R) + PL[R] + " Abroad: " + strip(AB.get(R, "(pending)")))
+                 backdrop_text=base_txt(R) + PL[R] + " Abroad: " + strip(AB[R]))
     calendar = dict(plan_text=plan_txt(R), timing_text=timing_txt(R), events=events(R))
     cp = core_policy(R, x, L); cc = core_cpi(R)
     spr = (f" Poland's 10Y spread to Bunds was {v['pl_bund_10y']}bp (Santander daily, {L} close)." if v.get('pl_bund_10y') else "")
     regime = (f"Regime: war in Ukraine and an energy shock; the NBP {'hiked 75bp to 3.50% on 8 Mar' if ge(R, '0309') else 'is at 2.75% (decision 8 Mar)'} while FRAs price {pr}; "
               f"the ECB is at -0.50% ({'APP taper accelerated on 10 Mar' if ge(R, '0311') else 'decision 10 Mar'}), the Fed at {'0.25-0.50% after a 16 Mar hike' if ge(R, '0317') else '0-0.25% (lift-off due 16 Mar)'}, "
               f"the BoE at {'0.75% after a 17 Mar hike' if ge(R, '0318') else '0.50%'}, the CNB at 4.50% and the MNB at {'4.40%' if ge(R, '0323') else '3.40%'} (1W deposit rate higher).")
-    core_text = regime + spr + " " + GLOB.get(R, "").strip()
+    core_text = regime + spr + " " + GLOB[R].strip()
     tk = list(TK0); tk[2] = latest(SUP, R)
     od = dict(policy=pol,
               facts=dict(policy=policy, macro=macro, calendar=calendar, core_policy={'_replace': True, '_value': cp}, core_cpi={'_replace': True, '_value': cc},
