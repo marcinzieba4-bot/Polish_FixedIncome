@@ -97,6 +97,10 @@ Hard rules for every session:
   - The BondSpot page's "Wartosc" is the live TBSP value of the fetch day, so `_tbsp` is null in the 2022 master (the engine ignores it).
   - MoF results keep `published = null` (same-day assumption); place them by their first dated mention as in 2021.
   - Merge it now: `git fetch origin claude/pfi-2022-master claude/gracious-hamilton-4c5btw && git merge origin/claude/gracious-hamilton-4c5btw origin/claude/pfi-2022-master`.
+- **11 Dec 10:30 UTC, look-ahead fix in the 2022 master (coordinator, on `claude/gracious-hamilton-4c5btw`; found by M03):** the TBSP rule text of
+  `index_portfolios_2022-02-28 ... 06-30.json` said "in force 20 Feb 2022 - 27 Nov 2022" and `index_portfolios_2022-01-31.json` "30 Apr 2020 - 19 Feb 2022";
+  now "in force from 20 Feb 2022" / "in force from 30 Apr 2020". **Load index portfolios from `claude/gracious-hamilton-4c5btw`** (merge it), not
+  from `claude/pfi-2022-master`. January merged (20 reports, `claude/pfi-2022-01`).
 
 ## Roles
 
