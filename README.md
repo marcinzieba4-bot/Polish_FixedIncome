@@ -114,13 +114,39 @@ the same point-in-time rules. They were built by one session per month in parall
 python src/seed_snapshot.py SEED_SPEC.json data/snapshots/$SEED_R RAW_DIR     # a month's entry snapshot
 python src/refresh_master_rows.py data/snapshots/2021-*                       # re-derive quasi/floater/bond rows as of C
 python src/hindsight.py 2021-MM --hist data/snapshots/_inputs/2021-10/hindsight_inputs/fixing_history_2022-01.json \
-  data/snapshots/_inputs/2021-12/hindsight_fixings_2022-01-03_2022-04-08.json \
+  --hist data/snapshots/_inputs/2021-12/hindsight_fixings_2022-01-03_2022-04-08.json \
   --irs data/snapshots/_inputs/2021/hindsight/irs_horizons_2021-06_2022-04.json --out data/snapshots/_inputs/2021/hindsight
 python data/snapshots/_inputs/2021/tools/aggregate_hindsight.py              # year table
 ```
 
 The year review (what the reports said vs what happened, scored at 1M and 3M) is
 `data/snapshots/_inputs/2021/HINDSIGHT_2021.md`; hindsight files use later data and are never shown inside a report.
+
+### H1 2022 series (continuation, built month by month)
+
+Snapshots exist for every session report of January-June 2022 (`data/snapshots/2022-MM-DD/`, 124 reports, 3 Jan - 30 Jun
+2022). The series chains from the last 2021 report (30 Dec 2021), under the same point-in-time rules. As in 2021, one session
+built each month in parallel and a separate session built the master data; the coordination brief, with the H1 2022
+calendar and the differences from 2021, is `data/snapshots/_inputs/2022/BRIEF_2022H1.md`.
+- Master data for 2022, as-of dated: `data/snapshots/_inputs/2022-master/`. `refresh_master_rows.py` picks the master
+  by the report's cut-off C (`MASTERS`: 2021-master to 31 Dec 2021, 2022-master from 1 Jan 2022); `seed_snapshot.py` and
+  `hindsight.py` default to the master of the year in question.
+- Each month's research, day specs, entry seed, notes and hindsight: `data/snapshots/_inputs/2022-MM/`.
+- Engine change: a day spec may carry `cpi_scenarios` (+ `cpi_scenarios_note`). It replaces the linker CPI scenarios
+  (the second one is central) once a new NBP projection or forecast is published (used from R 1 Mar and R 9 Mar 2022).
+- 2022 is still without POLSTR/WIRON/NZ (`"polstr": null`); TBSP sub-indices use the 1-3Y / 1-4Y bucket replicas;
+  IRS/FRA and cross-country yields come from the same sources as 2021. NBP reference rate 1.75% at the start, then
+  2.25% (4 Jan), 2.75% (8 Feb), 3.50% (8 Mar), 4.50% (6 Apr), 5.25% (5 May), 6.00% (8 Jun).
+
+```bash
+python src/hindsight.py 2022-MM --hist data/snapshots/_inputs/2022-master/hindsight/fixing_history_2022-07-01_2022-10-14.json \
+  --irs data/snapshots/_inputs/2022-master/hindsight/irs_horizons_2022-07_2022-10.json --out data/snapshots/_inputs/2022/hindsight --md
+python data/snapshots/_inputs/2022/tools/aggregate_hindsight.py              # half-year table
+python data/snapshots/_inputs/2022/tools/gate_tests.py                       # ex-ante rule tests (incl. the 2021 rules, out of sample)
+```
+
+The half-year review (scores at 1M and 3M, whether the 2021 review's rules held up, what separated winners from losers) is
+`data/snapshots/_inputs/2022/HINDSIGHT_2022H1.md`; hindsight files use later data and are never shown inside a report.
 
 ### Daily archive
 

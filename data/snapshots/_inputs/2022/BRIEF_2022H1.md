@@ -101,6 +101,12 @@ Hard rules for every session:
   `index_portfolios_2022-02-28 ... 06-30.json` said "in force 20 Feb 2022 - 27 Nov 2022" and `index_portfolios_2022-01-31.json` "30 Apr 2020 - 19 Feb 2022";
   now "in force from 20 Feb 2022" / "in force from 30 Apr 2020". **Load index portfolios from `claude/gracious-hamilton-4c5btw`** (merge it), not
   from `claude/pfi-2022-master`. January merged (20 reports, `claude/pfi-2022-01`).
+- **11 Dec, all months merged and the series done (coordinator):** February-June merged (`claude/pfi-2022-02` ... `-06`); 124 reports,
+  R/C/I as in this calendar. Coordinator correction for March (`_inputs/2022-03/NOTES.md`): the linker CPI scenarios follow the NBP
+  preliminary forecast from R 1 Mar and the March projection (10.8% for 2022) from R 9 Mar, via the new spec key `cpi_scenarios`.
+  Checks: all 606 report pages rebuilt from their snapshots with the committed outputs reproduced exactly; 2021/2026 regression
+  identical; look-ahead scan of the 124 pages clean. Hindsight re-run on all months (`_inputs/2022/hindsight/`); review
+  `_inputs/2022/HINDSIGHT_2022H1.md`. Published to the site with the archive.
 
 ## Roles
 
