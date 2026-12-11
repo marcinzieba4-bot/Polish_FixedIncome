@@ -24,6 +24,8 @@ def REGIME(R):
                    '0211': "US CPI 7.5% and a 50bp March Fed hike priced, with Russia-Ukraine tension",
                    '0214': "US warnings that a Russian invasion of Ukraine could come any moment and fast Fed repricing",
                    '0216': "a war scare (some Russian troops reported returning to base) and fast Fed repricing",
+                   '0218': "renewed escalation fears (the US calls Russia's pullback claim 'false'; shelling in Donbas) and fast Fed repricing",
+                   '0221': "the US says Putin has decided to invade Ukraine; the West threatens unprecedented sanctions",
                    '0222': "escalation: Russia recognised the Donetsk and Luhansk 'republics' (21 Feb evening)",
                    '0223': "escalation: Russian troops sent into Donbas, first Western sanctions, Nord Stream 2 halted",
                    '0225': "war: Russia launched a full-scale invasion of Ukraine on 24 Feb (energy prices up, flight to core bonds, CEE FX sell-off)",
