@@ -67,9 +67,10 @@ def benchmarks(lines):
 
 
 def index_durations(portfolios, bonds, cutoff, info):
-    portfolio = max((p for p in portfolios if p["effective"] <= cutoff),
+    # Latest version known by the information cutoff: an unpublished rebalance must not change the report.
+    portfolio = max((p for p in portfolios if p["effective"] <= cutoff and p["published"] <= info),
                     key=lambda p: p["effective"], default=None)
-    if not portfolio or portfolio["published"] > info:
+    if not portfolio:
         return None, {}
     fixes = {b["isin"]: b for b in bonds}
     result = {}

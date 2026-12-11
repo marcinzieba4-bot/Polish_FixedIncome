@@ -64,7 +64,8 @@ for R in DAYS:
     pricing = fra_s + " " + " ".join(V)
     risk = latest({'01': "War and oil set the direction: FRAs price NBP hikes the MPC says it does not plan; escalation would lift the front end further, a ceasefire would unwind hike pricing. Long end: global term premia (Bund ~3%) and the fiscal cost of the fuel shield.",
                    '09': "The ceasefire unwound much of the hike pricing; the risk is a breakdown of the truce (Hormuz still largely shut) re-pricing hikes, while the MPC's bar for a move either way is high. Long end: three April sales plus the USD issue, and a ~7% deficit.",
-                   '14': "Two-sided: Hormuz headlines swing oil by up to 10% a day; the MPC holds at least until July (Kotecki), so the front end is anchored near WIBOR while 5-10Y follows Bunds and oil. Supply: April sales of PLN 15-39bn.",
+                   '14': "Two-sided: Hormuz headlines swing oil by up to 10% a day; the MPC signals no further cuts this year (Kotecki, 2 Apr), so the front end is anchored near WIBOR while 5-10Y follows Bunds and oil. Supply: April sales of PLN 15-39bn.",
+                   '15': "Two-sided: Hormuz headlines swing oil by up to 10% a day; the MPC holds at least until July (Kotecki), so the front end is anchored near WIBOR while 5-10Y follows Bunds and oil. Supply: April sales of PLN 15-39bn.",
                    '22': "Upside risk to yields: strong March activity and wage data, hawkish MPC voices and ECB/BoE hikes priced keep NBP-hike pricing alive while oil climbs back above $100; a US-Iran deal is the relief valve. Long end: a 2026 deficit of ~6.8% of GDP and weekly supply."}, R)
     policy = dict(nbp_reference=3.75, next_mpc_label=("MPC next: 5-6 May" if held else "MPC next: 8-9 Apr"), pricing_text=pricing, risk_text=risk)
     # ---------------- macro

@@ -154,3 +154,21 @@ The half-year review (scores at 1M and 3M, whether the 2021 review's rules held 
 charts) and injects previous / archive / next links into every report and an archive link into the live dashboard
 (idempotent). `python src/publish_site.py` uploads the dashboard, the archive and all reports and issues one CloudFront
 invalidation (targets from `PFI_S3_BUCKET`, `PFI_S3_PREFIX`, `PFI_CF_DIST`). After adding new daily reports, run both.
+
+### 2023–2025 series and look-ahead checks
+
+The 2023, 2024 and 2025 reports are built from dated year inputs by `src/build_retrospective.py` (see
+`data/snapshots/_inputs/2023/README.md` and its 2024/2025 siblings). `python src/check_future_invariance.py [YEAR ...]`
+rebuilds every 2023–2025 report from a copy of the inputs cut at that report's cutoffs and compares it with the full
+build; it exits with 1 if any report changes.
+
+Look-ahead audit (11 Dec 2026). Text first published after the report's information cutoff was corrected in the
+snapshots, day specs and fact writers:
+- MPC quotes on 20 and 25 Feb, 12, 20 and 23 Mar and 14 Apr 2026;
+- the end-February budget-account figure on 2–6 Mar 2026;
+- audit notes asserting no switches or buybacks beyond the cutoff (12–29 Jan 2026);
+- the auction audit row on 1–23 Apr 2021;
+- the November 2022 sub-index start date in the 2022 H1 index metadata.
+
+Unpublished index rebalances no longer blank the 2023 durations. Deployed copies change only after the affected reports
+are rebuilt and the site is republished.

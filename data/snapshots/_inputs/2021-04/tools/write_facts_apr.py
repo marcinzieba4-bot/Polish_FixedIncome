@@ -328,7 +328,8 @@ def core_text(R):
 def audit_updates(R):
     mof_asof = ("23 Apr 2021 sale" if ge(R, '2021-04-26') else "8 Apr 2021 sale" if ge(R, '2021-04-09') else "25 Mar 2021 sale")
     return {
-        "MoF auctions & switch results": dict(as_of=mof_asof, published="auction days (8 Apr result 12:45, additional sale 16:36; 23 Apr result by 18:40)",
+        "MoF auctions & switch results": dict(as_of=mof_asof, published=("auction days (8 Apr result 12:45, additional sale 16:36; 23 Apr result by 18:40)" if ge(R, '2021-04-26') else
+                                                         "auction days (8 Apr result 12:45, additional sale 16:36)" if ge(R, '2021-04-09') else "auction days (results published on the auction day)"),
                                               source="MoF wholesale-bond database (Obligacje_Hurtowe); PAP/ISBnews same-day reports",
                                               note="April plan (31 Mar 15:18): two sales, no switch, no T-bills. Offers used only from their first dated mention (6 Apr, 21 Apr). OB/OG non-market issues are not auctions."),
         "NBP rates, MPC comments, 2021 MPC schedule": dict(as_of=("7 Apr 2021 decision (hold); comments to " + dm(CUT[R])) if ge(R, '2021-04-08') else "3 Mar 2021 decision (hold); comments to " + dm(CUT[R]),
