@@ -102,7 +102,7 @@ MPCV = {'0331': "Glapiński (9 Mar): 'all indications are that at the next meeti
         '0401': "NBP survey of economists (31 Mar): reference rate 4.42% on average in 2022; PAP consensus for the 6 Apr decision +50bp, 75bp possible.",
         '0404': "After the 10.9% flash, economists see 75bp on Wednesday as possible (Goldman 75bp, terminal >=5.5%); January voting record (1 Apr): a reserve-ratio motion failed 3-7.",
         '0405': "Consensus for 6 Apr +50bp to 4.00%, but Santander, Goldman and BOS see 75bp and FRAs price ~75bp; ING sees 6.5% by year-end, Crédit Agricole 5.50% by July.",
-        '0407': "MPC (6 Apr): +100bp to 4.50% against a 50bp consensus (7th hike, +440bp since October); the statement keeps 'all necessary actions' and FX-intervention language; analysts move terminal calls to 5.5-6.5%.",
+        '0407': "It is the 7th hike (+440bp since October); analysts move terminal calls to 5.5-6.5% (Pekao 5.50%, Goldman 5.75%, BNP 6.0%, ING 6.5%); Glapiński speaks on 7 Apr at 15:00.",
         '0408': "Glapiński (7 Apr): the 100bp move was data-driven, not pre-emptive, and says nothing about an earlier end; CPI peak ~June; 4.5% is still a negative real rate; NBP may reinvest its >7bn of PS0422 maturing 25 Apr.",
         '0411': "March minutes (8 Apr): high uncertainty, a hike was needed; Glapiński (7 Apr): no signal of an earlier end to the cycle; PiS backs his second term.",
         '0412': "Citi lifts its NBP terminal call to 6.25%; Glapiński (7 Apr): the cycle length is unknown, CPI peak ~June.",

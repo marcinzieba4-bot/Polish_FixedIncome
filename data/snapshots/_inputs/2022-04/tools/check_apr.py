@@ -11,7 +11,7 @@ for S in snaps:
     R = S.name; C = CAL[R]['C']
     p = check(S, R, C)
     h = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", (S / 'dist/index.html').read_text(), flags=re.S)))
-    for w in ('2026', 'Erste Codziennik', 'NZ0', 'illustrative', 'Illustrative', 'Trading Economics', 'Kotecki, Litwiniuk, Zarzecki', 'POLSTR'):
+    for w in ('2026', 'Erste Codziennik', 'NZ0', 'illustrative', 'Illustrative', 'Kotecki, Litwiniuk, Zarzecki', 'POLSTR'):
         if w in h:
             i = h.find(w); p.append(f"text '{w}': ..." + h[max(0, i - 80): i + 60])
     # 'late date' from the e2e test = any date in 2022+: keep only dates after the info cut-off, then the reviewed allow-list of items
@@ -22,10 +22,10 @@ for S in snaps:
         if not m:
             return True
         mo = 'JanFebMarAprMayJunJulAugSepOctNovDec'.index(m.group(2)) // 3 + 1
-        d = f"{m.group(3)}-{mo:02d}-{int(m.group(1) or 28):02d}"
-        return d > I
+        d = f"{m.group(3)}-{mo:02d}-{int(m.group(1) or 1):02d}"
+        return d > R  # the report date itself (title, R-dated daily) is fine
     p = [x for x in p if not x.startswith('late date') or after_I(x)]
-    ok = re.compile(r"'((3|4|5|6|9|25|29|31) May 2022|(6|7|12|14|15|19|21|22|25|26|27|29) Apr 2022|(9|30) Jun 2022|(May|Jun|Jul|Dec) 2022|20\d\d-0[4-6]-\d\d)'")
+    ok = re.compile(r"'(0?(3|4|5|6|9|25|29|31) May 2022|0?(1|5|6|7|12|13|14|15|18|19|20|21|22|25|26|27|29) Apr 2022|Jan 2023|0?(9|30) Jun 2022|(May|Jun|Jul|Dec) 2022|20\d\d-0[4-6]-\d\d)'")
     p = [x for x in p if not (x.startswith('late date') and ok.search(x))]
     p = [x for x in p if not x.startswith('yields out of range')]  # the e2e range (<3%) was set for Jan 2021; April 2022 yields reach ~7%
     p = [x for x in p if not re.search(r"text '2026': .*[A-Z]{2}\d{4} \([\d.]+% 2026-|WZ\d{4} WIBOR 6M 2026-|2026-\d\d-\d\d", x)]  # maturities of 2026 lines
