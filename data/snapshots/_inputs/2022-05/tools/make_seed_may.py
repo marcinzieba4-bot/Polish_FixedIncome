@@ -20,7 +20,8 @@ S['base'] = dict(
     core_inputs={"pap_cols": {"d6": 0, "m1": 3, "m12": 5}, "swap_note": "", "fx": {}, "policy": {},
                  "hedge_note": "The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative"},
     quasi_inputs=B['quasi'],
-    floaters=B['floaters'])
+    floaters=B['floaters'],
+    index_portfolios='data/snapshots/_inputs/2022-05/index_portfolios_2022-03-31_pit.json')  # master copy minus two post-2022 remarks (rulebook end date, 28 Nov 2022 sub-indices)
 out = REPO / 'data/snapshots/_inputs/2022-05/seed/seed_spec_2022-04-29.json'
 json.dump(S, open(out, 'w'), indent=1, ensure_ascii=False)
 print('wrote', out)

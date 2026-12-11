@@ -20,7 +20,7 @@ from narr_may import *  # noqa: E402,F401,F403  (hand-written per-day texts)
 import narr_may as N  # noqa: E402
 FX = json.load(open(RS / 'fixings.json'))['by_date']
 CV = {**json.load(open(RS / 'curves_pap_1.json')), **json.load(open(RS / 'curves_pap_2.json'))}
-PL = {**json.load(open(RS / 'facts_poland_1.json'))['digest'], **json.load(open(RS / 'facts_poland_2.json'))['digest']}
+PL = {**json.load(open(RS / 'facts_poland_1.json'))['digest'], **(json.load(open(RS / 'facts_poland_2.json'))['digest'] if (RS / 'facts_poland_2.json').exists() else {})}
 G1, G2 = json.load(open(RS / 'facts_global_1.json')), json.load(open(RS / 'facts_global_2.json'))
 AB = {**G1['digest'], **G2['digest']}
 GLOB = {**G1['glob'], **G2['glob']}
@@ -238,7 +238,7 @@ for R in DAYS:
     cpi['m'] += ("; core " + N.CORE_APR) if ge(R, '0517') else "; core 6.9% (Mar)"
     proj = N.PROJ + ("; Q1 GDP flash " + N.GDP_Q1 + " (17 May)" if ge(R, '0518') else "; Q4 2021 GDP 7.3% y/y") + "."
     macro = dict(cpi=cpi, projection_text=proj, fiscal_text=fiscal_txt(R), fiscal_risk_text=frisk_txt(R),
-                 backdrop_text=base_txt(R) + PL[R] + " Abroad: " + strip(AB[R]))
+                 backdrop_text=base_txt(R) + PL.get(R, '') + " Abroad: " + strip(AB[R]))
     calendar = dict(plan_text=plan_txt(R), timing_text=timing_txt(R), events=N.events(R, ge))
     cp = core_policy(R, x, L); cc = core_cpi(R)
     good = v.get('cds5y') and v.get('pl_bund_10y')
@@ -261,7 +261,7 @@ for R in DAYS:
         od['mof_ops_add'] = adds
     OUT[R] = od
     if R == '2022-05-02':
-        CFG[R] = dict(index_portfolios='data/snapshots/_inputs/2022-master/index_portfolios_2022-04-29.json')
+        CFG[R] = dict(index_portfolios='data/snapshots/_inputs/2022-05/index_portfolios_2022-04-29_pit.json')
     if R == DAYS[0]:
         BASE = dict(policy=policy, macro=macro, calendar=calendar, core_policy=cp, core_cpi=cc, core_policy_note=cp_note(R), core_text=core_text)
 (SP / 'may').mkdir(parents=True, exist_ok=True)
