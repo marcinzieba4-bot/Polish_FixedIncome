@@ -49,8 +49,8 @@ def pl_session_holidays(y: int) -> set:
     return {d for d in days if d.weekday() < 5}
 
 
-# years before the explicit 2025-2027 list (the 2021 series and its 2020/2022 neighbours) use the generic rule
-for _y in range(2019, 2025):
+# The historical series also settle across the following New Year.
+for _y in range(2019, 2026):
     PL_HOLIDAYS |= pl_session_holidays(_y)
 
 
