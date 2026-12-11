@@ -20,7 +20,7 @@ S['base'] = dict(
     core_inputs={"pap_cols": {"d6": 0, "m1": 3, "m12": 5}, "swap_note": "", "fx": {}, "policy": {},
                  "hedge_note": "The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative"},
     quasi_inputs=B['quasi'],
-    floaters={"cpi_scenarios": {"5.8% (NBP Nov 2021 projection, 2022)": 5.8, "7.5%": 7.5, "10.0%": 10.0},
+    floaters={"cpi_scenarios": {"5.0%": 5.0, "7.6% (NBP preliminary forecast, 2022 average)": 7.6, "9.0%": 9.0},
               "_sources": "IZ0823 indexation: GUS CPI (2022 master floaters_master.json); scenarios: NBP November 2021 projection for 2022 (the latest by 27 Feb), and 7.5% / 10.0% bracketing bank forecasts after the 9.2% January flash"})
 out = REPO / 'data/snapshots/_inputs/2022-03/seed/seed_spec_2022-02-28.json'
 json.dump(S, open(out, 'w'), indent=1, ensure_ascii=False)

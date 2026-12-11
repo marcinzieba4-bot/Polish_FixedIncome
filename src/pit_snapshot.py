@@ -193,6 +193,10 @@ def main(prev, out, spec_path, raw):
     p = S.get("polstr") or None
     for tk, upd in S.get("floaters_update", {}).items():  # coupon resets (MoF rate notices) once the new period has started
         FL["floaters"].setdefault(tk, {}).update(upd)   # setdefault: a new WZ line can enter with its full record
+    if S.get("cpi_scenarios"):  # linker CPI scenarios (2nd = central) replaced once a new projection/forecast is published
+        FL["cpi_scenarios"] = S["cpi_scenarios"]
+        if S.get("cpi_scenarios_note"):  # ... and the "scenarios: ..." clause of the sources note with it
+            FL["_sources"] = re.sub(r"scenarios: .*?(?= Coupons in force|$)", lambda m: "scenarios: " + S["cpi_scenarios_note"], FL.get("_sources", ""), count=1, flags=re.S)
     if p and p.get("value") is not None:
         FL["polstr_basis"] = round(w["6m"] - p["value"], 3)
         FL["basis_note"] = (f"WIBOR 6M {w['6m']:.2f}% ({dmy(C)}) minus POLSTR {p['value']:.2f}% (index date {dmy(p['date'])}, published the next business day; "

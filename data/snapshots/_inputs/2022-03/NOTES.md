@@ -69,3 +69,12 @@ floaters and quasi rows from it every day). Time zone: CET to 27 Mar, CEST after
 - RV switch: sell DS0727 / buy PS0527 worked 1M and 3M from 11 Mar.
 - Linker IZ0823: tagged "wait", but it worked 22/23.
 - ASW and hedged-Bund items stay null until the coordinator re-runs hindsight after the merge.
+
+## Coordinator correction (11 Dec 2026): linker CPI scenarios
+The seed set the IZ0823 CPI scenarios to the NBP November 2021 projection (central 5.8%), and the engine had no way to change them
+within a month, so all 23 March reports priced the linker on 5.8% even after the NBP March projection (2022 average CPI 10.8%, published
+8 Mar). February had already used 7.6% (NBP preliminary forecast). Fix: `src/pit_snapshot.py` accepts `cpi_scenarios` (+ optional
+`cpi_scenarios_note`) in a day spec; `specs/2022-03-01.json` carries February's set (5.0 / 7.6 / 9.0%), `specs/2022-03-09.json` the March
+projection set (8.0 / 10.8 / 13.0%); the seed folder and `tools/make_seed_mar.py` use February's set. The 23 snapshots' `floaters.json` were
+updated to the same values (a pit re-run of 9 and 10 Mar reproduces them) and fl/ideas/report rebuilt. Effect: from R 9 Mar the linker
+out-carries DS1023 by about +2.8% over 12M on the central scenario (was about −0.5%); the idea's status stays "wait" (fixed engine rule).
