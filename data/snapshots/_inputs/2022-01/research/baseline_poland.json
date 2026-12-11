@@ -1,0 +1,577 @@
+{
+ "meta": {
+  "as_of": "2021-12-29 23:59 CET (I of R 2021-12-30, the last 2021 report; state going into the January 2022 series, whose first report R 2022-01-03 has C 2021-12-30 and window 30 Dec-2 Jan)",
+  "built": "2026-12-10",
+  "agent": "plfacts1 (January 2022)",
+  "rule": "only items published on or before 29 Dec 2021 23:59 Warsaw time; later-dated pages read only to confirm values dated earlier or to date documents (flagged)",
+  "notes": "/tmp/claude-0/s/582353896974/scratchpad/agent_jan_plfacts1/notes_plfacts1.md"
+ },
+ "nbp_rates_in_force": {
+  "value": {
+   "reference": 1.75,
+   "lombard": 2.25,
+   "deposit": 1.25,
+   "rediscount": 1.8,
+   "discount": 1.85,
+   "required_reserve_ratio": 2.0,
+   "reserve_remuneration": "at the reference rate (1.75%)",
+   "effective": "rates from 9 Dec 2021 (MPC one-day meeting 8 Dec, +50bp); reserve ratio 2.0% from the maintenance period starting 30 Nov 2021",
+   "note": "Brief verified: reference 1.75%, deposit 1.25%, lombard 2.25%. PAP's 8 Dec decision text misprinted the deposit rate as 1.75% (ISBnews/Skrot: 1.25%). Cumulative +165bp since October (40, 75, 50bp)."
+  },
+  "published": "2021-12-08 16:19",
+  "basis": "ISBnews on inwestycje.pl, post time (Warsaw) = upper bound; PAP 16:24",
+  "src": [
+   "https://inwestycje.pl/gospodarka/rpp-stopa-referencyjna-wyniesie-od-9-xii-175-lombardowa-225/",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+  ]
+ },
+ "mpc_decisions": [
+  {
+   "value": {
+    "date": "2021-10-06",
+    "move": "reference +40bp to 0.50% (lombard 1.00%, deposit 0.00%, rediscount 0.51%, discount 0.52%), reserve ratio 0.5%->2.0%",
+    "consensus": "no change - a surprise",
+    "statement": "hike to limit the risk of inflation staying above target in the medium term",
+    "effective": "2021-10-07"
+   },
+   "published": "2021-10-06 15:31",
+   "basis": "ISBnews on inwestycje.pl, post time (Warsaw) = upper bound",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/baseline_poland.json"
+   ]
+  },
+  {
+   "value": {
+    "date": "2021-11-03",
+    "move": "reference +75bp to 1.25%, lombard 1.75%, deposit 0.75%, rediscount 1.30%, discount 1.35%",
+    "consensus": "+50bp - larger than expected",
+    "statement": "risk of inflation persisting above target; NBP may intervene in FX",
+    "effective": "2021-11-04"
+   },
+   "published": "2021-11-03 15:54",
+   "basis": "ISBnews on inwestycje.pl, post time (Warsaw) = upper bound",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/baseline_poland.json"
+   ]
+  },
+  {
+   "value": {
+    "date": "2021-12-08",
+    "move": "reference +50bp to 1.75%, lombard 2.25%, deposit 1.25%, rediscount 1.80%, discount 1.85%",
+    "consensus": "+50bp (PAP Biznes consensus); Santander and Pekao had 75bp",
+    "statement": "new guidance: 'decisions in the coming months will continue to aim at lowering inflation to the NBP target in the medium term... The Council's assessment of the scale of total monetary tightening... will take into account incoming information on inflation and growth prospects, including the labour market'; NBP may continue FX interventions",
+    "effective": "2021-12-09",
+    "note": "Glapinski conference 9 Dec 15:00: current pace maintained if conditions unchanged; CPI back in the band in Q4 2023; asset purchases suspended. Next meeting moved to 4 Jan 2022 from 12 Jan (PAP 23 Dec 16:44)."
+   },
+   "published": "2021-12-08 16:19",
+   "basis": "ISBnews on inwestycje.pl, post time (Warsaw) = upper bound; statement PAP/ISBnews 16:30-16:52",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+   ]
+  }
+ ],
+ "mpc_communication_to_29_dec": [
+  {
+   "value": "Ancyparowicz (SGGW, 15 Dec): too-fast hikes would choke the economy; >=50bp possible if consumer credit keeps growing, 25bp pointless.",
+   "published": "2021-12-15 12:59",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": "Lon (TV Biznes24, 17 Dec): best not to raise further. Kochalski (PAP interview, 17 Dec 11:47): more hikes likely needed, ~50bp, less frequent.",
+   "published": "2021-12-17 08:59",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": "Zubelewicz (Interia, 20 Dec 09:47): +50bp in January not large, restore pre-pandemic reserve ratio, close the cycle by February, CPI may hit double digits. Hardt (wPolsce, 20 Dec 10:28): +50bp in January very probable and probably not the last. Lon (20 Dec 09:48): pandemic news would argue for no change in January.",
+   "published": "2021-12-20 09:47",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": "Glapinski (Dziennik Gazeta Prawna, 23 Dec): unless something unexpected happens further hikes may be needed to stop inflation becoming entrenched; terminal level very hard to indicate.",
+   "published": "2021-12-23 07:34",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": "NBP: next decision meeting moved to Tue 4 Jan 2022 from Wed 12 Jan (no communique; schedule change on the NBP site, reported by PAP 23 Dec 16:44 and strefainwestorow 27 Dec 12:35) - before the 7 Jan December flash CPI.",
+   "published": "2021-12-23 16:44",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json",
+    "https://strefainwestorow.pl/artykuly/gospodarka/20211227/styczniowe-posiedzenie-rpp-stopy-inflacja"
+   ]
+  },
+  {
+   "value": "Kropiwnicki (blog, 27 Dec): inflation largely external (Putin's gas policy, OPEC+), higher credit costs risk stagflation. Lon (wGospodarce, 28 Dec 09:03): against a 100bp+ January hike, could back one slight hike.",
+   "published": "2021-12-27 08:59",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": "Gatnar (PAP Biznes interview, 29 Dec): +50bp in January appropriate if December CPI ~8-8.5%; 75bp not excluded if NBP forecasts show CPI >10% in Q1 2022; terminal ~3% or slightly higher; reserve ratio back to 3.5% asap; 2022 CPI 6-7% avg, ~5% at end-2022; weak PLN weakens transmission; 4 Jan is his last meeting (term ends 25 Jan). Senate candidates to replace Gatnar/Kropiwnicki: Kotecki and Litwiniuk (filed 24 Dec; Senate sitting from 11 Jan).",
+   "published": "2021-12-29 14:27",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20211229/w-styczniu-podwyzka-stop-proc-o-50-pb-mozliwe-75-pb-przy-negatywnym-scenariuszu",
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  }
+ ],
+ "nbp_projection_nov2021": {
+  "value": {
+   "cpi_50pct_ranges": {
+    "2021": "4.8-4.9%",
+    "2022": "5.1-6.5%",
+    "2023": "2.7-4.6%"
+   },
+   "cpi_central": {
+    "2021": 4.9,
+    "2022": 5.8,
+    "2023": 3.6
+   },
+   "gdp_50pct_ranges": {
+    "2021": "4.9-5.8%",
+    "2022": "3.8-5.9%",
+    "2023": "3.8-6.1%"
+   },
+   "gdp_central": {
+    "2021": 5.3,
+    "2022": 4.9,
+    "2023": 4.9
+   },
+   "path": "CPI peak ~7% y/y in Q1 2022, back within the band (<=3.5%) in Q2 2023; wages +8.4%/8.2%/8.0%",
+   "assumptions": "unchanged rates (reference 0.50%), data cut-off 21 Oct 2021; July projection CPI 4.2/3.3/3.4, GDP 5.0/5.4/5.3"
+  },
+  "published": "2021-11-03 16:26 (ranges, MPC statement); 2021-11-08 10:32 (Inflation Report central paths)",
+  "basis": "ISBnews on inwestycje.pl, WordPress post time (Warsaw) = upper bound",
+  "src": [
+   "https://inwestycje.pl/gospodarka/projekcja-nbp-zaklada-inflacje-na-51-65-w-2022/",
+   "https://inwestycje.pl/gospodarka/inflacja-wyniesie-49-w-2021/",
+   "https://inwestycje.pl/gospodarka/wzrost-pkb-siegnie-53-w-2021/"
+  ]
+ },
+ "nbp_asset_purchases": {
+  "value": {
+   "status": "SUSPENDED: Glapinski 9 Dec - 'no further structural open-market operation is announced; we suspend further auctions, i.e. stop bond purchases', can restart if needed. Last operation 17 Nov 2021 PLN 366.5m (PS1026 250m, FPC0328 116.5m). No operation 9-29 Dec.",
+   "nbp_29_nov_communique": "From December 2021 until further notice: weekly 7-day NBP bills on Fridays (T+0) at the reference rate; structural operations incl. bond purchases only when market conditions require; end-of-reserve-period fine-tuning (first 30 Dec 2021).",
+   "totals": "Since March 2020: 29 operations, PLN 144.03bn nominal - 82.1bn Treasuries, 61.9bn guaranteed (BGK 42.1bn, PFR 19.8bn)",
+   "glapinski": "9 Dec 15:00 conference: purchases suspended, can be restarted if market conditions require. Gatnar (29 Dec): the board has not presented a policy for the purchased-bond portfolio (rolling/hold to maturity); IMF (14 Dec) asked for such a plan."
+  },
+  "published": "2021-12-09 15:00",
+  "basis": "NBP conference slot; PAP article times",
+  "src": [
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json",
+   "https://strefainwestorow.pl/wiadomosci/20211229/w-styczniu-podwyzka-stop-proc-o-50-pb-mozliwe-75-pb-przy-negatywnym-scenariuszu"
+  ]
+ },
+ "data_latest": [
+  {
+   "value": {
+    "release": "CPI final November (GUS)",
+    "actual": "7.8% y/y (flash 7.7%), +1.0% m/m; highest since 2000",
+    "consensus": "flash 7.7%",
+    "next": "December flash Fri 7 Jan 10:00 (GUS calendar per PAP 29 Dec 14:27); Gatnar ~8.5%, PAP consensus not yet compiled by I"
+   },
+   "published": "2021-12-15 10:00",
+   "basis": "GUS slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "Core CPI November (NBP)",
+    "actual": "4.7% y/y ex food & energy (Oct 4.5%)",
+    "consensus": "4.7%",
+    "next": "December core: NBP publishes the day after the GUS final CPI (usual practice; date not seen in a pre-I dated source)"
+   },
+   "published": "2021-12-16 14:00",
+   "basis": "NBP slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "Wages / employment November (GUS)",
+    "actual": "wages +9.8% y/y, employment +0.7%",
+    "consensus": "8.9-9.0% / 0.5%",
+    "next": "December data ~20-21 Jan (part 2)"
+   },
+   "published": "2021-12-17 10:00",
+   "basis": "GUS slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "Industrial output / PPI November (GUS)",
+    "actual": "industry +15.2% y/y (cons 8.6%); PPI +13.2% (cons 13.0%)",
+    "consensus": "8.6% / 13.0% (PAP)",
+    "next": "December ~20-21 Jan"
+   },
+   "published": "2021-12-20 10:00",
+   "basis": "GUS slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "Construction / retail November (GUS)",
+    "actual": "construction +12.7% y/y (cons 6.1%); retail +12.1% real (cons 8.8%)",
+    "consensus": "6.1% / 8.8% (PAP)",
+    "next": "December ~21-24 Jan"
+   },
+   "published": "2021-12-21 10:00",
+   "basis": "GUS slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "M3 November (NBP)",
+    "actual": "+10.1% y/y",
+    "consensus": "9.0% (PAP)",
+    "next": "December late January"
+   },
+   "published": "2021-12-22 14:00",
+   "basis": "NBP slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "Registered unemployment November (GUS)",
+    "actual": "5.4% (Oct 5.5%)",
+    "consensus": "5.4%",
+    "next": "MRiPS December estimate early January"
+   },
+   "published": "2021-12-23 10:00",
+   "basis": "GUS slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "Consumer confidence / business climate December (GUS)",
+    "actual": "BWUK -27.3, WWUK -19.7; manufacturing climate -12.2",
+    "consensus": null,
+    "next": "January data ~20-21 Jan"
+   },
+   "published": "2021-12-22 10:00",
+   "basis": "GUS slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "Manufacturing PMI November (IHS Markit)",
+    "actual": "54.4 (Oct 53.8)",
+    "consensus": "53.9",
+    "next": "December PMI Mon 3 Jan 09:00 (first business day, usual Markit slot)"
+   },
+   "published": "2021-12-01 09:00",
+   "basis": "Markit slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "GDP Q3 second estimate (GUS)",
+    "actual": "5.3% y/y (flash 5.1%); investment 9.3%",
+    "consensus": "5.1%",
+    "next": "2021 GDP flash late January"
+   },
+   "published": "2021-11-30 10:00",
+   "basis": "GUS slot",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "Current account October (NBP)",
+    "actual": "EUR -1,791m",
+    "consensus": "-1,187m (PAP)",
+    "next": "Q3 quarterly BoP 30 Dec; November monthly mid-January"
+   },
+   "published": "2021-12-14 14:03",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+   ]
+  },
+  {
+   "value": {
+    "release": "State Treasury debt November (MoF estimate)",
+    "actual": "~PLN 1,138.1bn (+1.0% m/m); FX share 24.1%",
+    "consensus": null,
+    "next": "December estimate ~20 Jan"
+   },
+   "published": "2021-12-20 15:08",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  }
+ ],
+ "flash_cpi_expectation_dec": {
+  "value": {
+   "consensus": "December flash CPI due Fri 7 Jan 10:00 (after the 4 Jan MPC). No PAP consensus compiled by I; Gatnar ~8.5% (29 Dec; 8-8.5% would justify 50bp); November final 7.8%.",
+   "drivers": "food and core momentum, URE tariffs from January (electricity +24%, gas +54%) offset by the shield (excise cut from 20 Dec; VAT 8% on gas/power/heat from January) - 2022 peak forecasts 8-10% (PKO 9-10%)"
+  },
+  "published": "2021-12-29 14:27",
+  "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+  "src": [
+   "https://strefainwestorow.pl/wiadomosci/20211229/w-styczniu-podwyzka-stop-proc-o-50-pb-mozliwe-75-pb-przy-negatywnym-scenariuszu",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+  ]
+ },
+ "ratings": {
+  "value": {
+   "S&P": "A-/A-2, outlook stable (affirmed 1 Oct 2021)",
+   "Fitch": "A-, outlook stable (affirmed 27 Aug 2021)",
+   "Moody's": "A2 stable (affirmed 30 Apr 2021; no update 29 Oct 2021)",
+   "calendar_2022_known_by_29_dec": "Fitch 18 Feb and 22 Jul; S&P 1 Apr and 30 Sep (PAP Skrot 20 Dec 18:13); Moody's 29 Apr and 28 Oct (PAP 22 Dec 11:53). No review date falls in January 2022.",
+   "other": "No sovereign rating action 30 Oct-29 Dec 2021."
+  },
+  "published": "2021-12-22 11:53 (Moody's calendar); 2021-12-20 18:13 (Fitch/S&P calendars)",
+  "basis": "PAP Biznes via strefainwestorow.pl, exact article time / PAP Skrot upper bound",
+  "src": [
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/baseline_poland.json"
+  ]
+ },
+ "mof": {
+  "borrowing_needs_2021": {
+   "value": "2021 borrowing needs fully financed (MoF Informacja 6 Dec, as of 30 Nov); budget accounts PLN 154.4bn end-November; 2022 prefinancing ~9% (Skuza 30 Nov - later updated 31 Dec, post-I); domestic marketable debt 753.9bn; ATM domestic 4.25y / total 4.83y.",
+   "published": "2021-12-06 16:00",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+   ]
+  },
+  "dec_switches": [
+   {
+    "value": {
+     "date": "2021-12-09",
+     "settle": "2021-12-13",
+     "sold_mn": 4023.942,
+     "lines_sold": "OK0724 847.221m at 92.95 (2.834%); PS1026 1,871.945m incl. 0.306m ZG at 87.507 (3.050%); WZ1126 970.352m at 98.85; WZ1131 52.497m incl. 0.95m ZG at 97.80; DS0432 281.927m incl. 0.932m ZG at 89.00 (2.998%) - competitive 4,021.754m on 5,000.424m demand",
+     "bought_back_mn": 3645.211,
+     "lines_bought_back": "PS0422 1,436.4m at 100.265; OK0722 25m at 99.05; WS0922 329m at 103.11; WZ1122 1,854.811m at 100.225 (only December auction; all auctions since August 2021 were switches)"
+    },
+    "published": "2021-12-09 13:17",
+    "basis": "ISBnews on inwestycje.pl, post time (Warsaw) = upper bound",
+    "src": [
+     "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json"
+    ]
+   }
+  ],
+  "january_plan": {
+   "value": "NOT BASELINE: the January 2022 supply plan, the Q1 2022 financing plan and the 2022 annual issuance calendar were published 31 Dec (PAP 12:03, gov.pl pages dated 31.12.2021) -> window of R 2022-01-03. The plan PDFs were created 29 Dec 15:25/15:32 CET (drafts; no dated public mention by 29 Dec - confirmed by plfacts2). As of 29 Dec the market expected the plans at the end of December; 2022 supply uncertainty noted (no KPO advance).",
+   "published": "n/a",
+   "basis": "PAP 31 Dec; PDF metadata",
+   "src": [
+    "https://www.gov.pl/web/finanse/podaz-skarbowych-papierow-wartosciowych-w-styczniu-2022-roku",
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  "budget_execution": {
+   "value": "Central budget Jan-Oct surplus PLN 51.89bn (MoF, 26 Nov); October surplus 4.3bn (21 Dec); Skuza 28 Dec: 2021 deficit ~PLN 20-odd bn vs 40.5bn planned; Koscinski 14 Dec ~20bn. November estimate not yet published (came 31 Dec). 2022 budget passed by the Sejm 17 Dec (deficit 29.9bn, CPI 3.3%, GDP 4.6%) - Senate next (sitting from 11 Jan).",
+   "published": "2021-12-28 09:16",
+   "basis": "ISBnews on inwestycje.pl, post time (Warsaw) = upper bound",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  "holders_and_retail": {
+   "value": "Holders end-October: total 808.9bn; non-residents 125.6bn (15.5%, -3.6bn m/m); banks incl. NBP 452.5bn; non-banks 230.7bn. November holders not yet published (31 Dec). Retail: November sales 3.604bn; January 2022 retail rates unchanged (OTS 0.50%, DOS 1.00%, TOZ 1.10%, COI 1.30%, EDO 1.70% - MoF 27 Dec 14:14). Non-market OK0724 transfers: OT0724 3bn (8 Dec, into OK0724 21 Dec), OJ0724 2.099bn to ARP (22 Dec, into OK0724 30 Dec).",
+   "published": "2021-12-27 14:14",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json",
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  }
+ },
+ "bgk_pfr": {
+  "value": {
+   "fpc_tenders": "BGK cancelled the optional 15 Dec FPC tender (13 Dec 15:21); no FPC tender, buyback or January calendar published 13-29 Dec.",
+   "caps_and_totals": "2021 FPC issuance cap 39.7bn, ~33.5bn PLN sold in 2021; FPC Fund debt ~133bn end-September (MoF 13 Dec).",
+   "outstanding_examples": "per 2021-master quasi_master.json (unchanged since 30 Nov: FPC0733 6.57bn, FPC0631 13.216bn, FPC1140 3.87bn, FPC0328 14.288bn, FPC0725 19.011bn)",
+   "pfr": "No PFR bond issue since Feb 2021; PFR bought BGK housing-fund certificates (2.2bn, 9-10 Dec).",
+   "nbp": "NBP purchases of FPC/PFR suspended with the programme (9 Dec); last FPC0328 116.5m on 17 Nov.",
+   "december": "No BGK/PFR wholesale operation in December 2021."
+  },
+  "published": "2021-12-13 15:21",
+  "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+  "src": [
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_1.json",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+  ]
+ },
+ "gpwb_tbsp": {
+  "value": "TBSP.Index periodic change communique 28 Dec 2021 (cmn_id=1690; PDF created 12:35:41 CET, Last-Modified 17:41:11 CET; holdings as of 27 Dec): OK0722 leaves, 15 bonds; PS1026 +2,378,458 to 33,624,153 units, WS0922 -1,070,950 to 19,074,578. Effective after the 30 Dec 2021 session (R 2022-01-03 is the first report on the new portfolio); next periodic change after the 31 Jan 2022 session, communique expected 27 Jan; no sub-indices (TBSP only).",
+  "published": "2021-12-28 17:41",
+  "basis": "HTTP Last-Modified of the attached PDF (upper bound); page date 28.12",
+  "src": [
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-master/index_portfolios_2021-12-30.json"
+  ]
+ },
+ "wz_coupons": {
+  "value": "May/Nov lines WZ1122, WZ0524, WZ0525, WZ1126, WZ0528, WZ1129, WZ1131: 2.02% for 25 Nov 2021-25 May 2022 (WIBOR 6M 2.01/2.02/2.04; notice 22 Nov). Jan/Jul lines WZ0124, WZ0126: 0.25% for 25 Jul 2021-25 Jan 2022 (notice 22 Jul 2021); reset 25 Jan 2022 on WIBOR 6M fixings ~18-20 Jan, notice usually ~3 business days before.",
+  "published": "2021-11-22",
+  "basis": "gov.pl page date only",
+  "src": [
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-master/floaters_master.json"
+  ]
+ },
+ "market_narrative_to_29_dec": {
+  "value": {
+   "rates": "URE tariffs (17 Dec: electricity +24%, gas +54%) and strong November data pushed SPW to multi-year highs into year-end in thin liquidity: PAP 29 Dec 15:20 DS1023 3.215%, PS1026 3.92%, DS0432 3.55% (after Gatnar's interview the short end rose; 2Y >3.2% ~8-year high, 5Y >3.9%, 10Y 4-year high). FRAs (22 Dec close, Santander) priced ~130bp of hikes within 12 months; WIBOR 3M ~2.50%.",
+   "fx": "EUR/PLN 4.5950 (29 Dec 15:20), drifting below 4.60 from ~4.62 on 24 Dec.",
+   "priced_nbp": "FRAs ~130bp of hikes within 12M (22 Dec table); 4 Jan: +50bp consensus, 75bp debated (Gatnar). Terminal-rate calls after URE: Citi 4.25%, Millennium >=4%, Pekao 4-4.5%, mBank ~4%, PKO 3.5%, PZU 3.5%.",
+   "liquidity": "Very thin year-end trading; costly stop-losses reported; no Santander daily 24 Dec-2 Jan (IRS/FRA tables carried from 22 Dec).",
+   "risks": "4 Jan MPC (50 vs 75bp), January plan and Q1 supply (not yet published), shield 0% food VAT from 1 Feb (announced by the PM, EC signal sought; excise cut in force 20 Dec, VAT 8% on gas/power/heat from January), Omicron, Russia-Ukraine tension ahead of January US-Russia talks."
+  },
+  "published": "2021-12-29 15:20",
+  "basis": "PAP Biznes via strefainwestorow.pl, exact article time",
+  "src": [
+   "/home/user/Polish_FixedIncome/data/snapshots/2021-12-30/facts.json",
+   "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+  ]
+ },
+ "calendar_upcoming_as_of_29_dec": [
+  {
+   "date": "2021-12-30",
+   "time": "session",
+   "event": "Last SPW session of 2021 (no trading 31 Dec); TBSP.Index change effective after the session; NBP end-of-reserve fine-tuning",
+   "basis": "GPWB 28 Dec; NBP 29 Nov"
+  },
+  {
+   "date": "2021-12-30/31",
+   "time": "usual end-month",
+   "event": "MoF January supply plan, Q1 2022 plan, 2022 auction calendar (expected; not yet published)",
+   "basis": "usual practice; plfacts2"
+  },
+  {
+   "date": "2021-12-31",
+   "time": "",
+   "event": "Polish market holiday (no session); NBP 7-day bills Friday operation",
+   "basis": "brief calendar; NBP"
+  },
+  {
+   "date": "2022-01-03",
+   "time": "09:00",
+   "event": "Manufacturing PMI December",
+   "basis": "Markit usual slot"
+  },
+  {
+   "date": "2022-01-04",
+   "time": "decision ~15:00-16:00, statement 16:30",
+   "event": "MPC one-day decision meeting (moved from 12 Jan); +50bp expected, 75bp debated",
+   "basis": "PAP 23 Dec 16:44; Gatnar 29 Dec"
+  },
+  {
+   "date": "2022-01-05",
+   "time": "not yet announced",
+   "event": "Glapinski press conference (usually the day after; confirmed 3 Jan for 15:00)",
+   "basis": "NBP practice"
+  },
+  {
+   "date": "2022-01-07",
+   "time": "10:00",
+   "event": "GUS December flash CPI",
+   "basis": "GUS calendar quoted by PAP 29 Dec 14:27"
+  },
+  {
+   "date": "2022-01-11",
+   "time": "",
+   "event": "Senate sitting incl. election of two MPC members (Kotecki, Litwiniuk)",
+   "basis": "Senate agenda (PAP 17/24 Dec)"
+  },
+  {
+   "date": "2022-01-25",
+   "time": "",
+   "event": "WZ0124/WZ0126 coupon reset; end of Gatnar and Kropiwnicki terms",
+   "basis": "bond terms; MPC terms"
+  },
+  {
+   "date": "2022-02-08",
+   "time": "",
+   "event": "Next MPC decision meeting (2022 schedule adopted 3 Nov 2021; date first seen in a dated source 11 Jan - see schedules_2022)",
+   "basis": "NBP 2022 schedule"
+  },
+  {
+   "date": "2022-02-18",
+   "time": "after close",
+   "event": "Fitch scheduled review of Poland",
+   "basis": "PAP Skrot 20 Dec 18:13"
+  }
+ ],
+ "schedules_2022": {
+  "mpc": {
+   "value": "MPC 2022 schedule adopted by the Council on 3 Nov 2021 (NBP letter of Oct 2022 refers to the 'Harmonogram posiedzen RPP w 2022 r., przyjety przez Rade w dniu 3 listopada 2021 r.'); one-day decision meetings. January meeting moved from 12 Jan to 4 Jan (PAP 23 Dec 16:44, visible before I). February meeting 8 Feb: first dated mention found PAP 11 Jan 12:10 (in window, R 2022-01-12) - the schedule itself pre-dates I but its NBP-site publication time was not captured. Later 2022 dates not taken from post-window sources (hindsight risk).",
+   "published": "2021-11-03 (adoption); NBP-site publication time not captured",
+   "basis": "later NBP document used only to date the adoption; dates of meetings beyond 4 Jan not used in the baseline",
+   "src": [
+    "https://nbp.pl/wp-content/uploads/2022/10/odpowiedz-na-pismo-czlonkow-rpp-z-dnia-25.10.2022-1.pdf",
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  "gus": {
+   "value": "GUS 2022 release calendar: December flash CPI Fri 7 Jan 10:00 (quoted by PAP 29 Dec 14:27 - the only Jan-Feb GUS date seen in a pre-I dated source). Final December CPI (14 Jan), December labour/industry/PPI/construction/retail data (~20-24 Jan) and 2021 GDP flash (~31 Jan) follow the usual pattern but their GUS-calendar publication time was not captured; no January flash CPI (published with the February data, so no January CPI before the 8 Feb MPC - Santander 5 Jan).",
+   "published": "2021-12-29 14:27",
+   "basis": "PAP Biznes via strefainwestorow.pl, exact article time (GUS date quoted by PAP)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20211229/w-styczniu-podwyzka-stop-proc-o-50-pb-mozliwe-75-pb-przy-negatywnym-scenariuszu"
+   ]
+  },
+  "ratings": {
+   "value": "Fitch 18 Feb / 22 Jul; S&P 1 Apr / 30 Sep; Moody's 29 Apr / 28 Oct 2022.",
+   "published": "2021-12-20 18:13 / 2021-12-22 11:53",
+   "basis": "PAP Skrot / PAP article",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  },
+  "mof": {
+   "value": "MoF 2022 annual issuance calendar, Q1 plan and January plan: NOT published by I (gov.pl 31.12.2021; PAP 31 Dec 12:03) - see facts.json mof_ops (R 2022-01-03). 2022 borrowing needs per the budget bill as passed by the Sejm (17 Dec) not restated here.",
+   "published": "n/a",
+   "basis": "PAP 31 Dec; gov.pl page date",
+   "src": [
+    "https://www.gov.pl/web/finance/treasury-securities-issuance-calendar-for-2023"
+   ]
+  },
+  "gpwb": {
+   "value": "TBSP.Index periodic changes at month-end (next after 31 Jan 2022), communique 2nd session before.",
+   "published": "2021-12-28",
+   "basis": "GPWB rules / practice",
+   "src": [
+    "/home/user/Polish_FixedIncome/data/snapshots/_inputs/2021-12/research/facts_poland_2.json"
+   ]
+  }
+ }
+}
