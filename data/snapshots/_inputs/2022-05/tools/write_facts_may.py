@@ -261,7 +261,7 @@ for R in DAYS:
         od['mof_ops_add'] = adds
     OUT[R] = od
     if R == '2022-05-02':
-        CFG[R] = dict(index_portfolios='data/snapshots/_inputs/2022-05/index_portfolios_2022-04-29_pit.json')
+        CFG[R] = dict(index_portfolios='data/snapshots/_inputs/2022-master/index_portfolios_2022-04-29.json')
     if R == DAYS[0]:
         BASE = dict(policy=policy, macro=macro, calendar=calendar, core_policy=cp, core_cpi=cc, core_policy_note=cp_note(R), core_text=core_text)
 (SP / 'may').mkdir(parents=True, exist_ok=True)
