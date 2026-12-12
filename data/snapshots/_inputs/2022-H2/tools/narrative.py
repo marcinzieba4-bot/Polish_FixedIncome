@@ -304,7 +304,7 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
     elif policy.get("pricing_text"):
         parts.append(policy["pricing_text"])
     parts += [dated(it) for it in decision]
-    comments = take(latest(items, "mpc_comment", end, since=window(21), n=3))
+    comments = take(latest(items, "mpc_comment", end, since=window(21), n=2))
     parts += [dated(it) for it in comments]
     if parts:
         policy["pricing_text"] = " ".join(parts)
@@ -332,10 +332,10 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
     gdp = take(latest(items, "gdp", end, since=window(120)))
     if proj or gdp:
         macro["projection_text"] = " ".join(dated(it) for it in proj + gdp)
-    fiscal = take(latest(items, "fiscal", end, since=window(60), n=3))
+    fiscal = take(latest(items, "fiscal", end, since=window(60), n=2))
     if fiscal:
         macro["fiscal_text"] = " ".join(dated(it) for it in fiscal)
-    funding = take(latest(items, "funding", end, since=window(45), n=3))
+    funding = take(latest(items, "funding", end, since=window(45), n=2))
     rating = take(latest(items, "rating", end, since=window(120)))
     if funding or rating:
         macro["fiscal_risk_text"] = " ".join(dated(it) for it in funding + rating)
@@ -343,12 +343,12 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
     back += [dated(it) for it in latest(items, "mpc_decision", end, since=window(75))]
     if cpi:
         back.append(dated(cpi[-1]))
-    back += [dated(it) for it in take(latest(items, "macro_data", end, since=window(10), n=2))]
+    back += [dated(it) for it in take(latest(items, "macro_data", end, since=window(7), n=2))]
     back += [dated(it) for it in take(latest(items, "other", end, since=window(7), n=1))]
     session = take(latest(items, "market", end, where=lambda it: it["data"]["session"] == cutoff)) or \
         take(latest(items, "market", end, since=window(4)))
     back += [f"{dm(it['data']['session'])} session: {sentence(it['text'])}" for it in session]
-    back += [dated(it) for it in take(latest(items, "bank_view", end, since=window(14), n=2))]
+    back += [dated(it) for it in take(latest(items, "bank_view", end, since=window(14), n=1))]
     if back:
         macro["backdrop_text"] = " ".join(back)
 
