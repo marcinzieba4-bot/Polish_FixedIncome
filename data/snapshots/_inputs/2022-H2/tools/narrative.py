@@ -224,6 +224,37 @@ def load(root):
     return dict(items=items, calendar=calendar, states=states, cpi=cpi)
 
 
+KEY_TERMS = ("press conference", "minutes", "inflation report", "projection", "core inflation", "cpi", "hicp", "gdp", "pmi",
+             "wage", "employment", "industrial", "retail", "ppi", "construction", "balance of payments", "current account",
+             "switch", "buyback", "budget", "decision")
+
+
+def is_decision(e):
+    """An MPC (or central-bank) rate decision, judged from the title: not minutes, a press conference or a non-decision meeting."""
+    title = e["title"].lower()
+    return bool(re.search(r"(?<!non-)(?<!non )decision", title)) and not any(k in title for k in ("minutes", "conference", "without rate"))
+
+
+def event_key(e):
+    """Same day, same type and the same main subject = the same event, whatever the wording of the title."""
+    title = e["title"].lower()
+    term = next((k for k in KEY_TERMS if k in title), None)
+    if term == "decision" and not is_decision(e):
+        term = None
+    if e["type"] == "Auction":
+        issuer = "bgk" if "bgk" in title else "mof"
+        term = f"{issuer} {'switch' if 'switch' in title else 'buyback' if 'buyback' in title else 'sale'}"
+    return (e["date"], e["type"], term or title)
+
+
+def distinct(events):
+    """One entry per event (event_key), keeping the entry that was public earliest, sorted by date."""
+    best = {}
+    for e in sorted(events, key=lambda e: (e["announced"], e["title"])):
+        best.setdefault(event_key(e), e)
+    return sorted(best.values(), key=lambda e: (e["date"], e["type"], e["title"]))
+
+
 def latest(items, topic, end, since=None, n=1, where=None):
     pool = [it for it in items if it["topic"] == topic and it["_at"] <= end and (since is None or it["_at"] >= since)
             and (where is None or where(it))]
@@ -245,24 +276,10 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
         return end - dt.timedelta(days=days)
 
     # ---- calendar: events already public by the cutoff, from the report date over the next two weeks
-    events = []
-    seen = set()
-    for e in sorted(inputs["calendar"], key=lambda e: (e["date"], e["title"])):
-        if e["announced"] > info or (e.get("withdrawn") and e["withdrawn"] <= info):
-            continue
-        if not (report <= e["date"] <= (R + dt.timedelta(days=13)).isoformat()):
-            continue
-        key = (e["date"], e["title"].lower())
-        if key in seen:
-            continue
-        seen.add(key)
-        events.append(dict(date=e["date"], type=e["type"], title=e["title"], note=e.get("note", ""), source_date=e["source_date"]))
-    upcoming_mpc = sorted((e for e in inputs["calendar"] if e["type"] == "MPC" and e["announced"] <= info and e["date"] >= report
-                           and not (e.get("withdrawn") and e["withdrawn"] <= info) and "decision" in (e["title"] + e.get("note", "")).lower()),
-                          key=lambda e: e["date"])
-    if not upcoming_mpc:
-        upcoming_mpc = sorted((e for e in inputs["calendar"] if e["type"] == "MPC" and e["announced"] <= info and e["date"] >= report
-                               and not (e.get("withdrawn") and e["withdrawn"] <= info)), key=lambda e: e["date"])
+    live = [e for e in inputs["calendar"] if e["announced"] <= info and not (e.get("withdrawn") and e["withdrawn"] <= info)]
+    events = [dict(date=e["date"], type=e["type"], title=e["title"], note=e.get("note", ""), source_date=e["source_date"])
+              for e in distinct(live) if report <= e["date"] <= (R + dt.timedelta(days=13)).isoformat()]
+    upcoming_mpc = sorted((e for e in live if e["type"] == "MPC" and e["date"] >= report and is_decision(e)), key=lambda e: e["date"])
     next_mpc = upcoming_mpc[0]["date"] if upcoming_mpc else None
 
     # ---- policy
@@ -341,8 +358,8 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
     supply = take(latest(items, "supply", end, since=window(35), n=3))
     if supply:
         cal["plan_text"] = " ".join(dated(it) for it in supply)
-    auctions = sorted({(e["date"], e["title"]) for e in inputs["calendar"] if e["type"] == "Auction" and e["announced"] <= info
-                       and report <= e["date"] <= (R + dt.timedelta(days=21)).isoformat() and not (e.get("withdrawn") and e["withdrawn"] <= info)})
+    auctions = [(e["date"], e["title"]) for e in distinct(live) if e["type"] == "Auction"
+                and report <= e["date"] <= (R + dt.timedelta(days=21)).isoformat()]
     timing = []
     if auctions:
         timing.append("Next MoF auctions: " + "; ".join(f"{title} ({dm(day)})" for day, title in auctions[:3]) + ".")
