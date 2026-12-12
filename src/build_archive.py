@@ -22,7 +22,7 @@ SNAP = ROOT / "data" / "snapshots"
 OUT = ROOT / "dist" / "archive" / "index.html"
 BASE = "/polishfi"
 E = html.escape
-NAV_RE = re.compile(r"<!--pfi-nav-->.*?<!--/pfi-nav-->\n?", re.S)
+NAV_RE = re.compile(r"\n?<!--pfi-nav-->.*?<!--/pfi-nav-->\n?", re.S)
 
 
 def text(h):
@@ -325,6 +325,8 @@ def nav_html(prev, nxt, year=None, newest=True, anchor=False):
 
 def inject(path, snippet, anchor):
     h = NAV_RE.sub("", path.read_text())
+    # drop blank lines left after the anchor so repeated runs give the same page
+    h = re.sub(re.escape(anchor) + r"\n+", lambda m: anchor + "\n", h, count=1)
     i = h.find(anchor)
     assert i >= 0, (path, anchor)
     i += len(anchor)
