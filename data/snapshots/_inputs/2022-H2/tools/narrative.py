@@ -308,7 +308,10 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
         if old is not None and abs(old - c["data"]["cpi"]) > 1e-9:
             print(f"warning {report}: CPI {old} in market facts vs {c['data']['cpi']} in commentary inputs", file=sys.stderr)
         macro["cpi"] = {"v": c["data"]["cpi"], "m": m}
-    proj = take(latest(items, "projection", end, since=window(150), n=2))
+    nbp_proj = re.compile(r"\bNBP\b.*\bprojection|\bprojection\b.*\bNBP\b|Inflation Report", re.I)
+    proj = take(latest(items, "projection", end, since=window(150), where=lambda it: bool(nbp_proj.search(it["text"]))))
+    proj += take(latest(items, "projection", end, since=window(60), where=lambda it: not nbp_proj.search(it["text"])))
+    proj.sort(key=lambda it: it["_at"])
     gdp = take(latest(items, "gdp", end, since=window(120)))
     if proj or gdp:
         macro["projection_text"] = " ".join(dated(it) for it in proj + gdp)
