@@ -371,6 +371,9 @@ def build(root, engine, master, output, month_filter, requested_reports=(), reco
     santander = collect(root, 'santander.json', dict)
     pap = load(root / 'common' / 'pap.json') if (root / 'common' / 'pap.json').is_file() else {}
     facts = sorted(collect(root, 'facts.json', list), key=lambda x: x['published'])
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import narrative
+    narrative_inputs = narrative.load(root)  # dated commentary inputs; None when narrative/ holds no month files
     wibor_overrides = {}
     for path in (root / 'common' / 'wibor-supplement.json', root / '10' / 'wibor_override.json', root / '12' / 'raw' / 'wibor-year-end.json'):
         if path.is_file():
@@ -483,6 +486,9 @@ def build(root, engine, master, output, month_filter, requested_reports=(), reco
             fact['audit'].append(dict(input='Catalyst BGK/PFR closes', as_of=catalyst_date, published=catalyst_date,
                                       source=catalyst['source'],
                                       note=catalyst.get('availability_note', 'Only dated trades through the close. Carried last trades are marked with their original date.')))
+        if narrative_inputs:
+            narrative.apply(fact, narrative_inputs, report, cutoff, info, fra_row=row.get('fra') if row else None,
+                            wibor=wibor, settle=settle, holidays=analytics.PL_HOLIDAYS)
         supplement = core_and_facts(core, cutoff, supported, previous_report, pap.get(report), fx)
         out = output / 'snapshots' / report
         dump(out / 'facts.json', fact)
