@@ -8,6 +8,19 @@ The November 25 report uses November 23 Catalyst prices because the November 24 
 
 Until the November 28 report, the 1–3Y and 1–4Y measures are TBSP-based replicas. November 28–30 use the separately published starting official portfolios for those two buckets and the prevailing TBSP portfolio. The December 1 report uses the November regular rebalance. In all cases quotes are marked to the recorded cutoff close.
 
+## Commentary
+
+The commentary fields (MPC and pricing notes, macro backdrop, fiscal and funding notes, projections, supply plan,
+event calendar, central-bank table and core-market note) come from `narrative/`: six month files with 863 dated
+Polish facts and 154 calendar entries, and `core.json` with 48 central-bank decisions, 48 foreign CPI releases,
+104 core-market items and 70 calendar entries. Each fact carries its first publication time (Warsaw) and source.
+`tools/narrative.py` validates the files and composes each report from facts published by 23:59 Warsaw on the evening
+before it; calendar entries appear only once their date was public. The research notes (`narrative/notes-*.md`) list
+sources, gaps and timing assumptions. Where only a news digest was found, the digest time is used, which is later than
+the original release. Release dates are mostly dated from weekly previews, so early-month reports list fewer mid-month
+releases than the official calendars would allow. No dated source was found for the 23, 27 and 28 Dec 9x12 FRA closes
+(`narrative/fra-9x12-dec.json` is empty).
+
 ## Half-year review
 
 These observations use the specified close dates. Each daily report still ends at its own cutoff.

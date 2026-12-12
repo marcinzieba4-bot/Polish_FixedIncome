@@ -152,14 +152,18 @@ The half-year review (scores at 1M and 3M, whether the 2021 review's rules held 
 
 The July–December 2022 pre-open replay covers 127 Warsaw sessions and follows the same prior-close and publication cutoffs.
 [Rebuild steps, coverage and the half-year review](data/snapshots/_inputs/2022-H2/README.md) are stored with the month inputs.
-These reports carry the full market tables, swap analytics and rule-based ideas, plus a dated-context section
-(core-market levels with observation dates, European bond closes and new dated releases since the previous report).
-They have no macro or fiscal narrative and no event calendar. Swap levels in ten reports (15 Jul, 5, 19 and 23 Sep,
-18 and 20 Oct, 27–30 Dec) are prior-close values recovered from later publications (about ±1–2 bp), as their audit
-rows and page notes state.
+These reports carry the full market tables, swap analytics and rule-based ideas, a dated-context section
+(core-market levels with observation dates, European bond closes and new dated releases since the previous report)
+and the same commentary fields as H1 2022: MPC and pricing notes, macro backdrop with the prior session's recap,
+fiscal and funding notes, projections, supply plan, event calendar, central-bank table and core-market note. The
+commentary is composed from 967 dated, sourced facts in `data/snapshots/_inputs/2022-H2/narrative/` (researched
+12 Dec 2026); `tools/narrative.py` uses only facts published by 23:59 Warsaw on the evening before each report and
+stops the build if a later one slips through. Swap levels in ten reports (15 Jul, 5, 19 and 23 Sep, 18 and 20 Oct,
+27–30 Dec) are prior-close values recovered from later publications (about ±1–2 bp), as their audit rows and page
+notes state; no dated source was found for the 9x12 FRA closes behind the 27–29 Dec reports.
 
 Build these pages with the replay tool (rebuild steps in its README). `src/build_report.py` alone produces the same
-tables but omits the dated-context section and the swap-estimate notes.
+tables but omits the dated-context section, the swap-estimate notes and the commentary.
 
 ### Daily archive
 

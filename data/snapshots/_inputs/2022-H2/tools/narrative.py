@@ -426,9 +426,10 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
                 input=name, as_of=dmy(newest["published"]), published=newest["published"][:16].replace("T", " "),
                 source=newest["source"], note=f"{len(g)} dated items, each published by {dmy(info)} 23:59 Warsaw; ids in narrative_ids."))
     if events:
-        fact.setdefault("audit", []).append(dict(input="Event calendar", as_of=f"{dmy(R)} – {dmy(R + dt.timedelta(days=13))}",
-                                                 published=max(e["announced"] for e in inputs["calendar"] if e["announced"] <= info),
-                                                 source="narrative calendar entries", note="Only events whose schedule was public by the cutoff."))
+        fact.setdefault("audit", []).append(dict(input="Event calendar", as_of=f"schedule as known on {dmy(info)}",
+                                                 published=max(e["announced"] for e in live),
+                                                 source="narrative calendar entries",
+                                                 note=f"Scheduled events for the two weeks from the report date; each listed only once its date was public."))
     if states:
         newest = max((s for s in states.values()), key=lambda s: published_at(s["published"]))
         fact.setdefault("audit", []).append(dict(input="Central banks (ECB, Fed, BoE, CNB, MNB, NBR), peer CPI",
