@@ -152,10 +152,14 @@ The half-year review (scores at 1M and 3M, whether the 2021 review's rules held 
 
 The July–December 2022 pre-open replay covers 127 Warsaw sessions and follows the same prior-close and publication cutoffs.
 [Rebuild steps, coverage and the half-year review](data/snapshots/_inputs/2022-H2/README.md) are stored with the month inputs.
-These reports carry the full market tables, swap analytics and rule-based ideas, but lighter commentary than H1:
-no macro or fiscal narrative, no event calendar and no foreign central-bank notes. Swap levels in ten reports
-(15 Jul, 5, 19 and 23 Sep, 18 and 20 Oct, 27–30 Dec) are prior-close values recovered from later publications
-(about ±1–2 bp), as their audit rows state.
+These reports carry the full market tables, swap analytics and rule-based ideas, plus a dated-context section
+(core-market levels with observation dates, European bond closes and new dated releases since the previous report).
+They have no macro or fiscal narrative and no event calendar. Swap levels in ten reports (15 Jul, 5, 19 and 23 Sep,
+18 and 20 Oct, 27–30 Dec) are prior-close values recovered from later publications (about ±1–2 bp), as their audit
+rows and page notes state.
+
+Build these pages with the replay tool (rebuild steps in its README). `src/build_report.py` alone produces the same
+tables but omits the dated-context section and the swap-estimate notes.
 
 ### Daily archive
 
@@ -165,6 +169,7 @@ charts) and injects previous / archive / next links into every report and an arc
 invalidation (targets from `PFI_S3_BUCKET`, `PFI_S3_PREFIX`, `PFI_CF_DIST`). After adding new daily reports, run both.
 The archive holds 1,481 reports from 4 Jan 2021 to 30 Nov 2026: 251 in 2021, 251 in 2022, 250 in 2023, 249 in 2024,
 249 in 2025 and 231 in 2026.
+Previous / next links run as one chain through all of them; a gap of more than 10 days between reports would end it.
 
 ### 2023–2025 series and look-ahead checks
 
