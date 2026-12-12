@@ -1,0 +1,97 @@
+{
+ "report_date": "2022-07-15",
+ "market_cutoff": "2022-07-14",
+ "info_cutoff": "2022-07-14",
+ "policy": {
+  "nbp_reference": 6.5,
+  "pricing_text": "12M FRAs price roughly 108bp of NBP hikes."
+ },
+ "macro": {
+  "cpi": {
+   "v": 15.6,
+   "m": "June 2022 flash"
+  }
+ },
+ "calendar": {
+  "events": []
+ },
+ "audit": [
+  {
+   "input": "POLGB fixing and session",
+   "as_of": "2022-07-14",
+   "published": "2022-07-14",
+   "source": "https://www.bondspot.pl/fixing_obligacji?date=20220714&month=7&year=2022",
+   "note": "Second fixing and final session checked against document dates. Current TBSP sidebar excluded."
+  },
+  {
+   "input": "Index portfolios",
+   "as_of": "2022-06-30",
+   "published": "2022-06-28",
+   "source": "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfel_TBSP.Index_2022_06_28.pdf",
+   "note": "Latest verified portfolio in force and known by the information cut-off."
+  },
+  {
+   "input": "MoF auctions",
+   "as_of": "2022-07-14",
+   "published": "same-day assumption",
+   "source": "https://www.gov.pl/web/finanse/bony-i-obligacje-hurtowe1",
+   "note": "Historical transaction rows only through the cut-off. Same-day release assumed where timestamp unavailable."
+  },
+  {
+   "input": "PLN IRS and FRA recovery",
+   "as_of": "2022-07-14",
+   "published": "2022-07-18",
+   "source": "https://www.erste.pl/regulation_file_server/time20220718090622/download?id=164421&lang=pl_PL",
+   "note": "14 July percent level = 15 July printed percent level minus its signed day-over-day change in basis points divided by 100. Only the derived 14 July observations are used. The later issue date is preserved. Input level decimals and integer-basis-point changes imply about ±1 bp reconstruction uncertainty. Two decimal places preserve original quote precision. WIBOR is a direct official fixing."
+  },
+  {
+   "input": "WIBOR",
+   "as_of": "2022-07-14",
+   "published": "2022-07-14",
+   "source": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2022.pdf",
+   "note": "All eight dated WIBOR fixings were checked against GPW Benchmark, page 4."
+  },
+  {
+   "input": "NBP reference",
+   "as_of": "2022-07-07T15:40:01+02:00",
+   "published": "2022-07-07T15:40:01+02:00",
+   "source": "https://strefainwestorow.pl/wiadomosci/20220707/rpp-podwyzszyla-stope-referencyjna-o-50-pb-do-650-proc-ponizej-oczekiwan",
+   "note": "The MPC raised the NBP reference rate by 50 bp to 6.50%, below expectations in the PAP Biznes poll. The lombard and deposit rates rose to 7.00% and 6.00%."
+  },
+  {
+   "input": "Poland CPI",
+   "as_of": "June 2022 flash",
+   "published": "2022-07-01T10:02:01+02:00",
+   "source": "https://strefainwestorow.pl/wiadomosci/20220701/inflacja-w-czerwcu-wyniosla-rdr-156-proc-a-mdm-15-proc-gus",
+   "note": "GUS estimated June consumer inflation at 15.6% year over year and 1.5% month over month."
+  },
+  {
+   "input": "EURIBOR",
+   "as_of": "2022-07-14",
+   "published": "2022-07-14",
+   "source": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "PRIBOR",
+   "as_of": "2022-07-14",
+   "published": "2022-07-14",
+   "source": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2022",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "BUBOR",
+   "as_of": "2022-07-14",
+   "published": "2022-07-14",
+   "source": "https://www.mnb.hu/letoltes/bubor2.xls",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "Catalyst BGK/PFR closes",
+   "as_of": "2022-07-14",
+   "published": "2022-07-14",
+   "source": "https://gpwcatalyst.pl/pub/CATALYST/statystyki/statystyki_dzienne/catalyst_20220714.xls",
+   "note": "Only dated trades through the close. Carried last trades are marked with their original date."
+  }
+ ]
+}

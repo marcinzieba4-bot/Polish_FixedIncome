@@ -85,6 +85,13 @@ def main(asof, snap=None):
     fresh = [r for r in fixed if "stale" not in r["note"]] or fixed
     best = max(fresh, key=lambda r: r["spread_polgb_bp"])
     widest_asw = max(fixed, key=lambda r: r["asw_bp"])
+    if QI:  # snapshot: point-in-time texts supplied with the inputs; {avg}, {best}, {best_sp}, {widest}, {widest_asw}, {lo}, {hi} filled from data
+        fm = dict(avg=f"{avg_sp:.0f}", best=best["ticker"], best_sp=f"{best['spread_polgb_bp']:+.0f}", widest=widest_asw["ticker"],
+                  widest_asw=f"{widest_asw['asw_bp']:.0f}", lo=f"{min(r['spread_polgb_bp'] for r in fixed):.0f}", hi=f"{max(r['spread_polgb_bp'] for r in fixed):.0f}")
+        Q = dict(asof=asof.isoformat(), lede=QI["lede"], bonds=rows + fl + pfr, avg_spread_bp=avg_sp,
+                 takeaways_html=[t.format(**fm) for t in QI.get("takeaways_html", [])], sources=QI["sources"])
+        (snap / "quasi.json").write_text(json.dumps(Q, indent=1, ensure_ascii=False))
+        return
     Q = dict(
         asof=asof.isoformat(),
         lede=("Issuers: BGK = Bank Gospodarstwa Krajowego, FPC = COVID-19 Fund series, FWSZ = Armed Forces Support Fund series, PFR = Polish Development Fund. BGK bonds for the COVID-19 Fund (FPC) and the Armed Forces Support Fund (FWSZ) carry an explicit State Treasury guarantee, the same credit as POLGBs, "
@@ -108,12 +115,6 @@ def main(asof, snap=None):
                  "15.05.2026 and 05.11.2026; ISBnews 30.07.2026; MoF debt strategy 2027-2030; MoF public-debt bulletin Q1 2026; FWSZ status after Q3 2026 (dziennikzbrojny.pl). "
                  "Yields recomputed here with annual ACT/ACT coupons on each bond's anniversary dates (this method reproduces BGK's 29 Oct auction yields)."),
     )
-    if QI:  # snapshot: point-in-time texts supplied with the inputs; {avg}, {best}, {best_sp}, {widest}, {widest_asw}, {lo}, {hi} filled from data
-        fm = dict(avg=f"{avg_sp:.0f}", best=best["ticker"], best_sp=f"{best['spread_polgb_bp']:+.0f}", widest=widest_asw["ticker"],
-                  widest_asw=f"{widest_asw['asw_bp']:.0f}", lo=f"{min(r['spread_polgb_bp'] for r in fixed):.0f}", hi=f"{max(r['spread_polgb_bp'] for r in fixed):.0f}")
-        Q["lede"] = QI.get("lede", Q["lede"])
-        Q["takeaways_html"] = [t.format(**fm) for t in QI.get("takeaways_html", [])]
-        Q["sources"] = QI.get("sources", "")
     ((snap / "quasi.json") if snap else (DATA / "quasi.json")).write_text(json.dumps(Q, indent=1, ensure_ascii=False))
     for r in rows:
         print(f"{r['ticker']} T={r['ttm']:.2f} px={r['price']} y={r['yield']:.3f} polgb={r['polgb_same']:.3f} sp={r['spread_polgb_bp']:+.0f} asw={r['asw_bp']:+.0f}")

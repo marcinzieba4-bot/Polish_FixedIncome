@@ -148,12 +148,23 @@ python data/snapshots/_inputs/2022/tools/gate_tests.py                       # e
 The half-year review (scores at 1M and 3M, whether the 2021 review's rules held up, what separated winners from losers) is
 `data/snapshots/_inputs/2022/HINDSIGHT_2022H1.md`; hindsight files use later data and are never shown inside a report.
 
+### 2022 second-half series
+
+The July–December 2022 pre-open replay covers 127 Warsaw sessions and follows the same prior-close and publication cutoffs.
+[Rebuild steps, coverage and the half-year review](data/snapshots/_inputs/2022-H2/README.md) are stored with the month inputs.
+These reports carry the full market tables, swap analytics and rule-based ideas, but lighter commentary than H1:
+no macro or fiscal narrative, no event calendar and no foreign central-bank notes. Swap levels in ten reports
+(15 Jul, 5, 19 and 23 Sep, 18 and 20 Oct, 27–30 Dec) are prior-close values recovered from later publications
+(about ±1–2 bp), as their audit rows state.
+
 ### Daily archive
 
 `python src/build_archive.py` builds `dist/archive/index.html` (all point-in-time reports by month with key numbers and two
 charts) and injects previous / archive / next links into every report and an archive link into the live dashboard
 (idempotent). `python src/publish_site.py` uploads the dashboard, the archive and all reports and issues one CloudFront
 invalidation (targets from `PFI_S3_BUCKET`, `PFI_S3_PREFIX`, `PFI_CF_DIST`). After adding new daily reports, run both.
+The archive holds 1,481 reports from 4 Jan 2021 to 30 Nov 2026: 251 in 2021, 251 in 2022, 250 in 2023, 249 in 2024,
+249 in 2025 and 231 in 2026.
 
 ### 2023–2025 series and look-ahead checks
 
@@ -169,6 +180,9 @@ snapshots, day specs and fact writers:
 - audit notes asserting no switches or buybacks beyond the cutoff (12–29 Jan 2026);
 - the auction audit row on 1–23 Apr 2021;
 - the November 2022 sub-index start date in the 2022 H1 index metadata.
+
+The July–December 2022 snapshots were checked the same way on 12 Dec 2026: no text or market value postdates its
+cutoff, and the 1–3Y and 1–4Y index portfolios first appear on 28 Nov 2022 (published 22 Nov).
 
 Unpublished index rebalances no longer blank the 2023 durations. Deployed copies change only after the affected reports
 are rebuilt and the site is republished.

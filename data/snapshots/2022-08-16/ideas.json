@@ -1,0 +1,73 @@
+{
+ "report_date": "2022-08-16",
+ "market_cutoff": "2022-08-12",
+ "funding": 6.15,
+ "wibor_6m": 7.3,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (PS0424, OK0724, DS0432)",
+   "type": "carry",
+   "instruments": [
+    "PS0424",
+    "OK0724",
+    "DS0432"
+   ],
+   "text": "PS0424: 6.19% 12M on an unchanged curve, +0.04% over repo, 3bp per duration year, breakeven 6bp.",
+   "risk": "Risk: the forwards (7.16% implied 6M WIBOR in 6M) realise or the NBP path changes; check the next MPC."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell PS0424, buy OK0724",
+   "type": "rv_switch",
+   "instruments": [
+    "PS0424",
+    "OK0724"
+   ],
+   "text": "+4bp of yield at similar duration (1.56 → 1.82); 12bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (DS0432, ASW +20bp)",
+   "type": "asw_long",
+   "instruments": [
+    "DS0432"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 135bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. "
+  },
+  {
+   "status": "go",
+   "idea": "No-duration spread: WZ1127",
+   "type": "floater",
+   "instruments": [
+    "WZ1127"
+   ],
+   "text": "DM +105bp over WIBOR, 23bp per spread-duration year, +87bp vs same-maturity fixed ASW; 12M carry vs repo +2.20%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~4.5)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0823",
+   "type": "linker",
+   "instruments": [
+    "IZ0823",
+    "DS1023"
+   ],
+   "text": "Breakeven 7.81%. In the central CPI scenario it trails the nominal neighbour by 5.63 percentage points over 12M. Annual CPI needed to match ≈7.6%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈6.58% vs 1Y POLGB 6.48% (+10bp); sub-1Y POLGBs 5.41-6.29%.",
+   "risk": "Hedge from Covered interest parity on 1Y rates: WIBOR (2022-08-12), EURIBOR (2022-08-12), US Treasury (2022-08-12).; verify live forward points before executing."
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "report_date": "2022-11-28",
+ "market_cutoff": "2022-11-25",
+ "info_cutoff": "2022-11-27",
+ "policy": {
+  "nbp_reference": 6.75,
+  "pricing_text": "12M FRAs price roughly 17bp of NBP cuts."
+ },
+ "macro": {
+  "cpi": {
+   "v": 17.9,
+   "m": "2022-10"
+  }
+ },
+ "calendar": {
+  "events": []
+ },
+ "audit": [
+  {
+   "input": "POLGB fixing and session",
+   "as_of": "2022-11-25",
+   "published": "2022-11-25",
+   "source": "https://www.bondspot.pl/fixing_obligacji?date=20221125&month=11&year=2022",
+   "note": "Second fixing and final session checked against document dates. Current TBSP sidebar excluded."
+  },
+  {
+   "input": "Index portfolios",
+   "as_of": "2022-10-31",
+   "published": "2022-10-27",
+   "source": "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfel_TBSP.Index_2022_10_27.pdf",
+   "note": "Latest verified portfolio in force and known by the information cut-off."
+  },
+  {
+   "input": "MoF auctions",
+   "as_of": "2022-11-25",
+   "published": "same-day assumption",
+   "source": "https://www.gov.pl/web/finanse/bony-i-obligacje-hurtowe1",
+   "note": "Historical transaction rows only through the cut-off. Same-day release assumed where timestamp unavailable."
+  },
+  {
+   "input": "PLN IRS, FRA and WIBOR",
+   "as_of": "2022-11-25",
+   "published": "2022-11-28",
+   "source": "https://www.erste.pl/regulation_file_server/time20221128090007/download?id=164802&lang=pl_PL",
+   "note": "Only the explicitly dated prior-close table is used. Archive upload: 2022-11-28T09:00:07"
+  },
+  {
+   "input": "Official GPWB 1–3Y and 1–4Y launch portfolios",
+   "as_of": "2022-11-28",
+   "published": "2022-11-22",
+   "source": "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfele_obligacji_2022_11_22.pdf",
+   "note": "Starting portfolios effective at the opening of the 28 November session, weighted at the dated prior close."
+  },
+  {
+   "input": "NBP reference",
+   "as_of": "2022-11-09",
+   "published": "2022-11-09",
+   "source": "https://strefainwestorow.pl/wiadomosci/20221109/rpp-utrzymala-wszystkie-stopy-procentowe-nbp-na-niezmienionym-poziomie",
+   "note": "The Monetary Policy Council kept all NBP rates unchanged. The reference rate remained 6.75%."
+  },
+  {
+   "input": "Poland CPI",
+   "as_of": "2022-10",
+   "published": "2022-11-15",
+   "source": "https://strefainwestorow.pl/wiadomosci/20221115/inflacja-w-pazdzierniku-wyniosla-rdr-179-proc-a-mdm-18-proc-gus",
+   "note": "Statistics Poland confirmed October CPI at 17.9% year over year and 1.8% month over month, matching its flash estimate."
+  },
+  {
+   "input": "EURIBOR",
+   "as_of": "2022-11-25",
+   "published": "2022-11-25",
+   "source": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "PRIBOR",
+   "as_of": "2022-11-25",
+   "published": "2022-11-25",
+   "source": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2022",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "BUBOR",
+   "as_of": "2022-11-25",
+   "published": "2022-11-25",
+   "source": "https://www.mnb.hu/letoltes/bubor2.xls",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "Catalyst BGK/PFR closes",
+   "as_of": "2022-11-25",
+   "published": "2022-11-25",
+   "source": "https://gpwcatalyst.pl/pub/CATALYST/statystyki/statystyki_dzienne/catalyst_20221125.xls",
+   "note": "Only dated trades through the close. Carried last trades are marked with their original date."
+  }
+ ]
+}

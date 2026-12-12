@@ -1,0 +1,90 @@
+{
+ "report_date": "2022-10-03",
+ "market_cutoff": "2022-09-30",
+ "info_cutoff": "2022-10-02",
+ "policy": {
+  "nbp_reference": 6.75,
+  "pricing_text": "12M FRAs price roughly 50bp of NBP hikes."
+ },
+ "macro": {
+  "cpi": {
+   "v": 17.2,
+   "m": "2022-09"
+  }
+ },
+ "calendar": {
+  "events": []
+ },
+ "audit": [
+  {
+   "input": "POLGB fixing and session",
+   "as_of": "2022-09-30",
+   "published": "2022-09-30",
+   "source": "https://www.bondspot.pl/fixing_obligacji?date=20220930&month=9&year=2022",
+   "note": "Second fixing and final session checked against document dates. Current TBSP sidebar excluded."
+  },
+  {
+   "input": "Index portfolios",
+   "as_of": "2022-09-30",
+   "published": "2022-09-28",
+   "source": "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/2022_09_28_3_Portfel_TBSP.index.pdf",
+   "note": "Latest verified portfolio in force and known by the information cut-off."
+  },
+  {
+   "input": "MoF auctions",
+   "as_of": "2022-09-30",
+   "published": "same-day assumption",
+   "source": "https://www.gov.pl/web/finanse/bony-i-obligacje-hurtowe1",
+   "note": "Historical transaction rows only through the cut-off. Same-day release assumed where timestamp unavailable."
+  },
+  {
+   "input": "PLN IRS, FRA and WIBOR",
+   "as_of": "2022-09-30",
+   "published": "2022-10-03",
+   "source": "https://www.erste.pl/regulation_file_server/time20221003085031/download?id=164664&lang=pl_PL",
+   "note": "Only the explicitly dated prior-close table is used. Archive upload: 2022-10-03T08:50:31"
+  },
+  {
+   "input": "NBP reference",
+   "as_of": "2022-09-07T15:25:00+02:00",
+   "published": "2022-09-07T15:25:00+02:00",
+   "source": "https://strefainwestorow.pl/wiadomosci/20220907/rpp-podwyzszyla-stope-referencyjna-o-25-pb-do-675-proc-zgodnie-z-oczekiwaniami",
+   "note": "The Monetary Policy Council raised the NBP reference rate by 25 bp to 6.75%, effective 8 September. The deposit and lombard rates rose to 6.25% and 7.25%. PAP Biznes reported the decision on 7 September."
+  },
+  {
+   "input": "Poland CPI",
+   "as_of": "2022-09",
+   "published": "2022-09-30T10:03:01+02:00",
+   "source": "https://strefainwestorow.pl/wiadomosci/20220930/inflacja-we-wrzesniu-wyniosla-rdr-172-proc-a-mdm-16-proc-gus",
+   "note": "Statistics Poland’s September flash estimate put headline CPI at 17.2% year on year and 1.6% month on month, up from 16.1% year on year in August."
+  },
+  {
+   "input": "EURIBOR",
+   "as_of": "2022-09-30",
+   "published": "2022-09-30",
+   "source": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "PRIBOR",
+   "as_of": "2022-09-30",
+   "published": "2022-09-30",
+   "source": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2022",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "BUBOR",
+   "as_of": "2022-09-30",
+   "published": "2022-09-30",
+   "source": "https://www.mnb.hu/letoltes/bubor2.xls",
+   "note": "Original dated benchmark observation; a historical mirror may have posted it later."
+  },
+  {
+   "input": "Catalyst BGK/PFR closes",
+   "as_of": "2022-09-30",
+   "published": "2022-09-30",
+   "source": "https://gpwcatalyst.pl/pub/CATALYST/statystyki/statystyki_dzienne/catalyst_20220930.xls",
+   "note": "Only dated trades through the close. Carried last trades are marked with their original date."
+  }
+ ]
+}
