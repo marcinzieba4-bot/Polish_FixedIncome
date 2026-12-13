@@ -19,3 +19,7 @@ these differences:
 - The calendar accepts the type `Politics` (elections, government formation).
 
 Check a file with `python src/narrative.py validate <file>`.
+
+`core.json` merges two research files: the central-bank states and peer CPI releases (sources and gaps in
+`notes-core-rates.md`) and the global-market items and central-bank calendar (`notes-core-items.md`). The month notes
+are `notes-2023-01-02.md` … `notes-2023-11-12.md`.

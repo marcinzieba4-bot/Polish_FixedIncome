@@ -34,3 +34,25 @@ The generated `dist/model_audit.json` files retain per-bond model outputs and th
 - Quasi-sovereign prices come from original dated Catalyst daily bulletins and positive-volume electronic transactions. Fixed bonds with supported cash flows have model yield and duration. PFR trades with irregular coupon schedules and BGK marks affected by coupon entitlement are shown as observed prices. Spreads require maturity support from the same-session government curve. The February 6 and March 13 bulletins were timestamped the next day and are ineligible in their corresponding next-session reports.
 - Index risk follows the eligible GPW portfolio using cash-flow yields, duration contributions, full repricing under instantaneous shocks and weighted carry. Auction-window estimates use matched daily bond moves through the market cutoff and only auctions with eligible dated results.
 - The CPI panel shows the latest verifiable release for each month at the cutoff. The vintages preserve flash, final and weight-revision dates separately.
+
+## Commentary and trade ideas
+
+`narrative/` holds the dated facts behind each report's desk-commentary card and the risk lines of its trade ideas
+(format and timing rules: `narrative/README.md`). The research was done on 13 Dec 2026 from contemporaneous dated
+sources, mostly PAP Biznes notes reposted on strefainwestorow.pl, the Ministry of Finance, GUS, NBP and central-bank
+releases. It holds 2,254 items (including 71 December 2022 context items), 70 central-bank decisions, 78 peer CPI
+releases and 460 calendar entries. The `notes-*.md` files list the sources, gaps and doubtful figures of each month.
+
+- Timing: where no separate article was found, an item carries the time of the evening news digest that reported
+  it, which is later than the original release and so can only delay an item. Calendar `announced` dates often come
+  from weekly previews, which are later than the official calendars.
+- Session recaps: 248 of the 250 market cutoffs have one; none was published for 30 Jun. Recaps published the next
+  morning reach only later reports. Every recap's direction agrees with the BondSpot fixings of its session, and one
+  miscopied PAP figure (PS0728 on 11 Dec) was removed after comparison with the fixing.
+- CPI values match `cpi_vintages.json` wherever both record a release.
+- Hungary's row shows the one-day deposit rate that set market rates until the corridor was unified on 27 Sep 2023,
+  then the base rate.
+- The rule-based ideas use only numbers on the page: 12-month carry per year of duration (status from the excess over
+  repo), the widest Z-spread gap within 0.35 years of duration, the widest bond–swap spread beyond 5 years, the floater
+  with the best discount margin per year of spread duration, the linker breakeven where a nominal neighbour gives one
+  (17 reports) and the screen of bonds under a year that yield less than repo.
