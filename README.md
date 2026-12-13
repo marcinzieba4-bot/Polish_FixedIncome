@@ -101,3 +101,16 @@ python src/pit_snapshot.py data/snapshots/$PREV data/snapshots/$R spec_$R.json $
 charts) and injects previous / archive / next links into every report and an archive link into the live dashboard
 (idempotent). `python src/publish_site.py` uploads the dashboard, the archive and all reports and issues one CloudFront
 invalidation (targets from `PFI_S3_BUCKET`, `PFI_S3_PREFIX`, `PFI_CF_DIST`). After adding new daily reports, run both.
+
+## Strategy: duration-neutral RV overlay vs TBSP
+
+`STRATEGY.md` describes a TBSP-benchmarked strategy built from the point-in-time reports. It is a TBSP replica plus
+DV01-neutral sleeves (structural rich/cheap, NBP policy-anchor curve), one rare capped duration tier, execution rules
+for auctions and index month-ends, and structural carry sleeves (WZ floater swap, long-end ASW, BGK FPC, EUR issuer
+basis, IZ breakeven). It also reports a backtest on Sep 2025 – Mar 2026 (training) and Apr – Dec 2026 (out of sample).
+
+```bash
+python src/strategy_data.py --rebuild     # daily panel from data/strategy/fixing_history_full.json (~10 min)
+python src/strategy_backtest.py --grid    # -> data/strategy/backtest.json
+python src/build_strategy_page.py         # -> dist/strategy/index.html (charts)
+```
