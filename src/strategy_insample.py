@@ -165,6 +165,9 @@ def asw(d, b):
 
 
 # ------------------------------------------------------------------ engine
+FLAT_BIDASK = ("0.04", "0.06", "0.08", "0.10")  # full bid/ask in price; half is paid per side
+
+
 def simulate(posfn, s0=S0, s1=S1):
     """posfn(k) -> {ticker | 'SW:T': duration-years} held from close D[k] to close D[k+1]. 'SW:T' = receive-fixed IRS of
     constant tenor T (x > 0 = long duration like a bond). Returns [(date, pnl bp NAV, notional traded as share of NAV)]."""
@@ -191,7 +194,7 @@ def simulate(posfn, s0=S0, s1=S1):
                     tr = PX[d][t][4] if t in PX[d] and PX[d][t][4] is not None else 0.0
                     pnl += x / PX[dp][t][2] * (tr - REPO[dp] / 100 * dtau)
         new = {t: v for t, v in posfn(k).items() if abs(v) > 1e-9}
-        turn = c_mod = c_scr = c_usr = 0.0
+        turn = c_mod = c_scr = c_usr = bond_nom = c_irs = 0.0
         for t in set(new) | set(prev):
             dx = abs(new.get(t, 0.0) - prev.get(t, 0.0))
             if not dx:
@@ -203,6 +206,7 @@ def simulate(posfn, s0=S0, s1=S1):
                 c_mod += dx * IRS_HS[0]  # |dx|/A notional x hs_bp x A ticks
                 c_scr += dx * IRS_HS[1]
                 c_usr += dx * IRS_HS[0]
+                c_irs += dx * IRS_HS[0]
             else:
                 if t not in PX[d]:  # matured / left the fixing: redeemed, no trade
                     continue
@@ -212,7 +216,8 @@ def simulate(posfn, s0=S0, s1=S1):
                 c_mod += nom * model_ticks(v[6], v[2])
                 c_scr += nom * screen_ticks(d, v[6])
                 c_usr += nom * USER_HALF_BP * v[2]
-        out.append((d, pnl * 1e4, turn, c_mod, c_scr, c_usr))
+                bond_nom += nom
+        out.append((d, pnl * 1e4, turn, c_mod, c_scr, c_usr, bond_nom, c_irs))
         prev = new
     return out
 
@@ -273,6 +278,15 @@ def summary(days, extra=None):
                  maxdd_user=round(_maxdd(du), 1))
         for c in TICKS:
             o[f"net{c}"] = round(g - c * tn, 1)
+        # flat bid/ask in price on every bond (half paid per side), IRS legs at 0.5bp: the 0.04-0.10 grid of the report
+        bn, ci = sum(r[6] for r in sel), sum(r[7] for r in sel)
+        o["flat"] = {}
+        for ba in FLAT_BIDASK:
+            tk = float(ba) * 50
+            dd = [r[1] - r[6] * tk - r[7] for r in sel]
+            sd = st.pstdev(dd)
+            o["flat"][ba] = dict(net=round(g - bn * tk - ci, 1), net_yr=round((g - bn * tk - ci) / yrs, 1),
+                                 ir=round(st.mean(dd) / sd * math.sqrt(250), 2) if sd > 0 else None, maxdd=round(_maxdd(dd), 1))
         return o
     out = {"years": {y: agg(f"{y}-01-01", f"{y}-12-31") for y in YEARS}}
     out["halves"] = {h: agg(*r) for h, r in HALVES.items()}
@@ -282,6 +296,7 @@ def summary(days, extra=None):
     out["pos_years2"] = f"{sum(1 for v in ys if v['net2'] > 0)}/{len(ys)}"
     out["pos_years_model"] = f"{sum(1 for v in ys if v['net_model'] > 0)}/{len(ys)}"
     out["pos_years_user"] = f"{sum(1 for v in ys if v['net_user'] > 0)}/{len(ys)}"
+    out["pos_years_flat"] = {ba: f"{sum(1 for v in ys if v['flat'][ba]['net'] > 0)}/{len(ys)}" for ba in FLAT_BIDASK}
     if extra:
         out.update(extra)
     return out

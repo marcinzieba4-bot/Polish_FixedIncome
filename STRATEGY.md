@@ -6,6 +6,11 @@ retrospective archive (section 0). Code: `src/strategy_data.py` (panel) and `src
 attribution); `src/strategy_history.py` and `src/strategy_history_backtest.py` for the history run. Results:
 `data/strategy/backtest.json` and `data/strategy/history/backtest_history.json`. Not investment advice.
 
+**Complete report (13 Dec 2026): [REPORT.md](REPORT.md).** One place for the sleeves that work (S6, S1, S5b, the
+execution rules), their results at bid/ask 0.04 / 0.06 / 0.08 / 0.10 in price with switches at one spread, full risk
+statistics (drawdowns, VaR, worst months, correlations, stress, cash need), what does not work, TFI limits and
+governance. It plans on the 2025–26 record, which is weaker than the six-year average.
+
 **In-sample study (13 Dec 2026): [INSAMPLE.md](INSAMPLE.md).** It covers auctions, rich/cheap reshuffling (also as
 active weights vs TBSP), ASW carry, the front-end basis, curve momentum vs reversion and roll-down on 2021–2026, with
 costs in ticks (0.01 of price). Its main finding is a 10Y auction-cycle duration sleeve: underweight from T-3 to T,
@@ -437,6 +442,7 @@ python src/strategy_data.py --rebuild --history   # 1,580-session panel (about 1
 python src/strategy_history_backtest.py           # -> data/strategy/history/backtest_history.json
 python src/strategy_history_backtest.py --s6      # only the S6 / adopted-mix runs (4 cost cases), merged into the same file (~15 s)
 python src/strategy_history_backtest.py --lev     # S6 size x bid/ask 0.04-0.10 x funding, switch pricing -> ["s6_leverage"] (~30 s)
+python src/strategy_history_backtest.py --report  # REPORT.md: sleeves + portfolios x bid/ask 0.04-0.10, risk cards -> ["report"] (~10 s)
 python src/build_strategy_page.py                 # report page incl. the 2021–2026 section -> dist/strategy/index.html
 ```
 

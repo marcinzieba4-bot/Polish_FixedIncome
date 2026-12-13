@@ -297,8 +297,143 @@ def lev_runs():
     return out
 
 
+def _risk(rows, pn, tick, sl):
+    """Full risk card of one run (daily net alpha vs TBSP, bp of NAV, from 4 Jan 2021)."""
+    R = [r for r in rows if r["d"] >= "2021-01-01"]
+    a = [sum(r["sleeves"].values()) - r["net_cost"] for r in R]
+    g = [sum(r["sleeves"].values()) for r in R]
+    n, yrs = len(a), len(a) / 252
+    m, sd = st.mean(a), st.pstdev(a)
+    dn = math.sqrt(sum(min(x, 0.0) ** 2 for x in a) / n)
+    cum, c = [], 0.0
+    for x in a:
+        c += x
+        cum.append(c)
+    peak, pk_i, mdd, dd_pk, dd_tr = 0.0, -1, 0.0, None, None
+    under, longest, start = 0, 0, None
+    for i, v in enumerate(cum):
+        if v >= peak:
+            peak, pk_i = v, i
+        if v - peak < mdd:
+            mdd, dd_pk, dd_tr = v - peak, pk_i, i
+    rec = next((i for i in range(dd_tr, n) if cum[i] >= (cum[dd_pk] if dd_pk >= 0 else 0.0)), None) if dd_tr is not None else None
+    run_pk, uw = 0.0, (None, None)
+    for i, v in enumerate(cum):
+        if v >= run_pk:
+            run_pk, under, start = v, 0, i
+        else:
+            under += 1
+            if under > longest:
+                longest, uw = under, (start, i)
+    mon = {}
+    for r, x in zip(R, a):
+        mon[r["d"][:7]] = mon.get(r["d"][:7], 0.0) + x
+    mv = sorted(mon.values())
+    k5 = max(1, round(0.05 * len(mv)))
+    mm, ms = st.mean(mv), st.pstdev(mv)
+    skew = sum((x - mm) ** 3 for x in mv) / len(mv) / ms ** 3 if ms > 0 else 0.0
+    roll = [cum[i] - (cum[i - 252] if i >= 252 else 0.0) for i in range(251, n)]
+    tb = [r["tbsp"] * 1e4 for r in R]
+    mt, vt = st.mean(tb), st.pvariance(tb)
+    cov = sum((x - m) * (y - mt) for x, y in zip(a, tb)) / n
+    # notional traded (share of NAV) from the net book
+    turn, prev = 0.0, {}
+    for r in R:
+        net = {}
+        for s_, pos in r["pos"].items():
+            for t, v in pos.items():
+                net[t] = net.get(t, 0.0) + v
+        px = pn.px[r["d"]]
+        for t in set(net) | set(prev):
+            dx = abs(net.get(t, 0.0) - prev.get(t, 0.0))
+            if dx and t in px:
+                turn += dx / px[t][2] * 100 / px[t][3]
+        prev = net
+    cost = sum(r["net_cost"] for r in R)
+    gross = sum(g)
+    sl_g = {s_: [r["sleeves"].get(s_, 0.0) for r in R] for s_ in sl}
+    corr = {}
+    for i, s1 in enumerate(sl):
+        for s2 in sl[i + 1:]:
+            x, y = sl_g[s1], sl_g[s2]
+            sx, sy = st.pstdev(x), st.pstdev(y)
+            if sx > 0 and sy > 0:
+                mx, my = st.mean(x), st.mean(y)
+                corr[f"{s1}~{s2}"] = sum((u - mx) * (v - my) for u, v in zip(x, y)) / n / sx / sy
+    years = {}
+    for y in YEARS:
+        idx = [i for i, r in enumerate(R) if r["d"][:4] == y]
+        years[y] = dict(net=sum(a[i] for i in idx), gross=sum(g[i] for i in idx), cost=sum(R[i]["net_cost"] for i in idx))
+    ns = [x for r, x in zip(R, a) if r["d"] <= "2025-08-31"]
+    worst = []
+    for mo in sorted(mon, key=mon.get)[:5]:
+        idx = [i for i, r in enumerate(R) if r["d"][:7] == mo]
+        worst.append(dict(month=mo, net=mon[mo], cost=sum(R[i]["net_cost"] for i in idx),
+                          gross={s_: sum(R[i]["sleeves"].get(s_, 0.0) for i in idx) for s_ in sl}))
+    cv = sorted(r["mv"] for r in R)
+    ad = [r["active_dur"] for r in R]
+    return dict(total=sum(a), ann=m * 252, te=sd * math.sqrt(252), ir=m / sd * math.sqrt(252) if sd > 0 else None,
+                sortino=m * 252 / (dn * math.sqrt(252)) if dn > 0 else None, maxdd=mdd,
+                dd_peak=R[dd_pk]["d"] if dd_pk is not None and dd_pk >= 0 else R[0]["d"], dd_trough=R[dd_tr]["d"] if dd_tr is not None else None,
+                dd_recovered=R[rec]["d"] if rec is not None else None, longest_underwater_sessions=longest,
+                underwater_from=R[uw[0]]["d"] if uw[0] is not None else None, underwater_to=R[uw[1]]["d"] if uw[1] is not None else None,
+                worst_months=worst,
+                months=len(mv), pos_months=sum(x > 0 for x in mv) / len(mv), best_month=mv[-1], worst_month=mv[0],
+                worst_month_at=min(mon, key=mon.get), var95_month=mv[k5 - 1], cvar95_month=st.mean(mv[:k5]), skew_month=skew,
+                worst_12m=min(roll) if roll else None, best_12m=max(roll) if roll else None,
+                corr_tbsp=cov / math.sqrt(vt) / sd if vt > 0 and sd > 0 else None, beta_tbsp=cov / vt if vt > 0 else None,
+                gross_yr=gross / yrs, cost_yr=cost / yrs, turnover_yr=turn / yrs, be_ticks=gross * tick / cost if cost > 0 else None,
+                active_dur_avg=st.mean(ad), active_dur_max=max(ad), active_dur_min=min(ad),
+                days_long=sum(x > 0.01 for x in ad) / n, days_short=sum(x < -0.01 for x in ad) / n,
+                cash_peak=cv[-1], cash_p95=cv[int(0.95 * n)], days_cash_over_10pct=sum(x > 0.10 for x in cv), years=years, pos_years=sum(v["net"] > 0 for v in years.values()),
+                ann_since_2024=st.mean([x for r, x in zip(R, a) if r["d"] >= "2024-01-01"]) * 252,
+                ann_since_2025=st.mean([x for r, x in zip(R, a) if r["d"] >= "2025-01-01"]) * 252,
+                never_seen=sum(ns), since_sep25=sum(x for r, x in zip(R, a) if r["d"] >= "2025-09-01"),
+                sleeves={s_: dict(gross_yr=sum(v) / yrs) for s_, v in sl_g.items()}, sleeve_corr=corr,
+                cum=[(R[i]["d"], round(cum[i], 2)) for i in range(0, n, 1 if len(sl) > 1 else 5)] + [(R[-1]["d"], round(cum[-1], 2))])
+
+
+def report_runs():
+    """Everything the complete report (REPORT.md) needs: each working sleeve alone and the two portfolios, at bid/ask
+    0.04 / 0.06 / 0.08 / 0.10 in price (flat across bonds, half per side), switches at one spread, S6 hybrid-funded."""
+    pn = sb.Panel(history=True, switch_pricing=True)
+    keep = dict(sb.PAR)
+    cfg = {"S1 rich/cheap": (("rv",), None), "S5b policy duration": (("pol_dur",), None),
+           "S6 auction 0.25": (("auc10",), 0.25), "S6 auction 0.5": (("auc10",), 0.5),
+           "Portfolio A: S1 + S5b + S6 0.25": (("rv", "pol_dur", "auc10"), 0.25),
+           "Portfolio B: S1 + S5b + S6 0.5": (("rv", "pol_dur", "auc10"), 0.5),
+           "S1 + S6 0.5 (no S5b)": (("rv", "auc10"), 0.5)}
+    out = {"ticks_per_side": TICKS, "runs": {}}
+    try:
+        for ba, tk in TICKS.items():
+            pn.tick_cost = tk
+            out["runs"][ba] = {}
+            for lab, (sl, size) in cfg.items():
+                sb.PAR["auc10_fund"] = "hybrid"
+                if size:
+                    sb.PAR["auc10_size"] = size
+                rows, _ = sb.run(start=START, end=END, sleeves=sl, pn=pn)
+                r = out["runs"][ba][lab] = _risk(rows, pn, tk, sl)
+                print(f"{ba} {lab:34} net/yr {r['ann']:+6.1f} IR {r['ir']:.2f} TE {r['te']:5.1f} DD {r['maxdd']:+6.1f} "
+                      f"worst m {r['worst_month']:+6.1f} +m {r['pos_months']:.0%} BE {r['be_ticks'] or 0:.1f}")
+                sb.PAR.clear()
+                sb.PAR.update(keep)
+    finally:
+        sb.PAR.clear()
+        sb.PAR.update(keep)
+        pn.tick_cost, pn.switch_pricing = None, False
+    return out
+
+
 def main():
     out = {}
+    if "--report" in sys.argv:  # the complete report's runs, merged into the existing results file
+        p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"
+        prev = json.loads(p.read_text()) if p.exists() else {}
+        prev["report"] = report_runs()
+        p.write_text(json.dumps(prev, indent=1, default=float))
+        print("wrote", p)
+        return
     if "--lev" in sys.argv:  # S6 leverage x execution cost x funding grid, merged into the existing results file
         p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"
         prev = json.loads(p.read_text()) if p.exists() else {}
@@ -397,6 +532,7 @@ def main():
               f"{e['s2s10_other']:+.2f}/day; gap {e['gap_min']:+.0f}..{e['gap_max']:+.0f}bp; NBP {e['nbp_start']:.2f}->{e['nbp_end']:.2f}")
     out["s6"] = s6_runs()
     out["s6_leverage"] = lev_runs()
+    out["report"] = report_runs()
     out["params"], out["nbp"], out["nbp_hikes"] = sb.PAR, pn.P["nbp"], sb.NBP_HIKES
     out["cost_scale"] = pn_rc.cost_scale
     p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"
