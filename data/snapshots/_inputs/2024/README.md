@@ -27,3 +27,26 @@ python src/publish_retrospective.py --year 2024
 - Catalyst trades come from original dated daily bulletins. Publication eligibility uses the independently verified Warsaw date. Fixed terms and coupon entitlement gate modeled yields. The government spread is available when the same-session curve brackets the maturity.
 - Ministry monthly supply plans establish the dates and indicative ranges shown in the auction pipeline. Results use contemporary dated reports. The event study uses only auction results and matched market changes available by the report cutoff.
 - The CPI panel selects the latest eligible release version for each observation month. Broader macro and policy facts are in twelve dated monthly batches. U.S. Treasury par yields use their first available ALFRED vintage and an additional calendar day for Warsaw eligibility. NBP daily reference exchange rates retain their official table dates.
+
+## Commentary and trade ideas
+
+`narrative/` holds the dated facts behind each report's desk-commentary card and the risk lines of its trade ideas
+(format and timing rules: `narrative/README.md`). The research was done on 13 Dec 2026 from contemporaneous dated
+sources, mostly PAP Biznes notes reposted on strefainwestorow.pl, the Ministry of Finance, GUS, NBP and central-bank
+releases. It holds 2,387 items (including 89 items from December 2023 for context), 70 central-bank decisions, 79 peer
+CPI releases and 418 calendar entries. The `notes-*.md` files list the sources, gaps and doubtful figures of each month.
+
+- Timing: where no separate article was found, an item carries the time of the evening news digest that reported
+  it, which is later than the original release and so can only delay an item. Calendar `announced` dates often come
+  from weekly previews, which are later than the official calendars.
+- Session recaps: 248 of the 249 market cutoffs have one; none was found for 30 Dec. Recaps published the next
+  morning reach only later reports. Recap directions were compared with the BondSpot fixings of each session. The
+  10 Jan recap quotes prices at 15:24, before yields rose into the close, and now says it is intraday.
+- Source check: 48 randomly chosen items were compared with their sources. All timestamps and figures matched except
+  one BGK item (1 Jul), which carried a claim its source does not make; it was cut back to what the source says.
+- CPI values match `cpi_vintages.json` wherever both record a release.
+- The rule-based ideas use only numbers on the page: 12-month carry per year of duration (status from the excess over
+  repo), the widest Z-spread gap within 0.35 years of duration, the widest bond–swap spread beyond 5 years, the floater
+  with the best discount margin per year of spread duration and the screen of bonds under a year that yield less than
+  repo. No 2024 report has a linker breakeven idea: IZ0836 matures beyond the longest bond in the fitted nominal curve, so no
+  breakeven is computed.
