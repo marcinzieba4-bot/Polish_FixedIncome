@@ -11,7 +11,7 @@ Output: data/strategy/panel.json  (cached; rebuild with --rebuild)
   dates[], bonds{ticker: {coupon, maturity}}, px{date: {ticker: [clean, ytm%, mod, dirty, tr_1d, rc_bp]}},
   curve{date: [nss params]}, tbsp{date: {ticker: weight}}, tbsp_tr{date: r}
 
-Usage: python src/strategy_data.py [--rebuild]
+Usage: python src/strategy_data.py [--rebuild] [--history]
 """
 from __future__ import annotations
 
@@ -29,12 +29,31 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "strategy"
 FIXED = ("OK", "PS", "DS", "WS")
 
-# Polish public holidays (no BondSpot session / settlement), 2025-2027
-HOL = {dt.date(*x) for x in [
-    (2025, 1, 1), (2025, 1, 6), (2025, 4, 21), (2025, 5, 1), (2025, 6, 19), (2025, 8, 15), (2025, 11, 11),
-    (2025, 12, 24), (2025, 12, 25), (2025, 12, 26), (2025, 12, 31),
-    (2026, 1, 1), (2026, 1, 6), (2026, 4, 6), (2026, 5, 1), (2026, 6, 4), (2026, 11, 11), (2026, 12, 24),
-    (2026, 12, 25), (2027, 1, 1), (2027, 1, 6)]}
+def _easter(y: int) -> dt.date:
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    mo = (h + l_ - 7 * m + 114) // 31
+    return dt.date(y, mo, (h + l_ - 7 * m + 114) % 31 + 1)
+
+
+def _pl_holidays(y0=2020, y1=2027):
+    """Polish public holidays plus the BondSpot/KDPW closures on 24 and 31 Dec (no session, no settlement)."""
+    out = set()
+    for y in range(y0, y1 + 1):
+        e = _easter(y)
+        out |= {dt.date(y, 1, 1), dt.date(y, 1, 6), e + dt.timedelta(days=1), dt.date(y, 5, 1), dt.date(y, 5, 3),
+                e + dt.timedelta(days=60), dt.date(y, 8, 15), dt.date(y, 11, 1), dt.date(y, 11, 11),
+                dt.date(y, 12, 24), dt.date(y, 12, 25), dt.date(y, 12, 26), dt.date(y, 12, 31)}
+    return out
+
+
+HOL = _pl_holidays()
 
 
 def add_bdays(d: dt.date, n: int) -> dt.date:
@@ -91,12 +110,12 @@ def index_portfolios():
     return sorted(out)
 
 
-def tbsp_units_path(dates, static, first_seen, ops):
+def tbsp_units_path(dates, static, first_seen, ops, known=None):
     """Units in force on each date. Known communiques are used as published; months without one are rebuilt by the
     GPW Benchmark rules: leavers = maturity within 6 months of the next periodic change, entrants = fixed-rate lines in
     the BondSpot fixing for >= 20 sessions, units = previous units + MoF sales - buybacks settled since the last change.
     Periodic changes take effect after the close of the last session of each month."""
-    known = index_portfolios()
+    known = known or index_portfolios()
     known_by_eff = {k[0]: k for k in known}
     month_ends = []
     for i, d in enumerate(dates):
@@ -138,60 +157,85 @@ def tbsp_units_path(dates, static, first_seen, ops):
     return path
 
 
-def build(rebuild=False):
-    p_out = OUT / "panel.json"
+_W = {}  # worker globals (fork)
+
+
+def _row(d):
+    """Prices, yields, risk and the NSS rich/cheap residual of every fixed-rate line on the close of d."""
+    H, bonds = _W["H"], _W["bonds"]
+    D = dt.date.fromisoformat(d)
+    stl = add_bdays(D, 2)
+    row, fit_b, fit_c, fit_w, sub1 = {}, [], [], [], []
+    for t, v in H[d].items():
+        clean = v[0] if isinstance(v, (list, tuple)) else None
+        if t[:2] not in FIXED or t not in bonds or clean is None:
+            continue
+        b = bonds[t]
+        if b.maturity <= stl + dt.timedelta(days=10):
+            continue
+        y = b.yield_from_clean(clean, stl)
+        r = b.risk(y, stl)
+        ttm = (b.maturity - stl).days / 365.25
+        row[t] = [clean, y * 100, r["mod"], r["dirty"], None, None, ttm]
+        if ttm < 1.0:
+            sub1.append(y * 100)
+        if ttm >= 0.35:
+            fit_b.append(b)
+            fit_c.append(clean)
+            fit_w.append(0.5 if ttm < 0.75 else 1.0)
+    anchors = [(0.25, sum(sub1) / len(sub1), 0.5)] if sub1 else []
+    cv = fit_curve(fit_b, fit_c, stl, fit_w, anchors=anchors)
+    for b in fit_b:
+        fd = cv.price(b, stl)
+        fy = b.yield_from_clean(fd - b.accrued(stl), stl) * 100
+        row[b.ticker][5] = (row[b.ticker][1] - fy) * 100
+    return d, row, list(map(float, cv.params))
+
+
+def build(rebuild=False, history=False, workers=4):
+    """history=False: the Sep 2025 - Dec 2026 panel (data/strategy/panel.json).
+    history=True: the 24 Aug 2020 - 11 Dec 2026 panel from data/strategy/history/inputs.json
+    (see strategy_history.py) -> data/strategy/history/panel.json."""
+    p_out = OUT / ("history/panel.json" if history else "panel.json")
     if p_out.exists() and not rebuild:
         return json.loads(p_out.read_text())
-    H = json.loads((OUT / "fixing_history_full.json").read_text())
-    static = load_static()
+    known = None
+    if history:
+        I = json.loads((OUT / "history/inputs.json").read_text())
+        H, static = I["fixings"], I["statics"]
+        known = [(p["effective"], p["effective"], p["units"]) for p in I["portfolios"]]
+    else:
+        H = json.loads((OUT / "fixing_history_full.json").read_text())
+        static = load_static()
     dates = sorted(H)
     bonds = {t: Bond(t, s["isin"], s["coupon"], dt.date.fromisoformat(s["maturity"])) for t, s in static.items()}
     first_seen = {}
     for d in dates:
         for t in H[d]:
             first_seen.setdefault(t, d)
-    px, curves = {}, {}
-    prev = {}
+    _W.update(H=H, bonds=bonds)
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(workers) as pool:
+        res = {}
+        for k, (d, row, params) in enumerate(pool.imap(_row, dates, chunksize=8)):
+            res[d] = (row, params)
+            if k % 50 == 0:
+                print(d, len(row), flush=True)
+    px, curves, prev = {}, {}, None
     for d in dates:
-        D = dt.date.fromisoformat(d)
-        stl = add_bdays(D, 2)
-        row, fit_b, fit_c, fit_w, sub1 = {}, [], [], [], []
-        for t, (clean, _y) in H[d].items():
-            if t[:2] not in FIXED or t not in bonds or clean is None:
-                continue
-            b = bonds[t]
-            if b.maturity <= stl + dt.timedelta(days=10):
-                continue
-            y = b.yield_from_clean(clean, stl)
-            r = b.risk(y, stl)
-            ttm = (b.maturity - stl).days / 365.25
-            row[t] = [clean, y * 100, r["mod"], r["dirty"], None, None, ttm]
-            if ttm < 1.0:
-                sub1.append(y * 100)
-            if ttm >= 0.35:
-                fit_b.append(b)
-                fit_c.append(clean)
-                fit_w.append(0.5 if ttm < 0.75 else 1.0)
-        # total return since the previous session (coupon paid to the holder at settlement)
-        if prev:
-            pd_, pstl = prev["d"], prev["stl"]
+        row, curves[d] = res[d]
+        stl = add_bdays(dt.date.fromisoformat(d), 2)
+        if prev:  # total return since the previous session (coupon paid to the holder at settlement)
+            pstl, prow = prev
             for t, v in row.items():
-                if t in prev["row"]:
+                if t in prow:
                     cpn = sum(a for _, cd, a in bonds[t].flows(pstl) if pstl < cd <= stl and cd != bonds[t].maturity) \
                         if bonds[t].coupon else 0.0
-                    v[4] = (v[3] + cpn) / prev["row"][t][3] - 1.0
-        anchors = [(0.25, sum(sub1) / len(sub1), 0.5)] if sub1 else []
-        cv = fit_curve(fit_b, fit_c, stl, fit_w, anchors=anchors)
-        curves[d] = list(map(float, cv.params))
-        for b in fit_b:
-            fd = cv.price(b, stl)
-            fy = b.yield_from_clean(fd - b.accrued(stl), stl) * 100
-            row[b.ticker][5] = (row[b.ticker][1] - fy) * 100
+                    v[4] = (v[3] + cpn) / prow[t][3] - 1.0
         px[d] = row
-        prev = dict(d=d, stl=stl, row=row)
-        print(d, len(row), " ".join(f"{t}:{v[5]:+.1f}" for t, v in sorted(row.items(), key=lambda kv: kv[1][6]) if v[5] is not None)[:160], flush=True)
+        prev = (stl, row)
     ops = load_ops()
-    units = tbsp_units_path(dates, static, first_seen, ops)
+    units = tbsp_units_path(dates, static, first_seen, ops, known)
     tbsp, tbsp_tr = {}, {}
     for i, d in enumerate(dates):
         u = units[d]
@@ -202,7 +246,8 @@ def build(rebuild=False):
             w = tbsp[dates[i - 1]]
             tbsp_tr[d] = sum(wt * (px[d][t][4] if t in px[d] and px[d][t][4] is not None else 0.0) for t, wt in w.items())
     out = dict(dates=dates, bonds=static, first_seen=first_seen, px=px, curve=curves, tbsp=tbsp, tbsp_tr=tbsp_tr,
-               auctions=auctions(ops),
+               auctions=({d: [] for d in I["auctions"]} if history else auctions(ops)),
+               nbp=(I["nbp"] if history else None), spreads_bp=(I["spreads_bp"] if history else None),
                _note="px row = [clean, ytm %, modified duration, dirty, 1-day total return, rich/cheap bp vs NSS fit, years to maturity]")
     OUT.mkdir(parents=True, exist_ok=True)
     p_out.write_text(json.dumps(out, separators=(",", ":")))
@@ -210,5 +255,5 @@ def build(rebuild=False):
 
 
 if __name__ == "__main__":
-    P = build(rebuild="--rebuild" in sys.argv)
+    P = build(rebuild="--rebuild" in sys.argv, history="--history" in sys.argv)
     print(len(P["dates"]), "sessions", P["dates"][0], "-", P["dates"][-1])

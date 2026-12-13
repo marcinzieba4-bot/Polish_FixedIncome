@@ -1,0 +1,199 @@
+"""Run the frozen strategy (STRATEGY.md rules, parameters unchanged) over the whole 2021-2026 retrospective history.
+
+The rules were designed on Sep 2025 - Mar 2026 and first tested on Apr - Dec 2026. Jan 2021 - Aug 2025 was never
+looked at when they were set, so it is a second, much longer out-of-sample test spanning the 2021-2022 hiking cycle,
+the 2023 cuts, the 2024 hold and the 2025-2026 easing.
+
+Inputs : data/strategy/history/panel.json (python src/strategy_history.py; python src/strategy_data.py --rebuild --history)
+Output : data/strategy/history/backtest_history.json
+Usage  : python src/strategy_history_backtest.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import statistics as st
+import sys
+import pathlib
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import strategy_backtest as sb  # noqa: E402
+
+START, END = "2021-01-04", sb.OOS1
+YEARS = {str(y): (f"{y}-01-01", f"{y}-12-31") for y in range(2021, 2027)}
+PERIODS = {**{f"{y}": v for y, v in YEARS.items()},
+           "Never seen: Jan 2021 - Aug 2025": ("2021-01-01", "2025-08-31"),
+           "Design + first test: Sep 2025 - Dec 2026": ("2025-09-01", END),
+           "Full: Jan 2021 - Dec 2026": (START, END)}
+
+
+# Official TBSP.Index calendar-year returns, % (GPW Benchmark monthly "stopy zwrotu" sheets, December of each year;
+# 2026 = year to 30 Nov from the November 2026 sheet), e.g.
+# https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/statystyki/2025_12_stopy_zwrotu.pdf
+OFFICIAL_TBSP = {"2021": -9.74, "2022": -5.03, "2023": 12.80, "2024": 3.27, "2025": 9.51, "2026 to 30 Nov": 1.81}
+
+
+def replica_check(pn):
+    """Rebuilt TBSP total return per calendar year vs the official index."""
+    out = {}
+    for k, off in OFFICIAL_TBSP.items():
+        y = k[:4]
+        hi = f"{y}-11-30" if "Nov" in k else f"{y}-12-31"
+        R = [pn.P["tbsp_tr"].get(d, 0.0) for d in pn.D if f"{y}-01-01" <= d <= hi]
+        rep = (math.prod(1 + r for r in R) - 1) * 100
+        out[k] = dict(official=off, replica=round(rep, 2), diff_bp=round((rep - off) * 100, 0))
+    return out
+
+
+def corr(x, y):
+    if len(x) < 3:
+        return None
+    mx, my = st.mean(x), st.mean(y)
+    sx = math.sqrt(sum((a - mx) ** 2 for a in x))
+    sy = math.sqrt(sum((b - my) ** 2 for b in y))
+    return sum((a - mx) * (b - my) for a, b in zip(x, y)) / (sx * sy) if sx and sy else None
+
+
+def evidence_by_year(pn):
+    """Re-test the reports' evidence year by year on the full history (same definitions as STRATEGY.md)."""
+    D, px, cv = pn.D, pn.px, pn.P["curve"]
+    s210 = {d: sb.zc(cv[d], 10) * 100 - sb.zc(cv[d], 2) * 100 for d in D}  # 2s10s, bp
+    out = {}
+    for y, (lo, hi) in YEARS.items():
+        idx = [k for k, d in enumerate(D) if lo <= d <= hi]
+        if not idx:
+            continue
+        # S1 evidence: rich/cheap level (bucket-demeaned) vs its change over the next 20 sessions
+        xs, ys = [], []
+        for k in idx:
+            if k + 20 >= len(D):
+                break
+            d, d2 = D[k], D[k + 20]
+            by_b = {}
+            for t, v in px[d].items():
+                b = sb.bucket_of(v[6])
+                if b and v[5] is not None:
+                    by_b.setdefault(b, []).append(t)
+            for b, ts in by_b.items():
+                if len(ts) < 2:
+                    continue
+                m = st.mean(px[d][t][5] for t in ts)
+                for t in ts:
+                    if t in px[d2] and px[d2][t][5] is not None:
+                        xs.append(px[d][t][5] - m)
+                        ys.append(px[d2][t][5] - px[d][t][5])
+        # auctions: 2s10s change into the auction (close T-3 -> T-1) and after it (close T -> T+3), bp
+        pre, post, n_auc = [], [], 0
+        for a in pn.auc:
+            if a in pn.i and lo <= a <= hi:
+                k = pn.i[a]
+                if k >= 3 and k + 3 < len(D):
+                    pre.append(s210[D[k - 1]] - s210[D[k - 3]])
+                    post.append(s210[D[k + 3]] - s210[D[k]])
+                    n_auc += 1
+        # month-end: daily 2s10s change on the last two sessions of a month vs the other sessions
+        me, other = [], []
+        for k in idx:
+            if k == 0 or k + 1 >= len(D):
+                continue
+            ch = s210[D[k]] - s210[D[k - 1]]
+            last2 = D[k + 1][:7] != D[k][:7] or (k + 2 < len(D) and D[k + 2][:7] != D[k][:7])
+            (me if last2 else other).append(ch)
+        # policy gap range
+        gaps = [sb.policy_gap(pn, D[k])[0] for k in idx]
+        out[y] = dict(rc_level_vs_fwd20_corr=corr(xs, ys), n_obs=len(xs),
+                      auctions=n_auc, s2s10_into_auction=st.mean(pre) if pre else None,
+                      s2s10_after_auction=st.mean(post) if post else None,
+                      s2s10_month_end=st.mean(me) if me else None, s2s10_other=st.mean(other) if other else None,
+                      gap_min=min(gaps), gap_max=max(gaps), nbp_start=sb.nbp_ref(D[idx[0]]), nbp_end=sb.nbp_ref(D[idx[-1]]))
+    return out
+
+
+def episodes(rows, key="pol_dur"):
+    """On/off episodes of a policy tier with the signal at entry and the gross P&L they earned. A decision at close i is
+    traded at close i+1 (one-session lag), so an episode decided on sessions i0..i1 earns the P&L of rows i0+2..i1+2."""
+    eps, i0 = [], None
+    flag = [r["meta"].get(f"{key}_on", 0.0) for r in rows]
+    for i, on in enumerate(flag + [0.0]):
+        if on and i0 is None:
+            i0 = i
+        elif not on and i0 is not None:
+            i1 = i - 1
+            r0 = rows[i0]
+            eps.append(dict(start=r0["d"], end=rows[i1]["d"], days=i1 - i0 + 1, sign=flag[i0],
+                            gap=r0["meta"].get("pol_curve_gap"), z1=r0["meta"].get("pol_curve_z1"),
+                            pnl=sum(r["sleeves"].get(key, 0.0) for r in rows[i0 + 1:i1 + 3])))
+            i0 = None
+    return eps
+
+
+def table(res, label):
+    print(f"\n=== {label}")
+    print(f"{'period':40} {'TBSP':>7} {'port':>7} {'alpha':>7} {'IR':>5} {'TE':>4} {'DD':>5} {'cost':>5} | {'S1':>6} {'S5a':>6} {'S5b':>6} {'dur days':>9}")
+    for name, b in res.items():
+        a, sl = b["alpha"], b["sleeves"]
+        print(f"{name:40} {b['tbsp_pct']:+6.2f}% {b['port_pct']:+6.2f}% {a['total_bp']:+6.1f} {(a['ir'] or 0):5.2f} {a['vol_bp']:4.0f} "
+              f"{a['maxdd_bp']:5.0f} {b['cost_bp']:5.1f} | {sl['rv']['gross']['total_bp']:+6.1f} {sl['pol_curve']['gross']['total_bp']:+6.1f} "
+              f"{sl['pol_dur']['gross']['total_bp']:+6.1f} {b['days_with_duration']:4}/{b['n_days']}")
+
+
+def main():
+    out = {}
+    pn = sb.Panel(history=True)
+    pn_rc = sb.Panel(history=True, regime_costs=True)
+    print("NBP hikes:", sb.NBP_HIKES)
+    out["replica_check"] = replica_check(pn)
+    print("TBSP replica vs official (%):", out["replica_check"])
+    print("cost scale (short/mid/long) by year-mid:", {m: [round(x, 2) for x in pn_rc.cost_scale[m]] for m in sorted(pn_rc.cost_scale) if m[5:] == "06"})
+    for tag, P in (("base_costs", pn), ("regime_costs", pn_rc)):
+        rows, _ = sb.run(start=START, end=END, sleeves=sb.CORE_SLEEVES, pn=P)
+        res = sb.summarize(rows, sb.CORE_SLEEVES, PERIODS)
+        table(res, f"core strategy, {tag}")
+        dn_rows, _ = sb.run(start=START, end=END, sleeves=("rv", "pol_curve"), pn=P)
+        dn = sb.summarize(dn_rows, ("rv", "pol_curve"), PERIODS)
+        print("  duration-neutral only (S1 + S5a), net bp / IR:",
+              {k: (round(v["alpha"]["total_bp"], 1), round(v["alpha"]["ir"] or 0, 2)) for k, v in dn.items()})
+        rv_rows, _ = sb.run(start=START, end=END, sleeves=("rv",), pn=P)
+        rv = sb.summarize(rv_rows, ("rv",), PERIODS)
+        print("  S1 alone, net bp / IR / cost:",
+              {k: (round(v["alpha"]["total_bp"], 1), round(v["alpha"]["ir"] or 0, 2), round(v["cost_bp"], 1)) for k, v in rv.items()})
+        out[tag] = dict(summary=res, duration_neutral_only=dn, rv_only=rv,
+                        monthly={s: sb.monthly(rows, lambda r, s=s: r["sleeves"].get(s, 0.0)) for s in sb.CORE_SLEEVES + ("lo_fix",)} |
+                                {"cost": sb.monthly(rows, lambda r: -r["net_cost"]), "tbsp": sb.monthly(rows, lambda r: r["tbsp"] * 1e4)})
+        if tag == "base_costs":
+            out["daily"] = [dict(d=r["d"], tbsp=r["tbsp"], sleeves=r["sleeves"], net_cost=r["net_cost"], active_dur=r["active_dur"],
+                                 gap=r["meta"].get("pol_curve_gap"), z1=r["meta"].get("pol_curve_z1"),
+                                 t1=r["meta"].get("pol_curve_on"), t2=r["meta"].get("pol_dur_on")) for r in rows]
+            out["tier2_episodes"] = episodes(rows, "pol_dur")
+            out["tier1_episodes"] = episodes(rows, "pol_curve")
+            out["max_uw_share"] = max(r["max_uw_share"] for r in rows)
+            out["short_needed_days"] = sum(r["short_needed"] for r in rows)
+            print("\n  tier-2 episodes (start, end, sessions, gross bp, entry gap, entry 1Y-NBP):")
+            for e in out["tier2_episodes"]:
+                print(f"    {e['start']} -> {e['end']} {e['days']:4}d {e['pnl']:+7.1f}bp gap {e['gap'] or 0:+5.0f} z1 {e['z1'] or 0:+4.0f}")
+            print("  tier-1 episodes:")
+            for e in out["tier1_episodes"]:
+                print(f"    {e['start']} -> {e['end']} {e['days']:4}d {e['pnl']:+7.1f}bp sign {e['sign']:+.0f} gap {e['gap'] or 0:+5.0f}")
+            print("  max underweight share", round(out["max_uw_share"], 3), "short-needed days", out["short_needed_days"])
+    rej_rows, _ = sb.run(start=START, end=END, sleeves=sb.REJECTED, pn=pn)
+    rej = sb.summarize(rej_rows, sb.REJECTED, PERIODS)
+    out["rejected"] = rej
+    print("\n-- rejected sleeves, standalone gross / standalone cost (base costs):")
+    for name, b in rej.items():
+        print(f"  {name:40}", {s: (round(v["gross"]["total_bp"], 1), round(v["standalone_cost_bp"], 1)) for s, v in b["sleeves"].items() if s != "lo_fix"})
+    ev = evidence_by_year(pn)
+    out["evidence_by_year"] = ev
+    print("\n-- evidence by year")
+    for y, e in ev.items():
+        print(f"  {y}: rc level vs next-20d change corr {e['rc_level_vs_fwd20_corr']:+.2f} (n={e['n_obs']}); auctions {e['auctions']}: "
+              f"2s10s into {e['s2s10_into_auction']:+.2f} after {e['s2s10_after_auction']:+.2f}bp; month-end {e['s2s10_month_end']:+.2f} vs "
+              f"{e['s2s10_other']:+.2f}/day; gap {e['gap_min']:+.0f}..{e['gap_max']:+.0f}bp; NBP {e['nbp_start']:.2f}->{e['nbp_end']:.2f}")
+    out["params"], out["nbp"], out["nbp_hikes"] = sb.PAR, pn.P["nbp"], sb.NBP_HIKES
+    out["cost_scale"] = pn_rc.cost_scale
+    p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"
+    p.write_text(json.dumps(out, indent=1, default=float))
+    print("wrote", p)
+
+
+if __name__ == "__main__":
+    main()

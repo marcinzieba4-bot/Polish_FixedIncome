@@ -73,6 +73,63 @@ def main():
                         dict(name="TBSP.Index (rebuilt)", short="TBSP", key="s2", v=tbv)]),
     )
 
+    # ---- 2021-2026 history (frozen rules on the whole retrospective archive)
+    HP = ROOT / "data/strategy/history/backtest_history.json"
+    hist_html = ""
+    if HP.exists():
+        HB = json.loads(HP.read_text())
+        hd = HB["daily"]
+        hdates = [r["d"] for r in hd]
+        hc = {"alpha": [], "rv": [], "pol_curve": [], "pol_dur": []}
+        acc = dict.fromkeys(hc, 0.0)
+        for r in hd:
+            s_ = r["sleeves"]
+            acc["alpha"] += sum(s_.values()) - r["net_cost"]
+            for k in ("rv", "pol_curve", "pol_dur"):
+                acc[k] += s_.get(k, 0.0)
+            for k in hc:
+                hc[k].append(round(acc[k], 2))
+        hb, on = [], None
+        for r in hd:
+            if r.get("t2") and on is None:
+                on = r["d"]
+            if not r.get("t2") and on:
+                hb.append([on, r["d"]])
+                on = None
+        if on:
+            hb.append([on, hdates[-1]])
+        hikes = HB.get("nbp_hikes", [])
+        vl = [["2025-09-01", "Design window"]] + ([[hikes[0], "First NBP hike"]] if hikes else [])
+        charts["hist"] = dict(dates=hdates, unit="bp", vlines=vl, bands=hb,
+                              series=[dict(name="Net alpha (all sleeves, after base costs)", short="Net alpha", key="s1", v=hc["alpha"]),
+                                      dict(name="S5b policy duration (gross)", short="S5b", key="s4", v=hc["pol_dur"]),
+                                      dict(name="S1 structural rich/cheap (gross)", short="S1", key="s2", v=hc["rv"]),
+                                      dict(name="S5a policy curve (gross)", short="S5a", key="s3", v=hc["pol_curve"])])
+        charts["hgap"] = dict(dates=hdates, unit="bp", bands=hb, vlines=vl,
+                              refs=[[150, "Tier 2 gap 150bp"], [75, "Tier 1 ±75bp"], [-75, ""]],
+                              series=[dict(name="1y1y POLGB forward − NBP rate", short="1y1y fwd", key="s1", v=[round(r["gap"], 1) if r.get("gap") is not None else None for r in hd]),
+                                      dict(name="1Y POLGB zero − NBP rate", short="1Y zero", key="s2", v=[round(r["z1"], 1) if r.get("z1") is not None else None for r in hd])])
+        HS, RS = HB["base_costs"]["summary"], HB["regime_costs"]["summary"]
+        HDN, RDN = HB["base_costs"]["duration_neutral_only"], HB["regime_costs"]["duration_neutral_only"]
+        RC = HB.get("replica_check", {})
+        hrows = ""
+        for k in HS:
+            b, a, sl = HS[k], HS[k]["alpha"], HS[k]["sleeves"]
+            off = RC.get(k, {}).get("official")
+            hrows += (f"<tr><td class='l'>{E(k)}</td><td>{'' if off is None else f'{off:+.2f}%'}</td><td>{b['tbsp_pct']:+.2f}%</td><td>{b['port_pct']:+.2f}%</td>"
+                      f"<td><b>{sg(a['total_bp'])}</b></td><td>{(a['ir'] or 0):.2f}</td><td>{a['vol_bp']:.0f}</td><td>{a['maxdd_bp']:.0f}</td><td>{b['cost_bp']:.0f}</td>"
+                      f"<td>{sg(RS[k]['alpha']['total_bp'])}</td><td>{sg(sl['rv']['gross']['total_bp'])}</td><td>{sg(sl['pol_curve']['gross']['total_bp'])}</td>"
+                      f"<td>{sg(sl['pol_dur']['gross']['total_bp'])}</td><td>{sg(HDN[k]['alpha']['total_bp'])} / {sg(RDN[k]['alpha']['total_bp'])}</td>"
+                      f"<td>{b['days_with_duration']}/{b['n_days']}</td></tr>")
+        erows = ""
+        for y, e in HB["evidence_by_year"].items():
+            erows += (f"<tr><td class='l'>{y}</td><td>{e['nbp_start']:.2f} → {e['nbp_end']:.2f}</td><td>{sg(e['gap_min'], 0)} … {sg(e['gap_max'], 0)}</td>"
+                      f"<td>{e['rc_level_vs_fwd20_corr']:+.2f}</td><td>{e['auctions']}</td><td>{sg(e['s2s10_into_auction'], 2)}</td><td>{sg(e['s2s10_after_auction'], 2)}</td>"
+                      f"<td>{sg(e['s2s10_month_end'], 2)} / {sg(e['s2s10_other'], 2)}</td></tr>")
+        t2r = "".join(f"<tr><td class='l'>{E(x['start'])} → {E(x['end'])}</td><td>{x['days']}</td><td>{sg(x['gap'] or 0, 0)}</td><td>{sg(x['z1'] or 0, 0)}</td><td><b>{sg(x['pnl'])}</b></td></tr>"
+                      for x in HB["tier2_episodes"])
+        hist_html = HIST_TEMPLATE.format(hrows=hrows, erows=erows, t2r=t2r)
+
     # ---- tables
     def prow(name, k, label=None):
         b = S[k]
@@ -116,6 +173,7 @@ def main():
   TBSP replica + DV01-neutral sleeves; the only duration position is a rare, capped policy override. Costs: half bid/offer 1.5 / 1.0 / 0.75bp of yield (&lt;3.5Y / 3.5–6.5Y / &gt;6.5Y). Not investment advice.</p>
 </header>
 <div class="tiles">{tiles_html}</div>
+{hist_html}
 
 <section class="card" id="alpha">
   <h2>Cumulative alpha vs TBSP since 22 Sep 2025, by sleeve (bp of NAV)</h2>
@@ -179,6 +237,25 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
     print("wrote", out, f"{len(page) / 1024:.0f} KB")
+
+
+HIST_TEMPLATE = """
+<section class="card" id="history">
+  <h2>2021–2026: the same frozen rules on the whole retrospective history (bp of NAV)</h2>
+  <p class="lede"><!--HLEDE--></p>
+  <div class="legend" data-for="hist"></div>
+  <div class="chart" id="chHist" role="img" aria-label="Cumulative alpha by sleeve 2021-2026"></div>
+  <h3>NBP policy gap 2021–2026 (bp); shaded = tier-2 duration on</h3>
+  <div class="legend" data-for="hgap"></div>
+  <div class="chart" id="chHGap" role="img" aria-label="Policy gap 2021-2026"></div>
+  <h3>Results by year (net of costs vs the rebuilt TBSP)</h3>
+  <div class="tw"><table class="t"><thead><tr><th class="l">Period</th><th>TBSP official</th><th>TBSP rebuilt</th><th>Portfolio</th><th>Alpha bp</th><th>IR</th><th>TE bp</th><th>Max DD bp</th><th>Costs bp</th><th>Alpha, costs × quoted spread</th><th>S1 gross</th><th>S5a gross</th><th>S5b gross</th><th>Duration-neutral only (base / quoted costs)</th><th>Days with duration</th></tr></thead><tbody>{hrows}</tbody></table></div>
+  <h3>Tier-2 duration episodes, 2021–2026</h3>
+  <div class="tw"><table class="t narrow"><thead><tr><th class="l">Decided</th><th>Sessions</th><th>Gap at entry bp</th><th>1Y − NBP at entry bp</th><th>Gross bp</th></tr></thead><tbody>{t2r}</tbody></table></div>
+  <h3>The reports' evidence, re-tested year by year</h3>
+  <div class="tw"><table class="t"><thead><tr><th class="l">Year</th><th>NBP %</th><th>Policy gap range bp</th><th>Rich/cheap vs next-20d change (corr)</th><th>Auctions</th><th>2s10s into auction bp (T−3→T−1)</th><th>2s10s after auction bp (T→T+3)</th><th>2s10s month-end / other bp a day</th></tr></thead><tbody>{erows}</tbody></table></div>
+</section>
+"""
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -269,7 +346,7 @@ function lineChart(id,cfg){
  hit.addEventListener('pointerleave',hide);hit.addEventListener('focus',()=>show(cur));hit.addEventListener('blur',hide);
  hit.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft'){cur=Math.max(0,cur-1);show(cur);}if(ev.key==='ArrowRight'){cur=Math.min(n-1,cur+1);show(cur);}});
 }
-function drawAll(){legend('alpha',DATA.alpha);legend('gap',DATA.gap);legend('tr',DATA.tr);lineChart('chAlpha',DATA.alpha);lineChart('chGap',DATA.gap);lineChart('chTr',DATA.tr);}
+function drawAll(){if(DATA.hist){legend('hist',DATA.hist);legend('hgap',DATA.hgap);lineChart('chHist',DATA.hist);lineChart('chHGap',DATA.hgap);}legend('alpha',DATA.alpha);legend('gap',DATA.gap);legend('tr',DATA.tr);lineChart('chAlpha',DATA.alpha);lineChart('chGap',DATA.gap);lineChart('chTr',DATA.tr);}
 drawAll();let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,120);});
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawAll);
 </script></body></html>"""

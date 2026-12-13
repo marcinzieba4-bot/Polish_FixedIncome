@@ -52,6 +52,14 @@ NBP = [("2026-03-05", 3.75), ("2025-12-04", 4.00), ("2025-11-06", 4.25), ("2025-
 NBP_HIKES: list[str] = []  # no NBP hike in the sample (rate 3.75% from 5 Mar 2026 through the 1-2 Dec 2026 MPC)
 
 
+def set_nbp(path):
+    """path = [(first close at the level, NBP reference rate)] in date order (from the history panel)."""
+    global NBP, NBP_HIKES
+    NBP = sorted(((d, float(r)) for d, r in path), reverse=True)
+    asc = sorted(NBP)
+    NBP_HIKES = [d for (d0, r0), (d, r) in zip(asc, asc[1:]) if r > r0]
+
+
 def nbp_ref(d):
     for dd, r in NBP:
         if d >= dd:
@@ -69,9 +77,13 @@ def zc(params, T):
 
 
 class Panel:
-    def __init__(self):
-        P = sd.build()
+    def __init__(self, history=False, regime_costs=False):
+        P = sd.build(history=history)
+        if P.get("nbp"):
+            set_nbp(P["nbp"])
+        self.history = history
         self.P = P
+        self.cost_scale = self._cost_scale(P.get("spreads_bp")) if regime_costs else None
         self.D = P["dates"]
         self.i = {d: k for k, d in enumerate(self.D)}
         self.px = P["px"]
@@ -88,7 +100,20 @@ class Panel:
         for d in self.D:
             if d in snap:
                 last = snap[d]
-            out[d] = last if (last is not None and d <= "2026-03-31") else nbp_ref(d) - 0.25
+            out[d] = last if (last is not None and "2026-01-01" <= d <= "2026-03-31") else max(nbp_ref(d) - 0.25, 0.0)
+        return out
+
+    @staticmethod
+    def _cost_scale(spr):
+        """Cost multiplier per month and bucket = median quoted BondSpot bid/ask that month / its Jan-Mar 2026 average
+        (the window the base half-spreads were set on). Floored at 0.5."""
+        if not spr:
+            return None
+        ref = [sum(spr[m][b] for m in ("2026-01", "2026-02", "2026-03")) / 3 for b in range(3)]
+        out, last = {}, [1.0, 1.0, 1.0]
+        for m in sorted(spr):
+            last = [max(0.5, spr[m][b] / ref[b]) if spr[m][b] else last[b] for b in range(3)]
+            out[m] = last
         return out
 
     def basket(self, d, name):
@@ -314,7 +339,12 @@ def hs_bond(pn, d, t):
         k = pn.i[d]
         v = pn.px[pn.D[k - 1]].get(t) if k else None
     ttm = v[6] if v else 1.0
-    return next(h for lim, h in HS_BUCKET if ttm < lim)
+    h = next(h for lim, h in HS_BUCKET if ttm < lim)
+    if pn.cost_scale:
+        sc = pn.cost_scale.get(d[:7])
+        if sc:
+            h *= sc[0 if ttm < 3.5 else 1 if ttm < 6.5 else 2]
+    return h
 
 ALL_SLEEVES = ("rv", "curve", "auction", "monthend", "pol_curve", "pol_dur")
 CORE_SLEEVES = ("rv", "pol_curve", "pol_dur")
@@ -430,12 +460,14 @@ PERIODS = {"IS: Sep 2025-Mar 2026 (training)": (IS0, IS1), "Reports window: Jan-
            "OOS: Apr-Dec 2026": ("2026-04-01", OOS1), "Calendar 2026 to 11 Dec": (REP0, OOS1)}
 
 
-def summarize(rows, sleeves):
+def summarize(rows, sleeves, periods=None):
     gross = lambda r: sum(r["sleeves"].values())
     alpha = lambda r: gross(r) - r["net_cost"]
     res = {}
-    for name, (lo, hi) in PERIODS.items():
+    for name, (lo, hi) in (periods or PERIODS).items():
         R = [r for r in rows if lo <= r["d"] <= hi]
+        if not R:
+            continue
         blk = dict(alpha=stats(rows, lo, hi, alpha), gross=stats(rows, lo, hi, gross),
                    cost_bp=sum(r["net_cost"] for r in R),
                    tbsp_pct=(math.prod(1 + r["tbsp"] for r in R) - 1) * 100,
