@@ -284,7 +284,11 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
 
     # ---- policy
     policy = fact.setdefault("policy", {})
-    decision = take(latest(items, "mpc_decision", end, since=window(75)))
+    # the latest meeting: its headline decision item plus the last statement point published the same day
+    recent = latest(items, "mpc_decision", end, since=window(75), n=50)
+    meeting = [it for it in recent if recent[-1]["_at"] - it["_at"] <= dt.timedelta(hours=36)]
+    statement = [it for it in meeting[1:] if it["_at"].date() == meeting[0]["_at"].date()] or meeting[1:]
+    decision = take(meeting[:1] + statement[-1:])
     last_decision = latest(items, "mpc_decision", end)
     if last_decision:
         rate = last_decision[-1]["data"]["nbp_reference"]
@@ -339,8 +343,7 @@ def apply(fact, inputs, report, cutoff, info, fra_row=None, wibor=None, settle=N
     rating = take(latest(items, "rating", end, since=window(120)))
     if funding or rating:
         macro["fiscal_risk_text"] = " ".join(dated(it) for it in funding + rating)
-    back = []
-    back += [dated(it) for it in latest(items, "mpc_decision", end, since=window(75))]
+    back = []  # the MPC decision is already in pricing_text
     if cpi:
         back.append(dated(cpi[-1]))
     back += [dated(it) for it in take(latest(items, "macro_data", end, since=window(7), n=2))]
