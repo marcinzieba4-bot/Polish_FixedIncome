@@ -2,7 +2,8 @@
 
 For every report R (market cutoff C = previous session, information cutoff I = R - 1 day) this
 builds a copy of the year's inputs with every record dated after the cutoff removed, rebuilds
-report R from that copy alone and compares it with the full-year build. Any difference means
+report R from that copy alone and compares it with the full-year build. The copy also drops commentary entries
+(narrative/) published after 23:59 Warsaw time on the cutoff day. Any difference means
 information from after the cutoff reached report R. Exit code 1 if any report differs.
 
 Usage: python src/check_future_invariance.py [YEAR ...] [--out DIR] [--dates R1,R2]
@@ -19,6 +20,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+import narrative  # noqa: E402
 
 
 def rd(p):
@@ -74,6 +77,20 @@ def truncated_source(src, report, cutoff, info, dst):
             if "wibor_evidence" in p:
                 p["wibor_evidence"] = keep(p["wibor_evidence"], info)
     wr(dst / "wz_periods.json", wz)
+    if (src / "narrative").is_dir():
+        # commentary entries published after 23:59 Warsaw on the information cutoff day, and calendar entries (or their
+        # withdrawal) announced after that day, did not exist yet
+        end = narrative.info_end(info)
+        (dst / "narrative").mkdir()
+        for f in (src / "narrative").glob("*.json"):
+            d = rd(f)
+            for key in ("items", "states", "cpi"):
+                if key in d:
+                    d[key] = [x for x in d[key] if narrative.at(x["published"]) <= end]
+            if "calendar" in d:
+                d["calendar"] = [{k: v for k, v in e.items() if k != "withdrawn" or v <= info}
+                                 for e in d["calendar"] if e["announced"] <= info]
+            wr(dst / "narrative" / f.name, d)
     if (src / "polstr.json").exists():
         polstr = rd(src / "polstr.json")
         if polstr["terms"]["published"] <= info:

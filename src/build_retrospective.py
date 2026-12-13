@@ -12,8 +12,10 @@ from statistics import median
 
 from analytics import Bond, ROOT, add_bdays, irs_curve
 from build_archive import dmy, fmt
+import narrative
 from retrospective_carry import calculate_carry
 from retrospective_floaters import observed_floaters, polstr_quotes, price_floaters
+from retrospective_ideas import commentary_section, ideas_section, trade_ideas
 from retrospective_quasi import quasi_rows, quasi_term_lookup
 from retrospective_risk import auction_cycle, inflation_linkers, portfolio_risk, same_bond_move
 from retrospective_sections import (
@@ -141,7 +143,7 @@ def curve(lines, fitted=None):
 
 
 def report_page(template, r, current, previous, bonds, known, fx, auctions, planned, portfolio, indices,
-                rate, spreads, ust, nbp, sources, analytics):
+                rate, spreads, ust, nbp, sources, analytics, commentary=None, ideas=()):
     report, cutoff, info = r
     morning = current.get("fixing_kind") == "first"
     previous_morning = previous.get("fixing_kind") == "first"
@@ -265,6 +267,7 @@ def report_page(template, r, current, previous, bonds, known, fx, auctions, plan
             if row["terms_source"]:
                 audit.append((row["ticker"] + " issue terms", row["terms_published"], row["terms_source"],
                               "Known terms matched to the dated Catalyst marks"))
+    audit += (commentary or {}).get("audit", [])
     audit_html = table(["Input", "Date", "Provenance"], (
         (link(url, label), dmy(day), escape(note)) for label, day, url, note in audit
     ))
@@ -280,7 +283,7 @@ def report_page(template, r, current, previous, bonds, known, fx, auctions, plan
 <h1>Polish fixed income desk — {dmy(report)}</h1>
 <p class="lede">{market_label} {dmy(cutoff)} · Information cutoff {dmy(info)}, Warsaw time</p></div>
 <button class="btn" id="themeBtn" type="button">Dark mode</button></header>
-<section class="card"><h2>Polish government bond curve</h2>
+{commentary_section(commentary, info)}{ideas_section(ideas, info)}<section class="card"><h2>Polish government bond curve</h2>
 <p>{marks}</p><p>2s10s <b>{slope:+.0f} bp</b> · Median same-bond yield move <b>{fmt(move, '{:+.0f}')} bp</b></p>
 <p>Largest matched moves since the previous fixing · {movements}</p>
 {morning_note}{curve(bonds, carry["curve"])}
@@ -366,6 +369,8 @@ def main():
     quasi_terms = quasi_term_lookup(read(inputs / "2022-master/quasi_master.json"),
                                     prior_quasi + read(source / "catalyst_quasi_terms.json"))
     polstr_records = [polstr["terms"], *polstr["observations"]] if polstr else []
+    # dated commentary and trade ideas, for years with a narrative folder
+    narrative_inputs = narrative.load(source / "narrative") if (source / "narrative").is_dir() else None
     for item in [*events, *auctions, *plans, *portfolios, *rates, *ust_vintages, *linkers, *cpi, *polstr_records,
                  *(v for values in fx.values() for v in values)]:
         published = date.fromisoformat(item["published"])
@@ -442,18 +447,25 @@ def main():
             eligible = [v for v in entries if v["published"] <= cutoff]
             if eligible:
                 latest_fx[ccy] = max(eligible, key=lambda v: v["published"])
+        commentary, ideas = None, []
+        if narrative_inputs:
+            commentary = narrative.compose(narrative_inputs, report, cutoff, info, rate=rate, nbp_rate=nbp["rate"])
+            ideas = trade_ideas(analytics, bonds, rate, commentary)
         page, summary = report_page(template, (report, cutoff, info), current, previous, bonds,
                                     [x for x in events if x["published"] <= info], latest_fx, known_auctions,
                                     planned, portfolio, indices, rate, spreads, ust, nbp,
                                     {"calendar": calendar["months"][report[:7]]["calendar_url"],
                                      "terms": terms_data["source_url"],
                                     "policy": policy["source"],
-                                     "rates_fixing": rate_fixing["fixing_url"] if rate else None}, analytics)
+                                     "rates_fixing": rate_fixing["fixing_url"] if rate else None}, analytics,
+                                    commentary, ideas)
         target = args.output / report / "dist"
         target.mkdir(parents=True, exist_ok=True)
         (target / "index.html").write_text(page, encoding="utf-8")
         (target / "archive_row.json").write_text(json.dumps(summary, allow_nan=False) + "\n", encoding="utf-8")
         audit_model = analytics | {"carry": {k: v for k, v in carry.items() if k != "curve"}}
+        if narrative_inputs:
+            audit_model |= {"ideas": ideas, "commentary_ids": commentary["ids"]}
         (target / "model_audit.json").write_text(json.dumps(audit_model, allow_nan=False) + "\n", encoding="utf-8")
     print(f"Built {len(report_dates)} point-in-time reports")
 
