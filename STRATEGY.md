@@ -1,10 +1,61 @@
 # POLGB relative-value overlay vs TBSP: strategy design and backtest
 
 Built from the 61 point-in-time desk reports (2 Jan to 31 Mar 2026) and the data behind them. It was then tested out of
-sample on BondSpot fixings from 1 Apr to 11 Dec 2026. Code: `src/strategy_data.py` (panel) and
-`src/strategy_backtest.py` (sleeves, engine, attribution). Results: `data/strategy/backtest.json`. Not investment advice.
+sample on BondSpot fixings from 1 Apr to 11 Dec 2026, and on 13 Dec 2026 re-run unchanged over the whole 2021–2026
+retrospective archive (section 0). Code: `src/strategy_data.py` (panel) and `src/strategy_backtest.py` (sleeves, engine,
+attribution); `src/strategy_history.py` and `src/strategy_history_backtest.py` for the history run. Results:
+`data/strategy/backtest.json` and `data/strategy/history/backtest_history.json`. Not investment advice.
 
-## Summary: what to take from this
+## 0. Whole-history test, 2021–2026: read this first
+
+The same rules and parameters were re-run on every session from 4 Jan 2021 to 11 Dec 2026 (1,491 sessions). Inputs are
+the archive's BondSpot fixings and all 72 published TBSP.Index portfolios. Jan 2021 – Aug 2025 was never looked at when
+the rules were set. That window covers the 2021–22 hiking cycle (0.10% → 6.75%), the 2023 cuts, the 2024 hold and the
+2025 easing. The rebuilt TBSP matches the official index within ±4bp in every calendar year (2021 −9.77% vs −9.74%,
+2022 −5.00% vs −5.03%, 2023 +12.79% vs +12.80%, 2024 +3.31% vs +3.27%, 2025 +9.52% vs +9.51%, 2026 to 30 Nov +1.77% vs
++1.81%; official figures from the GPW Benchmark year-end "stopy zwrotu" sheets).
+
+What the history changes:
+
+1. **The 2026 result was mostly one regime.** Over six years the frozen rules made **+70bp** at base costs (about +12bp a
+   year, IR 0.64). Only **+13bp** of that came in the 4⅔ never-seen years (about +3bp a year). If every trade pays the
+   quoted BondSpot bid/ask, scaled month by month, the never-seen years show −43bp. The rare duration tier fired only
+   in 2026.
+2. **The rich/cheap signal is real every year; the money is decided by execution.** S1 is positive gross in every year
+   (+8 to +56bp). The level-reversion correlation is −0.22 to −0.46 in each year. Net of base costs, S1 made +44bp over
+   six years (IR 0.61); at quoted-spread costs, −14bp. The high-dispersion year 2022 made most of it.
+3. **Trade fewer, larger dislocations (hindsight).** Raising the S1 entry from 4bp to 6–8bp keeps the gross and cuts
+   trading costs by about 40%: +45bp over six years at base costs, and positive at quoted-spread costs (+7bp at 6bp,
+   +14bp at 8bp) instead of −14bp. Exiting at the bucket median beats later exits over 2021–2026 at every entry level.
+4. **Drop S5a.** The 2s5s policy-curve tier lost 10bp gross over the never-seen years and 8bp over six years: noise, and
+   it costs money to trade.
+5. **The hike guard on the duration tier is what makes it safe.** Without the "no NBP hike in the last 3 months" rule,
+   tier 2 would have bought the 2Y three times into the hiking cycle and lost **−102bp**:
+   - Oct 2021: −29bp;
+   - after Russia's invasion of Ukraine (28 Feb 2022): −39bp;
+   - Oct 2022: −34bp.
+
+   With the guard it never fired before 2026. The 1Y-above-NBP+25bp condition also held up: every looser threshold that
+   fired in 2021–2025 (one episode each) lost money (−14 to −22bp).
+6. **The execution rules hold up.**
+   - Auctions: 2s10s steepens into the auction in 5 of 6 years (+1.3 to +3.4bp, T−3 to T−1) and flattens after it.
+   - Month-end: 2s10s flattens over the last two sessions of the month in 5 of 6 years (−0.3 to −5.1bp a day, against
+     −0.4 to +0.6bp on other days).
+   - As standalone trades neither pays: auctions +85bp gross vs 276bp of costs; month-end +44bp vs 63bp.
+
+**Revised strategy (a candidate chosen with hindsight on 2021–2026; it must prove itself forward before sizing up):**
+S1 with a 6bp entry and exit at the bucket median, S5b unchanged with its hike guard, no S5a. Results:
+- 2021–2026: +95bp at base costs (IR 0.99), +55bp at quoted-spread costs.
+- Never-seen years: +39bp and +2bp.
+
+**Two bugs the history exposed (both fixed; 2026 results unchanged to 0.01bp).**
+- In the thin 2021–22 curve (17–19 lines), S1 could flag every benchmark bond in a bucket. That left the bucket unhedged
+  and leaked duration on 267 sessions. The bucket now nets to zero by shrinking its larger side.
+- Four fixings were missing for one session (OK0722 12 Oct 2021, OK0426 22 Feb 2024, DS0432 and DS1033 3 Apr 2025). They
+  now carry the previous close, flagged stale and kept out of the curve fit. The 3 Apr 2025 gap had cost the TBSP replica
+  about 34bp.
+
+## Summary of the 2026 design and first test (see section 0 for the 2021–2026 verdict)
 
 1. **Run it as an enhanced TBSP fund, not a duration fund.** Hold the TBSP replica. Add relative-value tilts that are
    DV01-neutral by construction. The only duration position allowed is one rare, rule-based override, capped at +0.5 years.
@@ -139,13 +190,75 @@ S5b episodes:
 
 | Episode | Gap at entry | 1Y vs NBP at entry | Exit | P&L |
 |---|---|---|---|---|
-| 18 May – 12 Jun 2026 | 151bp | +33bp | gap 98bp | **+24.5bp** |
-| 15 Sep – 30 Nov 2026 | 159bp | +31bp | 1Y back below the NBP rate | **+24.4bp** |
+| 18 May – 12 Jun 2026 | 151bp | +33bp | gap 98bp | **+30.9bp** |
+| 15 Sep – 30 Nov 2026 | 159bp | +31bp | 1Y back below the NBP rate | **+21.9bp** |
+
+Episode P&L runs from the first traded session (the one after the decision) to two sessions after the exit decision.
+An earlier version of this table split the same +52.8bp as +24.5 / +24.4bp by calendar dates.
 
 Active duration was non-zero on 71 of 240 sessions in 2026, and only inside these two episodes.
 
 Monthly alpha (bp): Apr −2.6, May +16.2, Jun +10.8, Jul +2.2, Aug +4.1, Sep −9.5, Oct +16.3, Nov +20.5, Dec (to the
 11th) −3.0. S1 was positive in 12 of 16 months, Sep 2025 to Dec 2026.
+
+## 4b. Whole-history results, 2021–2026 (frozen rules)
+
+Base costs as in section 1. "Quoted" scales them each month by that month's median quoted BondSpot bid/ask relative to
+Jan–Mar 2026, by maturity bucket. The scale is about 1× in 2021 and 2024, 2.4–3.9× in mid-2022 and 1.4–1.7× in 2023.
+Quoted spreads overstate dealer execution, so treat "quoted" as a stress case rather than a forecast.
+
+| Year | NBP | TBSP official | TBSP rebuilt | Portfolio | Alpha | IR | Costs | Alpha at quoted costs | S1 gross | S5a gross | S5b gross |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2021 | 0.10 → 1.75% | −9.74% | −9.77% | −9.82% | −4.9bp | −0.50 | 24bp | −9.1bp | +26.0 | −7.1 | 0 |
+| 2022 | 1.75 → 6.75% | −5.03% | −5.00% | −4.66% | **+35.3bp** | 1.77 | 20bp | +3.1bp | +56.5 | 0 | 0 |
+| 2023 | 6.75 → 5.75% | +12.80% | +12.79% | +12.78% | −0.9bp | −0.05 | 21bp | −16.3bp | +20.7 | +4.6 | 0 |
+| 2024 | 5.75% | +3.27% | +3.31% | +3.17% | −13.5bp | −1.06 | 13bp | −16.3bp | +8.8 | −8.6 | 0 |
+| 2025 | 5.75 → 4.00% | +9.51% | +9.52% | +9.48% | −3.4bp | −0.41 | 12bp | −4.6bp | +8.3 | +1.2 | 0 |
+| 2026 to 11 Dec | 4.00 → 3.75% | | +2.24% | +2.83% | **+57.6bp** | 1.88 | 17bp | +53.6bp | +19.6 | +2.2 | +52.8 |
+| **Never seen: Jan 2021 – Aug 2025** | | | +5.96% | +6.09% | **+12.8bp** | 0.19 | 86bp | −43.3bp | +116.4 | −10.2 | 0 |
+| **Full: 2021 – 2026** | | | +11.83% | +12.62% | **+70.3bp** | 0.64 | 107bp | +10.4bp | +139.9 | −7.7 | +52.8 |
+
+Active duration was zero on every session of 2021–2025 and non-zero only during the two 2026 tier-2 episodes. No shorts
+were needed; underweights never exceeded 90% of the benchmark holding.
+
+Variants, net bp (base costs / quoted costs):
+
+| Variant | Never seen | 2026 | 2021–2026 |
+|---|---|---|---|
+| Frozen rules (S1 + S5a + S5b) | +12.8 / −43.3 | +57.6 / +53.6 | +70.3 / +10.4 |
+| Frozen without S5a | +34.5 / −20.5 | +58.3 / +54.9 | +93.0 / +34.9 |
+| S1 alone, entry 4bp (frozen) | +34.5 / −20.5 | +8.9 / +6.6 | +43.7 / −13.5 |
+| S1 alone, entry 6bp (hindsight) | +38.5 / +1.8 | +5.8 / +4.2 | +45.2 / +6.7 |
+| S1 alone, entry 8bp (hindsight) | +37.3 / +6.8 | +7.1 / +6.2 | +45.6 / +14.1 |
+| Revised: S1 entry 6bp + S5b, no S5a (hindsight) | +38.5 / +1.8 | +55.2 / +52.5 | **+94.6 / +55.1** |
+| S5b without the hike guard (gross) | −101.7 | +52.8 | −48.8 |
+
+S1 exits later than the bucket median (1bp or 2bp) lose to the median exit over 2021–2026 at every entry level, and in
+most single years.
+Full grid: `s1_grid` in `backtest_history.json`.
+
+The reports' evidence, re-tested by year:
+
+| Year | Policy gap range | Rich/cheap reversion corr (20d) | Auctions | 2s10s T−3→T−1 | 2s10s T→T+3 | 2s10s a day, last 2 sessions / other |
+|---|---|---|---|---|---|---|
+| 2021 | −5 … +252bp | −0.30 | 21 | −0.43 | +0.17 | −1.16 / −0.44 |
+| 2022 | −64 … +263bp | −0.36 | 22 | +2.12 | −2.45 | −5.12 / +0.63 |
+| 2023 | −214 … −13bp | −0.46 | 23 | +3.40 | −1.65 | +0.59 / −0.02 |
+| 2024 | −116 … −5bp | −0.36 | 34 | +3.07 | −0.77 | −2.51 / +0.50 |
+| 2025 | −147 … +55bp | −0.22 | 34 | +1.71 | −0.78 | −1.67 / +0.47 |
+| 2026 | −34 … +197bp | −0.37 | 29 | +1.27 | −0.65 | −0.31 / +0.16 |
+
+Tier-2 threshold grid on the never-seen window (net bp; episodes in brackets):
+
+| Gap ↓ / 1Y over NBP → | 0bp | 15bp | 25bp | 35bp |
+|---|---|---|---|---|
+| 100bp | −22.0 (1) | −15.4 (1) | 0 (0) | 0 (0) |
+| 125bp | −14.3 (1) | −15.4 (1) | 0 (0) | 0 (0) |
+| 150bp | −15.4 (1) | −15.4 (1) | 0 (0) | 0 (0) |
+| 175bp | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+
+The chosen cell (150bp, 25bp) never fired in 2021–2025. The never-seen data cannot confirm tier 2's 2026 gains; it
+only shows that the rule stayed out of the way when hikes were real.
 
 ## 5. Robustness
 
@@ -198,6 +311,14 @@ Monthly alpha (bp): Apr −2.6, May +16.2, Jun +10.8, Jul +2.2, Aug +4.1, Sep �
 - Review triggers: an NBP decision against the market's pricing; MoF switches or cancels auctions (as on 9 and 18 Mar
   2026); rating actions (S&P review on 8 May 2026).
 
+Changes recommended by the 2021–2026 test (section 0). The code keeps the frozen parameters so the record stays clean:
+- Keep the S5b hike guard as a hard rule. Without it the tier would have lost 102bp in 2021–22.
+- Suspend S5a.
+- Run S1 with a 6bp entry as the forward candidate. Track it against the frozen 4bp setting from 12 Dec 2026, and adopt
+  it only if it holds up.
+- Size S1 to execution quality. It pays at about 1–1.5bp half-spreads and not at quoted BondSpot spreads in stressed
+  months: apply the bid/offer freeze above, and fold S1 trades into auction and switch flows where possible.
+
 ## 8. How to rerun or extend
 
 ```bash
@@ -207,6 +328,15 @@ python src/strategy_data.py --rebuild        # panel: prices, risk, TR, NSS resi
 python src/strategy_backtest.py --grid       # sleeves, attribution, cost sensitivity -> data/strategy/backtest.json
 ```
 
+Whole-history run (2021–2026, from the retrospective archive already in the repository):
+
+```bash
+python src/strategy_history.py                    # stitch fixings, statics, TBSP portfolios, NBP path -> data/strategy/history/inputs.json
+python src/strategy_data.py --rebuild --history   # 1,580-session panel (about 13 minutes on 4 cores)
+python src/strategy_history_backtest.py           # -> data/strategy/history/backtest_history.json
+python src/build_strategy_page.py                 # report page incl. the 2021–2026 section -> dist/strategy/index.html
+```
+
 To extend: add NBP decisions to `NBP` / `NBP_HIKES` in `strategy_backtest.py`, new GPW Benchmark communiqués to
 `data/index_portfolios.json`, and new MoF operations to `data/market/mof_operations_2026.json`.
 
@@ -214,8 +344,14 @@ To extend: add NBP decisions to `NBP` / `NBP_HIKES` in `strategy_backtest.py`, n
 
 - Residuals come from my own NSS fit on fixings (correlation 0.89 with the reports' residuals; mean absolute difference
   1.2bp).
-- The TBSP replica between published communiqués is rebuilt by rule. Its returns are not the official index levels,
-  which the BondSpot page does not serve by date.
+- The TBSP replica uses every published portfolio from Nov 2020 to Oct 2026; only Nov 2026 is rebuilt by rule. Its
+  calendar-year returns match the official index within ±4bp for 2021–2025 and 2026 to 30 Nov.
+- The "quoted" cost case scales costs by the month's median quoted BondSpot bid/ask. That captures the regime (2022
+  spreads were 2.4–3.9× the Jan–Mar 2026 level) but overstates what a dealer-facing desk pays.
+- The revised strategy in section 0 (S1 entry 6bp, no S5a) was chosen after seeing 2021–2026. Its numbers are in-sample;
+  only results after 11 Dec 2026 can confirm it.
+- The rare duration tier has two trades in six years, both in 2026. The history shows that its guards kept it out of
+  the hiking cycle, not that it makes money in general.
 - Costs are modelled, not observed. Floater, ASW, BGK, EUR-basis and linker sleeves are not backtested, because the
   reports have no history of IRS, WIBOR, Eurobond or CPI for those instruments.
 - The out-of-sample period has only two S5b episodes. Treat its P&L as one regime, NBP on hold while the market prices

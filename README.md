@@ -221,3 +221,11 @@ python src/strategy_data.py --rebuild     # daily panel from data/strategy/fixin
 python src/strategy_backtest.py --grid    # -> data/strategy/backtest.json
 python src/build_strategy_page.py         # -> dist/strategy/index.html (charts)
 ```
+
+The same rules re-run over the whole 2021–2026 retrospective archive (section 0 of `STRATEGY.md`):
+
+```bash
+python src/strategy_history.py                    # -> data/strategy/history/inputs.json
+python src/strategy_data.py --rebuild --history   # 1,580-session panel (~13 min on 4 cores)
+python src/strategy_history_backtest.py           # -> data/strategy/history/backtest_history.json
+```

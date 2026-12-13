@@ -112,15 +112,16 @@ def main():
         HS, RS = HB["base_costs"]["summary"], HB["regime_costs"]["summary"]
         HDN, RDN = HB["base_costs"]["duration_neutral_only"], HB["regime_costs"]["duration_neutral_only"]
         RC = HB.get("replica_check", {})
+        SHORT = {"Never seen: Jan 2021 - Aug 2025": "Never seen: 2021 – Aug 2025", "Design + first test: Sep 2025 - Dec 2026": "Design + test: Sep 2025 – 2026",
+                 "Full: Jan 2021 - Dec 2026": "Full: 2021 – 2026"}
         hrows = ""
         for k in HS:
             b, a, sl = HS[k], HS[k]["alpha"], HS[k]["sleeves"]
             off = RC.get(k, {}).get("official")
-            hrows += (f"<tr><td class='l'>{E(k)}</td><td>{'' if off is None else f'{off:+.2f}%'}</td><td>{b['tbsp_pct']:+.2f}%</td><td>{b['port_pct']:+.2f}%</td>"
-                      f"<td><b>{sg(a['total_bp'])}</b></td><td>{(a['ir'] or 0):.2f}</td><td>{a['vol_bp']:.0f}</td><td>{a['maxdd_bp']:.0f}</td><td>{b['cost_bp']:.0f}</td>"
+            hrows += (f"<tr><td class='l nw'>{E(SHORT.get(k, k))}</td><td>{'' if off is None else f'{off:+.2f}%'}</td><td>{b['tbsp_pct']:+.2f}%</td><td>{b['port_pct']:+.2f}%</td>"
+                      f"<td><b>{sg(a['total_bp'])}</b></td><td>{(a['ir'] or 0):.2f}</td><td>{a['maxdd_bp']:.0f}</td><td>{b['cost_bp']:.0f}</td>"
                       f"<td>{sg(RS[k]['alpha']['total_bp'])}</td><td>{sg(sl['rv']['gross']['total_bp'])}</td><td>{sg(sl['pol_curve']['gross']['total_bp'])}</td>"
-                      f"<td>{sg(sl['pol_dur']['gross']['total_bp'])}</td><td>{sg(HDN[k]['alpha']['total_bp'])} / {sg(RDN[k]['alpha']['total_bp'])}</td>"
-                      f"<td>{b['days_with_duration']}/{b['n_days']}</td></tr>")
+                      f"<td>{sg(sl['pol_dur']['gross']['total_bp'])}</td><td>{b['days_with_duration']}/{b['n_days']}</td></tr>")
         erows = ""
         for y, e in HB["evidence_by_year"].items():
             erows += (f"<tr><td class='l'>{y}</td><td>{e['nbp_start']:.2f} → {e['nbp_end']:.2f}</td><td>{sg(e['gap_min'], 0)} … {sg(e['gap_max'], 0)}</td>"
@@ -128,7 +129,27 @@ def main():
                       f"<td>{sg(e['s2s10_month_end'], 2)} / {sg(e['s2s10_other'], 2)}</td></tr>")
         t2r = "".join(f"<tr><td class='l'>{E(x['start'])} → {E(x['end'])}</td><td>{x['days']}</td><td>{sg(x['gap'] or 0, 0)}</td><td>{sg(x['z1'] or 0, 0)}</td><td><b>{sg(x['pnl'])}</b></td></tr>"
                       for x in HB["tier2_episodes"])
-        hist_html = HIST_TEMPLATE.format(hrows=hrows, erows=erows, t2r=t2r)
+        K_NS, K_FULL = "Never seen: Jan 2021 - Aug 2025", "Full: Jan 2021 - Dec 2026"
+        T2C, V2 = HB["tier2_checks"], HB["v2_candidate"]
+        g1 = {(r["E"], r["X"]): r for r in HB["s1_grid"]}
+
+        def vrow(label, base, quoted, note=""):
+            return (f"<tr><td class='l'>{E(label)}</td><td>{sg(base[K_NS])}</td><td>{sg(quoted[K_NS]) if quoted else ''}</td>"
+                    f"<td>{sg(base['2026'])}</td><td><b>{sg(base[K_FULL])}</b></td><td>{sg(quoted[K_FULL]) if quoted else ''}</td><td class='l'>{E(note)}</td></tr>")
+        net = lambda S_: {k: v["alpha"]["total_bp"] for k, v in S_.items()}
+        vrows = (vrow("Frozen rules (S1 + S5a + S5b)", net(HS), net(RS), "as designed on 2025-26 data")
+                 + vrow("Frozen rules without S5a (S1 + S5b)", net(HB["frozen_without_s5a"]["base_costs"]), net(HB["frozen_without_s5a"]["regime_costs"]),
+                        "S5a lost 10bp gross over the never-seen years")
+                 + vrow("S1 alone, entry 4bp (frozen)", net(HB["base_costs"]["rv_only"]), net(HB["regime_costs"]["rv_only"]), "gross positive in every year")
+                 + vrow("S1 alone, entry 6bp (hindsight)", g1[(6.0, 0.0)]["base"], g1[(6.0, 0.0)]["quoted"], "fewer, larger dislocations")
+                 + vrow("S1 alone, entry 8bp (hindsight)", g1[(8.0, 0.0)]["base"], g1[(8.0, 0.0)]["quoted"], "")
+                 + vrow("Revised: S1 entry 6bp + S5b, no S5a (hindsight)", net(V2["base_costs"]), net(V2["regime_costs"]), "candidate; must earn its keep forward")
+                 + vrow("S5b without the hike guard (gross)", T2C["without_hike_guard"]["by_period"], None, "−29bp Oct 2021, −39bp Mar 2022, −34bp Oct 2022"))
+        hlede = (f"Same parameters, re-run on all {HS[K_FULL]['n_days']:,} sessions from 4 Jan 2021. Jan 2021 – Aug 2025 was never looked at when the rules were set. "
+                 f"The rebuilt TBSP matches the official index within ±4bp in every year. Net alpha {sg(HS[K_FULL]['alpha']['total_bp'], 0)}bp over six years "
+                 f"(IR {HS[K_FULL]['alpha']['ir']:.2f}); only {sg(HS[K_NS]['alpha']['total_bp'], 0)}bp of it in the never-seen years, and "
+                 f"{sg(RS[K_NS]['alpha']['total_bp'], 0)}bp there if trades pay the quoted BondSpot bid/ask. Shaded = tier-2 duration on (2026 only).")
+        hist_html = HIST_TEMPLATE.format(hrows=hrows, erows=erows, t2r=t2r, vrows=vrows).replace("<!--HLEDE-->", E(hlede))
 
     # ---- tables
     def prow(name, k, label=None):
@@ -164,12 +185,21 @@ def main():
         ("Duration-neutral sleeves only", f"{sg(DN[K_CAL]['alpha']['total_bp'], 0)}bp", f"2026 · IR {DN[K_CAL]['alpha']['ir']:.1f}: real but thin after costs"),
         ("Rare duration tier", f"{sg(S[K_OOS]['sleeves']['pol_dur']['gross']['total_bp'], 0)}bp", f"2 episodes · on {S[K_CAL]['days_with_duration']} of {S[K_CAL]['n_days']} sessions"),
     ]
+    if HP.exists():
+        tiles = [
+            ("Alpha vs TBSP, Jan 2021 – Dec 2026", f"{sg(HS[K_FULL]['alpha']['total_bp'], 0)}bp",
+             f"frozen rules, base costs · IR {HS[K_FULL]['alpha']['ir']:.2f} · {sg(RS[K_FULL]['alpha']['total_bp'], 0)}bp at quoted bid/ask"),
+            ("Never seen: Jan 2021 – Aug 2025", f"{sg(HS[K_NS]['alpha']['total_bp'], 0)}bp",
+             f"≈ {sg(HS[K_NS]['alpha']['total_bp'] / 4.67, 0)}bp a year · {sg(RS[K_NS]['alpha']['total_bp'], 0)}bp at quoted bid/ask"),
+            ("Calendar 2026 to 11 Dec", f"{sg(S[K_CAL]['alpha']['total_bp'], 0)}bp", f"IR {S[K_CAL]['alpha']['ir']:.1f} · of which the rare duration tier {sg(S[K_CAL]['sleeves']['pol_dur']['gross']['total_bp'], 0)}bp"),
+            ("Rare duration tier, 2021–2026", "2 trades", f"both in 2026 · its hike guard avoided {sg(T2C['without_hike_guard']['by_period'][K_NS], 0)}bp in 2021–22"),
+        ]
     tiles_html = "".join(f'<div class="tile"><div class="tl">{E(a)}</div><div class="tv">{E(b)}</div><div class="td">{E(c)}</div></div>' for a, b, c in tiles)
 
     body = f"""
 <header class="hd">
   <h1>POLGB relative-value overlay vs TBSP</h1>
-  <p class="sub">Strategy built from the 61 point-in-time desk reports (2 Jan – 31 Mar 2026), trained on Sep 2025 – Mar 2026 prices and tested on BondSpot fixings to {E(B['last_date'])}.
+  <p class="sub">Strategy built from the 61 point-in-time desk reports (2 Jan – 31 Mar 2026), trained on Sep 2025 – Mar 2026 prices, tested on BondSpot fixings to {E(B['last_date'])}, then re-run unchanged over the whole 2021–2026 retrospective archive.
   TBSP replica + DV01-neutral sleeves; the only duration position is a rare, capped policy override. Costs: half bid/offer 1.5 / 1.0 / 0.75bp of yield (&lt;3.5Y / 3.5–6.5Y / &gt;6.5Y). Not investment advice.</p>
 </header>
 <div class="tiles">{tiles_html}</div>
@@ -249,11 +279,14 @@ HIST_TEMPLATE = """
   <div class="legend" data-for="hgap"></div>
   <div class="chart" id="chHGap" role="img" aria-label="Policy gap 2021-2026"></div>
   <h3>Results by year (net of costs vs the rebuilt TBSP)</h3>
-  <div class="tw"><table class="t"><thead><tr><th class="l">Period</th><th>TBSP official</th><th>TBSP rebuilt</th><th>Portfolio</th><th>Alpha bp</th><th>IR</th><th>TE bp</th><th>Max DD bp</th><th>Costs bp</th><th>Alpha, costs × quoted spread</th><th>S1 gross</th><th>S5a gross</th><th>S5b gross</th><th>Duration-neutral only (base / quoted costs)</th><th>Days with duration</th></tr></thead><tbody>{hrows}</tbody></table></div>
+  <div class="tw"><table class="t"><thead><tr><th class="l">Period</th><th>TBSP official</th><th>TBSP rebuilt</th><th>Portfolio</th><th>Alpha bp</th><th>IR</th><th>Max DD</th><th>Costs</th><th>Alpha at quoted b/a</th><th>S1 gross</th><th>S5a gross</th><th>S5b gross</th><th>Duration days</th></tr></thead><tbody>{hrows}</tbody></table></div>
+  <h3>Variants: net bp (base costs | costs scaled to the quoted bid/ask)</h3>
+  <div class="tw"><table class="t"><thead><tr><th class="l">Variant</th><th>Never seen, base</th><th>Never seen, quoted</th><th>2026, base</th><th>2021–2026, base</th><th>2021–2026, quoted</th><th class="l">Note</th></tr></thead><tbody>{vrows}</tbody></table></div>
   <h3>Tier-2 duration episodes, 2021–2026</h3>
   <div class="tw"><table class="t narrow"><thead><tr><th class="l">Decided</th><th>Sessions</th><th>Gap at entry bp</th><th>1Y − NBP at entry bp</th><th>Gross bp</th></tr></thead><tbody>{t2r}</tbody></table></div>
   <h3>The reports' evidence, re-tested year by year</h3>
-  <div class="tw"><table class="t"><thead><tr><th class="l">Year</th><th>NBP %</th><th>Policy gap range bp</th><th>Rich/cheap vs next-20d change (corr)</th><th>Auctions</th><th>2s10s into auction bp (T−3→T−1)</th><th>2s10s after auction bp (T→T+3)</th><th>2s10s month-end / other bp a day</th></tr></thead><tbody>{erows}</tbody></table></div>
+  <p class="lede">Reversion: correlation of a bond's rich/cheap level (vs its bucket) with its change over the next 20 sessions. Auction columns: mean 2s10s change in bp from close T−3 to T−1 and from T to T+3. Month-end: mean daily 2s10s change on the last two sessions vs all other sessions.</p>
+  <div class="tw"><table class="t"><thead><tr><th class="l">Year</th><th>NBP %</th><th>Policy gap bp</th><th>Rich/cheap reversion corr</th><th>Auctions</th><th>2s10s into auction</th><th>2s10s after auction</th><th>2s10s month-end / other days</th></tr></thead><tbody>{erows}</tbody></table></div>
 </section>
 """
 
@@ -285,7 +318,7 @@ html,body{margin:0}
 .vz .tip b{font-variant-numeric:tabular-nums;min-width:52px;text-align:right;display:inline-block}.vz .tip span{color:var(--ink2)}
 .vz .tw{overflow-x:auto}.vz table.t{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 .vz table.t.narrow{width:auto;min-width:360px}
-.vz .t th,.vz .t td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+.vz .t td.nw{white-space:nowrap}.vz .t th,.vz .t td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
 .vz .t th{color:var(--ink2);font-weight:500}.vz .t .l{text-align:left;white-space:normal}
 .vz ul.tight{margin:6px 0 0 18px;padding:0}.vz ul.tight li{margin:4px 0}
 .vz svg text{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}.vz svg text.lab{fill:var(--ink);font-size:11.5px}

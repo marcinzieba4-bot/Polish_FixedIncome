@@ -19,7 +19,7 @@ import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import strategy_backtest as sb  # noqa: E402
 
-START, END = "2021-01-04", sb.OOS1
+START, END = "2020-12-30", sb.OOS1  # last 2020 close: positions decided here trade on 4 Jan 2021
 YEARS = {str(y): (f"{y}-01-01", f"{y}-12-31") for y in range(2021, 2027)}
 PERIODS = {**{f"{y}": v for y, v in YEARS.items()},
            "Never seen: Jan 2021 - Aug 2025": ("2021-01-01", "2025-08-31"),
@@ -109,7 +109,7 @@ def evidence_by_year(pn):
     return out
 
 
-def episodes(rows, key="pol_dur"):
+def episodes(rows, key="pol_dur", pn=None):
     """On/off episodes of a policy tier with the signal at entry and the gross P&L they earned. A decision at close i is
     traded at close i+1 (one-session lag), so an episode decided on sessions i0..i1 earns the P&L of rows i0+2..i1+2."""
     eps, i0 = [], None
@@ -120,8 +120,10 @@ def episodes(rows, key="pol_dur"):
         elif not on and i0 is not None:
             i1 = i - 1
             r0 = rows[i0]
-            eps.append(dict(start=r0["d"], end=rows[i1]["d"], days=i1 - i0 + 1, sign=flag[i0],
-                            gap=r0["meta"].get("pol_curve_gap"), z1=r0["meta"].get("pol_curve_z1"),
+            g0, z0 = (r0["meta"].get("pol_curve_gap"), r0["meta"].get("pol_curve_z1"))
+            if g0 is None and pn is not None:
+                g0, z0 = sb.policy_gap(pn, r0["d"])
+            eps.append(dict(start=r0["d"], end=rows[i1]["d"], days=i1 - i0 + 1, sign=flag[i0], gap=g0, z1=z0,
                             pnl=sum(r["sleeves"].get(key, 0.0) for r in rows[i0 + 1:i1 + 3])))
             i0 = None
     return eps
@@ -137,7 +139,7 @@ def tier2_checks(pn):
         rows, _ = sb.run(start=START, end=END, sleeves=("pol_dur",), pn=pn)
         res = sb.summarize(rows, ("pol_dur",), PERIODS)
         out[tag] = dict(by_period={k: round(v["sleeves"]["pol_dur"]["gross"]["total_bp"], 1) for k, v in res.items()},
-                        episodes=episodes(rows, "pol_dur"))
+                        episodes=episodes(rows, "pol_dur", pn))
     sb.NBP_HIKES = keep_hikes
     keep = dict(sb.PAR)
     grid = []
@@ -148,7 +150,7 @@ def tier2_checks(pn):
             res = sb.summarize(rows, ("pol_dur",), PERIODS)
             grid.append(dict(gap=g, z1=z, never_seen_net=res["Never seen: Jan 2021 - Aug 2025"]["alpha"]["total_bp"],
                              y2026_net=res["2026"]["alpha"]["total_bp"], full_net=res["Full: Jan 2021 - Dec 2026"]["alpha"]["total_bp"],
-                             episodes=len(episodes(rows, "pol_dur"))))
+                             episodes=len(episodes(rows, "pol_dur", pn))))
     sb.PAR.clear()
     sb.PAR.update(keep)
     out["grid"] = grid
@@ -241,6 +243,21 @@ def main():
         yrs = [str(y) for y in range(2021, 2027)]
         print(f"  E={r['E']:.0f} X={r['X']:.0f}: " + " ".join(f"{y[2:]}:{r['base'][y]:+5.1f}/{r['quoted'][y]:+5.1f}" for y in yrs)
               + f" | full {r['base']['Full: Jan 2021 - Dec 2026']:+6.1f}/{r['quoted']['Full: Jan 2021 - Dec 2026']:+6.1f}")
+    # Revision suggested by the history (chosen with hindsight on 2021-2026, so not an out-of-sample result):
+    # drop S5a, raise the S1 entry to 6bp, keep S5b with its hike guard.
+    v2 = {}
+    for tag, P in (("base_costs", pn), ("regime_costs", pn_rc)):
+        rows, _ = sb.run(start=START, end=END, sleeves=("rv", "pol_dur"), pn=P, rv_kw=dict(a=0.0, b=1.0, E=6.0, X=0.0))
+        v2[tag] = sb.summarize(rows, ("rv", "pol_dur"), PERIODS)
+        print(f"\n-- v2 candidate (S1 E=6 X=0 + S5b, no S5a), {tag}: net bp / IR / cost:",
+              {k: (round(v["alpha"]["total_bp"], 1), round(v["alpha"]["ir"] or 0, 2), round(v["cost_bp"], 1)) for k, v in v2[tag].items()})
+    out["v2_candidate"] = v2
+    nos5a = {}
+    for tag, P in (("base_costs", pn), ("regime_costs", pn_rc)):
+        rows, _ = sb.run(start=START, end=END, sleeves=("rv", "pol_dur"), pn=P)
+        nos5a[tag] = sb.summarize(rows, ("rv", "pol_dur"), PERIODS)
+        print(f"-- frozen without S5a (S1 E=4 + S5b), {tag}:", {k: round(v["alpha"]["total_bp"], 1) for k, v in nos5a[tag].items()})
+    out["frozen_without_s5a"] = nos5a
     ev = evidence_by_year(pn)
     out["evidence_by_year"] = ev
     print("\n-- evidence by year")
