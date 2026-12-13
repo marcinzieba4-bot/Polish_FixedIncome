@@ -127,6 +127,49 @@ def episodes(rows, key="pol_dur"):
     return eps
 
 
+def tier2_checks(pn):
+    """(a) the hike guard: tier 2 alone with and without the 'no hike in 3 months' rule; (b) the threshold grid on the
+    never-seen window (the 2026 grid in STRATEGY.md was contaminated; 2021 - Aug 2025 is not)."""
+    out = {}
+    keep_hikes = list(sb.NBP_HIKES)
+    for tag, hikes in (("with_hike_guard", keep_hikes), ("without_hike_guard", [])):
+        sb.NBP_HIKES = hikes
+        rows, _ = sb.run(start=START, end=END, sleeves=("pol_dur",), pn=pn)
+        res = sb.summarize(rows, ("pol_dur",), PERIODS)
+        out[tag] = dict(by_period={k: round(v["sleeves"]["pol_dur"]["gross"]["total_bp"], 1) for k, v in res.items()},
+                        episodes=episodes(rows, "pol_dur"))
+    sb.NBP_HIKES = keep_hikes
+    keep = dict(sb.PAR)
+    grid = []
+    for g in (100.0, 125.0, 150.0, 175.0):
+        for z in (0.0, 15.0, 25.0, 35.0):
+            sb.PAR.update(t2_gap=g, t2_z1=z)
+            rows, _ = sb.run(start=START, end=END, sleeves=("pol_dur",), pn=pn)
+            res = sb.summarize(rows, ("pol_dur",), PERIODS)
+            grid.append(dict(gap=g, z1=z, never_seen_net=res["Never seen: Jan 2021 - Aug 2025"]["alpha"]["total_bp"],
+                             y2026_net=res["2026"]["alpha"]["total_bp"], full_net=res["Full: Jan 2021 - Dec 2026"]["alpha"]["total_bp"],
+                             episodes=len(episodes(rows, "pol_dur"))))
+    sb.PAR.clear()
+    sb.PAR.update(keep)
+    out["grid"] = grid
+    return out
+
+
+def s1_grid(pn, pn_rc):
+    """Exploratory, with hindsight: S1 entry/exit thresholds by year. The frozen rule is E=4, X=0."""
+    out = []
+    for E in (3.0, 4.0, 5.0, 6.0, 8.0):
+        for X in (0.0, 1.0, 2.0):
+            rec = dict(E=E, X=X)
+            for tag, P in (("base", pn), ("quoted", pn_rc)):
+                rows, _ = sb.run(start=START, end=END, sleeves=("rv",), pn=P, rv_kw=dict(a=0.0, b=1.0, E=E, X=X))
+                res = sb.summarize(rows, ("rv",), PERIODS)
+                rec[tag] = {k: round(v["alpha"]["total_bp"], 1) for k, v in res.items()}
+                rec[tag + "_gross"] = {k: round(v["gross"]["total_bp"], 1) for k, v in res.items()}
+            out.append(rec)
+    return out
+
+
 def table(res, label):
     print(f"\n=== {label}")
     print(f"{'period':40} {'TBSP':>7} {'port':>7} {'alpha':>7} {'IR':>5} {'TE':>4} {'DD':>5} {'cost':>5} | {'S1':>6} {'S5a':>6} {'S5b':>6} {'dur days':>9}")
@@ -181,6 +224,23 @@ def main():
     print("\n-- rejected sleeves, standalone gross / standalone cost (base costs):")
     for name, b in rej.items():
         print(f"  {name:40}", {s: (round(v["gross"]["total_bp"], 1), round(v["standalone_cost_bp"], 1)) for s, v in b["sleeves"].items() if s != "lo_fix"})
+    t2 = tier2_checks(pn)
+    out["tier2_checks"] = t2
+    print("\n-- tier 2 alone, gross bp by period:")
+    for tag in ("with_hike_guard", "without_hike_guard"):
+        print(f"  {tag}: {t2[tag]['by_period']}")
+        for e in t2[tag]["episodes"]:
+            print(f"     {e['start']} -> {e['end']} {e['days']:4}d {e['pnl']:+7.1f}bp gap {e['gap'] or 0:+5.0f} z1 {e['z1'] or 0:+4.0f}")
+    print("  threshold grid (gap, 1Y-NBP): never-seen net | 2026 net | full net | episodes")
+    for g in t2["grid"]:
+        print(f"    {g['gap']:5.0f} {g['z1']:4.0f}: {g['never_seen_net']:+7.1f} | {g['y2026_net']:+6.1f} | {g['full_net']:+7.1f} | {g['episodes']}")
+    g1 = s1_grid(pn, pn_rc)
+    out["s1_grid"] = g1
+    print("\n-- S1 grid (hindsight), net bp by year at base | quoted costs:")
+    for r in g1:
+        yrs = [str(y) for y in range(2021, 2027)]
+        print(f"  E={r['E']:.0f} X={r['X']:.0f}: " + " ".join(f"{y[2:]}:{r['base'][y]:+5.1f}/{r['quoted'][y]:+5.1f}" for y in yrs)
+              + f" | full {r['base']['Full: Jan 2021 - Dec 2026']:+6.1f}/{r['quoted']['Full: Jan 2021 - Dec 2026']:+6.1f}")
     ev = evidence_by_year(pn)
     out["evidence_by_year"] = ev
     print("\n-- evidence by year")

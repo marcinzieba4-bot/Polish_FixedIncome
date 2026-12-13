@@ -177,6 +177,8 @@ def _row(d):
         r = b.risk(y, stl)
         ttm = (b.maturity - stl).days / 365.25
         row[t] = [clean, y * 100, r["mod"], r["dirty"], None, None, ttm]
+        if len(v) > 2 and v[2]:  # stale (carried) price: kept for returns and index weights, not for the curve
+            continue
         if ttm < 1.0:
             sub1.append(y * 100)
         if ttm >= 0.35:

@@ -207,8 +207,19 @@ class S1RV:
                     v = max(v, -PAR["longonly_floor"] * pn.tb[d].get(t, 0.0) * pn.px[d][t][2])
                 x[t] = v
             resid = sum(x[t] for t in flag)
-            for t, v in offset_basket(pn, d, bk, set(flag), -resid).items():
+            off = offset_basket(pn, d, bk, set(flag), -resid)
+            for t, v in off.items():
                 x[t] = x.get(t, 0.0) + v
+            if not off and abs(resid) > 1e-12:
+                # no unflagged benchmark bond left in the bucket (thin 2021-22 curve): shrink the larger side so the
+                # bucket still nets to zero duration
+                lng = sum(x[t] for t in flag if x[t] > 0)
+                sht = -sum(x[t] for t in flag if x[t] < 0)
+                for t in flag:
+                    if resid > 0 and x[t] > 0:
+                        x[t] *= sht / lng
+                    elif resid < 0 and x[t] < 0:
+                        x[t] *= lng / sht
         x["_n"] = float(sum(1 for v in self.state.values() if v))
         return x
 

@@ -44,7 +44,16 @@ def fixings():
             H[f["date"]] = {x["ticker"]: [x["fix_price"], x["fix_yld"]] for x in f["fixing"] if x.get("fix_price") is not None}
     for d, row in _j(ROOT / "data/strategy/fixing_history_full.json").items():
         H[d] = {t: v for t, v in row.items() if not t.startswith("_")}
-    return dict(sorted(H.items()))
+    H = dict(sorted(H.items()))
+    # A fixed-rate line missing from one session but back within three keeps its previous close, flagged stale
+    # ([clean, ytm, 1]): the index replica keeps its weight and the next session's return covers both days.
+    # Stale prices stay out of the curve fit. (4 cases: OK0722 12 Oct 2021, OK0426 22 Feb 2024, DS0432 and DS1033 3 Apr 2025.)
+    D = list(H)
+    for k in range(1, len(D) - 1):
+        for t, v in H[D[k - 1]].items():
+            if t[:2] in FIXED and t not in H[D[k]] and any(t in H[D[j]] for j in range(k + 1, min(k + 4, len(D)))):
+                H[D[k]][t] = [v[0], v[1], 1]
+    return H
 
 
 def quotes():
