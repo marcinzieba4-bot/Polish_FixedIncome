@@ -327,8 +327,9 @@ def compose(inputs, report, cutoff, info, rate=None, nbp_rate=None):
     # policy and rate expectations
     # the latest meeting within 75 days: its headline decision (first item) and its latest statement point
     recent = latest(items, "mpc_decision", end, since=window(75), n=50)
-    meeting = [it for it in recent if it["_at"].date() == recent[-1]["_at"].date()] if recent else []
-    decision = take(meeting[:1] + meeting[1:][-1:])
+    meeting = [it for it in recent if recent[-1]["_at"] - it["_at"] <= dt.timedelta(hours=36)]
+    statement = [it for it in meeting[1:] if it["_at"].date() == meeting[0]["_at"].date()] or meeting[1:]
+    decision = take(meeting[:1] + statement[-1:])
     last_decision = latest(items, "mpc_decision", end)
     if last_decision:
         decided = last_decision[-1]["data"]["nbp_reference"]
