@@ -229,5 +229,6 @@ python src/strategy_history.py                    # -> data/strategy/history/inp
 python src/strategy_data.py --rebuild --history   # 1,580-session panel (~13 min on 4 cores)
 python src/strategy_history_backtest.py           # -> data/strategy/history/backtest_history.json
 python src/strategy_history_backtest.py --s6      # S6 auction sleeve + adopted mix at model / your costs only (~15 s)
+python src/strategy_history_backtest.py --lev     # S6 leverage x bid/ask 0.04-0.10 x funding (AUCTION_LEVERAGE.md) (~30 s)
 python src/strategy_insample.py                   # in-sample study (auctions, reshuffle, ASW, curve, roll-down) -> INSAMPLE.md tables
 ```

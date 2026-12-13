@@ -121,6 +121,14 @@ calendar 2026.
 holds without 2022 and has the right sign in every year, but it is about half as large in 2025–26 as in 2022–23. Only
 results after 11 Dec 2026 can confirm the mix.
 
+**Scaling S6 and execution costs (13 Dec 2026): [AUCTION_LEVERAGE.md](AUCTION_LEVERAGE.md).**
+- It tests S6 at 0.25–2.0 dur-yr, at bid/ask of 0.04–0.10 in price, with switches priced at one spread.
+- It sets out what a TFI fund may do: an FIO may borrow at most 10% of NAV and may not short-sell.
+- Recommendation: run S6 at 0.5 dur-yr. Sell the 10Y underweight into cash, and do the overweight as a 2Y → 10Y switch,
+  so no borrowing is needed.
+- The mix then nets +85 to +121bp a year (IR 1.4–1.9) depending on cost, with tracking error of 62bp.
+- The code default stays at 0.25 with cash funding until that is decided (`PAR["auc10_size"]`, `PAR["auc10_fund"]`).
+
 ## Summary of the 2026 design and first test (see section 0 for the 2021–2026 verdict)
 
 1. **Run it as an enhanced TBSP fund, not a duration fund.** Hold the TBSP replica. Add relative-value tilts that are
@@ -428,6 +436,7 @@ python src/strategy_history.py                    # stitch fixings, statics, TBS
 python src/strategy_data.py --rebuild --history   # 1,580-session panel (about 13 minutes on 4 cores)
 python src/strategy_history_backtest.py           # -> data/strategy/history/backtest_history.json
 python src/strategy_history_backtest.py --s6      # only the S6 / adopted-mix runs (4 cost cases), merged into the same file (~15 s)
+python src/strategy_history_backtest.py --lev     # S6 size x bid/ask 0.04-0.10 x funding, switch pricing -> ["s6_leverage"] (~30 s)
 python src/build_strategy_page.py                 # report page incl. the 2021–2026 section -> dist/strategy/index.html
 ```
 

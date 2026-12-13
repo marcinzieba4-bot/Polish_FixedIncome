@@ -45,6 +45,8 @@ PAR = dict(
     pol_gap_on=75.0, pol_gap_off=40.0, pol_size=0.25,
     t2_gap=150.0, t2_z1=25.0, t2_size=0.5, t2_stop=-20.0,
     auc10_size=0.25, auc10_pre=3, auc10_post=5,  # S6: 10Y supply cycle (in-sample study 2021-2026, INSAMPLE.md section 2)
+    auc10_fund="cash",  # S6 funding: "cash" = outright vs repo/cash (the long leg needs borrowed cash); "hybrid" = the
+                        # underweight is sold into cash, the overweight is a cash-neutral switch out of the 2Y basket (no borrowing)
     longonly_floor=0.9,  # max underweight = 90% of the benchmark holding
 )
 BUCKETS = [(1.5, 3.5), (3.5, 6.5), (6.5, 11.0)]
@@ -84,8 +86,10 @@ HS_PROFILES = {
 
 
 class Panel:
-    def __init__(self, history=False, regime_costs=False, cost_profile="model"):
+    def __init__(self, history=False, regime_costs=False, cost_profile="model", tick_cost=None, switch_pricing=False):
         self.hs_bucket = HS_PROFILES[cost_profile]
+        self.tick_cost = tick_cost            # half bid/ask in price ticks per side, flat across bonds (overrides cost_profile)
+        self.switch_pricing = switch_pricing  # same-close buys and sells trade as switch packages at one leg's spread
         P = sd.build(history=history)
         if P.get("nbp"):
             set_nbp(P["nbp"])
@@ -309,7 +313,18 @@ def s6_auction10(pn: Panel, d):
             sz += size
     if not sz:
         return {}
-    return {t: sz * s for t, s in pn.basket(d, "10Y").items()}
+    b10 = pn.basket(d, "10Y")
+    if PAR.get("auc10_fund", "cash") != "hybrid" or sz < 0:
+        return {t: sz * s for t, s in b10.items()}
+    # cash-neutral switch against the 2Y basket: equal market value in both legs, net duration = sz
+    b2 = pn.basket(d, "2Y")
+    a10 = sum(s / pn.px[d][t][2] for t, s in b10.items())  # market value per duration-year
+    a2 = sum(s / pn.px[d][t][2] for t, s in b2.items())
+    x10, x2 = sz * a2 / (a2 - a10), -sz * a10 / (a2 - a10)
+    out = {t: x10 * s for t, s in b10.items()}
+    for t, s in b2.items():
+        out[t] = out.get(t, 0.0) + x2 * s
+    return out
 
 
 def s4_monthend(pn: Panel, d):
@@ -388,7 +403,10 @@ def hs_bond(pn, d, t):
         k = pn.i[d]
         v = pn.px[pn.D[k - 1]].get(t) if k else None
     ttm = v[6] if v else 1.0
-    h = next(h for lim, h in getattr(pn, "hs_bucket", HS_BUCKET) if ttm < lim)
+    if getattr(pn, "tick_cost", None):  # flat price ticks per side -> bp of yield: ticks x 100 / (dirty x modified duration)
+        h = pn.tick_cost * 100.0 / (v[3] * max(v[2], 0.05)) if v else pn.tick_cost
+    else:
+        h = next(h for lim, h in getattr(pn, "hs_bucket", HS_BUCKET) if ttm < lim)
     if pn.cost_scale:
         sc = pn.cost_scale.get(d[:7])
         if sc:
@@ -409,6 +427,20 @@ def make_funcs(rv_kw=None):
 
 
 LAGGED = {"rv", "curve", "pol_curve", "pol_dur"}
+
+
+def trade_cost(pn, d, new, old):
+    """bp of NAV to move from `old` to `new` (duration-years per bond). With pn.switch_pricing, the purchases and sales done at
+    the same close trade as switch packages, which banks quote at the spread of one bond: cost = max(buys, sells), so the
+    matched part is paid once and only the unmatched (outright) part pays in full."""
+    buy = sell = 0.0
+    for t in set(new) | set(old):
+        dx = new.get(t, 0.0) - old.get(t, 0.0)
+        if dx > 0:
+            buy += dx * hs_bond(pn, d, t)
+        elif dx < 0:
+            sell -= dx * hs_bond(pn, d, t)
+    return max(buy, sell) if getattr(pn, "switch_pricing", False) else buy + sell
 
 
 def run(hs=1.0, start=IS0, end=OOS1, sleeves=CORE_SLEEVES, rv_kw=None, pn=None):
@@ -444,7 +476,7 @@ def run(hs=1.0, start=IS0, end=OOS1, sleeves=CORE_SLEEVES, rv_kw=None, pn=None):
             else:
                 new = tgt
             new = {t: v for t, v in new.items() if t in pn.px[d] and abs(v) > 1e-6}
-            rec["cost"][s] = sum(abs(new.get(t, 0.0) - pos[s].get(t, 0.0)) * hs_bond(pn, d, t) for t in set(new) | set(pos[s])) * hs
+            rec["cost"][s] = trade_cost(pn, d, new, pos[s]) * hs
             pos[s] = new
         # 3) long-only repair at the net level: no bond more than 90% underweight; the excess moves to its bucket
         net = {}
@@ -458,17 +490,20 @@ def run(hs=1.0, start=IS0, end=OOS1, sleeves=CORE_SLEEVES, rv_kw=None, pn=None):
                 need = floor - v
                 fix[t] = fix.get(t, 0.0) + need
                 bk = bucket_of(pn.px[d][t][6]) or ((0.0, 1.5) if pn.px[d][t][6] < 1.5 else (11.0, 99.0))
-                cap = {u: net.get(u, 0.0) + PAR["longonly_floor"] * pn.tb[d][u] * pn.px[d][u][2]
+                cap = {u: net.get(u, 0.0) + fix.get(u, 0.0) + PAR["longonly_floor"] * pn.tb[d][u] * pn.px[d][u][2]
                        for u in pn.tb[d] if u in pn.px[d] and u != t and bk[0] <= pn.px[d][u][6] < bk[1]}
                 cap = {u: c for u, c in cap.items() if c > 0}
                 tot = sum(cap.values())
+                moved = min(need, tot)  # what the rest of the bucket can still absorb; the remainder is dropped (no shorts)
                 for u, c in cap.items():
-                    fix[u] = fix.get(u, 0.0) - need * c / tot
+                    fix[u] = fix.get(u, 0.0) - moved * c / tot
         rec["cost"]["lo_fix"] = 0.0
         pos["lo_fix"] = fix
         for t, v in fix.items():
             net[t] = net.get(t, 0.0) + v
         rec["active_dur"] = sum(net.values())
+        rec["mv"] = sum(v / pn.px[d][t][2] for t, v in net.items() if t in pn.px[d])  # overlay market value, share of NAV
+        rec["floor_lost"] = sum(fix.values())  # duration the long-only floor could not re-place in the bucket
         rec["gross"] = sum(abs(v) for v in net.values()) / 2
         uw = [(-v) / (pn.tb[d][t] * pn.px[d][t][2]) for t, v in net.items() if v < 0 and pn.tb[d].get(t)]
         rec["max_uw_share"] = max(uw) if uw else 0.0
@@ -480,7 +515,7 @@ def run(hs=1.0, start=IS0, end=OOS1, sleeves=CORE_SLEEVES, rv_kw=None, pn=None):
     prev = {}
     for r in rows:
         net = r.pop("net")
-        r["net_cost"] = sum(abs(net.get(t, 0.0) - prev.get(t, 0.0)) * hs_bond(pn, r["d"], t) for t in set(net) | set(prev)) * hs
+        r["net_cost"] = trade_cost(pn, r["d"], net, prev) * hs
         prev = net
     return rows, pn
 

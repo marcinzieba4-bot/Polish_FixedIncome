@@ -216,8 +216,96 @@ def s6_runs():
     return out
 
 
+TICKS = {"0.04": 2.0, "0.06": 3.0, "0.08": 4.0, "0.10": 5.0}  # full bid/ask in price -> half-spread in ticks per side
+FULL = "Full: Jan 2021 - Dec 2026"
+
+
+def _lev_stats(rows, sl):
+    """Headline numbers of one run, plus leverage and capacity measures for a long-only benchmarked fund."""
+    res = sb.summarize(rows, sl, PERIODS)
+    f = res[FULL]
+    a = f["alpha"]
+    mon = {}
+    for r in rows:
+        if r["d"] >= "2021-01-01":
+            mon[r["d"][:7]] = mon.get(r["d"][:7], 0.0) + sum(r["sleeves"].values()) - r["net_cost"]
+    mv = [r["mv"] for r in rows if r["d"] >= "2021-01-01"]
+    lost = [abs(r["floor_lost"]) for r in rows if r["d"] >= "2021-01-01"]
+    want = [sum(sum(v.values()) for s_, v in r["pos"].items() if s_ != "lo_fix") for r in rows if r["d"] >= "2021-01-01"]
+    got = [r["active_dur"] for r in rows if r["d"] >= "2021-01-01"]
+    fill = sum(abs(g) for g in got) / max(sum(abs(w) for w in want), 1e-9)
+    return dict(net=a["total_bp"], ann=a["ann_bp"], ir=a["ir"], te=a["vol_bp"], maxdd=a["maxdd_bp"],
+                gross=f["gross"]["total_bp"], cost=f["cost_bp"], years={y: res[y]["alpha"]["total_bp"] for y in YEARS},
+                never_seen=res["Never seen: Jan 2021 - Aug 2025"]["alpha"]["total_bp"],
+                worst_month=min(mon.values()), worst_month_at=min(mon, key=mon.get),
+                cash_peak=max(mv), cash_avg_when_long=st.mean([v for v in mv if v > 1e-6] or [0.0]),
+                days_cash_over_10pct=sum(v > 0.10 for v in mv), max_uw_share=f["max_uw_share"],
+                days_short_needed=f["days_short_needed"], days_floor_bound=sum(v > 1e-4 for v in lost), floor_lost_max=max(lost),
+                active_dur_max=f["active_dur_max"], fill=fill,
+                sleeves={k: (v["gross"]["total_bp"], v["standalone_cost_bp"]) for k, v in f["sleeves"].items()})
+
+
+def lev_runs():
+    """Auction sleeve S6 scaled up (leverage), at execution costs of 0.04-0.10 price bid/ask (flat in price across bonds),
+    with same-close buys and sells priced as switch packages at one leg's spread. Funding of S6: "cash" (outright vs
+    repo/cash: the long leg needs borrowed cash) or "hybrid" (underweight sold into cash; overweight as a cash-neutral
+    switch out of the 2Y basket: no borrowing). The long-only floor is strict: underweight beyond 90% of the benchmark
+    holding is dropped, so large sizes are truncated by what TBSP holds.
+    Also the adopted mix (S1 + S5b + S6) with S6 at several sizes, and S1 with and without switch pricing."""
+    pn = sb.Panel(history=True, switch_pricing=True)
+    keep = dict(sb.PAR)
+    out = {"ticks_per_side": TICKS, "s6_alone": {}, "mix": {}, "s1": {}, "capacity": {}}
+    # benchmark capacity: DV01 the TBSP holds in the baskets S6 trades (an underweight can be at most 90% of it)
+    D = [d for d in pn.D if "2021-01-01" <= d <= END]
+    for nm, (lo, hi) in (("10Y basket 8-11y", sb.BASKETS["10Y"]), ("6.5-11y bucket", (6.5, 11.0)),
+                         ("2Y basket 1.5-3y", sb.BASKETS["2Y"]), ("1.5-3.5y bucket", (1.5, 3.5))):
+        v = sorted(sum(w * pn.px[d][t][2] for t, w in pn.tb[d].items() if t in pn.px[d] and lo <= pn.px[d][t][6] < hi) for d in D)
+        out["capacity"][nm] = dict(min=v[0], p10=v[len(v) // 10], median=v[len(v) // 2])
+    print("TBSP DV01 held (dur-yr of NAV):", {k: {kk: round(x, 2) for kk, x in c.items()} for k, c in out["capacity"].items()})
+    try:
+        for bid_ask, tk in TICKS.items():
+            pn.tick_cost = tk
+            out["s6_alone"][bid_ask], out["mix"][bid_ask], out["s1"][bid_ask] = {}, {}, {}
+            for fund in ("cash", "hybrid"):
+                sb.PAR["auc10_fund"] = fund
+                for size in (0.25, 0.5, 0.75, 1.0, 1.5, 2.0):
+                    sb.PAR["auc10_size"] = size
+                    rows, _ = sb.run(start=START, end=END, sleeves=("auc10",), pn=pn)
+                    r = out["s6_alone"][bid_ask][f"{fund} {size}"] = _lev_stats(rows, ("auc10",))
+                    print(f"bid/ask {bid_ask} S6 {fund:6} {size:4}: net {r['net']:+7.1f} ann {r['ann']:+6.1f} IR {r['ir']:.2f} "
+                          f"TE {r['te']:5.1f} DD {r['maxdd']:+7.1f} cash peak {r['cash_peak']:.3f} uw {r['max_uw_share']:.2f} "
+                          f"floor days {r['days_floor_bound']} fill {r['fill']:.2f}")
+            sb.PAR["auc10_fund"] = "hybrid"
+            for size in (0.25, 0.5, 0.75, 1.0):
+                sb.PAR["auc10_size"] = size
+                sl = ("rv", "pol_dur", "auc10")
+                rows, _ = sb.run(start=START, end=END, sleeves=sl, pn=pn)
+                r = out["mix"][bid_ask][f"S1 + S5b + S6 hybrid {size}"] = _lev_stats(rows, sl)
+                print(f"bid/ask {bid_ask} mix S6 {size}: net {r['net']:+7.1f} IR {r['ir']:.2f} TE {r['te']:5.1f} DD {r['maxdd']:+7.1f}")
+            rows, _ = sb.run(start=START, end=END, sleeves=("rv", "pol_dur"), pn=pn)
+            out["mix"][bid_ask]["S1 + S5b (no S6)"] = _lev_stats(rows, ("rv", "pol_dur"))
+            for sw in (True, False):
+                pn.switch_pricing = sw
+                rows, _ = sb.run(start=START, end=END, sleeves=("rv",), pn=pn)
+                r = out["s1"][bid_ask]["switch pricing" if sw else "each leg pays"] = _lev_stats(rows, ("rv",))
+                print(f"bid/ask {bid_ask} S1 {'switch' if sw else 'legs  '}: net {r['net']:+7.1f} IR {r['ir']:.2f} cost {r['cost']:.1f}")
+            pn.switch_pricing = True
+    finally:
+        sb.PAR.clear()
+        sb.PAR.update(keep)
+        pn.tick_cost, pn.switch_pricing = None, False
+    return out
+
+
 def main():
     out = {}
+    if "--lev" in sys.argv:  # S6 leverage x execution cost x funding grid, merged into the existing results file
+        p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"
+        prev = json.loads(p.read_text()) if p.exists() else {}
+        prev["s6_leverage"] = lev_runs()
+        p.write_text(json.dumps(prev, indent=1, default=float))
+        print("wrote", p)
+        return
     if "--s6" in sys.argv:  # only the auction-sleeve runs, merged into the existing results file
         p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"
         prev = json.loads(p.read_text()) if p.exists() else {}
@@ -308,6 +396,7 @@ def main():
               f"2s10s into {e['s2s10_into_auction']:+.2f} after {e['s2s10_after_auction']:+.2f}bp; month-end {e['s2s10_month_end']:+.2f} vs "
               f"{e['s2s10_other']:+.2f}/day; gap {e['gap_min']:+.0f}..{e['gap_max']:+.0f}bp; NBP {e['nbp_start']:.2f}->{e['nbp_end']:.2f}")
     out["s6"] = s6_runs()
+    out["s6_leverage"] = lev_runs()
     out["params"], out["nbp"], out["nbp_hikes"] = sb.PAR, pn.P["nbp"], sb.NBP_HIKES
     out["cost_scale"] = pn_rc.cost_scale
     p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"
