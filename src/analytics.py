@@ -21,8 +21,37 @@ DATA = ROOT / "data"
 
 PL_HOLIDAYS = {dt.date(2025, 11, 11), dt.date(2025, 12, 24), dt.date(2025, 12, 25), dt.date(2025, 12, 26),
                dt.date(2025, 12, 31),  # no BondSpot session / settlement on 31 Dec 2025
-               dt.date(2026, 1, 1), dt.date(2026, 1, 6), dt.date(2026, 11, 11), dt.date(2026, 12, 24),
+               dt.date(2026, 1, 1), dt.date(2026, 1, 6),
+               dt.date(2026, 4, 3),  # Good Friday: no BondSpot session / settlement
+               dt.date(2026, 4, 6), dt.date(2026, 5, 1), dt.date(2026, 6, 4), dt.date(2026, 11, 11), dt.date(2026, 12, 24),
                dt.date(2026, 12, 25), dt.date(2026, 12, 26), dt.date(2027, 1, 1), dt.date(2027, 1, 6)}
+
+
+def _easter(y: int) -> dt.date:
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = divmod(b, 4)
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    mo, day = divmod(h + l_ - 7 * m + 114, 31)
+    return dt.date(y, mo, day + 1)
+
+
+def pl_session_holidays(y: int) -> set:
+    """Weekdays without a Treasury BondSpot session / Polish settlement: statutory holidays plus Good Friday,
+    Christmas Eve and New Year's Eve (no GPW/BondSpot session on those days)."""
+    ea = _easter(y)
+    days = {dt.date(y, 1, 1), dt.date(y, 1, 6), ea - dt.timedelta(days=2), ea + dt.timedelta(days=1), dt.date(y, 5, 1), dt.date(y, 5, 3),
+            ea + dt.timedelta(days=60), dt.date(y, 8, 15), dt.date(y, 11, 1), dt.date(y, 11, 11), dt.date(y, 12, 24), dt.date(y, 12, 25),
+            dt.date(y, 12, 26), dt.date(y, 12, 31)}
+    return {d for d in days if d.weekday() < 5}
+
+
+# The historical series also settle across the following New Year.
+for _y in range(2019, 2026):
+    PL_HOLIDAYS |= pl_session_holidays(_y)
 
 
 def add_bdays(d: dt.date, n: int) -> dt.date:
@@ -265,7 +294,7 @@ def build(market_file, asof: dt.date, snap=None):
     bonds, rows = [], []
     for s in static:
         b = Bond(s["ticker"], s["isin"], s["coupon"], dt.date.fromisoformat(s["maturity"]))
-        if b.maturity <= settle:
+        if b.maturity <= settle + dt.timedelta(days=7):  # redemption week: quotes are meaningless (e.g. OK0426 at 100.06)
             continue
         src, clean, ba = None, None, None
         f = fix.get(b.ticker)

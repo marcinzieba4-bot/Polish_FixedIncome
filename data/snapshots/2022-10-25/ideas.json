@@ -1,0 +1,73 @@
+{
+ "report_date": "2022-10-25",
+ "market_cutoff": "2022-10-24",
+ "funding": 6.35,
+ "wibor_6m": 7.65,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (OK0724, PS1024, PS0425)",
+   "type": "carry",
+   "instruments": [
+    "OK0724",
+    "PS1024",
+    "PS0425"
+   ],
+   "text": "OK0724: 9.08% 12M on an unchanged curve, +2.73% over repo, 170bp per duration year, breakeven 395bp.",
+   "risk": "Risk: the forwards (8.73% implied 6M WIBOR in 6M) realise or the NBP path changes; Due in the next week: MNB rate-setting meeting (25 Oct); GUS statistical bulletin incl. September unemployment (10:00) (25 Oct); ECB monetary policy decision (27 Oct); Moody's scheduled review of Poland (A2, stable) (28 Oct); BGK optional bond auction (COVID-19 Fund) (31 Oct); Euro area HICP (Oct flash) (31 Oct)."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell PS0425, buy DS0725",
+   "type": "rv_switch",
+   "instruments": [
+    "PS0425",
+    "DS0725"
+   ],
+   "text": "+20bp of yield at similar duration (2.28 → 2.43); 19bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (DS1030, ASW +77bp)",
+   "type": "asw_long",
+   "instruments": [
+    "DS1030"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 207bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. PM Morawiecki: the government has 30-35% of next year's borrowing needs prefinanced and will sell bonds when market conditions are best; cancelling issues amid global market turbulence is entirely normal (24 Oct). PFR CEO Borys: one priority is to keep zloty liquidity as low as possible to hold the exchange rate; financing will be hard to obtain in the financial system over the next 12 months; KPO and EU funds matter mainly for funding the current account (24 Oct). Moody's is scheduled to review Poland's rating on Friday 28 Oct (A2, stable outlook, affirmed in April); Santander expects A2 to be kept and watches for any reference to EU cohesion-fund risks (24 Oct)."
+  },
+  {
+   "status": "go",
+   "idea": "No-duration spread: WZ0524",
+   "type": "floater",
+   "instruments": [
+    "WZ0524"
+   ],
+   "text": "DM +135bp over WIBOR, 91bp per spread-duration year, +110bp vs same-maturity fixed ASW; 12M carry vs repo +2.65%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~1.5)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0823",
+   "type": "linker",
+   "instruments": [
+    "IZ0823",
+    "DS1023"
+   ],
+   "text": "Breakeven 9.33%. In the central CPI scenario it trails the nominal neighbour by 7.45 percentage points over 12M. Annual CPI needed to match ≈11.1%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈6.80% vs 1Y POLGB 8.08% (−128bp); sub-1Y POLGBs 7.04-8.10%.",
+   "risk": "Hedge from Covered interest parity on 1Y rates: WIBOR (2022-10-24), EURIBOR (2022-10-24), US Treasury (2022-10-24).; verify live forward points before executing."
+  }
+ ]
+}

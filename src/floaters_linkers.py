@@ -113,7 +113,7 @@ def main(asof: dt.date, snap=None):
         T = json.loads((snap / "floaters.json").read_text())
         FLOATERS = {k: (v["maturity"], tuple(v["months"]), v["coupon"], v["period_start"], v.get("outstanding_bn")) for k, v in T["floaters"].items()}
         LINKERS = {k: (v["maturity"], v["real_coupon"], v.get("outstanding_bn")) for k, v in T["linkers"].items()}
-        POLSTR_BASIS, NZ_RUNNING = T["polstr_basis"], T["nz_running"]
+        POLSTR_BASIS, NZ_RUNNING = T.get("polstr_basis"), T.get("nz_running")  # None in years without POLSTR/NZ
         basis_note = T.get("basis_note", basis_note)
         cpi_sc = T.get("cpi_scenarios", cpi_sc)
         A = json.loads((snap / "analytics.json").read_text())
@@ -144,10 +144,13 @@ def main(asof: dt.date, snap=None):
             return (q["bid"] + q["ask"]) / 2, f"mid {mk['quotes_date']}", q["ask"] - q["bid"]
         return None, None, None
 
+    # years without POLSTR (2021): a WZ line that has left the BondSpot fixing is not priced from session mids
+    # (its DM is meaningless near redemption); the 2026 series keeps its mid fallback ("fixing_only" overrides)
+    fixing_only = (T.get("fixing_only", T.get("polstr_basis") is None)) if snap else False
     fl = []
     for tk, (mat, months, cpn, start, out_bn) in FLOATERS.items():
         clean, src, ba = px(tk)
-        if clean is None:
+        if clean is None or (fixing_only and src != "fixing"):
             continue
         basis = POLSTR_BASIS if tk.startswith("NZ") else 0.0
         ai = accrued_floater(tk, settle)
@@ -186,11 +189,24 @@ def main(asof: dt.date, snap=None):
         be = ((1 + n / 100) / (1 + ry / 100) - 1) * 100
         # nearest nominal for the 12M comparison
         near = min(fixed, key=lambda x: abs(x["ttm"] - T))
-        real_carry = (b.clean_from_yield(ry / 100, add_months(settle, 12)) - clean + rc) / (clean + b.accrued(settle)) * 100
-        sc = {k: real_carry + v for k, v in cpi_sc.items()}
+        horizon = add_months(settle, 12)
+        dirty = clean + b.accrued(settle)
+        if b.maturity <= horizon:
+            # At redemption the real principal and coupon are paid; assume zero
+            # reinvestment thereafter. Inflation exposure ends at redemption.
+            payoff = sum(amount for _, _, amount in b.flows(settle))
+            real_carry = (payoff / dirty - 1) * 100
+            exposure = (b.maturity - settle).days / (horizon - settle).days
+        else:
+            real_carry = (b.clean_from_yield(ry / 100, horizon) - clean + rc) / dirty * 100
+            exposure = 1.0
+        sc = {k: real_carry + ((1 + v / 100) ** exposure - 1) * 100 for k, v in cpi_sc.items()}
+        realized_cpi_needed = near["h12"]["total"] - real_carry
+        annual_cpi_needed = ((1 + realized_cpi_needed / 100) ** (1 / exposure) - 1) * 100
         lk.append(dict(ticker=tk, maturity=mat, ttm=T, real_coupon=rc, clean=clean, src=src, bid_ask=ba, outstanding_bn=out_bn,
                        real_yield=ry, real_mod=r["mod"], nominal_fit=n, breakeven=be, nominal_peer=near["ticker"],
                        nominal_peer_12m=near["h12"]["total"], real_carry_12m=real_carry, total_12m=sc,
+                       cpi_needed_12m=annual_cpi_needed, inflation_exposure_years=exposure,
                        vs_nominal_12m={k: v - near["h12"]["total"] for k, v in sc.items()},
                        be_bid_ask_bp=(ba / r["mod"] * 100) if ba else None))
 

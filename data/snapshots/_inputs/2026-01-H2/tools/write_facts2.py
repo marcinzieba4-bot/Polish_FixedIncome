@@ -177,8 +177,8 @@ for R in DAYS:
     if R == '2026-01-30':
         tk[2] += " BGK also sold PLN 1bn of FWA0931 for the Armed Forces Support Fund on 29 Jan."
     au = {"MoF auctions & switch results": dict(as_of=("28 Jan 2026 auction + additional sale" if ge(R, '2026-01-29') else "22 Jan 2026 auction + additional sale" if ge(R, '2026-01-23') else "9 Jan 2026 auction; 16 Jan T-bills" if ge(R, '2026-01-19') else "9 Jan 2026 auction"),
-                                            published=("28 Jan 2026" if ge(R, '2026-01-29') else "22 Jan 2026" if ge(R, '2026-01-23') else "9-16 Jan 2026"),
-                                            source="MoF wholesale-bond database (only rows whose release on the day is confirmed by PAP); MoF/PAP communiques", note="No new series, switch or buyback in 15-29 Jan."),
+                                            published=("28 Jan 2026" if ge(R, '2026-01-29') else "22 Jan 2026" if ge(R, '2026-01-23') else "9-15 Jan 2026" if R == '2026-01-16' else "9-16 Jan 2026"),
+                                            source="MoF wholesale-bond database (only rows whose release on the day is confirmed by PAP); MoF/PAP communiques", note=("No new series, switch or buyback on 15 Jan." if R == '2026-01-16' else f"No new series, switch or buyback in 15-{int(R[8:]) - 1} Jan.")),
           "NBP rates, MPC comments, 2026 MPC schedule": dict(as_of="14 Jan 2026 decision; comments to " + WIN[R], published="<= " + WIN[R].split('-')[-1] if '-' in WIN[R] else "<= " + WIN[R], source="NBP/MPC, Bloomberg/PAP interviews", note=""),
           "Bank views": dict(as_of=f"to {WIN[R]}", published=f"<= {WIN[R].split('-')[-1] if '-' in WIN[R] else WIN[R]}", source="PKO, Erste/Santander, Millennium, ING, Pekao, mBank, Deutsche Bank Polska, Credit Agricole, BNP, BPS; PAP", note="Only commentary published by the info cut-off.")}
     if ge(R, '2026-01-29'):

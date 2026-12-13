@@ -1,0 +1,125 @@
+{
+ "_source": "GPW Benchmark 'TBSP.Index (Komunikat)' for the periodic change of 29 Oct 2021 (portfolio after the change, holdings as of 26 Oct 2021; published 27 Oct 2021 - communique page 27.10.2021 (cmn_id=1631), attachment Portfel_TBSP.Index_2021_10_27.pdf CreationDate 27 Oct 11:39:50 CEST (Excel export, 1 page: portfolio table only - no statistics page, so official ytm/duration/maturity/coupon/value are null and n is the count of bonds in the table), HTTP Last-Modified 27 Oct 17:27:33 CEST). Communique text: 'zmiana liczby obligacji serii: OK0423, OK0722, PS1026, WS0922'. Changes vs the 30 Sep 2021 portfolio (own parse of 2021_09_28_3_Portfel_TBSP_Index.pdf): no entries or exits (TBSP.Index now 16 bonds); unit changes: PS1026 +1,370,620 to 31,163,098, OK0722 -139,440 to 27,103,844, WS0922 -1,101,800 to 21,427,265, OK0423 +400,000 to 21,855,179. Units are as printed by GPWB (not reconciled with the MoF database here). TBSP.Index was the only Treasury bond index GPW Benchmark published at the time (no 1-3Y/1-4Y sub-indices).",
+ "source_url": "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfel_TBSP.Index_2021_10_27.pdf",
+ "published": "2021-10-27",
+ "published_time": "17:27 CEST",
+ "published_basis": "Communique page date 2021-10-27 (page shows no time); time = HTTP Last-Modified of the attached PDF (17:27:33 CEST; upper bound per the project convention); the PDF CreationDate 11:39:50 CEST is the earliest the content existed. No PAP/ESPI copy checked.",
+ "effective": "2021-10-29",
+ "next_rebalance": "2021-11-30",
+ "official_stats_asof": null,
+ "indices": {
+  "TBSP-R1Y3Y": {
+   "label": "TBSP 1-3Y bucket (replica)",
+   "replica": true,
+   "window": [
+    1,
+    3
+   ],
+   "rule": "Rule-based replica, not a published index: TBSP.Index constituents with 1-3 years to maturity at the 29 Oct 2021 change, TBSP units",
+   "official": {
+    "ytm": null,
+    "mac_dur": null,
+    "mod_dur": null,
+    "maturity": null,
+    "coupon": null,
+    "n": null,
+    "value_mln": null
+   },
+   "units": {
+    "PS1024": 33759090,
+    "PS0123": 32685378,
+    "PS0424": 32053130,
+    "DS1023": 26786861,
+    "OK0423": 21855179
+   }
+  },
+  "TBSP-R1Y4Y": {
+   "label": "TBSP 1-4Y bucket (replica)",
+   "replica": true,
+   "window": [
+    1,
+    4
+   ],
+   "rule": "Rule-based replica, not a published index: TBSP.Index constituents with 1-4 years to maturity at the 29 Oct 2021 change, TBSP units",
+   "official": {
+    "ytm": null,
+    "mac_dur": null,
+    "mod_dur": null,
+    "maturity": null,
+    "coupon": null,
+    "n": null,
+    "value_mln": null
+   },
+   "units": {
+    "DS0725": 38428531,
+    "PS1024": 33759090,
+    "PS0123": 32685378,
+    "PS0424": 32053130,
+    "DS1023": 26786861,
+    "PS0425": 28664203,
+    "OK0423": 21855179
+   }
+  },
+  "TBSP.Index": {
+   "label": "TBSP.Index",
+   "rule": "Fixed-rate and zero-coupon POLGBs on Treasury BondSpot Poland (broad market): entry when a TBSP.Price 2nd-session fixing exists on the holdings date and nominal outstanding > PLN 5bn; exit when the 6-month residual-maturity period starts in the following calendar month; units = number of bonds (PLN 1,000 face) outstanding on the holdings date (Regulamin TBSP.Index, version in force from 30 Apr 2020, pt 4.4.2)",
+   "official": {
+    "ytm": null,
+    "mac_dur": null,
+    "mod_dur": null,
+    "maturity": null,
+    "coupon": null,
+    "n": 16,
+    "value_mln": null
+   },
+   "units": {
+    "DS1029": 47343374,
+    "DS0726": 46304794,
+    "DS0725": 38428531,
+    "WS0428": 35207558,
+    "PS1024": 33759090,
+    "PS0123": 32685378,
+    "PS0424": 32053130,
+    "DS0727": 31971360,
+    "DS1030": 33329746,
+    "PS1026": 31163098,
+    "DS1023": 26786861,
+    "PS0425": 28664203,
+    "OK0722": 27103844,
+    "WS0922": 21427265,
+    "OK0423": 21855179,
+    "WS0429": 8680338
+   }
+  }
+ },
+ "changes_vs_2021-09-30": {
+  "TBSP.Index": {
+   "enter": [],
+   "leave": [],
+   "unit_changes": {
+    "PS1026": {
+     "sep": 29792478,
+     "oct": 31163098,
+     "diff": 1370620
+    },
+    "OK0722": {
+     "sep": 27243284,
+     "oct": 27103844,
+     "diff": -139440
+    },
+    "WS0922": {
+     "sep": 22529065,
+     "oct": 21427265,
+     "diff": -1101800
+    },
+    "OK0423": {
+     "sep": 21455179,
+     "oct": 21855179,
+     "diff": 400000
+    }
+   }
+  }
+ },
+ "next_rebalance_note": "2021-11-30 = last session of Nov 2021 (Regulamin pt 4.4.3-4.4.4: changes take effect from the first trading day of the month, holdings as of the 3rd trading day before the month starts, published at least 2 trading days before)",
+ "_selected": "index_portfolios_2021-10-29.json: periodic change effective 2021-10-29 (latest effective <= 2021-11-29)"
+}

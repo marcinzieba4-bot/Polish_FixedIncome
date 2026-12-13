@@ -41,8 +41,8 @@ def main():
     snap = pathlib.Path(sys.argv[sys.argv.index("--snap") + 1]) if "--snap" in sys.argv else None
     if "--xlsm" in sys.argv:
         ops = extract_ops(sys.argv[sys.argv.index("--xlsm") + 1])
-    elif snap:
-        ops = json.loads((snap / "mof_operations_2025H2.json").read_text())
+    elif snap:  # generic name first, the 2026 series keeps the old one
+        ops = json.loads(next(snap / n for n in ("mof_operations.json", "mof_operations_2025H2.json") if (snap / n).exists()).read_text())
     else:
         ops = json.loads((ROOT / "data" / "market" / "mof_operations_2026.json").read_text())
     h = json.loads(((snap / "fixing_history.json") if snap else (ROOT / "data" / "market" / "fixing_history.json")).read_text())

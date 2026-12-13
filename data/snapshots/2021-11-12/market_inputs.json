@@ -1,0 +1,46 @@
+{
+ "asof": "2021-11-10",
+ "policy": {
+  "nbp_reference": 1.25,
+  "nbp_deposit": 0.75,
+  "nbp_lombard": 1.75,
+  "last_change": "3 Nov 2021 (+75bp to 1.25%, eff. 4 Nov); 6 Oct +40bp",
+  "next_mpc": "2021-12-08"
+ },
+ "money_market": {
+  "wibor_1m": 1.33,
+  "wibor_3m": 1.58,
+  "wibor_6m": 1.88,
+  "wibor_1y": 2.26,
+  "wibor_on": 0.94,
+  "overnight_label": "WIBOR O/N 0.94",
+  "funding_rate": 0.75,
+  "repo_special_on": 0.75,
+  "repo_gc": null,
+  "repo_label": "special 0.75, term 0.75-0.90, no GC trade",
+  "source": "WIBOR fixings of 10 Nov 2021 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 10 Nov 2021. Funding = nominal-weighted special repo starting within one day, <= 3 days (0.75%)."
+ },
+ "irs": {
+  "pillars": {
+   "1": 2.63,
+   "2": 2.91,
+   "3": 3.0,
+   "4": 2.99,
+   "5": 2.96,
+   "8": 2.88,
+   "10": 2.9
+  },
+  "asof": "10 Nov 2021 close",
+  "source": "PLN IRS vs 6M WIBOR at the 10 Nov 2021 close: LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 10 Nov 2021, archived at erste.pl (no Santander issue on 12 Nov, the morning after the 11 Nov holiday: the 9 Nov closes from the 10 Nov daily, the last table published before the report, are carried; 10 Nov levels are not available point-in-time; CDS, spread and EUR/PLN close not used) (table headed 09.11.2021 (STALE: 9 Nov levels); only the 10 Nov 2021 levels are used). Bid side (Santander footnote: interbank buy rates at the end of the day), so roughly 1-2bp below mid. 7Y not published. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 10 Nov 2021 close (LSEG bid via the Santander daily), WIBOR fixings 10 Nov 2021"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": 1.645,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 10 Nov 2021; front end anchored at a 3M zero of 1.65% = average of sub-1Y fixed POLGB yields (PS0422 1.50%, OK0722 1.79%)."
+ },
+ "macro": {}
+}

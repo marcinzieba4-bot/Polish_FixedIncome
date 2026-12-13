@@ -1,0 +1,926 @@
+{
+ "report_date": "2021-11-17",
+ "market_cutoff": "2021-11-16",
+ "info_cutoff": "2021-11-16",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.97,
+  "tn": 1.09,
+  "sw": 1.25,
+  "1m": 1.4,
+  "3m": 1.64,
+  "6m": 1.97,
+  "1y": 2.37,
+  "wibid": {
+   "on": 0.68,
+   "tn": 0.79,
+   "sw": 1.05,
+   "1m": 1.2,
+   "3m": 1.44,
+   "6m": 1.77
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf",
+  "src_row_date": "2021-11-16",
+  "src_fetched": "2026-12-08",
+  "source_label": "GPW Benchmark WIBOR/WIBID reference rates (2021 annual table), cross-checked with the Santander daily"
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 2.76,
+   "2": 3.02,
+   "3": 3.11,
+   "4": 3.1,
+   "5": 3.07,
+   "7": null,
+   "8": 2.95,
+   "10": 2.93
+  },
+  "header": "16.11.2021",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 17 Nov 2021, archived at erste.pl",
+  "published": "read from the Santander Codziennik of 17 Nov 2021 (table headed 16.11.2021)",
+  "short": "LSEG bid via the Santander daily",
+  "missing_note": "7Y not published.",
+  "side_note": "Bid side (Santander footnote: interbank buy rates at the end of the day), so roughly 1-2bp below mid.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not published."
+ },
+ "fra": {
+  "1x4": 2.32,
+  "3x6": 2.92,
+  "6x9": 3.2,
+  "9x12": 3.22,
+  "3x9": 3.15,
+  "6x12": 3.31
+ },
+ "cds5y": 52,
+ "pl_bund_10y": 324,
+ "euribor": {
+  "1m": -0.563,
+  "3m": -0.558,
+  "6m": -0.53,
+  "12m": -0.484,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 3.17,
+  "6m": 3.43,
+  "1y": 3.7,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-11-16",
+  "3m": 2.26,
+  "6m": 2.49,
+  "12m": 2.79,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.6652,
+  "usd": 4.1061,
+  "chf": 4.4285,
+  "table": "221/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-10-25/2021-11-30/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 94.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-05"
+  },
+  "FPC0630": {
+   "close": 89.74,
+   "vol": 4,
+   "traded": true,
+   "last_trade_date": "2021-11-16"
+  },
+  "FPC0725": {
+   "close": 93.0,
+   "vol": 1248,
+   "traded": true,
+   "last_trade_date": "2021-11-16"
+  },
+  "FPC0733": {
+   "close": 89.02,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-15"
+  },
+  "FPC1140": {
+   "close": 87.49,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-12"
+  },
+  "FPC0328": {
+   "close": 91.0,
+   "vol": 128,
+   "traded": true,
+   "last_trade_date": "2021-11-16"
+  },
+  "FPC0631": {
+   "close": 97.88,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-10"
+  },
+  "PFR0324": {
+   "close": 102.19,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2020-08-04"
+  },
+  "PFR0325": {
+   "close": 99.2,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-10-07"
+  },
+  "PFR0925": {
+   "close": 96.73,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-10-22"
+  },
+  "PFR0627": {
+   "close": 99.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "PFR0330": {
+   "close": 97.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-06"
+  },
+  "PFR0927": {
+   "close": 99.89,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-16"
+  },
+  "PF10927": {
+   "close": 99.29,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-16"
+  },
+  "PFR0827": {
+   "close": 99.87,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-11-16"
+  }
+ },
+ "pap": {
+  "date": "16 Nov 2021 closes (PAP/Bloomberg table published 2021-11-17 06:50; US = US Treasury 16 Nov 2021 curve; live US/Japan quotes excluded)",
+  "source": "PAP/Bloomberg 'Rentowności obligacji wybranych państw' table on strefainwestorow.pl (morning of the report); US from the US Treasury curve",
+  "audit_note": "Only closes dated the cut-off day; rows printed live on the report morning are excluded; stale holiday rows are kept as printed and flagged in the research notes.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20211117/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     2.84,
+     3.06,
+     2.78,
+     1.63,
+     0.4,
+     0.02
+    ],
+    "5Y": [
+     3.02,
+     3.12,
+     2.85,
+     2.16,
+     1.08,
+     0.43
+    ],
+    "10Y": [
+     2.94,
+     2.96,
+     2.86,
+     2.59,
+     1.73,
+     1.2
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     3.36,
+     3.35,
+     2.77,
+     2.53,
+     1.95,
+     1.03
+    ],
+    "5Y": [
+     3.66,
+     3.58,
+     3.31,
+     3.04,
+     2.15,
+     1.49
+    ],
+    "10Y": [
+     3.94,
+     3.87,
+     3.9,
+     3.69,
+     2.82,
+     2.11
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     3.3,
+     3.26,
+     3.26,
+     2.48,
+     1.74,
+     0.02
+    ],
+    "5Y": [
+     3.02,
+     2.99,
+     2.93,
+     2.49,
+     1.87,
+     0.7
+    ],
+    "10Y": [
+     2.7,
+     2.69,
+     2.67,
+     2.43,
+     1.86,
+     1.19
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     17.09,
+     16.96,
+     16.96,
+     17.78,
+     17.97,
+     13.53
+    ],
+    "5Y": [
+     18.92,
+     18.69,
+     18.52,
+     19.04,
+     17.12,
+     12.26
+    ],
+    "10Y": [
+     18.78,
+     18.63,
+     18.35,
+     19.05,
+     16.68,
+     12.8
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.66,
+     -0.63,
+     -0.63,
+     -0.63,
+     -0.62,
+     -0.62
+    ],
+    "5Y": [
+     -0.4,
+     -0.39,
+     -0.49,
+     -0.39,
+     -0.57,
+     -0.57
+    ],
+    "10Y": [
+     0.21,
+     0.2,
+     0.13,
+     0.2,
+     -0.08,
+     -0.23
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.26,
+     -0.23,
+     -0.33,
+     -0.48,
+     -0.49,
+     -0.38
+    ],
+    "5Y": [
+     0.19,
+     0.22,
+     0.08,
+     0.08,
+     -0.1,
+     0.07
+    ],
+    "10Y": [
+     0.97,
+     1.0,
+     0.84,
+     0.87,
+     0.57,
+     0.65
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.76,
+     -0.75,
+     -0.77,
+     -0.76,
+     -0.68,
+     -0.62
+    ],
+    "5Y": [
+     -0.33,
+     -0.31,
+     -0.39,
+     -0.39,
+     -0.54,
+     -0.4
+    ],
+    "10Y": [
+     0.38,
+     0.4,
+     0.3,
+     0.35,
+     0.12,
+     0.08
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.61,
+     -0.61,
+     -0.67,
+     -0.59,
+     -0.61,
+     -0.57
+    ],
+    "5Y": [
+     -0.25,
+     -0.21,
+     -0.3,
+     -0.29,
+     -0.42,
+     -0.36
+    ],
+    "10Y": [
+     0.48,
+     0.51,
+     0.38,
+     0.46,
+     0.22,
+     0.1
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.73,
+     -0.69,
+     -0.74,
+     -0.68,
+     -0.74,
+     -0.72
+    ],
+    "5Y": [
+     -0.56,
+     -0.52,
+     -0.59,
+     -0.52,
+     -0.73,
+     -0.73
+    ],
+    "10Y": [
+     -0.24,
+     -0.23,
+     -0.3,
+     -0.17,
+     -0.47,
+     -0.55
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.79,
+     -0.76,
+     -0.74,
+     -0.68,
+     -0.7,
+     -0.66
+    ],
+    "5Y": [
+     -0.35,
+     -0.31,
+     -0.4,
+     -0.31,
+     -0.51,
+     -0.65
+    ],
+    "10Y": [
+     0.11,
+     0.13,
+     0.04,
+     0.17,
+     -0.12,
+     -0.31
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.61,
+     0.57,
+     0.45,
+     0.58,
+     0.14,
+     -0.03
+    ],
+    "5Y": [
+     0.76,
+     0.71,
+     0.6,
+     0.77,
+     0.3,
+     0.02
+    ],
+    "10Y": [
+     0.99,
+     0.96,
+     0.82,
+     1.11,
+     0.57,
+     0.35
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.54,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     1.27,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.63,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "published": "2021-11-17 06:50"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20211116/dzien-na-fxfi-eurpln-znow-moze-testowac-467-rentownosci-w-trendzie-wzrostowym",
+  "time": "2021-11-16 17:03",
+  "quote_time": "16:39",
+  "y2": 2.809,
+  "y5": 2.99,
+  "y10": 2.92,
+  "bonds": {
+   "DS1023": 2.809,
+   "PS1026": 2.99,
+   "DS0432": 2.92
+  },
+  "eurpln": 4.644,
+  "usdpln": 4.0914,
+  "note": "Quotes 16:39 (published 17:03); 2 FX/FI pieces on C (09:39, 17:03); the next piece (17.11 09:30) uses \"wtorek 16.39\" as its previous-session column. y2 = DS1023, y5 = PS1026, y10 = DS0432: the 2Y/5Y/10Y benchmarks of the 2021 PAP FX/FI table (every piece read, 16 Nov - 1 Dec). bonds carries these 2021 tickers (the 2026 keys OK0128/PS0131/DS1035 did not exist). Bloomberg PL C close minus this quote +3/+3/+2bp; Santander EUR/PLN close 4.6495 (+55 pips vs this quote; the quote lies inside the Santander session min-max 4.6388-4.6672)"
+ },
+ "policy": {
+  "nbp_reference": 1.25,
+  "nbp_deposit": 0.75,
+  "nbp_lombard": 1.75,
+  "last_change": "3 Nov 2021 (+75bp to 1.25%, eff. 4 Nov); 6 Oct +40bp",
+  "next_mpc": "2021-12-08"
+ },
+ "quasi_takeaways": [
+  "<b>FPC fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+  "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). For buy-and-hold books the guarantee makes the pickup attractive; liquidity is the cost.",
+  "<b>Supply:</b> BGK sold PLN 304.5m of FPC on 8 Nov (FPC1140 at 3.601%) plus 8m additional.",
+  "<b>Use the primary market, not Catalyst:</b> trades are small retail lots and most PFR lines go weeks without a print."
+ ],
+ "audit_updates": {
+  "MoF auctions & switch results": {
+   "as_of": "4 Nov 2021 switch",
+   "published": "auction days",
+   "source": "MoF wholesale-bond database (rows whose same-day release ISBnews/PAP confirms: 4 Nov 13:43, 25 Nov 12:27); MoF/PAP communiques",
+   "note": "November plan (29 Oct): switches on 4 and 25 Nov, no sales, no T-bills. MoF offers are used only from their first dated mention."
+  },
+  "NBP rates, MPC comments, 2021 MPC schedule": {
+   "as_of": "3 Nov 2021 decision (+75bp); comments to 16 Nov",
+   "published": "<= 16 Nov",
+   "source": "NBP/MPC; PAP/ISBnews/Bloomberg/press interviews (first dated mention)",
+   "note": ""
+  },
+  "NBP asset purchases": {
+   "as_of": "November schedule (29 Oct: one operation, 17 Nov)",
+   "published": "<= 16 Nov",
+   "source": "NBP communiques via PAP/ISBnews",
+   "note": "nbp.pl not reachable; times from PAP/ISBnews (upper bounds)."
+  },
+  "Bank views": {
+   "as_of": "to 16 Nov",
+   "published": "<= 16 Nov",
+   "source": "PKO, Pekao, ING, mBank, Santander, Millennium, BOS, Credit Agricole, Citi, GS; PAP/ISBnews",
+   "note": "Only commentary published by the info cut-off."
+  },
+  "CPI, core CPI, GDP, NBP projection": {
+   "as_of": "Oct 2021 CPI final; core Oct; Q3 GDP flash; NBP November projection",
+   "published": "29 Oct (flash), 3/8 Nov (projection), 12 Nov (GDP), 15 Nov (final CPI), 16 Nov (core)",
+   "source": "GUS, NBP",
+   "note": ""
+  },
+  "Ratings & 2021 review calendar": {
+   "as_of": "to 16 Nov",
+   "published": "agency releases",
+   "source": "S&P, Fitch, Moody's; MoF; PAP",
+   "note": "Moody's A2 stable (no update 29 Oct; 2 Nov report: institutional erosion and EU tensions challenge the rating); S&P A- stable, Fitch A- stable."
+  },
+  "Central banks (ECB, Fed, BoE, CNB, MNB, BNR), peer CPI": {
+   "as_of": "decisions and prints published by 16 Nov",
+   "published": "release dates",
+   "source": "ECB, Fed, BoE, CNB, MNB, NBR; Eurostat, BLS, ONS, CZSO, KSH, INS; pricing via CME FedWatch, Reuters, Trading Economics",
+   "note": "Market pricing quoted with its own date."
+  },
+  "Index portfolios (TBSP.Index; 1-3Y / 1-4Y replica buckets)": {
+   "as_of": "29 Oct 2021 change (holdings 26 Oct)",
+   "published": "27 Oct 2021 (17:27)",
+   "source": "GPW Benchmark TBSP.Index 'Portfel' communique",
+   "note": "Units-only change (16 bonds); no statistics in the 2021 communique; 1-3Y / 1-4Y buckets are rule-based replicas, not published indices."
+  }
+ },
+ "new_facts_audit": {
+  "input": "New facts 16 Nov 2021",
+  "as_of": "16 Nov",
+  "published": "16 Nov",
+  "source": "PAP feed (strefainwestorow.pl), ISBnews (inwestycje.pl), MoF, NBP, GUS, BGK, GPW Benchmark, Eurostat, BLS, ONS, Trading Economics, Reuters, ECB/Fed/BoE/CNB/MNB/NBR, rating agencies, bank research",
+  "note": "Facts placed in the window they were first published; PAP/ISBnews times are upper bounds."
+ },
+ "facts": {
+  "policy": {
+   "nbp_reference": 1.25,
+   "next_mpc_label": "MPC next: 8 Dec",
+   "pricing_text": "FRAs at the 16 Nov close (1x4 2.32, 3x6 2.92, 6x9 3.20, 9x12 3.22 vs WIBOR 3M 1.64) price roughly 160bp of NBP hikes within 12 months. The MPC hiked 75bp on 3 Nov (reference 1.25%, lombard 1.75%, deposit 0.75%, rediscount 1.30%; eff. 4 Nov) against a 50bp consensus; the 50% projection bands put 2022 CPI at 5.1-6.5% and 2023 at 2.7-4.6%; Inflation Report (8 Nov): central CPI 4.9% / 5.8% / 3.6% (2021-23), peak ~7% in Q1 2022; Glapiński (3 Nov): 'whatever is necessary' to bring CPI back to target within two years, a December hike more likely than not, asset purchases practically stopped. Gatnar (16 Nov): two more ~50bp hikes by January; Zubelewicz: 3% would cut expectations; Kropiwnicki undecided; Santander now expects +50bp in December. October CPI 6.8% (final, 15 Nov; +1.1% m/m); core 4.5% (16 Nov), a 20-year high.",
+   "risk_text": "Core CPI 4.5% (20-year high) while the short end rallied; risks: EUR/PLN near its March high (4.67), the 17 Nov NBP purchase, October data (19-23 Nov)."
+  },
+  "macro": {
+   "cpi": {
+    "v": 6.8,
+    "m": "Oct (GUS final, 15 Nov; +1.1% m/m); core 4.5%"
+   },
+   "projection_text": "NBP November Inflation Report (8 Nov): central CPI 4.9% / 5.8% / 3.6% (2021-23), GDP 5.3% / 4.9% / 4.9%, CPI peak ~7.0% in Q1 2022, back in the band in Q2 2023; Q3 GDP flash 5.1% y/y (+2.1% q/q; 4.8% expected, 12 Nov); EC autumn forecast (11 Nov): GDP 4.9% / 5.2% / 4.4%, HICP 5.0% / 5.2% / 2.6%.",
+   "fiscal_text": "Amended 2021 budget deficit cap PLN 40.5bn; state budget surplus PLN 47.6bn after September (27 Oct); 2022 draft deficit cap PLN 30.9bn; 2020 GG deficit 7.1% of GDP, debt 57.4% (EDP, 21 Oct); Q2 GG deficit 0.2% of GDP (3 Nov); MPC budget opinion (8 Nov): GG deficit below 3% of GDP in 2022; the government announced an anti-inflation shield 'within days'.",
+   "fiscal_risk_text": "accounts PLN 158.0bn at end-October, domestic marketable debt PLN 753.6bn (MoF, 5 Nov); Q4: switches only, no sale auctions or T-bills; 4 Nov switch: PLN 2.05bn sold (demand 3.15bn; WZ1126 1,438m at 99.20, WZ1131 386m at 98.37, DS0432 148m at 3.096%, PS1026 83m at 2.803%) vs 1.95bn bought back (WS0922 1,282m, PS0422 524m, OK0722 146m), net +0.10bn; CJEU fine EUR 1m/day (27 Oct), KPO not approved. Moody's A2 stable (no update 29 Oct; 2 Nov report: institutional erosion and EU tensions challenge the rating); S&P A- stable, Fitch A- stable.",
+   "backdrop_text": "The NBP hiked 75bp to 1.25% on 3 Nov; October CPI 6.8% y/y; Q3 GDP 5.1% y/y (flash). Ratings: S&P A- stable, Fitch A- stable, Moody's A2 stable. core CPI 4.5% y/y as expected (20-year high; ex-administered 6.5%). Gatnar wants 2x50bp by January; Zubelewicz sees 3% as the rate that cuts expectations; Kropiwnicki undecided; Glapinski: data-dependent, no declarations. Santander now expects +50bp in December. SPW rallied 10-20bp at the short end/belly from ~3.1% (PS1026 2.99%, DS0432 2.92%); EUR/PLN 4.644, near the March high 4.67. Belarus border clashes at Kuznica. Abroad: US retail sales +1.7% (1.4% exp.), IP +1.6%; Bullard: speed up the taper; DXY >95.7, a July-2020 high; ECB fix 1.1368. UK jobless 4.3%, gilt 10Y toward 1% on December BoE bets. MNB +30bp to 2.10%. EZ Q3 GDP 2.2% q/q; IT CPI 3.0%. Lira record low. Brent <$82. DAX/CAC records, S&P +0.39% to 4,700.9. Closes: UST10 1.63%, Bund10 -0.29% (Treasury/Bundesbank curves)."
+  },
+  "calendar": {
+   "plan_text": "MoF November plan (29 Oct): no sale auctions and no T-bills; switch auctions on 4 Nov (sells OK0724, PS1026, WZ1126, WZ1131, DS0432; buys back PS0422, OK0722, WS0922) and 25 Nov (same sales, also buys back WZ1122). Q4 plan (30 Sep): five switches, no sales. 4 Nov switch: PLN 2.05bn sold (demand 3.15bn; WZ1126 1,438m at 99.20, WZ1131 386m at 98.37, DS0432 148m at 3.096%, PS1026 83m at 2.803%) vs 1.95bn bought back (WS0922 1,282m, PS0422 524m, OK0722 146m), net +0.10bn. BGK sold PLN 304.5m of FPC on 8 Nov (FPC1140 at 3.601%) plus 8m additional.",
+   "timing_text": "The 2020-21 rally pattern (auction-day close the cheapest point) does not apply in Q4 2021: there are no sale auctions, only switches that buy back 2022 lines, so net supply is small. Remaining November switches: 25 Nov. Next MPC 8 Dec: a further hike is the consensus, its size debated.",
+   "events": [
+    {
+     "date": "2021-11-17",
+     "type": "NBP",
+     "title": "NBP structural purchase operation (POLGB / guaranteed bonds)",
+     "note": "The only one in November; seen small.",
+     "source_date": "NBP schedule, 29 Oct"
+    },
+    {
+     "date": "2021-11-17",
+     "type": "Data",
+     "title": "UK CPI, euro-area final HICP (October)",
+     "note": "",
+     "source_date": "ONS/Eurostat calendars"
+    },
+    {
+     "date": "2021-11-19",
+     "type": "Data",
+     "title": "GUS October wages and employment",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-22",
+     "type": "Data",
+     "title": "GUS October industry and PPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-23",
+     "type": "Data",
+     "title": "GUS October retail sales and construction",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-24",
+     "type": "CB",
+     "title": "FOMC minutes; US PCE",
+     "note": "",
+     "source_date": "Fed/BEA calendars"
+    },
+    {
+     "date": "2021-11-25",
+     "type": "Auction",
+     "title": "MoF switch auction",
+     "note": "Sells OK0724, PS1026, WZ1126, WZ1131, DS0432; buys back PS0422, OK0722, WS0922, WZ1122.",
+     "source_date": "MoF November plan, 29 Oct"
+    },
+    {
+     "date": "2021-11-25",
+     "type": "Floater",
+     "title": "WZ May/Nov lines: new coupon period starts",
+     "note": "MoF rate notice due a few days before.",
+     "source_date": "bond terms"
+    },
+    {
+     "date": "2021-11-30",
+     "type": "GUS",
+     "title": "November flash CPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-11-30",
+     "type": "Index",
+     "title": "GPW Benchmark TBSP periodic change effective",
+     "note": "",
+     "source_date": "GPWB rules"
+    },
+    {
+     "date": "2021-12-08",
+     "type": "MPC",
+     "title": "MPC decision",
+     "note": "",
+     "source_date": "NBP calendar"
+    },
+    {
+     "date": "2021-12-15",
+     "type": "CB",
+     "title": "FOMC decision",
+     "note": "",
+     "source_date": "Fed calendar"
+    },
+    {
+     "date": "2021-12-16",
+     "type": "CB",
+     "title": "ECB and BoE decisions",
+     "note": "",
+     "source_date": "ECB/BoE calendars"
+    }
+   ]
+  },
+  "core_policy": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "bank": "NBP",
+     "rate": 1.25,
+     "rate_disp": "1.25",
+     "last": "hiked 3 Nov 2021 (+75bp to 1.25%)",
+     "next": "8 Dec 2021",
+     "stance": "Tightening; further hikes 'more likely than a hold'",
+     "tone": "go",
+     "pricing": "FRAs ~160bp of hikes within 12M (16 Nov close)"
+    },
+    "Euro area": {
+     "bank": "ECB depo",
+     "rate": -0.5,
+     "rate_disp": "-0.50",
+     "last": "held 28 Oct 2021 (PEPP at a moderately lower pace)",
+     "next": "16 Dec 2021",
+     "stance": "Easing; PEPP decision in December",
+     "tone": "wait",
+     "pricing": "Lagarde (15 Nov): tightening now could choke the recovery (TE, 16 Nov)"
+    },
+    "United States": {
+     "bank": "Fed",
+     "rate": 0.125,
+     "rate_disp": "0-0.25",
+     "last": "held 3 Nov 2021; taper of $15bn a month started",
+     "next": "14-15 Dec 2021",
+     "stance": "Tapering; hikes priced for mid-2022",
+     "tone": "wait",
+     "pricing": "Strong retail sales and IP strengthened the case for tightening (TE)"
+    },
+    "United Kingdom": {
+     "bank": "BoE",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 4 Nov 2021 (7-2; a hike was priced)",
+     "next": "16 Dec 2021",
+     "stance": "On hold; December in play",
+     "tone": "wait",
+     "pricing": "Labour data rekindled bets on a December BoE hike (TE, 16 Nov)"
+    },
+    "Czechia": {
+     "bank": "CNB",
+     "rate": 2.75,
+     "rate_disp": "2.75",
+     "last": "hiked 4 Nov 2021 (+125bp, 5-2)",
+     "next": "22 Dec 2021",
+     "stance": "Tightening fast",
+     "tone": "go",
+     "pricing": "not collected"
+    },
+    "Hungary": {
+     "bank": "MNB",
+     "rate": 2.1,
+     "rate_disp": "2.10",
+     "last": "hiked 16 Nov 2021 (+30bp)",
+     "next": "14 Dec 2021",
+     "stance": "Tightening in 15bp steps",
+     "tone": "go",
+     "pricing": "not collected"
+    },
+    "Romania": {
+     "bank": "BNR",
+     "rate": 1.75,
+     "rate_disp": "1.75",
+     "last": "hiked 9 Nov 2021 (+25bp; 50bp expected)",
+     "next": "Jan 2022",
+     "stance": "Tightening started",
+     "tone": "go",
+     "pricing": "not collected"
+    }
+   }
+  },
+  "core_cpi": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "v": 6.8,
+     "m": "Oct"
+    },
+    "Euro area": {
+     "v": 4.1,
+     "m": "Oct flash (core 2.1)"
+    },
+    "United States": {
+     "v": 6.2,
+     "m": "Oct (core 4.6)"
+    },
+    "United Kingdom": {
+     "v": 3.1,
+     "m": "Sep"
+    },
+    "Czechia": {
+     "v": 5.8,
+     "m": "Oct"
+    },
+    "Hungary": {
+     "v": 6.5,
+     "m": "Oct (core 4.7)"
+    },
+    "Romania": {
+     "v": 7.9,
+     "m": "Oct"
+    }
+   }
+  },
+  "core_policy_note": "Real rate = policy rate - latest CPI. Fed rate = midpoint of the range. Sources: NBP 6 Oct and 3 Nov; ECB 28 Oct; Fed 3 Nov; BoE 4 Nov; CNB 4 Nov; MNB 16 Nov; BNR 9 Nov. CPI: GUS, Eurostat, BLS, ONS, CZSO, KSH, INS releases published by the info cut-off.",
+  "core_text": "Regime: US retail sales +1.7%; DXY 16-month high (16 Nov). The NBP hiked to 1.25% on 3 Nov while FRAs price roughly 160bp of NBP hikes; the ECB held at -0.50% on 28 Oct, the Fed started tapering on 3 Nov, the BoE held at 0.10% on 4 Nov and the CNB hiked to 2.75%, the MNB is at 2.10%. Poland's 5Y CDS was 52bp and the 10Y spread to Bunds 324bp (Santander daily, 16 Nov close). Fed pricing: Strong retail sales and IP strengthened the case for tightening (TE)."
+ },
+ "mof_ops_add": [
+  {
+   "date": "2021-11-04",
+   "settle": "2021-11-08",
+   "type": "O",
+   "op": "AZ",
+   "lines": [
+    {
+     "series": "PS0422",
+     "sold": -524.465,
+     "demand": null,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "OK0722",
+     "sold": -146,
+     "demand": null,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "WS0922",
+     "sold": -1281.737,
+     "demand": null,
+     "avg_yld": null,
+     "price": null
+    }
+   ]
+  },
+  {
+   "date": "2021-11-04",
+   "settle": "2021-11-08",
+   "type": "S",
+   "op": "AZ",
+   "lines": [
+    {
+     "series": "OK0724",
+     "sold": 0,
+     "demand": 0,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "PS1026",
+     "sold": 82.597,
+     "demand": 431.257,
+     "avg_yld": 2.803,
+     "price": 88.32000000000001
+    },
+    {
+     "series": "WZ1126",
+     "sold": 1438.124,
+     "demand": 2027.862,
+     "avg_yld": null,
+     "price": 99.2
+    },
+    {
+     "series": "WZ1131",
+     "sold": 385.602,
+     "demand": 440.396,
+     "avg_yld": null,
+     "price": 98.37
+    },
+    {
+     "series": "DS0432",
+     "sold": 148.354,
+     "demand": 250.375,
+     "avg_yld": 3.096,
+     "price": 88.1
+    }
+   ]
+  },
+  {
+   "date": "2021-11-04",
+   "settle": "2021-11-08",
+   "type": "S",
+   "op": "ZG",
+   "lines": [
+    {
+     "series": "PS1026",
+     "sold": 0,
+     "demand": 0,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "WZ1126",
+     "sold": 1.2,
+     "demand": 1.2,
+     "avg_yld": null,
+     "price": 99.2
+    },
+    {
+     "series": "WZ1131",
+     "sold": 0,
+     "demand": 0,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "DS0432",
+     "sold": 0.023,
+     "demand": 0.023,
+     "avg_yld": 3.096,
+     "price": 88.1
+    }
+   ]
+  }
+ ]
+}

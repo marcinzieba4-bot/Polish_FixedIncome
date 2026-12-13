@@ -1,0 +1,46 @@
+{
+ "asof": "2021-12-23",
+ "policy": {
+  "nbp_reference": 1.75,
+  "nbp_deposit": 1.25,
+  "nbp_lombard": 2.25,
+  "last_change": "8 Dec 2021 (+50bp to 1.75%, eff. 9 Dec); earlier +75bp on 3 Nov and +40bp on 6 Oct 2021",
+  "next_mpc": "2022-01-04"
+ },
+ "money_market": {
+  "wibor_1m": 1.97,
+  "wibor_3m": 2.41,
+  "wibor_6m": 2.69,
+  "wibor_1y": 2.97,
+  "wibor_on": 1.44,
+  "overnight_label": "WIBOR O/N 1.44",
+  "funding_rate": 1.2,
+  "repo_special_on": 1.2,
+  "repo_gc": null,
+  "repo_label": "special 1.20, term 1.20, no GC trade",
+  "source": "WIBOR fixings of 23 Dec 2021 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 23 Dec 2021. Funding = nominal-weighted nearest-start, shortest special repo (start T+0, 4 days; no trade of <= 3 days) (1.20%)."
+ },
+ "irs": {
+  "pillars": {
+   "1": 3.44,
+   "2": 3.67,
+   "3": 3.65,
+   "4": 3.6,
+   "5": 3.56,
+   "8": 3.42,
+   "10": 3.39
+  },
+  "asof": "23 Dec 2021 close",
+  "source": "PLN IRS vs 6M WIBOR at the 23 Dec 2021 close: LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 23 Dec 2021, archived at erste.pl (no Santander daily has been published since 23 Dec 2021 (Christmas break) and no other bank daily with 23 Dec 2021 IRS/FRA tables was found; the tables headed 22.12.2021 are carried, so these are 22 Dec 2021 levels, not 23 Dec 2021 levels; CDS and the 10Y spread are not used) (table headed 22.12.2021 (carried); only the 23 Dec 2021 levels are used). Bid side, so roughly 1-2bp below mid. 7Y not available. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 23 Dec 2021 close (LSEG bid via the Santander daily, carried), WIBOR fixings 23 Dec 2021"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": 1.715,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 23 Dec 2021; front end anchored at a 3M zero of 1.71% = average of sub-1Y fixed POLGB yields (PS0422 1.72%, OK0722 1.71%)."
+ },
+ "macro": {}
+}

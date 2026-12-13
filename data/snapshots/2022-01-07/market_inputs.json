@@ -1,0 +1,46 @@
+{
+ "asof": "2022-01-05",
+ "policy": {
+  "nbp_reference": 2.25,
+  "nbp_deposit": 1.75,
+  "nbp_lombard": 2.75,
+  "last_change": "4 Jan 2022 (+50bp to 2.25%, eff. 5 Jan); earlier +50bp on 8 Dec, +75bp on 3 Nov and +40bp on 6 Oct 2021",
+  "next_mpc": "2022-02 (February meeting)"
+ },
+ "money_market": {
+  "wibor_1m": 2.32,
+  "wibor_3m": 2.62,
+  "wibor_6m": 2.94,
+  "wibor_1y": 3.23,
+  "wibor_on": 1.99,
+  "overnight_label": "WIBOR O/N 1.99",
+  "funding_rate": 1.75,
+  "repo_special_on": 1.75,
+  "repo_gc": null,
+  "repo_label": "special 1.75, term 1.95-1.98, no GC trade",
+  "source": "WIBOR fixings of 5 Jan 2022 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 5 Jan 2022. Funding = nominal-weighted special repo starting within one day, <= 3 days (1.75%)."
+ },
+ "irs": {
+  "pillars": {
+   "1": 3.78,
+   "2": 4.02,
+   "3": 4.0,
+   "4": 3.93,
+   "5": 3.85,
+   "8": 3.67,
+   "10": 3.64
+  },
+  "asof": "5 Jan 2022 close",
+  "source": "PLN IRS vs 6M WIBOR at the 5 Jan 2022 close: LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 5 Jan 2022, archived at erste.pl (no Santander daily was published on 6 (Epiphany) or 7 Jan 2022 and the 10 Jan daily measures its changes from 6 Jan, so no 5 Jan 2022 table exists; the tables headed 04.01.2022 are carried, so these are 4 Jan 2022 levels, not 5 Jan 2022 levels; CDS and the 10Y spread are not used) (table headed 04.01.2022 (carried); only the 5 Jan 2022 levels are used). Bid side, so roughly 1-2bp below mid. 7Y not available. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 5 Jan 2022 close (LSEG bid via the Santander daily, carried), WIBOR fixings 5 Jan 2022"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": 1.875,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 5 Jan 2022; front end anchored at a 3M zero of 1.88% = average of sub-1Y fixed POLGB yields (PS0422 1.66%, OK0722 2.09%)."
+ },
+ "macro": {}
+}

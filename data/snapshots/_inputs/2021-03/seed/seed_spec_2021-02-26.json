@@ -1,0 +1,877 @@
+{
+ "report_date": "2021-02-26",
+ "market_cutoff": "2021-02-25",
+ "info_cutoff": "2021-02-25",
+ "settlement_note": "normal T+2 (settles 2 Mar)",
+ "wibor": {
+  "on": 0.1,
+  "tn": 0.1,
+  "sw": 0.11,
+  "1m": 0.18,
+  "3m": 0.21,
+  "6m": 0.25,
+  "1y": 0.25,
+  "wibid": {
+   "on": -0.08,
+   "tn": -0.09,
+   "sw": -0.05,
+   "2w": -0.03,
+   "1m": -0.01,
+   "3m": 0.01,
+   "6m": 0.05
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf (GPW Benchmark annual table, scanned; OCR + visual check)",
+  "src_row_date": "2021-02-25",
+  "src_fetched": "2026-12-08"
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.26,
+   "2": 0.49,
+   "3": 0.68,
+   "4": 0.91,
+   "5": 1.12,
+   "7": null,
+   "8": 1.51,
+   "10": 1.7
+  },
+  "header": "25.02.2021",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 26 Feb 2021, archived at erste.pl",
+  "published": "read from the Santander Bank Polska Codziennik of 26 Feb 2021 (table headed 2/25/2021)",
+  "short": "Refinitiv bid via the Santander daily",
+  "missing_note": "7Y not available.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available."
+ },
+ "fra": {
+  "1x4": 0.22,
+  "3x6": 0.24,
+  "6x9": 0.29,
+  "9x12": 0.34,
+  "3x9": 0.3,
+  "6x12": 0.38
+ },
+ "cds5y": null,
+ "pl_bund_10y": 181,
+ "euribor": {
+  "1m": -0.553,
+  "3m": -0.538,
+  "6m": -0.518,
+  "12m": -0.497,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08; last update 2026-12-07)"
+ },
+ "pribor": {
+  "3m": 0.36,
+  "6m": 0.43,
+  "1y": 0.56,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-02-25",
+  "3m": 0.76,
+  "6m": 0.79,
+  "12m": 0.82,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.5143,
+  "usd": 3.6943,
+  "chf": 4.077,
+  "table": "038/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-02-20/2021-04-02/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 103.45,
+   "vol": 951,
+   "traded": true,
+   "last_trade_date": "2021-02-25"
+  },
+  "FPC0630": {
+   "close": 101.5,
+   "vol": 2164,
+   "traded": true,
+   "last_trade_date": "2021-02-25"
+  },
+  "FPC0725": {
+   "close": 102.02,
+   "vol": 989,
+   "traded": true,
+   "last_trade_date": "2021-02-25"
+  },
+  "FPC0733": {
+   "close": 103.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-02-22"
+  },
+  "FPC1140": {
+   "close": 105.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-02-22"
+  }
+ },
+ "pap": {
+  "date": "25 Feb 2021 closes (PAP/Bloomberg table on strefainwestorow.pl published 2021-02-26 07:38; US = US Treasury 25 Feb 2021 curve; live quotes excluded)",
+  "source": "PAP/Bloomberg 'rentowności obligacji wybranych państw' table (strefainwestorow.pl); US from the US Treasury curve",
+  "audit_note": "Rows are the previous-session closes; live rows are excluded.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20210226/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.17,
+     0.1,
+     0.14,
+     0.04,
+     0.06,
+     1.49
+    ],
+    "5Y": [
+     0.85,
+     0.74,
+     0.72,
+     0.39,
+     0.47,
+     1.64
+    ],
+    "10Y": [
+     1.56,
+     1.41,
+     1.36,
+     1.18,
+     1.26,
+     1.9
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     1.62,
+     1.38,
+     1.26,
+     1.04,
+     0.99,
+     0.83
+    ],
+    "5Y": [
+     1.98,
+     1.71,
+     1.53,
+     1.43,
+     1.5,
+     1.52
+    ],
+    "10Y": [
+     2.72,
+     2.55,
+     2.39,
+     2.22,
+     2.17,
+     2.1
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     0.98,
+     0.96,
+     0.83,
+     0.22,
+     0.04,
+     1.91
+    ],
+    "5Y": [
+     1.35,
+     1.34,
+     1.26,
+     0.78,
+     0.72,
+     1.49
+    ],
+    "10Y": [
+     1.72,
+     1.69,
+     1.56,
+     1.33,
+     1.25,
+     1.4
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     14.4,
+     14.37,
+     14.47,
+     14.22,
+     13.88,
+     11.56
+    ],
+    "5Y": [
+     13.27,
+     13.14,
+     12.97,
+     13.01,
+     11.97,
+     12.17
+    ],
+    "10Y": [
+     13.02,
+     12.86,
+     12.62,
+     12.75,
+     11.96,
+     12.1
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.52,
+     -0.55,
+     -0.58,
+     -0.67,
+     -0.65,
+     -0.53
+    ],
+    "5Y": [
+     -0.33,
+     -0.4,
+     -0.42,
+     -0.58,
+     -0.6,
+     -0.42
+    ],
+    "10Y": [
+     0.14,
+     0.06,
+     0.02,
+     -0.24,
+     -0.26,
+     -0.18
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.25,
+     -0.32,
+     -0.31,
+     -0.28,
+     -0.41,
+     -0.16
+    ],
+    "5Y": [
+     0.16,
+     0.07,
+     0.06,
+     0.11,
+     0.04,
+     0.36
+    ],
+    "10Y": [
+     0.8,
+     0.69,
+     0.65,
+     0.68,
+     0.62,
+     0.99
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.52,
+     -0.57,
+     -0.55,
+     -0.66,
+     -0.68,
+     -0.45
+    ],
+    "5Y": [
+     -0.13,
+     -0.2,
+     -0.21,
+     -0.43,
+     -0.45,
+     -0.15
+    ],
+    "10Y": [
+     0.37,
+     0.28,
+     0.24,
+     0.02,
+     0.02,
+     0.24
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.4,
+     -0.45,
+     -0.46,
+     -0.51,
+     -0.59,
+     -0.46
+    ],
+    "5Y": [
+     -0.15,
+     -0.21,
+     -0.23,
+     -0.36,
+     -0.38,
+     -0.28
+    ],
+    "10Y": [
+     0.48,
+     0.39,
+     0.34,
+     0.07,
+     0.07,
+     0.21
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.65,
+     -0.68,
+     -0.69,
+     -0.73,
+     -0.75,
+     -0.69
+    ],
+    "5Y": [
+     -0.55,
+     -0.61,
+     -0.63,
+     -0.74,
+     -0.76,
+     -0.69
+    ],
+    "10Y": [
+     -0.23,
+     -0.3,
+     -0.35,
+     -0.55,
+     -0.57,
+     -0.51
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.55,
+     -0.6,
+     -0.6,
+     -0.6,
+     -0.68,
+     -0.66
+    ],
+    "5Y": [
+     -0.47,
+     -0.52,
+     -0.53,
+     -0.65,
+     -0.66,
+     -0.53
+    ],
+    "10Y": [
+     0.03,
+     -0.05,
+     -0.08,
+     -0.32,
+     -0.33,
+     -0.25
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.11,
+     0.03,
+     -0.04,
+     -0.13,
+     -0.03,
+     0.39
+    ],
+    "5Y": [
+     0.37,
+     0.28,
+     0.14,
+     -0.06,
+     0.02,
+     0.41
+    ],
+    "10Y": [
+     0.78,
+     0.73,
+     0.62,
+     0.26,
+     0.32,
+     0.52
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.17,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     0.81,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.54,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "published": "2021-02-26 07:38"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210225/dzien-na-fxfi-zloty-powinien-byc-stabilny-rentownosci-10-latek-najwyzej-od-maja",
+  "time": "2021-02-25 15:32",
+  "quote_time": "15:10",
+  "y2": 0.11,
+  "y5": 0.81,
+  "y10": 1.52,
+  "bonds": {
+   "PS0123": 0.11,
+   "DS0726": 0.81,
+   "DS1030": 1.52
+  },
+  "eurpln": 4.5113,
+  "usdpln": 3.6925,
+  "note": "Quotes 15:10 (published 15:32); 2 FX/FI piece(s) on C (10:18, 15:32); the next piece (26.02 10:20) carries the same EUR/PLN, USD/PLN and bond quotes in its \"czwartek 15.10\" column (bond yields there rounded to 2 dp). y2 = PS0123, y5 = DS0726, y10 = DS1030 (the 2Y/5Y/10Y benchmarks of every PAP FX/FI table 22 Feb - 2 Apr 2021; OK0423 replaces PS0123 from the 6 Apr 2021 morning piece, after this window). bonds = the three quoted tickers (2021 benchmark set; the 2026 template keys OK0128/PS0131/DS1035 do not exist in 2021)."
+ },
+ "info_cutoff_time": "2021-02-25 23:59",
+ "master": "data/snapshots/_inputs/2021-master",
+ "policy": {
+  "nbp_reference": 0.1,
+  "nbp_deposit": 0.0,
+  "nbp_lombard": 0.5,
+  "last_change": "28 May 2020 (-40bp to 0.10%, eff. 29 May 2020); held since, last on 3 Feb 2021",
+  "next_mpc": "2021-03-03"
+ },
+ "quasi_takeaways": [
+  "<b>FPC fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+  "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). For buy-and-hold books the guarantee makes the pickup attractive; liquidity is the cost, and the NBP is a buyer of these lines in its purchase operations.",
+  "<b>Supply:</b> no BGK FPC tenders in January-February 2021; the March BGK calendar is due 26 Feb. NBP buys FPC/PFR lines in its purchase operations.",
+  "<b>Use tenders, not Catalyst:</b> trades are small lots and some lines (all PFR) go weeks without a print."
+ ],
+ "audit_updates": {
+  "MoF auctions & switch results": {
+   "as_of": "18 Feb 2021 sale",
+   "published": "auction days",
+   "source": "MoF wholesale-bond database; PAP Biznes same-day items",
+   "note": "March plan (26 Feb): one switch and one sale, no T-bills. MoF offers are used only from their first dated mention; OB rows (non-market transfers of OK0423/OH0423) are not auctions."
+  },
+  "NBP rates, MPC comments, NBP purchases": {
+   "as_of": "3 Feb 2021 decision (hold); comments to 25 Feb",
+   "published": "<= 25 Feb",
+   "source": "NBP/MPC; PAP/press interviews (first dated mention); NBP outright-purchase results",
+   "note": ""
+  },
+  "Bank views": {
+   "as_of": "to 25 Feb",
+   "published": "<= 25 Feb",
+   "source": "Santander Bank Polska daily (archived at erste.pl), PKO, Pekao, Citi, ING, Millennium; PAP",
+   "note": "Only commentary published by the info cut-off."
+  },
+  "CPI, core CPI, GDP, NBP projection": {
+   "as_of": "Jan 2021 CPI (preliminary); core Dec; Q4 2020 GDP; NBP November 2020 projection",
+   "published": "15 Feb (CPI)",
+   "source": "GUS, NBP",
+   "note": ""
+  },
+  "Ratings & 2021 review calendar": {
+   "as_of": "to 25 Feb",
+   "published": "agency releases",
+   "source": "S&P, Fitch, Moody's; MoF rating calendar; PAP",
+   "note": "S&P A- stable (review 2 Apr), Fitch A- stable (review 19 Mar), Moody's A2 stable (review 30 Apr)."
+  },
+  "Central banks (ECB, Fed, BoE, CNB, MNB, NBR), peer CPI": {
+   "as_of": "decisions and prints published by 25 Feb",
+   "published": "release dates",
+   "source": "ECB, Fed, BoE, CNB, MNB, NBR; Eurostat, BLS, ONS, CZSO, KSH, INS; Trading Economics, PAP, Reuters",
+   "note": "Market pricing quoted with its own date; no quantified OIS pricing found for March 2021."
+  },
+  "WZ coupons": {
+   "as_of": "coupons in force at 25 Feb 2021 (no reset in March)",
+   "published": "MoF rate notices 20 Nov 2020 and 20 Jan 2021",
+   "source": "MoF rate notices",
+   "note": "WZ May/Nov lines 0.25% from 25 Nov 2020; WZ Jan/Jul lines 0.25% from 25 Jan 2021 (WIBOR 6M 0.25%). Next resets 25 May / 25 Jul 2021."
+  },
+  "NOT used (unavailable point-in-time)": {
+   "as_of": "",
+   "published": "",
+   "source": "",
+   "note": "PLN IRS 7Y (not in the daily); Poland 5Y CDS (the Santander cell was frozen at 50bp, so it is not used); quantified ECB/BoE OIS pricing; official TBSP statistics (2021 communiques print the portfolio only); NBP purchase-offer announcement times (nbp.pl not reachable)."
+  }
+ },
+ "new_facts_audit": {
+  "input": "New facts 25 Feb 2021",
+  "as_of": "25 Feb",
+  "published": "25 Feb",
+  "source": "PAP Biznes feed (strefainwestorow.pl), MoF, NBP, GUS, BGK, GPW Benchmark, Santander daily, ISBnews, Eurostat, BLS, Trading Economics, ECB/Fed/BoE/CNB/MNB/NBR, rating agencies",
+  "note": "Facts placed in the window they were first published; PAP summary times are upper bounds."
+ },
+ "facts": {
+  "policy": {
+   "nbp_reference": 0.1,
+   "next_mpc_label": "MPC next: 3 Mar",
+   "pricing_text": "FRAs at the 25 Feb close (1x4 0.22, 3x6 0.24, 6x9 0.29, 9x12 0.34 vs WIBOR 3M 0.21) price roughly 15bp of NBP hikes within 12 months. The NBP reference rate is 0.10% since 29 May 2020 (lombard 0.50%, deposit 0.00%); the MPC held on 3 Feb (statement: FX interventions possible, purchases of Treasury and guaranteed bonds continue); next decision 3 Mar with the March projection. Economists (PAP 3 Feb) see rates stable for long, possibly to 2023; Zyżyński (18 Feb): rates unchanged for the next few quarters, room for cuts only 10bp; Gatnar (25 Feb) calls cancelling central-bank-held government debt 'logical'. January CPI 2.7% y/y (preliminary, 15 Feb; 2.4% expected); core 3.7% in December (January/February core due 16 Mar).",
+   "risk_text": "The global bond rout pushed the 10Y POLGB above 1.5% (first time since May 2020) and EUR/PLN above 4.51; risks: Q4 GDP (26 Feb), the March MoF plan, the 3 Mar MPC with the March projection, core yields."
+  }
+ },
+ "base": {
+  "facts": {
+   "policy": {
+    "nbp_reference": 0.1,
+    "next_mpc_label": "MPC next: 3 Mar",
+    "pricing_text": "FRAs at the 25 Feb close (1x4 0.22, 3x6 0.24, 6x9 0.29, 9x12 0.34 vs WIBOR 3M 0.21) price roughly 15bp of NBP hikes within 12 months. The NBP reference rate is 0.10% since 29 May 2020 (lombard 0.50%, deposit 0.00%); the MPC held on 3 Feb (statement: FX interventions possible, purchases of Treasury and guaranteed bonds continue); next decision 3 Mar with the March projection. Economists (PAP 3 Feb) see rates stable for long, possibly to 2023; Zyżyński (18 Feb): rates unchanged for the next few quarters, room for cuts only 10bp; Gatnar (25 Feb) calls cancelling central-bank-held government debt 'logical'. January CPI 2.7% y/y (preliminary, 15 Feb; 2.4% expected); core 3.7% in December (January/February core due 16 Mar).",
+    "risk_text": "The global bond rout pushed the 10Y POLGB above 1.5% (first time since May 2020) and EUR/PLN above 4.51; risks: Q4 GDP (26 Feb), the March MoF plan, the 3 Mar MPC with the March projection, core yields."
+   },
+   "macro": {
+    "cpi": {
+     "v": 2.7,
+     "m": "Jan preliminary (GUS, 15 Feb; 2.4% expected); core 3.7% (Dec)"
+    },
+    "projection_text": "NBP November 2020 projection: central CPI 2.6% (2021), 2.7% (2022); GDP 3.1% / 5.7%; the March projection comes with the 3 Mar MPC; Q4 2020 GDP flash -2.8% y/y (details 26 Feb).",
+    "fiscal_text": "2021 central-budget deficit cap PLN 82.3bn; January surplus PLN 6.6bn (Kościński, 25 Feb).",
+    "fiscal_risk_text": "2021 borrowing needs ~42% financed at end-January (MoF); accounts ~PLN 95bn. S&P A- stable (review 2 Apr), Fitch A- stable (review 19 Mar), Moody's A2 stable (review 30 Apr).",
+    "backdrop_text": "The NBP is at 0.10% (next decision 3 Mar) and buys POLGBs and BGK/PFR bonds; January CPI 2.7% y/y (preliminary); Q4 2020 GDP -2.8% y/y. 25 Feb: Global bond sell-off hit POLGBs hardest so far - 10Y +13bp to 1.52% (PAP 15:10), above 1.50% for the first time since May 2020, 5Y 0.81%; IRS +~5bp a day earlier, Bund spread ~170bp+; EUR/PLN broke above the 4.47-4.51 range (~4.51-4.52), Santander targets 4.54-4.56. Data: ESI 87.0 (82.3), consumer inflation expectations 50.0; GUS survey shows supply bottlenecks and near-decade-high price expectations in industry. Koscinski: January budget surplus 6.6bn. MPC's Gatnar wrote that cancelling CB-held government debt is 'logical'. NBP reiterated its 9 Feb conditions for any CHF-loan conversion role. Restrictions return in Warmia-Mazury from Saturday, national rules extended to mid-March; KPO consultations start Friday. Pending: MoF March plan (not yet out), Q4 GDP details (Fri), MPC 3 Mar with new projection. Abroad: global bond rout - UST10 spiked above 1.6% intraday (one-year high) before ~1.5%; Nasdaq -3.5%, S&P -2.5%. Data strong: claims 730k, durables +3.4%, Q4 GDP 4.1%, EZ ESI 93.4. Schnabel: support must not be withdrawn prematurely; Kuroda: ETF review in March. Brent ~$67 and copper at multi-year highs. CEE 10Y up (CZ 1.69%, HU 2.55% at the 24 Feb close)."
+   },
+   "calendar": {
+    "plan_text": "MoF March plan not yet published (due 26 Feb); the annual calendar has a switch slot on 4 Mar and a sale slot on 25 Mar; Q1 plan: 4-5 sales of PLN 25-35bn, up to two switches. BGK: no FPC tenders in January-February.",
+    "timing_text": "Auction-day price patterns matter little this month: the MoF is well pre-financed (2020 cash) and March supply is small. Remaining March MoF operations: 4 Mar (switch), 25 Mar (sale). NBP: a single purchase operation on 17 Mar. MPC 3 Mar with the March projection: a hold is expected.",
+    "events": [
+     {
+      "date": "2021-03-03",
+      "type": "MPC",
+      "title": "MPC decision with the March projection",
+      "note": "Hold expected.",
+      "source_date": "NBP calendar (10 Dec 2020)"
+     },
+     {
+      "date": "2021-03-04",
+      "type": "Auction",
+      "title": "MoF switch auction",
+      "note": "Calendar slot.",
+      "source_date": "MoF 2021 calendar"
+     },
+     {
+      "date": "2021-03-05",
+      "type": "MPC",
+      "title": "Glapiński press conference",
+      "note": "Date not yet announced.",
+      "source_date": "NBP"
+     },
+     {
+      "date": "2021-03-08",
+      "type": "Data",
+      "title": "NBP Inflation Report",
+      "note": "",
+      "source_date": "NBP"
+     },
+     {
+      "date": "2021-03-10",
+      "type": "Auction",
+      "title": "BGK FPC tender (new FPC0328)",
+      "note": "",
+      "source_date": "BGK, 26 Feb / 8 Mar"
+     },
+     {
+      "date": "2021-03-11",
+      "type": "CB",
+      "title": "ECB decision with staff projections",
+      "note": "",
+      "source_date": "ECB calendar"
+     },
+     {
+      "date": "2021-03-15",
+      "type": "Data",
+      "title": "GUS CPI January (final) and February",
+      "note": "New basket weights.",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-03-16",
+      "type": "Data",
+      "title": "NBP core inflation (Jan, Feb); January current account",
+      "note": "",
+      "source_date": "NBP calendar"
+     },
+     {
+      "date": "2021-03-17",
+      "type": "CB",
+      "title": "FOMC decision with projections",
+      "note": "",
+      "source_date": "Fed calendar"
+     },
+     {
+      "date": "2021-03-17",
+      "type": "Data",
+      "title": "GUS February wages and employment",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-03-17",
+      "type": "NBP",
+      "title": "NBP outright purchase operation",
+      "note": "The only March operation.",
+      "source_date": "NBP, 26 Feb"
+     },
+     {
+      "date": "2021-03-18",
+      "type": "CB",
+      "title": "BoE decision",
+      "note": "",
+      "source_date": "BoE calendar"
+     },
+     {
+      "date": "2021-03-18",
+      "type": "Data",
+      "title": "GUS February industry and PPI",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-03-19",
+      "type": "Data",
+      "title": "GUS February retail sales and construction",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-03-19",
+      "type": "Rating",
+      "title": "Fitch review of Poland (A-, stable)",
+      "note": "After the close.",
+      "source_date": "MoF rating calendar"
+     },
+     {
+      "date": "2021-03-23",
+      "type": "CB",
+      "title": "MNB decision",
+      "note": "",
+      "source_date": "MNB calendar"
+     },
+     {
+      "date": "2021-03-24",
+      "type": "CB",
+      "title": "CNB decision",
+      "note": "",
+      "source_date": "CNB calendar"
+     },
+     {
+      "date": "2021-03-25",
+      "type": "Auction",
+      "title": "MoF sale auction PLN 3-6bn",
+      "note": "Calendar slot.",
+      "source_date": "MoF 2021 calendar"
+     },
+     {
+      "date": "2021-03-25",
+      "type": "Court",
+      "title": "Supreme Court sitting on CHF mortgage questions",
+      "note": "Bond- and PLN-relevant (bank legal risk).",
+      "source_date": "Supreme Court; banks"
+     },
+     {
+      "date": "2021-03-31",
+      "type": "Data",
+      "title": "GUS March flash CPI",
+      "note": "",
+      "source_date": "GUS calendar"
+     },
+     {
+      "date": "2021-03-31",
+      "type": "Index",
+      "title": "GPWB TBSP.Index periodic portfolio change",
+      "note": "Maturity-window changes.",
+      "source_date": "GPW Benchmark rules"
+     },
+     {
+      "date": "2021-04-02",
+      "type": "Rating",
+      "title": "S&P review of Poland (A-, stable)",
+      "note": "",
+      "source_date": "MoF rating calendar"
+     },
+     {
+      "date": "2021-04-07",
+      "type": "MPC",
+      "title": "MPC decision",
+      "note": "Hold expected.",
+      "source_date": "NBP calendar (10 Dec 2020)"
+     },
+     {
+      "date": "2021-04-30",
+      "type": "Rating",
+      "title": "Moody's review of Poland (A2, stable)",
+      "note": "",
+      "source_date": "MoF rating calendar"
+     }
+    ]
+   },
+   "core_policy": {
+    "Poland": {
+     "bank": "NBP",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 3 Feb 2021 (0.10%)",
+     "next": "3 Mar 2021",
+     "stance": "On hold; buying bonds; FX interventions possible",
+     "tone": "wait",
+     "pricing": "FRAs ~15bp of hikes within 12M (25 Feb close)"
+    },
+    "Euro area": {
+     "bank": "ECB depo",
+     "rate": -0.5,
+     "rate_disp": "-0.50",
+     "last": "held 21 Jan (DFR -0.50%; PEPP EUR 1,850bn)",
+     "next": "11 Mar 2021",
+     "stance": "Easing (PEPP); watching yields",
+     "tone": "wait",
+     "pricing": "no change priced"
+    },
+    "United States": {
+     "bank": "Fed",
+     "rate": 0.125,
+     "rate_disp": "0-0.25",
+     "last": "held 27 Jan (0-0.25%; QE $120bn/month)",
+     "next": "16-17 Mar 2021",
+     "stance": "On hold; QE until substantial further progress",
+     "tone": "wait",
+     "pricing": "no hike expected near term"
+    },
+    "United Kingdom": {
+     "bank": "BoE",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 4 Feb (9-0; negative-rate prep not a signal)",
+     "next": "18 Mar 2021",
+     "stance": "On hold",
+     "tone": "wait",
+     "pricing": "no change priced"
+    },
+    "Czechia": {
+     "bank": "CNB",
+     "rate": 0.25,
+     "rate_disp": "0.25",
+     "last": "held 4 Feb (0.25%)",
+     "next": "24 Mar 2021",
+     "stance": "On hold; hikes discussed for later in 2021",
+     "tone": "wait",
+     "pricing": "no pricing found"
+    },
+    "Hungary": {
+     "bank": "MNB",
+     "rate": 0.6,
+     "rate_disp": "0.60",
+     "last": "held 23 Feb (0.60%)",
+     "next": "23 Mar 2021",
+     "stance": "On hold",
+     "tone": "wait",
+     "pricing": "no pricing found"
+    },
+    "Romania": {
+     "bank": "NBR",
+     "rate": 1.25,
+     "rate_disp": "1.25",
+     "last": "cut 15 Jan (-25bp to 1.25%)",
+     "next": "15 Mar 2021",
+     "stance": "On hold after a January cut",
+     "tone": "wait",
+     "pricing": "not found"
+    }
+   },
+   "core_cpi": {
+    "Poland": {
+     "v": 2.7,
+     "m": "Jan prelim."
+    },
+    "Euro area": {
+     "v": 0.9,
+     "m": "Jan (core 1.4)"
+    },
+    "United States": {
+     "v": 1.4,
+     "m": "Jan (core 1.4)"
+    },
+    "United Kingdom": {
+     "v": 0.7,
+     "m": "Jan"
+    },
+    "Czechia": {
+     "v": 2.2,
+     "m": "Jan"
+    },
+    "Hungary": {
+     "v": 2.7,
+     "m": "Jan"
+    },
+    "Romania": {
+     "v": 3.0,
+     "m": "Jan"
+    }
+   },
+   "core_policy_note": "Real rate = policy rate − latest CPI. Fed rate = midpoint of the range. Sources: ECB, Fed, BoE, CNB, MNB, NBR and NBP/MPC decisions; CPI releases (GUS, Eurostat, BLS, ONS, CZSO, KSH, INS) as published by the info cut-off. Decisions used: ECB 21 Jan, Fed 27 Jan, BoE 4 Feb, CNB 4 Feb, MNB 23 Feb, NBR 15 Jan, NBP 3 Feb.",
+   "core_text": "Regime: a global bond rout (UST10 above 1.6% intraday on 25 Feb, Bund ~-0.23%) on reflation and Powell's patience; Brent ~$67; the NBP is at 0.10% (decision 3 Mar) while FRAs price roughly 15bp of NBP hikes; the ECB is at -0.50% with PEPP, the Fed is at 0-0.25% with $120bn/month QE. The 10Y spread to Bunds was 181bp (Santander daily, 25 Feb close). Bond rout: UST10 >1.6% intraday, Nasdaq -3.5% (25 Feb).",
+   "audit": null
+  },
+  "market_inputs": {
+   "curve": {
+    "front_anchor": {
+     "tau": 0.25,
+     "rate": null,
+     "weight": 0.5
+    }
+   }
+  },
+  "core_inputs": {
+   "pap_cols": {
+    "d6": 0,
+    "m1": 3,
+    "m12": 5
+   },
+   "swap_note": "",
+   "fx": {},
+   "policy": {},
+   "hedge_note": "The FX-implied PLN rate may differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative"
+  },
+  "quasi_inputs": {
+   "lede": "BGK bonds for the COVID-19 Response Fund (FPC) and PFR bonds carry an explicit State Treasury guarantee, i.e. the same credit as POLGBs, and the NBP buys them in its purchase operations. Prices are thin Catalyst closes (25 Feb 2021), so levels are indicative. Spread vs POLGB = yield minus the fitted POLGB curve for the same cash flows; ASW = yield minus PLN IRS.",
+   "takeaways_html": [
+    "<b>FPC fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+    "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). For buy-and-hold books the guarantee makes the pickup attractive; liquidity is the cost, and the NBP is a buyer of these lines in its purchase operations.",
+    "<b>Supply:</b> no BGK FPC tenders in January-February 2021; the March BGK calendar is due 26 Feb. NBP buys FPC/PFR lines in its purchase operations.",
+    "<b>Use tenders, not Catalyst:</b> trades are small lots and some lines (all PFR) go weeks without a print."
+   ],
+   "sources": "Catalyst closes of 25 Feb 2021 (GPW Catalyst daily statistics); BGK and PFR issue releases (ISBnews/PAP); NBP outright-purchase results. Yields recomputed with annual ACT/ACT coupons."
+  },
+  "floaters": {
+   "cpi_scenarios": {
+    "2.0%": 2.0,
+    "3.0% (near the NBP path)": 3.0,
+    "4.0%": 4.0
+   },
+   "_sources": "CPI scenarios for the IZ0823 indexation: 2-4% around the NBP November 2020 path (2021 CPI ~2.6%) and the January print (2.7%)."
+  }
+ }
+}

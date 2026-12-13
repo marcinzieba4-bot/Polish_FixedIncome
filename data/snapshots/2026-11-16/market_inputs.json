@@ -1,0 +1,46 @@
+{
+ "asof": "2026-11-13",
+ "policy": {
+  "nbp_reference": 3.75,
+  "nbp_deposit": 3.25,
+  "nbp_lombard": 4.25,
+  "last_change": "4 Mar 2026 (-25bp, eff. 5 Mar); held 9 Apr, 6 May, 2 Jun, 8 Jul, 9 Sep, 7 Oct and 4 Nov",
+  "next_mpc": "2026-12-01/02"
+ },
+ "money_market": {
+  "wibor_1m": 3.79,
+  "wibor_3m": 3.89,
+  "wibor_6m": 3.98,
+  "wibor_1y": 4.04,
+  "repo_special_on": 3.554,
+  "repo_gc": 3.808,
+  "funding_rate": 3.554,
+  "overnight_label": "POLSTR 3.62 (12 Nov 2026); WIBOR O/N discontinued after 30 Sep 2026",
+  "repo_label": "special 3.55, term 3.60-3.67, GC 3.81",
+  "source": "WIBOR fixings of 13 Nov 2026 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 13 Nov 2026. Funding = nominal-weighted special repo starting within one day, <= 3 days (3.55%).",
+  "wibor_on": null
+ },
+ "irs": {
+  "pillars": {
+   "1": 4.41,
+   "2": 4.64,
+   "3": 4.72,
+   "4": 4.77,
+   "5": 4.83,
+   "8": 5.0,
+   "10": 5.13
+  },
+  "asof": "13 Nov 2026 close",
+  "source": "PLN IRS vs 6M WIBOR at the 13 Nov 2026 close: LSEG end-of-day interbank bid rates in the Erste Bank Polska Codziennik of 16 Nov 2026 (table headed 13.11.2026; only the 13 Nov 2026 levels are used). Bid side, so roughly 1-2bp below mid. 7Y not available. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 13 Nov 2026 close (LSEG bid via Erste), WIBOR fixings 13 Nov 2026"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": 3.495,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 13 Nov 2026; front end anchored at a 3M zero of 3.50% = average of sub-1Y fixed POLGB yields (PS0527 3.47%, DS0727 3.52%)."
+ },
+ "macro": {}
+}
