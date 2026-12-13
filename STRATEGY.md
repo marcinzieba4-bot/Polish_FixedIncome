@@ -6,6 +6,11 @@ retrospective archive (section 0). Code: `src/strategy_data.py` (panel) and `src
 attribution); `src/strategy_history.py` and `src/strategy_history_backtest.py` for the history run. Results:
 `data/strategy/backtest.json` and `data/strategy/history/backtest_history.json`. Not investment advice.
 
+**In-sample study (13 Dec 2026): [INSAMPLE.md](INSAMPLE.md).** It covers auctions, rich/cheap reshuffling, ASW carry, the
+front-end basis, curve momentum vs reversion and roll-down on 2021–2026, with costs in ticks (0.01 of price). Its main
+finding is a 10Y auction-cycle duration sleeve: underweight from T-3 to T, overweight from T to T+5. It breaks even at
+about 14 ticks per side. Section 7 of INSAMPLE.md lists the changes it suggests to this strategy.
+
 ## 0. Whole-history test, 2021–2026: read this first
 
 The same rules and parameters were re-run on every session from 4 Jan 2021 to 11 Dec 2026 (1,491 sessions). Inputs are
@@ -335,6 +340,12 @@ python src/strategy_history.py                    # stitch fixings, statics, TBS
 python src/strategy_data.py --rebuild --history   # 1,580-session panel (about 13 minutes on 4 cores)
 python src/strategy_history_backtest.py           # -> data/strategy/history/backtest_history.json
 python src/build_strategy_page.py                 # report page incl. the 2021–2026 section -> dist/strategy/index.html
+```
+
+In-sample study (needs the history inputs and panel above):
+
+```bash
+python src/strategy_insample.py                   # -> data/strategy/history/insample.json + insample_tables.md (~20 s)
 ```
 
 To extend: add NBP decisions to `NBP` / `NBP_HIKES` in `strategy_backtest.py`, new GPW Benchmark communiqués to

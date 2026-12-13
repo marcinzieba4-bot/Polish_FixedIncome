@@ -228,4 +228,5 @@ The same rules re-run over the whole 2021–2026 retrospective archive (section 
 python src/strategy_history.py                    # -> data/strategy/history/inputs.json
 python src/strategy_data.py --rebuild --history   # 1,580-session panel (~13 min on 4 cores)
 python src/strategy_history_backtest.py           # -> data/strategy/history/backtest_history.json
+python src/strategy_insample.py                   # in-sample study (auctions, reshuffle, ASW, curve, roll-down) -> INSAMPLE.md tables
 ```

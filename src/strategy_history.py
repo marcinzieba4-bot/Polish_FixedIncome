@@ -167,6 +167,122 @@ def auction_dates():
     return sorted(d for d in ds if "2020-08-24" <= d <= "2026-12-31")
 
 
+_MON = {m: i + 1 for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"))}
+
+
+def _txt_date(t):
+    """'9 Mar 2022 close' / '22 Dec 2025' -> ISO date (None if no date)."""
+    import re
+    m = re.search(r"(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})", t or "")
+    return dt.date(int(m.group(3)), _MON[m.group(2)], int(m.group(1))).isoformat() if m and m.group(2) in _MON else None
+
+
+def rates_series():
+    """{close date: {irs: {tenor: %}, w3m, w6m, fra9x12, repo}} - PLN IRS vs 6M WIBOR (LSEG interbank bid via the
+    Santander / Erste daily), WIBOR fixings and BondSpot overnight repo, keyed by the close they describe.
+    2021-2022 and 2026: snapshot market inputs; Jul-Dec 2022: Santander dailies; 2023-2025: year rate files."""
+    R = {}
+
+    def put(d, irs=None, w3=None, w6=None, fra=None, repo=None):
+        if not d:
+            return
+        r = R.setdefault(d, {})
+        if irs:
+            r["irs"] = {str(k): float(v) for k, v in irs.items() if v is not None}
+        for k, v in (("w3m", w3), ("w6m", w6), ("fra9x12", fra), ("repo", repo)):
+            if v is not None:
+                r[k] = float(v)
+
+    for p in sorted(glob.glob(str(ROOT / "data/snapshots/*/market_inputs.json"))):
+        m = _j(p)
+        mm, irs = m.get("money_market") or {}, m.get("irs") or {}
+        asof = m.get("asof")
+        if not asof:  # 2026 inputs carry the close in the WIBOR source text
+            asof = _txt_date(mm.get("source", ""))
+        put(asof, w3=mm.get("wibor_3m"), w6=mm.get("wibor_6m"), repo=mm.get("funding_rate"))
+        if irs.get("pillars"):
+            put(_txt_date(irs.get("asof", "")) or asof, irs=irs["pillars"])
+    for p in sorted(glob.glob(str(INP / "2022-H2/*/santander.json"))):
+        for _, v in _j(p).items():
+            if isinstance(v, dict) and v.get("market_cutoff") and v.get("irs", {}).get("PLN"):
+                w = v.get("wibor") or {}
+                put(v["market_cutoff"], irs=v["irs"]["PLN"], w3=w.get("3m"), w6=w.get("6m"), fra=(v.get("fra") or {}).get("9x12"))
+    for y in (2023, 2024, 2025):
+        for v in _j(INP / f"{y}/rates.json"):
+            w = v.get("wibor") or {}
+            put(v["asof"], irs=v.get("irs"), w3=w.get("3M"), w6=w.get("6M"), fra=v.get("fra_9x12"))
+        for p in sorted(glob.glob(str(INP / f"{y}/bondspot/bondspot_*.json"))):
+            f = _j(p)
+            rp = [r for r in (f.get("repo") or []) if r.get("days") and r["days"] <= 3 and r.get("avg") is not None]
+            if rp:
+                n = sum(r.get("nominal_mln") or 0 for r in rp)
+                put(f["date"], repo=(sum(r["avg"] * (r.get("nominal_mln") or 0) for r in rp) / n) if n else statistics.median(r["avg"] for r in rp))
+    return dict(sorted(R.items()))
+
+
+def auction_events(dates):
+    """[{date, kind: sale|switch, lines: [fixed-rate series sold], buyback: [...], sold_mln, demand_mln, line_detail}]
+    2020-2022 and Jul 2025 - 2026: MoF operations files (per-line amounts, demand, average yield and price);
+    2023-2025: dated PAP Biznes offer/result notes in the year narrative files (series offered; totals where reported)."""
+    import re
+    ev = {}
+    for p in (INP / "2022-master/mof_operations_master.json", INP / "2022-H2/common/mof-operations.json",
+              ROOT / "data/snapshots/2026-03-31/mof_operations_2025H2.json", ROOT / "data/market/mof_operations_2026.json"):
+        for o in _j(p):
+            if o["type"] != "S" or o["op"] not in ("AS", "AZ"):
+                continue
+            ln = [l for l in o["lines"] if l["series"][:2] in FIXED and (l.get("sold") or 0) > 0]
+            if not ln:
+                continue
+            e = ev.setdefault(o["date"], dict(date=o["date"], kind="switch" if o["op"] == "AZ" else "sale", lines=[], buyback=[],
+                                             sold_mln=0.0, demand_mln=0.0, line_detail={}, src="mof"))
+            for l in ln:
+                if l["series"] not in e["lines"]:
+                    e["lines"].append(l["series"])
+                e["line_detail"][l["series"]] = dict(sold=l.get("sold"), demand=l.get("demand"), avg_yld=l.get("avg_yld"), price=l.get("price"))
+                e["sold_mln"] += float(l.get("sold") or 0)
+                e["demand_mln"] += float(l.get("demand") or 0)
+    ser = re.compile(r"\b(OK|PS|DS|WS)\d{4}\b")
+    for y in (2023, 2024, 2025):
+        for p in sorted(glob.glob(str(INP / f"{y}/narrative/{y}-*.json"))):
+            for x in _j(p)["items"]:
+                if x.get("topic") != "supply" or not re.search(r"(auction|switch)-(offer|result)", x["id"]):
+                    continue
+                txt = x["text"]
+                sell = re.split(r"buy(?:s|ing)? back|bought back", txt)[0]
+                lines = [m.group(0) for m in ser.finditer(sell)]
+                if not lines:
+                    continue
+                pub = x["published"][:10]
+                nxt = [d for d in dates if d >= pub][:6]
+                adate = None
+                m = re.search(r"(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b", txt)
+                if m:
+                    cand = dt.date(int(pub[:4]), _MON[m.group(2)], int(m.group(1)))
+                    if cand.isoformat() < pub and cand.month < 3 and int(pub[5:7]) > 10:
+                        cand = dt.date(int(pub[:4]) + 1, cand.month, cand.day)
+                    adate = cand.isoformat()
+                if "result" in x["id"]:
+                    adate = pub if pub in dates else (nxt[0] if nxt else None)
+                if not adate or adate < "2022-12-01" or adate > "2025-12-31":
+                    continue
+                if adate in ev and ev[adate]["src"] == "mof":
+                    continue
+                e = ev.setdefault(adate, dict(date=adate, kind="switch" if "switch" in x["id"] else "sale", lines=[], buyback=[],
+                                             sold_mln=None, demand_mln=None, line_detail={}, src="pap"))
+                for l in lines:
+                    if l not in e["lines"]:
+                        e["lines"].append(l)
+                if "result" in x["id"]:
+                    ms = re.search(r"sold (?:PLN )?([\d,\.]+)m", txt)
+                    md = re.search(r"demand of (?:about )?PLN ([\d,\.]+)m", txt)
+                    if ms:
+                        e["sold_mln"] = float(ms.group(1).replace(",", ""))
+                    if md:
+                        e["demand_mln"] = float(md.group(1).replace(",", ""))
+    return [ev[d] for d in sorted(ev) if d in set(dates)]
+
+
 def spread_summary(Q, H, st):
     """Median quoted bid/ask (full, in bp of yield) per month and maturity bucket: <3.5Y, 3.5-6.5Y, >6.5Y."""
     import sys
@@ -198,6 +314,26 @@ def spread_summary(Q, H, st):
     return out
 
 
+def quote_ticks(Q, H, st):
+    """Median quoted BondSpot bid/ask, full spread in price ticks (0.01 per 100 nominal), by year and maturity bucket."""
+    acc = {}
+    for d, row in Q.items():
+        if d not in H:
+            continue
+        for t, (bid, ask) in row.items():
+            if t[:2] not in FIXED or t not in st or ask <= bid:
+                continue
+            ttm = (dt.date.fromisoformat(st[t]["maturity"]) - dt.date.fromisoformat(d)).days / 365.25
+            if ttm < 1.0:
+                continue
+            k = (d[:4], 0 if ttm < 3.5 else 1 if ttm < 6.5 else 2)
+            acc.setdefault(k, []).append(round((ask - bid) * 100, 1))
+    out = {}
+    for (y, bk), v in sorted(acc.items()):
+        out.setdefault(y, [None, None, None])[bk] = statistics.median(v)
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     H = fixings()
@@ -208,13 +344,21 @@ def main():
         _source=__doc__.split("Output:")[0].strip(),
         fixings=H, statics=st,
         portfolios=[dict(effective=e, published=p, units=u) for e, p, u in pf],
-        nbp=nbp_path(), auctions=auction_dates(), spreads_bp=spread_summary(Q, H, st))
+        nbp=nbp_path(), auctions=auction_dates(), spreads_bp=spread_summary(Q, H, st),
+        rates=rates_series(), auction_events=auction_events(sorted(H)), quotes_ticks=quote_ticks(Q, H, st))
     (OUT / "inputs.json").write_text(json.dumps(res, separators=(",", ":")))
     ds = sorted(H)
     missing = sorted({t for d in ds for t in H[d] if t[:2] in FIXED and t not in st})
     print(f"sessions {len(ds)} {ds[0]}..{ds[-1]}; statics {len(st)} (fixed lines without static: {missing})")
     print(f"TBSP portfolios {len(pf)}: {pf[0][0]}..{pf[-1][0]}; auctions {len(res['auctions'])}")
     print("NBP path:", res["nbp"])
+    rd = sorted(res["rates"])
+    print(f"rates: {len(rd)} closes {rd[0]}..{rd[-1]}; with IRS {sum(1 for d in rd if 'irs' in res['rates'][d])}, "
+          f"with repo {sum(1 for d in rd if 'repo' in res['rates'][d])}")
+    ae = res["auction_events"]
+    print(f"auction events {len(ae)}: by source", {s_: sum(1 for e in ae if e['src'] == s_) for s_ in ('mof', 'pap')},
+          "by year", {y: sum(1 for e in ae if e['date'][:4] == y) for y in ('2021', '2022', '2023', '2024', '2025', '2026')})
+    print("quoted bid/ask, ticks (short/mid/long):", res["quotes_ticks"])
     by_year = {}
     for d in ds:
         by_year[d[:4]] = by_year.get(d[:4], 0) + 1
