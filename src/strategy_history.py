@@ -226,9 +226,21 @@ def auction_events(dates):
     2023-2025: dated PAP Biznes offer/result notes in the year narrative files (series offered; totals where reported)."""
     import re
     ev = {}
-    for p in (INP / "2022-master/mof_operations_master.json", INP / "2022-H2/common/mof-operations.json",
-              ROOT / "data/snapshots/2026-03-31/mof_operations_2025H2.json", ROOT / "data/market/mof_operations_2026.json"):
-        for o in _j(p):
+    # MoF rows added through the monthly report specs (`mof_ops_add`, e.g. the Nov 2026 switch and sales) that are not
+    # in the 2026 database extract; every spec repeats the month's rows, so they are de-duplicated by (date, type, op)
+    added, seen = [], set()
+    for sp in sorted(glob.glob(str(INP / "2026-*/specs/*.json"))):
+        for o in _j(sp).get("mof_ops_add") or []:
+            if (o["date"], o["type"], o["op"]) not in seen:
+                seen.add((o["date"], o["type"], o["op"]))
+                added.append(o)
+    srcs = [_j(p) for p in (INP / "2022-master/mof_operations_master.json", INP / "2022-H2/common/mof-operations.json",
+                            ROOT / "data/snapshots/2026-03-31/mof_operations_2025H2.json",
+                            ROOT / "data/market/mof_operations_2026.json")]
+    known = {(o["date"], o["type"], o["op"]) for src in srcs for o in src}
+    srcs.append([o for o in added if (o["date"], o["type"], o["op"]) not in known])
+    for src in srcs:
+        for o in src:
             if o["type"] != "S" or o["op"] not in ("AS", "AZ"):
                 continue
             ln = [l for l in o["lines"] if l["series"][:2] in FIXED and (l.get("sold") or 0) > 0]

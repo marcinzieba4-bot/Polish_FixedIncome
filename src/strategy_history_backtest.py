@@ -182,8 +182,50 @@ def table(res, label):
               f"{sl['pol_dur']['gross']['total_bp']:+6.1f} {b['days_with_duration']:4}/{b['n_days']}")
 
 
+def table6(res, label, sleeves):
+    print(f"\n=== {label}")
+    print(f"{'period':40} {'alpha':>7} {'IR':>5} {'TE':>4} {'DD':>5} {'cost':>5} | " + " ".join(f"{s:>7}" for s in sleeves))
+    for name, b in res.items():
+        a, sl = b["alpha"], b["sleeves"]
+        print(f"{name:40} {a['total_bp']:+6.1f} {(a['ir'] or 0):5.2f} {a['vol_bp']:4.0f} {a['maxdd_bp']:5.0f} {b['cost_bp']:5.1f} | "
+              + " ".join(f"{sl[s]['gross']['total_bp']:+7.1f}" for s in sleeves))
+
+
+def s6_runs():
+    """The auction sleeve S6 (10Y supply cycle, from the 2021-2026 in-sample study) alone and added to the strategy, under four
+    cost cases: model half-spreads (1.5/1.0/0.75bp), model x quoted-spread regime, the user's execution (0.45bp half-spread,
+    ~2 ticks per side at 5Y) flat, and the user's execution x regime."""
+    panels = {"model": sb.Panel(history=True), "model x regime": sb.Panel(history=True, regime_costs=True),
+              "user": sb.Panel(history=True, cost_profile="user"),
+              "user x regime": sb.Panel(history=True, regime_costs=True, cost_profile="user")}
+    combos = {
+        "S6 alone": (("auc10",), None),
+        "frozen core (S1 E4 + S5a + S5b) + S6": (sb.CORE_SLEEVES + ("auc10",), None),
+        "v3: S1 E4 + S5b + S6 (no S5a)": (("rv", "pol_dur", "auc10"), None),
+        "v3 without S6: S1 E4 + S5b": (("rv", "pol_dur"), None),
+        "S1 E4 alone": (("rv",), None),
+    }
+    out = {}
+    for cname, P in panels.items():
+        out[cname] = {}
+        for lab, (sl, kw) in combos.items():
+            rows, _ = sb.run(start=START, end=END, sleeves=sl, pn=P, rv_kw=kw)
+            res = sb.summarize(rows, sl, PERIODS)
+            out[cname][lab] = res
+            table6(res, f"{lab} | costs: {cname}", sl)
+    return out
+
+
 def main():
     out = {}
+    if "--s6" in sys.argv:  # only the auction-sleeve runs, merged into the existing results file
+        p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"
+        prev = json.loads(p.read_text()) if p.exists() else {}
+        prev["s6"] = s6_runs()
+        prev["params"] = sb.PAR
+        p.write_text(json.dumps(prev, indent=1, default=float))
+        print("wrote", p)
+        return
     pn = sb.Panel(history=True)
     pn_rc = sb.Panel(history=True, regime_costs=True)
     print("NBP hikes:", sb.NBP_HIKES)
@@ -265,6 +307,7 @@ def main():
         print(f"  {y}: rc level vs next-20d change corr {e['rc_level_vs_fwd20_corr']:+.2f} (n={e['n_obs']}); auctions {e['auctions']}: "
               f"2s10s into {e['s2s10_into_auction']:+.2f} after {e['s2s10_after_auction']:+.2f}bp; month-end {e['s2s10_month_end']:+.2f} vs "
               f"{e['s2s10_other']:+.2f}/day; gap {e['gap_min']:+.0f}..{e['gap_max']:+.0f}bp; NBP {e['nbp_start']:.2f}->{e['nbp_end']:.2f}")
+    out["s6"] = s6_runs()
     out["params"], out["nbp"], out["nbp_hikes"] = sb.PAR, pn.P["nbp"], sb.NBP_HIKES
     out["cost_scale"] = pn_rc.cost_scale
     p = sb.ROOT / "data" / "strategy" / "history" / "backtest_history.json"

@@ -191,7 +191,7 @@ def simulate(posfn, s0=S0, s1=S1):
                     tr = PX[d][t][4] if t in PX[d] and PX[d][t][4] is not None else 0.0
                     pnl += x / PX[dp][t][2] * (tr - REPO[dp] / 100 * dtau)
         new = {t: v for t, v in posfn(k).items() if abs(v) > 1e-9}
-        turn = c_mod = c_scr = 0.0
+        turn = c_mod = c_scr = c_usr = 0.0
         for t in set(new) | set(prev):
             dx = abs(new.get(t, 0.0) - prev.get(t, 0.0))
             if not dx:
@@ -202,6 +202,7 @@ def simulate(posfn, s0=S0, s1=S1):
                 turn += dx / annuity(T, s)
                 c_mod += dx * IRS_HS[0]  # |dx|/A notional x hs_bp x A ticks
                 c_scr += dx * IRS_HS[1]
+                c_usr += dx * IRS_HS[0]
             else:
                 if t not in PX[d]:  # matured / left the fixing: redeemed, no trade
                     continue
@@ -210,13 +211,15 @@ def simulate(posfn, s0=S0, s1=S1):
                 turn += nom
                 c_mod += nom * model_ticks(v[6], v[2])
                 c_scr += nom * screen_ticks(d, v[6])
-        out.append((d, pnl * 1e4, turn, c_mod, c_scr))
+                c_usr += nom * USER_HALF_BP * v[2]
+        out.append((d, pnl * 1e4, turn, c_mod, c_scr, c_usr))
         prev = new
     return out
 
 
 HS_BP = [(3.5, 1.5), (6.5, 1.0), (99.0, 0.75)]  # model half bid/offer in bp of yield (the strategy backtest's base case)
 IRS_HS = (0.5, 1.0)  # IRS half bid/offer, bp of yield: model / screen-like
+USER_HALF_BP = 0.45  # the user's execution: ~0.04 price bid/ask on 5Y paper = ~0.9bp of yield -> ~2 ticks per side at 5Y
 QT = I.get("quotes_ticks") or {}
 
 
@@ -229,6 +232,15 @@ def screen_ticks(d, ttm):
     """Half the median quoted BondSpot bid/ask that year, ticks (17-27 ticks full spread in 2024-26)."""
     q = QT.get(d[:4]) or QT.get("2026") or [20, 20, 25]
     return q[0 if ttm < 3.5 else 1 if ttm < 6.5 else 2] / 2
+
+
+def _maxdd(v):
+    c = peak = mdd = 0.0
+    for x in v:
+        c += x
+        peak = max(peak, c)
+        mdd = min(mdd, c - peak)
+    return mdd
 
 
 def summary(days, extra=None):
@@ -244,16 +256,21 @@ def summary(days, extra=None):
         dg = [r[1] for r in sel]
         dn = [r[1] - 2 * r[2] for r in sel]
         sd_g, sd_n = st.pstdev(dg), st.pstdev(dn)
-        cm, cs = sum(r[3] for r in sel), sum(r[4] for r in sel)
+        cm, cs, cu = sum(r[3] for r in sel), sum(r[4] for r in sel), sum(r[5] for r in sel)
         dm = [r[1] - r[3] for r in sel]
-        sd_m = st.pstdev(dm)
+        du = [r[1] - r[5] for r in sel]
+        sd_m, sd_u = st.pstdev(dm), st.pstdev(du)
         o = dict(gross=round(g, 1), turn=round(tn, 2), be=round(g / tn, 1) if tn > 1e-9 else None,
                  ir=round(st.mean(dg) / sd_g * math.sqrt(250), 2) if sd_g > 0 else None,
                  ir2=round(st.mean(dn) / sd_n * math.sqrt(250), 2) if sd_n > 0 else None,
                  irm=round(st.mean(dm) / sd_m * math.sqrt(250), 2) if sd_m > 0 else None,
                  per_yr=round(g / yrs, 1), turn_yr=round(tn / yrs, 2),
                  net_model=round(g - cm, 1), net_model_yr=round((g - cm) / yrs, 1), net_screen=round(g - cs, 1),
-                 avg_model_ticks=round(cm / tn, 1) if tn > 1e-9 else None)
+                 avg_model_ticks=round(cm / tn, 1) if tn > 1e-9 else None,
+                 net_user=round(g - cu, 1), net_user_yr=round((g - cu) / yrs, 1),
+                 iru=round(st.mean(du) / sd_u * math.sqrt(250), 2) if sd_u > 0 else None,
+                 te=round(sd_g * math.sqrt(250), 1), avg_user_ticks=round(cu / tn, 1) if tn > 1e-9 else None,
+                 maxdd_user=round(_maxdd(du), 1))
         for c in TICKS:
             o[f"net{c}"] = round(g - c * tn, 1)
         return o
@@ -264,6 +281,7 @@ def summary(days, extra=None):
     out["pos_years"] = f"{sum(1 for v in ys if v['gross'] > 0)}/{len(ys)}"
     out["pos_years2"] = f"{sum(1 for v in ys if v['net2'] > 0)}/{len(ys)}"
     out["pos_years_model"] = f"{sum(1 for v in ys if v['net_model'] > 0)}/{len(ys)}"
+    out["pos_years_user"] = f"{sum(1 for v in ys if v['net_user'] > 0)}/{len(ys)}"
     if extra:
         out.update(extra)
     return out
@@ -1016,17 +1034,122 @@ def fam_f():
     return dict(profile=prof, sims=sims)
 
 
+# ------------------------------------------------------------------ G. rich/cheap as active weights vs the TBSP benchmark
+def neutralize(d, act, bks):
+    """act {t: active duration-years}; each bucket is made DV01-neutral with the benchmark basket of its unflagged members
+    (or by shrinking the larger side when the bucket has no other member)."""
+    x = dict(act)
+    for lo, hi in bks:
+        fl = [t for t in act if lo <= PX[d][t][6] < hi]
+        if not fl:
+            continue
+        resid = sum(act[t] for t in fl)
+        if abs(resid) < 1e-12:
+            continue
+        off = {t: s_ for t, s_ in basket(d, lo, hi, excl=set(fl)).items() if lo <= PX[d][t][6] < hi}
+        if off:
+            add(x, off, -resid)
+        else:
+            lng = sum(act[t] for t in fl if act[t] > 0)
+            sht = -sum(act[t] for t in fl if act[t] < 0)
+            for t in fl:
+                if resid > 0 and act[t] > 0:
+                    x[t] *= sht / lng if lng else 0
+                elif resid < 0 and act[t] < 0:
+                    x[t] *= lng / sht if sht else 0
+    return x
+
+
+def tilt_sim(kk=0.03, cap=0.3, dead=2.0, band=0.05, bks=BKT3, mode="level"):
+    """Active weight per bond = kk x (|signal| - dead) in the signal's direction (duration-years, capped at +-cap; an
+    underweight never exceeds 90% of the benchmark holding, so bonds outside TBSP can only be overweighted). A bond is
+    re-traded only when its target moves more than `band` from the position held (no-trade band), or the signal flips."""
+    st_ = {"a": {}, "x": {}}
+
+    def pos(k):
+        if k < 27:
+            return {}
+        d, dp = D[k], D[k - 1]
+        sg = sig(k - 1, mode)
+        a = st_["a"]
+        changed = False
+        for t in list(a):
+            if t not in PX[d] or t not in sg or not any(lo <= PX[d][t][6] < hi for lo, hi in bks):
+                a.pop(t)
+                changed = True
+        for t, v in sg.items():
+            if t not in PX[d] or not any(lo <= PX[dp][t][6] < hi for lo, hi in bks) or \
+                    not any(lo <= PX[d][t][6] < hi for lo, hi in bks):
+                continue
+            tgt = max(abs(v) - dead, 0.0) * kk * (1 if v > 0 else -1)
+            tgt = max(-cap, min(cap, tgt))
+            tgt = max(tgt, -0.9 * TB.get(d, {}).get(t, 0.0) * PX[d][t][2])
+            cur = a.get(t, 0.0)
+            flip = cur and ((cur > 0 and v < 0) or (cur < 0 and v > 0))
+            if abs(tgt - cur) > band or flip:
+                if abs(tgt) > 1e-9:
+                    a[t] = tgt
+                else:
+                    a.pop(t, None)
+                changed = True
+        if changed or not st_["x"]:
+            st_["x"] = neutralize(d, a, bks) if a else {}
+        return {t: v for t, v in st_["x"].items() if t in PX[d]}
+    return pos
+
+
+def index_entry():
+    """Bonds joining TBSP: rich/cheap vs neighbours (bp, + = cheap) from 10 sessions before the first session in the
+    index to 10 after (the GPW communique comes out a few sessions before month-end)."""
+    ev = []
+    for a, b in zip(D, D[1:]):
+        new = set(TB.get(b, {})) - set(TB.get(a, {}))
+        for t in new:
+            ev.append((IX[b], t))
+    out = {}
+    for lab, (u, v) in {"T-10..T": (-10, 0), "T-5..T": (-5, 0), "T..T+5": (0, 5), "T..T+10": (0, 10), "T..T+21": (0, 21)}.items():
+        vals, tk = [], []
+        for kc, t in ev:
+            ka, kb = kc + u, kc + v
+            if ka < 0 or kb >= len(D):
+                continue
+            x0, x1 = rel_rc(D[ka], t, ()), rel_rc(D[kb], t, ())
+            if x0 is None or x1 is None:
+                continue
+            vals.append(x1 - x0)
+            tk.append(-(x1 - x0) * PX[D[ka]][t][2])
+        out[lab] = dict(bp=mstat(vals), ticks=mstat(tk, 1))
+    out["n_entries"] = len(ev)
+    return out
+
+
+def fam_g():
+    sims = {}
+    for kk, dead, band in ((0.03, 0.0, 0.03), (0.03, 2.0, 0.03), (0.03, 2.0, 0.08), (0.03, 4.0, 0.05), (0.05, 2.0, 0.05),
+                           (0.05, 4.0, 0.08), (0.03, 2.0, 0.15)):
+        lab = f"tilt {kk} dur-yr/bp beyond {dead:.0f}bp, cap 0.3, band {band}"
+        sims[lab] = summary(simulate(tilt_sim(kk, 0.3, dead, band)), dict(k=kk, dead=dead, band=band))
+    for bk in BKT3:
+        lab = f"tilt 0.03 beyond 2bp, band 0.05, {bk[0]}-{bk[1]}y only"
+        sims[lab] = summary(simulate(tilt_sim(0.03, 0.3, 2.0, 0.05, [bk])))
+    for bk in BKT3:
+        lab = f"tilt 0.05 beyond 4bp, band 0.08, {bk[0]}-{bk[1]}y only"
+        sims[lab] = summary(simulate(tilt_sim(0.05, 0.3, 4.0, 0.08, [bk])))
+    sims["tilt on the 20-session change, 0.03 beyond 2bp, band 0.05"] = summary(simulate(tilt_sim(0.03, 0.3, 2.0, 0.05, mode="change")))
+    return dict(sims=sims, index_entry=index_entry())
+
+
 # ------------------------------------------------------------------ report
 def table(sims, keys=None, title=""):
-    lines = [f"\n### {title}", "| idea | gross | /yr | turn/yr | BE ticks | net 1t | net 2t | net 3t | model t | net model | "
-             "net screen | IR g | IR model | 21-23 | 24-26 | +yrs | +yrs model |", "|---" * 17 + "|"]
+    lines = [f"\n### {title}", "| idea | gross /yr | turn/yr | BE ticks | user t | net user /yr | IR user | maxDD user | +yrs user | "
+             "user 21-23 | user 24-26 | model t | net model /yr | IR model | net screen | +yrs gross |", "|---" * 16 + "|"]
     for k in keys or sims:
         v = sims[k]
         f = v["full"]
         h1, h2 = v["halves"]["2021-23"], v["halves"]["2024-26"]
-        lines.append(f"| {k} | {f['gross']} | {f['per_yr']} | {f['turn_yr']} | {f['be']} | {f['net1']} | {f['net2']} | "
-                     f"{f['net3']} | {f['avg_model_ticks']} | {f['net_model']} | {f['net_screen']} | {f['ir']} | {f['irm']} | "
-                     f"{h1['gross'] if h1 else '-'} | {h2['gross'] if h2 else '-'} | {v['pos_years']} | {v['pos_years_model']} |")
+        lines.append(f"| {k} | {f['per_yr']} | {f['turn_yr']} | {f['be']} | {f['avg_user_ticks']} | {f['net_user_yr']} | {f['iru']} | "
+                     f"{f['maxdd_user']} | {v['pos_years_user']} | {h1['net_user'] if h1 else '-'} | {h2['net_user'] if h2 else '-'} | "
+                     f"{f['avg_model_ticks']} | {f['net_model_yr']} | {f['irm']} | {f['net_screen']} | {v['pos_years']} |")
     return "\n".join(lines)
 
 
@@ -1050,6 +1173,8 @@ def main():
     out["DE_asw"] = fam_de()
     print("D/E done")
     out["F_reshuffle"] = fam_f()
+    out["G_benchmark"] = fam_g()
+    print("G done")
     print("F done")
     (HIST / "insample.json").write_text(json.dumps(out, indent=1, default=str))
     md = [table(out["A1_duration"]["sims"], title="A1 duration plays around auctions (1 duration-year)"),
@@ -1058,7 +1183,8 @@ def main():
           table(out["B_rolldown"]["sims"], title="B carry + roll-down tilts (1 duration-year per leg)"),
           table(out["C_curve"]["zrev"], title="C curve z-score reversion"),
           table(out["DE_asw"]["sims"], title="D/E asset swaps (1 duration-year)"),
-          table(out["F_reshuffle"]["sims"], title="F reshuffle cheap vs rich (0.15 duration-years per flagged bond)")]
+          table(out["F_reshuffle"]["sims"], title="F reshuffle cheap vs rich (0.15 duration-years per flagged bond)"),
+          table(out["G_benchmark"]["sims"], title="G rich/cheap as active weights vs TBSP (active return vs the benchmark)")]
     g = out["C_curve"]["momentum_grid"]
     md.append(table(g, sorted(g, key=lambda k: -g[k]["full"]["net_model"])[:6], title="C curve momentum, best 6 at model costs"))
     g = out["C_curve"]["reversion_grid"]

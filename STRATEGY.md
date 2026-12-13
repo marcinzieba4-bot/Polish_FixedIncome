@@ -6,10 +6,14 @@ retrospective archive (section 0). Code: `src/strategy_data.py` (panel) and `src
 attribution); `src/strategy_history.py` and `src/strategy_history_backtest.py` for the history run. Results:
 `data/strategy/backtest.json` and `data/strategy/history/backtest_history.json`. Not investment advice.
 
-**In-sample study (13 Dec 2026): [INSAMPLE.md](INSAMPLE.md).** It covers auctions, rich/cheap reshuffling, ASW carry, the
-front-end basis, curve momentum vs reversion and roll-down on 2021–2026, with costs in ticks (0.01 of price). Its main
-finding is a 10Y auction-cycle duration sleeve: underweight from T-3 to T, overweight from T to T+5. It breaks even at
-about 14 ticks per side. Section 7 of INSAMPLE.md lists the changes it suggests to this strategy.
+**In-sample study (13 Dec 2026): [INSAMPLE.md](INSAMPLE.md).** It covers auctions, rich/cheap reshuffling (also as
+active weights vs TBSP), ASW carry, the front-end basis, curve momentum vs reversion and roll-down on 2021–2026, with
+costs in ticks (0.01 of price). Its main finding is a 10Y auction-cycle duration sleeve: underweight from T-3 to T,
+overweight from T to T+5. It breaks even at about 14 ticks per side. That sleeve is now **S6** and part of the adopted
+mix (section 0b).
+
+**Execution costs.** Every result is now also shown at **your costs**: a 0.04 price bid/ask on 5Y paper, i.e. 0.45bp of
+yield per side, about 0.9 / 2 / 3.4 ticks at 2Y / 5Y / 10Y. Model costs are about 2.9 / 4.5 / 6 ticks.
 
 ## 0. Whole-history test, 2021–2026: read this first
 
@@ -59,6 +63,63 @@ S1 with a 6bp entry and exit at the bucket median, S5b unchanged with its hike g
 - Four fixings were missing for one session (OK0722 12 Oct 2021, OK0426 22 Feb 2024, DS0432 and DS1033 3 Apr 2025). They
   now carry the previous close, flagged stale and kept out of the curve fit. The 3 Apr 2025 gap had cost the TBSP replica
   about 34bp.
+
+## 0b. Adopted mix, 13 Dec 2026: S1 + S5b + S6 (auction sleeve)
+
+**What changed, and why.**
+- The in-sample study found one large, stable edge: the 10Y auction cycle (INSAMPLE.md section 2). It is now sleeve
+  **S6** (rule in section 3A). The code keeps the frozen set as `CORE_SLEEVES`; the new set is
+  `ADOPTED_SLEEVES = ("rv", "pol_dur", "auc10")` in `src/strategy_backtest.py`.
+- S5a is dropped (section 0, item 4).
+- **S1 stays at the frozen 4bp entry.** At your costs the 4bp entry beats 6bp and 8bp (INSAMPLE.md section 3). The 6bp
+  suggestion in section 0 applies only at model or quoted costs.
+- `strategy_backtest.py` gained a `user` cost profile (0.45bp of yield per side at every maturity). That is the
+  `cost_profile="user"` argument of `Panel`.
+
+**Whole history, 2021–2026, net bp of NAV vs TBSP.** "× regime" scales costs each month by the quoted BondSpot spread
+(section 4b), which stresses 2022.
+
+| Mix | Model costs | Model × regime | **Your costs** | Your costs × regime |
+|---|---|---|---|---|
+| **Adopted: S1 + S5b + S6** | +300 (IR 1.50) | +169 (IR 0.84) | **+405 (IR 2.03)** | **+339 (IR 1.70)** |
+| S6 alone (0.25 dur-yr) | +206 (IR 1.24) | +132 (IR 0.79) | +249 (IR 1.50) | +204 (IR 1.23) |
+| S1 + S5b, without S6 | +93 (IR 0.93) | +35 (IR 0.34) | +155 (IR 1.56) | +133 (IR 1.33) |
+| S1 alone | +44 (IR 0.61) | −14 | +103 (IR 1.48) | +82 (IR 1.16) |
+| Frozen rules (S1 + S5a + S5b) + S6 | +278 (IR 1.34) | +145 (IR 0.69) | +387 (IR 1.87) | +321 (IR 1.55) |
+| Frozen rules, for reference | +70 (IR 0.64) | +10 | — | — |
+
+Adopted mix at your costs:
+- Tracking error is 34bp a year (budget 75bp) and the worst drawdown −66bp, in 2022.
+- Never-seen window (Jan 2021 – Aug 2025): +308bp. Sep 2025 – Dec 2026: +97bp.
+- S6 made +313bp gross for 64bp of costs.
+- Active duration averaged +0.05 dur-yr. The maximum was +1.0, with S5b and two overlapping S6 windows.
+- No bond ever needed a short; the deepest underweight was 90% of the benchmark holding.
+
+Net by year, bp:
+
+| Mix, cost case | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 to 11 Dec |
+|---|---|---|---|---|---|---|
+| Adopted, your costs | +0.6 | +152.9 | +73.8 | +50.7 | +39.3 | +87.7 |
+| Adopted, model costs | −19.7 | +133.9 | +54.1 | +37.4 | +24.3 | +70.6 |
+| S6 alone, your costs | −16.9 | +104.8 | +60.4 | +45.2 | +35.5 | +20.1 |
+| S1 alone, your costs | +17.6 | +47.9 | +13.4 | +5.1 | +3.7 | +15.8 |
+
+**On the 2026 panel** (the original design data; net bp, model costs / your costs):
+
+| Period | Model costs | Your costs |
+|---|---|---|
+| Training, Sep 2025 – Mar 2026 | −15.2 | −6.6 |
+| Reports window, Jan – Mar 2026 | −18.0 | −14.6 |
+| Out of sample, Apr – Dec 2026 | **+88.5** (IR 2.67) | **+102.3** (IR 3.10) |
+| Calendar 2026 to 11 Dec | +70.5 | +87.7 |
+
+In the reports window S6 lost 17bp gross. That was the stressed Feb–Mar 2026 period: spreads were wide and the MoF
+switched or cancelled auctions on 9 and 18 March. Over Apr–Dec it made +49bp gross. The frozen rules made +57.6bp over
+calendar 2026.
+
+**Read this as in-sample.** S6 and the mix were chosen after seeing 2021–2026. The auction cycle passes a placebo test,
+holds without 2022 and has the right sign in every year, but it is about half as large in 2025–26 as in 2022–23. Only
+results after 11 Dec 2026 can confirm the mix.
 
 ## Summary of the 2026 design and first test (see section 0 for the 2021–2026 verdict)
 
@@ -148,6 +209,20 @@ on 4 Mar and leaned towards holding. The NBP then held at 3.75% at every meeting
   - the gap falls under 100bp;
   - the NBP hikes;
   - a −20bp NAV stop is hit (then locked until the gap has been back under 100bp).
+
+**S6 Auction cycle in the 10Y (short-term duration; adopted 13 Dec 2026, chosen in-sample, see section 0b).**
+- Calendar: every MoF auction day T, sale or switch, from the published calendar.
+- From the close of T-3 to the close of T: −0.25 duration-years in the 10Y basket (TBSP members, 6.5–11Y) vs TBSP.
+- From the close of T to the close of T+5: +0.25 duration-years.
+- Overlapping auctions add up, so the range is −0.25 to +0.5 dur-yr. The sleeve is flat outside these windows.
+- Why it works: yields rise about 4bp into supply and fall about 5bp in the five sessions after it, net of drift.
+  The cycle is in every year 2021–2026 (INSAMPLE.md section 2).
+- Break-even is about 14 ticks per side, against your 3.4 ticks at the 10Y.
+- Code: `s6_auction10` in `src/strategy_backtest.py`; parameters `auc10_size`, `auc10_pre`, `auc10_post`.
+- Auction dates come from `data/market/mof_operations_2026.json` and the history inputs
+  (`data/strategy/history/inputs.json`).
+  Add each new MoF operation and rerun `src/strategy_history.py`, or rebuild the panel, or the sleeve will not trade it.
+  The December 2026 auctions are not in the data yet.
 
 ### B. Execution overlays (no standalone P&L; they cut costs or add a few bp to trades the fund makes anyway)
 
@@ -307,8 +382,10 @@ only shows that the rule stayed out of the way when hikes were real.
 
 ## 7. Risk limits and governance
 
-- Active duration is 0 at all times outside S5b. S5b is capped at +0.5y with a −20bp NAV stop. No other sleeve may
-  carry a net DV01 above ±0.02y (rounding).
+- Active duration is 0 at all times outside S5b and S6.
+  - S5b is capped at +0.5y with a −20bp NAV stop.
+  - S6 runs from −0.25y to +0.5y, and only inside its auction windows (close T-3 to close T+5).
+  - No other sleeve may carry a net DV01 above ±0.02y (rounding).
 - Gross overlay ≤ 1.0 duration-years. Per-bond overlay ≤ 0.2y. Underweight ≤ 90% of the benchmark holding.
 - Tracking-error budget: 75bp a year ex ante. Cut sleeve sizes pro rata if realised TE over 60 days exceeds 100bp.
 - Liquidity stress: when the quoted BondSpot bid/offer is more than twice its 3-month median (as in Feb–Mar 2026), freeze
@@ -323,6 +400,17 @@ Changes recommended by the 2021–2026 test (section 0). The code keeps the froz
   it only if it holds up.
 - Size S1 to execution quality. It pays at about 1–1.5bp half-spreads and not at quoted BondSpot spreads in stressed
   months: apply the bid/offer freeze above, and fold S1 trades into auction and switch flows where possible.
+
+Added by the in-sample study and the adopted mix (13 Dec 2026, section 0b):
+- At your costs (0.45bp of yield per side), keep S1 at the frozen 4bp entry. It nets about +19bp a year, IR 1.5, and
+  was positive in all six years. Use the threshold rule, not a continuous tilt against TBSP (INSAMPLE.md section 3.1).
+- Run S6 at 0.25 dur-yr. Stop it after four consecutive quarters of negative net P&L.
+- Do not tie S6 to the bid/offer freeze above. S6 lost 17bp gross in the Jan–Mar 2026 stress, but its best year was
+  the wide-spread year 2022 (+105bp at your costs).
+- Execution rules:
+  - buy long lines at the auction or the close of T, never on T-1 (about 16 ticks better);
+  - add no 10Y duration in the three sessions before an auction;
+  - buy bonds joining TBSP during the two weeks after month-end, not at the month-end close (about 6 ticks).
 
 ## 8. How to rerun or extend
 
@@ -339,6 +427,7 @@ Whole-history run (2021–2026, from the retrospective archive already in the re
 python src/strategy_history.py                    # stitch fixings, statics, TBSP portfolios, NBP path -> data/strategy/history/inputs.json
 python src/strategy_data.py --rebuild --history   # 1,580-session panel (about 13 minutes on 4 cores)
 python src/strategy_history_backtest.py           # -> data/strategy/history/backtest_history.json
+python src/strategy_history_backtest.py --s6      # only the S6 / adopted-mix runs (4 cost cases), merged into the same file (~15 s)
 python src/build_strategy_page.py                 # report page incl. the 2021–2026 section -> dist/strategy/index.html
 ```
 
@@ -361,6 +450,10 @@ To extend: add NBP decisions to `NBP` / `NBP_HIKES` in `strategy_backtest.py`, n
   spreads were 2.4–3.9× the Jan–Mar 2026 level) but overstates what a dealer-facing desk pays.
 - The revised strategy in section 0 (S1 entry 6bp, no S5a) was chosen after seeing 2021–2026. Its numbers are in-sample;
   only results after 11 Dec 2026 can confirm it.
+- The same holds for S6 and the adopted mix (section 0b). The auction cycle has been shrinking: 2025–26 is about half
+  of 2022–23.
+- "Your costs" assume a constant 0.45bp of yield per side at every maturity and size. Your 10Y quote and stressed months
+  will differ; the "× regime" column shows the stressed case.
 - The rare duration tier has two trades in six years, both in 2026. The history shows that its guards kept it out of
   the hiking cycle, not that it makes money in general.
 - Costs are modelled, not observed. Floater, ASW, BGK, EUR-basis and linker sleeves are not backtested, because the

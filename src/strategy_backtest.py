@@ -44,6 +44,7 @@ PAR = dict(
     auc_size=0.25, me_size=0.25,
     pol_gap_on=75.0, pol_gap_off=40.0, pol_size=0.25,
     t2_gap=150.0, t2_z1=25.0, t2_size=0.5, t2_stop=-20.0,
+    auc10_size=0.25, auc10_pre=3, auc10_post=5,  # S6: 10Y supply cycle (in-sample study 2021-2026, INSAMPLE.md section 2)
     longonly_floor=0.9,  # max underweight = 90% of the benchmark holding
 )
 BUCKETS = [(1.5, 3.5), (3.5, 6.5), (6.5, 11.0)]
@@ -76,8 +77,15 @@ def zc(params, T):
     return (b0 + b1 * f1 + b2 * f2 + b3 * f3) * 100
 
 
+HS_PROFILES = {
+    "model": [(3.5, 1.5), (6.5, 1.0), (99.0, 0.75)],  # half bid/offer in bp of yield by years to maturity (base case)
+    "user": [(99.0, 0.45)],  # the user's execution: ~0.04 price bid/ask on 5Y = ~0.9bp -> ~1 / 2 / 3.4 ticks per side at 2/5/10Y
+}
+
+
 class Panel:
-    def __init__(self, history=False, regime_costs=False):
+    def __init__(self, history=False, regime_costs=False, cost_profile="model"):
+        self.hs_bucket = HS_PROFILES[cost_profile]
         P = sd.build(history=history)
         if P.get("nbp"):
             set_nbp(P["nbp"])
@@ -89,7 +97,18 @@ class Panel:
         self.px = P["px"]
         self.tb = P["tbsp"]
         self.auc = P["auctions"]
+        self.auc_days = self._auction_days(history)
         self.repo = self._repo()
+
+    def _auction_days(self, history):
+        """Sale and switch auction days: the parsed MoF/PAP operations (data/strategy/history/inputs.json, which also holds
+        the Nov 2026 rows added through the report specs); outside the history run, joined with the MoF operations files."""
+        days = set(self.auc)
+        p = ROOT / "data/strategy/history/inputs.json"
+        if p.exists():
+            ev = {e["date"] for e in json.loads(p.read_text()).get("auction_events", [])}
+            days = ev if history else days | ev
+        return sorted(d for d in days if d in self.i)
 
     def _repo(self):
         snap = {}
@@ -274,6 +293,25 @@ def s3_auction(pn: Panel, d):
     return x
 
 
+def s6_auction10(pn: Panel, d):
+    """S6, scheduled outright duration (the 10Y supply cycle): short SIZE duration-years of the benchmark 10Y basket from the
+    close of T-3 to the close of T, long from the close of T to the close of T+5, for every MoF sale or switch auction T.
+    Overlapping auctions add up (at most +2 x SIZE). In-sample 2021-2026: 10Y yield +4.2bp (t 3.2) from T-3 to T and
+    -4.9bp (t -3.3) from T to T+5, net of the year's drift; break-even ~14.4 ticks per side."""
+    i = pn.i[d]
+    pre, post, size = PAR["auc10_pre"], PAR["auc10_post"], PAR["auc10_size"]
+    sz = 0.0
+    for a in pn.auc_days:
+        k = i - pn.i[a]  # position held from the close of d
+        if -pre <= k <= -1:
+            sz -= size
+        elif 0 <= k <= post - 1:
+            sz += size
+    if not sz:
+        return {}
+    return {t: sz * s for t, s in pn.basket(d, "10Y").items()}
+
+
 def s4_monthend(pn: Panel, d):
     """Scheduled: 2s10s flattener held from the close of the third-last session to the close of the last session of the month."""
     i = pn.i[d]
@@ -350,21 +388,24 @@ def hs_bond(pn, d, t):
         k = pn.i[d]
         v = pn.px[pn.D[k - 1]].get(t) if k else None
     ttm = v[6] if v else 1.0
-    h = next(h for lim, h in HS_BUCKET if ttm < lim)
+    h = next(h for lim, h in getattr(pn, "hs_bucket", HS_BUCKET) if ttm < lim)
     if pn.cost_scale:
         sc = pn.cost_scale.get(d[:7])
         if sc:
             h *= sc[0 if ttm < 3.5 else 1 if ttm < 6.5 else 2]
     return h
 
-ALL_SLEEVES = ("rv", "curve", "auction", "monthend", "pol_curve", "pol_dur")
-CORE_SLEEVES = ("rv", "pol_curve", "pol_dur")
+ALL_SLEEVES = ("rv", "curve", "auction", "monthend", "pol_curve", "pol_dur", "auc10")
+CORE_SLEEVES = ("rv", "pol_curve", "pol_dur")  # frozen on Jan-Mar 2026 (the out-of-sample record)
+# Adopted 13 Dec 2026 after the 2021-2026 history and in-sample study (INSAMPLE.md): S1 rich/cheap + S5b policy tier + S6
+# 10Y auction cycle; S5a dropped (lost over the history). Chosen with hindsight on 2021-2026, so not an out-of-sample result.
+ADOPTED_SLEEVES = ("rv", "pol_dur", "auc10")
 REJECTED = ("curve", "auction", "monthend")
 
 
 def make_funcs(rv_kw=None):
     return dict(rv=S1RV(**(rv_kw or {})), curve=S2Curve(), auction=s3_auction, monthend=s4_monthend,
-                pol_curve=S5PolicyCurve(), pol_dur=S5PolicyDuration())
+                pol_curve=S5PolicyCurve(), pol_dur=S5PolicyDuration(), auc10=s6_auction10)
 
 
 LAGGED = {"rv", "curve", "pol_curve", "pol_dur"}
@@ -540,12 +581,21 @@ def main():
     print("\n-- rejected sleeves (standalone):")
     for name, blk in rejected.items():
         print(" ", name, {s: (round(v["gross"]["total_bp"], 1), round(v["standalone_cost_bp"], 1)) for s, v in blk["sleeves"].items() if s != "lo_fix"})
+    ad_rows, _ = run(hs=hs, sleeves=ADOPTED_SLEEVES, pn=pn)
+    adopted = summarize(ad_rows, ADOPTED_SLEEVES)
+    pn_u = Panel(cost_profile="user")
+    adopted_user = summarize(run(hs=hs, sleeves=ADOPTED_SLEEVES, pn=pn_u)[0], ADOPTED_SLEEVES)
+    print("\n-- adopted mix (S1 + S5b + S6) net bp / IR, model | user costs:",
+          {k: (round(v["alpha"]["total_bp"], 1), round(v["alpha"]["ir"] or 0, 2), round(adopted_user[k]["alpha"]["total_bp"], 1))
+           for k, v in adopted.items()})
     sens = {}
     for h in (0.5, 2.0):
         r2, _ = run(hs=h, sleeves=CORE_SLEEVES, pn=pn)  # same positions, costs x h
         sens[str(h)] = {k: v["alpha"] for k, v in summarize(r2, CORE_SLEEVES).items()}
         print("cost multiplier", h, {k: round(x["total_bp"], 1) for k, x in sens[str(h)].items()})
     out = dict(params=PAR, hs=hs, hs_bucket=HS_BUCKET, summary=res, rejected=rejected, duration_neutral_only=dur_neutral, cost_sensitivity=sens, rv_grid=grid,
+               adopted=dict(sleeves=ADOPTED_SLEEVES, model_costs=adopted, user_costs=adopted_user,
+                            last_positions=ad_rows[-1]["pos"], last_date=ad_rows[-1]["d"]),
                daily=[dict(d=r["d"], tbsp=r["tbsp"], sleeves=r["sleeves"], net_cost=r["net_cost"], active_dur=r["active_dur"],
                            gross=r["gross"], meta=r["meta"]) for r in rows],
                monthly={s: monthly(rows, lambda r, s=s: r["sleeves"].get(s, 0.0)) for s in CORE_SLEEVES + ("lo_fix",)} |
