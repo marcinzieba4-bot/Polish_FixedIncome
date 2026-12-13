@@ -28,3 +28,32 @@ python src/publish_retrospective.py --year 2025
 - Catalyst rows require dated bulletins and positive electronic trades. Yield and spread estimates also require issue terms, coupon entitlement and maturity support. The June 25 workbook reproduces the June 24 session header, so it is ineligible.
 - Ministry monthly supply plans provide the original planned auction dates and ranges. Numerical results use contemporaneous published reports. The auction study uses results and observed earlier yield changes that were eligible at each cutoff.
 - CPI records preserve their release vintages. Foreign reference yields use the first verifiable ALFRED vintage and an additional calendar day for Warsaw eligibility. NBP reference exchange rates retain their published table dates. Macro and policy sources are staged in dated monthly batches.
+
+## Commentary and trade ideas
+
+`narrative/` holds the dated facts behind each report's desk-commentary card and the risk lines of its trade ideas
+(format and timing rules: `narrative/README.md`). The research was done on 13 Dec 2026 from contemporaneous dated
+sources, mostly PAP Biznes notes reposted on strefainwestorow.pl, Santander and Millennium dailies, the Ministry of
+Finance, GUS, NBP and central-bank releases. It holds 2,544 items (including 91 items from December 2024 for context),
+70 central-bank decisions, 89 peer CPI releases and 397 calendar entries. The `notes-*.md` files list the sources,
+gaps and doubtful figures of each month.
+
+- Timing: where no separate article was found, an item carries the time of the evening news digest or next-morning
+  daily that reported it, which is later than the original release and so can only delay an item. Calendar
+  `announced` dates often come from weekly previews, which are later than the official calendars. Santander daily
+  times are read from the Warsaw-time stamp in the file URL, which matches the server's Last-Modified header.
+- Session recaps: every market cutoff used by a report has one (the 30 Dec 2025 session is used by no report).
+  Recap directions were compared with the BondSpot fixings of each session; the three flagged recaps agree with them
+  on reading (two flags matched a EUR/PLN rise, one a morning rise reversed by the close, as the recap says).
+- Source check: 48 randomly chosen items were compared with their sources. One item (an escape-clause note dated
+  29 Apr) was removed because its source does not contain it, and one bank view (ING, 27 Oct) was reworded to match
+  its source; the rest matched in timestamps, figures and wording.
+- CPI values match `cpi_vintages.json` wherever both record a release. NBP decisions in `core.json` match
+  `policy.json`.
+- Calendar changes are kept as they were known: the 11 Jun MoF sale became a switch (announced 9 Jun) and the 18 Jun
+  switch became a sale; US data releases delayed by the October–November government shutdown carry `withdrawn` on the
+  original dates and new entries.
+- The rule-based ideas use only numbers on the page: 12-month carry per year of duration (status from the excess over
+  repo), the widest Z-spread gap within 0.35 years of duration, the widest bond–swap spread beyond 5 years, the floater
+  with the best discount margin per year of spread duration, the linker breakeven where a nominal neighbour gives one
+  (231 reports) and the screen of bonds under a year that yield less than repo.

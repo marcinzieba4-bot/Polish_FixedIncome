@@ -182,17 +182,18 @@ The 2023, 2024 and 2025 reports are built from dated year inputs by `src/build_r
 rebuilds every 2023–2025 report from a copy of the inputs cut at that report's cutoffs and compares it with the full
 build; it exits with 1 if any report changes.
 
-The 2023 and 2024 reports also carry a desk-commentary card and rule-based trade ideas (added 13 Dec 2026). The
-commentary is composed by `src/narrative.py` from dated, sourced items in `data/snapshots/_inputs/<year>/narrative/`:
-for 2023, 2,254 items, 70 central-bank decisions, 78 peer CPI releases and 460 calendar entries; for 2024, 2,387
-items, 70 decisions, 79 CPI releases and 418 calendar entries. Each report uses only items published by 23:59 Warsaw
+The 2023, 2024 and 2025 reports also carry a desk-commentary card and rule-based trade ideas (added 13 Dec 2026).
+The commentary is composed by `src/narrative.py` from dated, sourced items in
+`data/snapshots/_inputs/<year>/narrative/`: for 2023, 2,254 items, 70 central-bank decisions, 78 peer CPI releases and
+460 calendar entries; for 2024, 2,387 items, 70 decisions, 79 CPI releases and 418 calendar entries; for 2025, 2,544
+items, 70 decisions, 89 CPI releases and 397 calendar entries. Each report uses only items published by 23:59 Warsaw
 time on the evening before it, and calendar events only once they were announced. The card covers MPC decisions and
 comments with the FRA pricing of the report's swap bulletin, the macro backdrop with the previous session's recap,
 projections, budget, financing, ratings and MoF supply, a central-bank table and a two-week calendar. The ideas
 (`src/retrospective_ideas.py`) follow the 2021–2022 rules: carry per year of duration, the same-duration Z-spread switch,
 the widest long bond–swap spread, the best floater margin, the linker breakeven when one exists and the negative-carry
-screen of bonds under a year. The future-data check drops the later commentary entries too. The 2025 reports have no
-commentary files, so their pages are unchanged.
+screen of bonds under a year. The future-data check drops the later commentary entries too. The 2026 reports carry the
+same kind of commentary in their "Bottom line" section, written by the daily pipeline.
 
 Look-ahead audit (11 Dec 2026). Text first published after the report's information cutoff was corrected in the
 snapshots, day specs and fact writers:
