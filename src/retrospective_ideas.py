@@ -151,9 +151,9 @@ def commentary_section(c, info):
             real = f"{r['rate'] - r['cpi']['v']:+.1f}" if r.get("cpi") else "—"
             rows.append((escape(r["country"]), escape(r["bank"]), f"{escape(r['rate_disp'])}%", escape(r["last"]),
                          escape(r["next"]), f'<span class="status {r["tone"]}">{escape(r["stance"])}</span>',
-                         f"{r['cpi']['v']:.1f} ({escape(r['cpi']['m'])})" if r.get("cpi") else "—", real, escape(r.get("pricing") or "—")))
+                         f"{r['cpi']['v']:.1f} · {escape(r['cpi']['m'])}" if r.get("cpi") else "—", real, escape(r.get("pricing") or "—")))
         body += ("<h3>Central banks and core markets</h3>" + paragraph("Global", c.get("core_text"))
-                 + table(["Country", "Policy rate", "Level", "Last decision", "Next decision", "Stance", "Latest CPI % y/y",
+                 + table(["Country", "Central bank", "Rate", "Last decision", "Next decision", "Stance", "Latest CPI % y/y",
                           "Real rate", "Market pricing"], rows)
                  + "<p class='small'>Real rate = policy rate minus the latest CPI. Fed = midpoint of the target range. "
                    "Each row is the latest decision and CPI release published by the cutoff.</p>")
