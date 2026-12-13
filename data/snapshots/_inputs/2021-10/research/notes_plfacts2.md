@@ -1,0 +1,35 @@
+# PIT facts 15-28 Oct 2021 (report dates 18-29 Oct 2021) - working notes (agent pl2)
+Output: facts.json (keys mof_ops, new_series, bgk, facts, gpwb, wz_coupons, digest, mpc, data, meta; schema of the 2026-11 facts_poland_2.json; month-relative gpwb keys renamed oct->sep: changes_vs_sep, sep_official_stats, sep_reference; unit_changes {sep, oct, diff}).
+Builder: scripts/build.py (+ facts_data.py = facts list, build_rest.py = mof_ops/new_series/bgk/mpc/data, gpwb_part.py = TBSP.Index block parsed from the master PDFs with asserts vs index_portfolios_2021-10-29.json, common.py = windows/URL/time helpers). validate.py: 0 errors vs the template; 48-50 warnings, all expected (src str/list and consensus null/str both occur in the template; null avg_yield for floaters; gpwb nulls - see below). Negative test (extra key, missing key) caught.
+Helpers: fl.sh (listing), fa.sh (articles, 2 parallel + 4 passes), art2txt.py, skrot.py (dedup of PAP Skrot lines by section), fxfi_tab.py (PAP FX/FI tables).
+
+## Sources / access (8 Dec 2026)
+- strefainwestorow.pl listing `wiadomosci?page=N`: 15 Oct = p2944-2946, 18 Oct = p2941-2944, 19 Oct = p2939-2941, 20 Oct = p2937-2939, 21 Oct = p2934-2937, 22-24 Oct = p2932-2934, 25 Oct = p2930-2932, 26 Oct = p2927-2930 (thin: 42 items - drift), 27 Oct = p2924-2927, 28 Oct = p2921-2924. ~20 items/page; pages drift with new 2026 items.
+- Host was very slow (agent-proxy 'ws_closed_mid_exchange'); 118 PAP articles fetched with retries (dl/art, text in dl/txt). Article time: `<time class="pr-1" datetime="HH:MM">`. Attachments under /sites/default/files/zalaczniki/.
+- PAP FX/FI pieces carry a table with ~09:20 and ~15:30-16:40 snapshots of EUR/PLN and DS1023 / PS1026 / DS0432 (PAP 2Y/5Y/10Y). Not closes.
+- Santander Codziennik PDFs (SP/dl/erste, re-extracted non-layout to dl/san): narrative + table 'Poprzednia sesja' (EUR/PLN min/max/open/close/fixing) and bond table DS1023 (2L) / DS0726 (5L) / DS0432 (10L) closes. The daily dated D (CreationDate 08:35-09:07 on D) belongs to window D; its table = C-dated closes (used read-only for the digest levels, incl. the 29 Oct daily for the 28 Oct close).
+- ISBnews republications on inwestycje.pl (WordPress article:published_time UTC): switch results, BGK offer/results, retail offer. Slugs guessed ('...-za-424-mld-zl', '...-z-x-2').
+- MoF offer PDF 2021.10.21_t_bond_switch_offer.pdf (CreationDate 19 Oct 09:43 CEST). gov.pl komunikaty-dlug list is JS-rendered (no items) - not used.
+- GPWB: HEAD on Portfel_TBSP.Index_2021_10_27.pdf works (Last-Modified Wed 27 Oct 2021 15:27:33 GMT, ETag "660013-1983b-5cf573ba00340", 104,507 bytes = master copy).
+- 2021 master (mof_operations_master, supply_plans, quasi_master, bonds_master, index_portfolios_2021-10-29) used and cross-checked.
+
+## Key findings
+- MoF 21 Oct switch (offer first dated PAP 19 Oct 15:01 -> R20; results ISBnews 21 Oct 12:13 -> R22): sold 4,242.274m (+ZG 1.105m) at 5,446.5m demand; OK0724 334.983 @95.082 (1.850%), PS1026 1,370.62 @90.81 (2.211%), WZ1126 806.668 @99.371, WZ1131 1,346.643 @98.40, DS0432 383.36 @91.70 (2.664%); bought back PS0422 2,705.924 (100.689), OK0722 139.44 (99.258), WS0922 1,101.8 (104.189). ISBnews totals = master exactly. 2022 pre-financing ~8% (MoF, Skrot 21 Oct). Previous switch 16 Sep (ISBnews) -> no 7 Oct switch.
+- No sale/T-bill auction; November plan is 29 Oct (out). Non-market OR0724 346.014m (26 Oct 12:08) for PEJ, fungible with OK0724 from 4 Nov (master logs it as OB under OK0724).
+- DS1021 matured 25 Oct (~8,479.6m outstanding end-Sep; derived, no mention).
+- Budget: surplus 47.6bn after September (Skrot 27 Oct 18:40); 2021 budget amendment signed 19 Oct; ST debt 1,144.8bn end-Sep; FX accounts EUR 8.23bn; GG 2020 deficit 7.1% GDP.
+- Data vs PAP consensus: CPI final 5.9 (flash 5.8); core 4.2 (4.1); wages 8.7 (8.6); employment 0.6 (0.6); industry 8.8 (8.2); PPI 10.2 (10.0); construction 4.3 (8.2); retail 5.1 (5.5); M3 8.6 (8.6); unemployment 5.6 (5.6); Q2 GDP rev. 11.2; consumer confidence down; inflation expectations up; ESI 106.6. Oct flash CPI cons. 6.4 (due 29 Oct - out).
+- MPC: Zubelewicz (hawk, 18 Oct), Ancyparowicz (19 Oct), Zyzynski (Santander 21 Oct), minutes + Sept votes (21 Oct 14:00/14:06), Sura (22 Oct), Hardt (22 & 28 Oct: hike motion likely on 3 Nov), Lon (25 Oct). NBP: bill credit ended 19 Oct; blackout shortened 27 Oct; Kightley 27 Oct; Glapinski conference 3 Nov 16:00 announced 28 Oct. No NBP purchase operation in the windows. Pricing: market expects Nov hike; 50bp seen priced by PKO/ING (26-27 Oct).
+- Members (coordinator correction checked): Glapinski, Ancyparowicz, Gatnar, Hardt, Kochalski, Kropiwnicki, Lon, Sura, Zubelewicz, Zyzynski - Sura is in the NBP September vote list (PAP 21 Oct), so he is kept; Kotecki/Dabrowski/Litwiniuk not members in 2021 and not mentioned.
+- Ratings: Fitch TK report (15 Oct, date only); S&P Vartapetov (Skrot 20 Oct); Moody's review scheduled 29 Oct (out; PAP weekly 25 Oct). No action.
+- EU: EP debate 19 Oct, EP resolution 21 Oct, summit 21-22 Oct (no conditionality before CJEU ruling), Morawiecki FT interview 25 Oct, Turow payment demands 26 Oct, CJEU EUR 1m/day 27 Oct. KPO not approved. No anti-inflation shield announced by 28 Oct (only Schreiber 23 Oct: energy compensation 'within days'; PiS gas-price bill 25 Oct).
+- BGK: FPC tender 25 Oct (offer ISBnews 21 Oct 16:03): 516.7m / demand 530.2m + 41m additional; USD 400m private placement (21 Oct 16:32); Armed Forces Support Fund at BGK (26 Oct).
+- GPWB (27 Oct, Last-Modified 17:27 CEST -> R28; effective after 29 Oct): TBSP.Index 16 bonds, no entries/exits; PS1026 +1,370,620 (switch), OK0423 +400,000 (1 Oct OB), OK0722 -139,440, WS0922 -1,101,800 (switch buybacks) - reconciled.
+- Market path (Santander close: DS1023 / DS0726 / DS0432, EUR/PLN): 15 Oct 1.70/2.18/2.63, 4.5623; 18 Oct 1.82/2.31/2.75, 4.5870; 19 Oct 1.80/2.29/2.74, 4.5803; 20 Oct 1.78/2.25/2.72, 4.5853; 21 Oct 1.84/2.28/2.75, 4.6033; 22 Oct 1.87/2.34/2.83, 4.6065; 25 Oct 1.90/2.38/2.92, 4.6154; 26 Oct 1.90/2.37/2.92, 4.6041; 27 Oct 1.84/2.30/2.92, 4.6175; 28 Oct 1.93/2.37/2.90, 4.6231.
+  - PAP afternoon (DS1023/PS1026/DS0432): 15 Oct 1.60/2.14/2.58; 18 Oct 1.704/2.29/2.71; 19 Oct 1.70/2.25/2.69; 20 Oct 1.670/2.22/2.67; 21 Oct 1.725/2.25/2.70; 22 Oct 1.786/2.32/2.77; 25 Oct 1.796/2.37/2.87; 26 Oct 1.79/2.36/2.87; 27 Oct 1.728/2.25/2.81; 28 Oct 1.819/2.36/2.84. Santander and PAP differ by up to ~8bp (time of day, bid convention).
+
+## gpwb schema decision
+2021 had only TBSP.Index and no statistics page: TBSP.Index block fully filled (holdings with weights, changes_vs_sep), official_stats / sep_official_stats have n only (others null); the seven GPWB-* keys are kept for key parity but set to null; communique_text explains. 
+
+## Flags / gaps
+See meta.gaps. Main: switch results and BGK times only from ISBnews (upper bounds); BGK 516.7 vs 498.7 per-series; Fitch report date-only placement (R18; PAP pick-up R19); Zyzynski first dated by Santander 21 Oct; several 26-27 Oct items only via Skrot upper bounds; no PAP/ESPI copy of the GPWB communique; OR0724 ISIN not retrieved; wz_coupons empty (no notice in window).

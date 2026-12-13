@@ -92,7 +92,7 @@ for R in DAYS:
         if ge(R, '16'):
             V += ["January flash CPI came in at 2.2% (1.9% expected, 13 Feb); ING (16 Feb) still sees a 25bp March cut as 'essentially settled'." if R < '2026-02-19' else
                   ("Dąbrowski (18 Feb): April safer than March, 50% odds for March" + ("; Zarzecki (20 Feb): 25bp justified, 50bp not." if ge(R, '23') else ".")) if R < '2026-02-25' else
-                  "Glapiński (24 Feb): the March projection shows inflation near target through 2026-27; Litwiniuk (25 Feb): a March cut is probable; Dąbrowski (25 Feb): 3.5% is the end-point."]
+                  "Glapiński (24 Feb): the March projection shows inflation near target through 2026-27" + ("; Litwiniuk (25 Feb): a March cut is probable; Dąbrowski (25 Feb): 3.5% is the end-point." if ge(R, '26') else ".")]
         if ge(R, '20'):
             V += ["Weak January wages (+6.1%) and industry (-1.5%) on 19 Feb strengthened March pricing (PKO)."]
     pricing = fra_s + " " + " ".join(V)

@@ -1,0 +1,12 @@
+# October 2022 point-in-time sources
+
+The 21 Warsaw pre-open report dates run from 3 to 31 October. The corresponding previous session closes run from 30 September through 28 October. Use the evening before each report as the qualitative information cutoff. All dated facts carry Warsaw publication bounds and original source URLs.
+
+- `bondspot/` contains the official daily security fixing, session prices, and repo observations. The page headers confirm each observation date. The page's current TBSP.Index sidebar figure is suppressed. No repo table appears for 6 or 21 October.
+- `santander.json` contains the dated prior-session levels and change columns from the Santander Codziennik archived at Erste, with the original PDF URL and archive stamp. The 18 October issue repeats 14 October PLN IRS and FRA levels under a 17 October heading. Its WIBOR row is dated 17 October. The 20 October issue displays the 18 October rates table and repeats the preceding PLN IRS, FRA, and WIBOR. No directly verified 17 or 19 October PLN IRS/FRA close appears. The archive stamp is evidence about archive upload time.
+- `wibor_override.json` supplies the 19 October daily WIBOR fixings from page 6 of GPW Benchmark's annual archive, cross-checked against Santander's following change column. The use of a later reference copy is limited to the already fixed 19 October observations.
+- `nbp_fx.json` contains dated NBP table A reference fixings, which differ from market closing FX.
+- `pap.json` contains PAP/Bloomberg morning market tables. European levels use the previous session close convention from the existing 2021 series. Adjacent editions corroborate the 20 comparable report dates within one basis point for the retained rows. The last report has no directly comparable next edition after the Polish holiday. Live Japanese and US entries are excluded. Turkish entries without adjacent corroboration are omitted.
+- `facts.json` contains dated same-day PAP Biznes coverage of the official releases, decisions, supply plan, auction, and core CPI. The report-date Santander narrative and later releases supply no qualitative facts.
+
+Every ticker in the 21 October fixing files has terms in the 2022 H1 bond master. Fixed bond terms can be reused with the October fixing universe and the date-appropriate 30 September GPW Benchmark portfolio. H1 `last_fixing` fields that equal the final date of the H1 scan do not establish delisting in H2.

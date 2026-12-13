@@ -1,0 +1,46 @@
+{
+ "asof": "2021-05-25",
+ "policy": {
+  "nbp_reference": 0.1,
+  "nbp_deposit": 0.0,
+  "nbp_lombard": 0.5,
+  "last_change": "28 May 2020 (-40bp to 0.10%, eff. 29 May 2020); held since, last on 5 May 2021",
+  "next_mpc": "2021-06-09"
+ },
+ "money_market": {
+  "wibor_1m": 0.18,
+  "wibor_3m": 0.21,
+  "wibor_6m": 0.25,
+  "wibor_1y": 0.26,
+  "wibor_on": 0.1,
+  "overnight_label": "WIBOR O/N 0.10",
+  "funding_rate": -0.08,
+  "repo_special_on": -0.08,
+  "repo_gc": null,
+  "repo_label": "special -0.08, term -0.08, no GC trade",
+  "source": "WIBOR fixings of 25 May 2021 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 25 May 2021. Funding = nominal-weighted special repo starting within one day, <= 3 days (-0.08%)."
+ },
+ "irs": {
+  "pillars": {
+   "1": 0.41,
+   "2": 0.79,
+   "3": 1.12,
+   "4": 1.36,
+   "5": 1.54,
+   "8": 1.83,
+   "10": 1.96
+  },
+  "asof": "25 May 2021 close",
+  "source": "PLN IRS vs 6M WIBOR at the 25 May 2021 close: Refinitiv end-of-day interbank bid rates in the Santander Bank Polska Codziennik of 26 May 2021, archived at erste.pl (tables headed 25/05/2021, a Polish holiday: levels = 25/05/2021 print minus its change column, i.e. the 25 May 2021 close) (table headed 25/05/2021 (25 May 2021 levels); only the 25 May 2021 levels are used). Bid side, so roughly 1-2bp below mid. 7Y not available. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 25 May 2021 close (Refinitiv bid via Santander), WIBOR fixings 25 May 2021"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": -0.05,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 25 May 2021; front end anchored at a 3M zero of -0.05% = average of sub-1Y fixed POLGB yields (DS1021 -0.14%, PS0422 0.04%)."
+ },
+ "macro": {}
+}

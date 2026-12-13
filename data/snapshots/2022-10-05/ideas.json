@@ -1,0 +1,73 @@
+{
+ "report_date": "2022-10-05",
+ "market_cutoff": "2022-10-04",
+ "funding": 6.7,
+ "wibor_6m": 7.47,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (OK0724, PS0424, PS1024)",
+   "type": "carry",
+   "instruments": [
+    "OK0724",
+    "PS0424",
+    "PS1024"
+   ],
+   "text": "OK0724: 7.47% 12M on an unchanged curve, +0.77% over repo, 46bp per duration year, breakeven 104bp.",
+   "risk": "Risk: the forwards (8.09% implied 6M WIBOR in 6M) realise or the NBP path changes; Due in the next week: NBR monetary policy meeting (5 Oct); Sejm three-day sitting: first reading of the 2023 budget, MPC appointments (5 Oct); MPC rate decision (one-day meeting) (5 Oct); MoF switch auction (11 Oct); Hungarian CPI (Sep) (11 Oct)."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell PS0424, buy OK0724",
+   "type": "rv_switch",
+   "instruments": [
+    "PS0424",
+    "OK0724"
+   ],
+   "text": "+16bp of yield at similar duration (1.42 → 1.68); 17bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (DS1029, ASW +28bp)",
+   "type": "asw_long",
+   "instruments": [
+    "DS1029"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 105bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. MoF: T-bond secondary market turnover fell 2.5% m/m to PLN 1,104.0bn in August; 98.6% of it on the unregulated interbank market (30 Sep). Deputy FinMin Skuza: liquid PLN and FX reserves on budget accounts were about PLN 126bn at end-September vs PLN 139.3bn at end-August (30 Sep). S&P affirmed Poland at A-/A-2 (foreign currency) and A/A-1 (local currency), outlook stable (30 Sep)."
+  },
+  {
+   "status": "go",
+   "idea": "No-duration spread: WZ0524",
+   "type": "floater",
+   "instruments": [
+    "WZ0524"
+   ],
+   "text": "DM +60bp over WIBOR, 39bp per spread-duration year, +91bp vs same-maturity fixed ASW; 12M carry vs repo +1.37%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~1.5)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0823",
+   "type": "linker",
+   "instruments": [
+    "IZ0823",
+    "DS1023"
+   ],
+   "text": "Breakeven 8.83%. In the central CPI scenario it trails the nominal neighbour by 6.58 percentage points over 12M. Annual CPI needed to match ≈9.5%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈6.50% vs 1Y POLGB 7.34% (−84bp); sub-1Y POLGBs 6.80-7.29%.",
+   "risk": "Hedge from Covered interest parity on 1Y rates: WIBOR (2022-10-04), EURIBOR (2022-10-04), US Treasury (2022-10-04).; verify live forward points before executing."
+  }
+ ]
+}

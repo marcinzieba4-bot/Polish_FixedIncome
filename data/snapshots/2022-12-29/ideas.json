@@ -1,0 +1,73 @@
+{
+ "report_date": "2022-12-29",
+ "market_cutoff": "2022-12-28",
+ "funding": 6.25,
+ "wibor_6m": 7.15,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (OK0724, PS0425, PS1024)",
+   "type": "carry",
+   "instruments": [
+    "OK0724",
+    "PS0425",
+    "PS1024"
+   ],
+   "text": "OK0724: 6.80% 12M on an unchanged curve, +0.55% over repo, 38bp per duration year, breakeven 103bp.",
+   "risk": "Risk: the forwards (7.04% implied 6M WIBOR in 6M) realise or the NBP path changes; Due in the next week: MPC rate decision (3-4 Jan meeting) (4 Jan)."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell PS0527, buy PS1026",
+   "type": "rv_switch",
+   "instruments": [
+    "PS0527",
+    "PS1026"
+   ],
+   "text": "+15bp of yield at similar duration (3.76 → 3.55); 12bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (WS0428, ASW +64bp)",
+   "type": "asw_long",
+   "instruments": [
+    "WS0428"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 154bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. MF: FX balances on budget accounts rose to EUR 7,569.9m at end-November from EUR 6,369.3m at end-October; November foreign debt service: principal EUR 215.2m, interest EUR 27.8m (15 Dec). MF: retail savings bond sales were PLN 2.06bn in November vs PLN 3.15bn in October (15 Dec). S&P Global Ratings plans three reviews of Poland's rating in 2023: 17 Feb, 23 Jun and 1 Dec (22 Dec)."
+  },
+  {
+   "status": "go",
+   "idea": "No-duration spread: WZ1127",
+   "type": "floater",
+   "instruments": [
+    "WZ1127"
+   ],
+   "text": "DM +107bp over WIBOR, 25bp per spread-duration year, +46bp vs same-maturity fixed ASW; 12M carry vs repo +1.97%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~4.2)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0823",
+   "type": "linker",
+   "instruments": [
+    "IZ0823",
+    "PS0424"
+   ],
+   "text": "Breakeven 9.92%. In the central CPI scenario it trails the nominal neighbour by 7.18 percentage points over 12M. Annual CPI needed to match ≈13.3%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈6.19% vs 1Y POLGB 6.37% (−18bp); sub-1Y POLGBs 6.02-6.49%.",
+   "risk": "Hedge from Covered interest parity on 1Y rates: WIBOR (2022-12-28), EURIBOR (2022-12-28), US Treasury (2022-12-28).; verify live forward points before executing."
+  }
+ ]
+}

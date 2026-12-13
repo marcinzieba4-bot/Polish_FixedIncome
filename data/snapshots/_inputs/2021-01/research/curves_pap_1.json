@@ -1,0 +1,7202 @@
+{
+ "2020-12-30": {
+  "C": "2020-12-29",
+  "irs": {
+   "1": null,
+   "2": null,
+   "3": null,
+   "4": null,
+   "5": null,
+   "7": null,
+   "8": null,
+   "10": null
+  },
+  "fra": {
+   "1x4": null,
+   "3x6": null,
+   "6x9": null,
+   "9x12": null,
+   "3x9": null,
+   "6x12": null
+  },
+  "cds5y": null,
+  "pl_bund_10y": null,
+  "eur_irs": {
+   "1": null,
+   "2": null,
+   "3": null,
+   "4": null,
+   "5": null,
+   "8": null,
+   "10": null
+  },
+  "usd_irs": {
+   "1": null,
+   "2": null,
+   "3": null,
+   "4": null,
+   "5": null,
+   "8": null,
+   "10": null
+  },
+  "eurpln_close": null,
+  "eurpln_session": {
+   "min": null,
+   "max": null,
+   "open": null,
+   "close": null,
+   "fixing": null
+  },
+  "irs_src": {
+   "url": null,
+   "created": null,
+   "upload": null,
+   "header_date": null,
+   "fx_header_date": null,
+   "side": null,
+   "side_note": null,
+   "publisher": "none: no Santander Bank Polska daily (Codziennik) between 22 Dec 2020 and 4 Jan 2021"
+  },
+  "irs_gap_note": "All IRS/FRA/CDS/spread/EUR-USD IRS and the FX session block are null for this R: the Santander Codziennik took a holiday break (the 22 Dec 2020 issue, id 161683, says 'To ostatnie wydanie Codziennika w tym roku. Następny zostanie opublikowany 4 stycznia 2021'); the erste.pl archive lists no item between 22 Dec and 4 Jan. No other dated source of 29 Dec PLN IRS/FRA closes was found (PKO Dziennik Ekonomiczny has no IRS/FRA table; mBank 'komentarz dzienny' PDFs for Dec 2020 are 404; Deutsche Bank Polska daily 29-31 Dec 404 and has no swap table; BGK Biuletyn blocked by Cloudflare). C-dated FX alternatives: pap_close.eurpln 4.5651 (15:59) and the NBP fixing 4.5051 (253/A/NBP/2020).",
+  "flags": [
+   "NO SANTANDER DAILY for R 30 Dec 2020 (holiday break 23 Dec - 3 Jan): irs, fra, cds5y, pl_bund_10y, eur_irs, usd_irs, eurpln_close and eurpln_session are null. The builder must handle an empty IRS/FRA block for this R (May R 5 2026 precedent covered PL IRS only)."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20201230/rentownosci-obligacji-wybranych-panstw",
+   "published": "2020-12-30 07:42",
+   "columns": [
+    "2020-12-30",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.09,
+     "y3": null,
+     "y5": 0.46,
+     "y10": 1.25,
+     "d1": null,
+     "2Y": [
+      0.09,
+      0.25,
+      0.15,
+      0.06,
+      0.08,
+      1.47
+     ],
+     "5Y": [
+      0.46,
+      0.43,
+      0.47,
+      0.45,
+      0.59,
+      1.79
+     ],
+     "10Y": [
+      1.25,
+      1.23,
+      1.25,
+      1.24,
+      1.3,
+      2.08
+     ],
+     "c_close": [
+      0.09,
+      0.46,
+      1.25
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col). BondSpot C fixings PS0123/DS0725/DS1030 0.05/0.43/1.24; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 0.7,
+     "y5": 1.38,
+     "y10": 2.09,
+     "d1": null,
+     "3Y": [
+      0.7,
+      0.7,
+      0.73,
+      0.99,
+      1.4,
+      0.29
+     ],
+     "5Y": [
+      1.38,
+      1.38,
+      1.38,
+      1.5,
+      1.83,
+      1.12
+     ],
+     "10Y": [
+      2.09,
+      2.09,
+      2.09,
+      2.19,
+      2.45,
+      1.96
+     ],
+     "c_close": [
+      0.7,
+      1.38,
+      2.09
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.13,
+     "y3": null,
+     "y5": 0.82,
+     "y10": 1.28,
+     "d1": null,
+     "2Y": [
+      0.13,
+      0.08,
+      0.09,
+      0.06,
+      0.05,
+      1.76
+     ],
+     "5Y": [
+      0.82,
+      0.82,
+      0.82,
+      0.79,
+      0.54,
+      1.35
+     ],
+     "10Y": [
+      1.28,
+      1.28,
+      1.29,
+      1.28,
+      0.87,
+      1.61
+     ],
+     "c_close": [
+      0.13,
+      0.82,
+      1.28
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.37,
+     "y3": null,
+     "y5": 12.7,
+     "y10": 12.48,
+     "d1": null,
+     "2Y": [
+      14.37,
+      14.26,
+      14.19,
+      13.89,
+      12.83,
+      11.36
+     ],
+     "5Y": [
+      12.7,
+      12.7,
+      12.7,
+      12.03,
+      11.56,
+      11.48
+     ],
+     "10Y": [
+      12.48,
+      12.44,
+      12.46,
+      11.93,
+      12.8,
+      11.95
+     ],
+     "c_close": [
+      14.37,
+      12.7,
+      12.48
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col taken as the C close; differs from the 31.12 edition 1D col on 10Y 12.48 vs 12.5 (Bloomberg revision/late print; kept as published)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.71,
+     "y3": null,
+     "y5": -0.63,
+     "y10": -0.3,
+     "d1": null,
+     "2Y": [
+      -0.71,
+      -0.67,
+      -0.68,
+      -0.67,
+      -0.57,
+      -0.44
+     ],
+     "5Y": [
+      -0.63,
+      -0.61,
+      -0.62,
+      -0.61,
+      -0.55,
+      -0.35
+     ],
+     "10Y": [
+      -0.3,
+      -0.29,
+      -0.3,
+      -0.28,
+      -0.18,
+      0.06
+     ],
+     "c_close": [
+      -0.71,
+      -0.63,
+      -0.3
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.42,
+     "y3": null,
+     "y5": 0.0,
+     "y10": 0.56,
+     "d1": null,
+     "2Y": [
+      -0.42,
+      -0.42,
+      -0.41,
+      -0.42,
+      -0.23,
+      -0.07
+     ],
+     "5Y": [
+      0.0,
+      -0.02,
+      0.0,
+      0.02,
+      0.24,
+      0.65
+     ],
+     "10Y": [
+      0.56,
+      0.54,
+      0.56,
+      0.59,
+      0.85,
+      1.37
+     ],
+     "c_close": [
+      -0.42,
+      0.0,
+      0.56
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.73,
+     "y3": null,
+     "y5": -0.45,
+     "y10": 0.03,
+     "d1": null,
+     "2Y": [
+      -0.73,
+      -0.72,
+      -0.74,
+      -0.69,
+      -0.58,
+      -0.55
+     ],
+     "5Y": [
+      -0.45,
+      -0.45,
+      -0.45,
+      -0.46,
+      -0.23,
+      -0.15
+     ],
+     "10Y": [
+      0.03,
+      0.04,
+      0.04,
+      0.01,
+      0.24,
+      0.39
+     ],
+     "c_close": [
+      -0.73,
+      -0.45,
+      0.03
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.63,
+     "y3": null,
+     "y5": -0.41,
+     "y10": 0.05,
+     "d1": null,
+     "2Y": [
+      -0.63,
+      -0.63,
+      -0.62,
+      -0.59,
+      -0.51,
+      -0.4
+     ],
+     "5Y": [
+      -0.41,
+      -0.41,
+      -0.42,
+      -0.39,
+      -0.32,
+      -0.11
+     ],
+     "10Y": [
+      0.05,
+      0.05,
+      0.05,
+      0.06,
+      0.23,
+      0.41
+     ],
+     "c_close": [
+      -0.63,
+      -0.41,
+      0.05
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.72,
+     "y3": null,
+     "y5": -0.74,
+     "y10": -0.57,
+     "d1": null,
+     "2Y": [
+      -0.72,
+      -0.71,
+      -0.74,
+      -0.76,
+      -0.71,
+      -0.63
+     ],
+     "5Y": [
+      -0.74,
+      -0.73,
+      -0.76,
+      -0.77,
+      -0.73,
+      -0.53
+     ],
+     "10Y": [
+      -0.57,
+      -0.57,
+      -0.6,
+      -0.59,
+      -0.55,
+      -0.26
+     ],
+     "c_close": [
+      -0.72,
+      -0.74,
+      -0.57
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.67,
+     "y10": -0.34,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.71,
+      -0.69,
+      -0.68,
+      -0.65,
+      -0.6
+     ],
+     "5Y": [
+      -0.67,
+      -0.65,
+      -0.67,
+      -0.66,
+      -0.62,
+      -0.35
+     ],
+     "10Y": [
+      -0.34,
+      -0.33,
+      -0.35,
+      -0.35,
+      -0.27,
+      0.05
+     ],
+     "c_close": [
+      -0.7,
+      -0.67,
+      -0.34
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.15,
+     "y3": null,
+     "y5": -0.07,
+     "y10": 0.21,
+     "d1": null,
+     "2Y": [
+      -0.15,
+      -0.12,
+      -0.13,
+      -0.04,
+      -0.05,
+      0.57
+     ],
+     "5Y": [
+      -0.07,
+      -0.05,
+      -0.11,
+      -0.01,
+      -0.09,
+      0.57
+     ],
+     "10Y": [
+      0.21,
+      0.26,
+      0.18,
+      0.28,
+      0.18,
+      0.76
+     ],
+     "c_close": [
+      -0.15,
+      -0.07,
+      0.21
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 31.12 edition 1D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.11,
+     "y10": 0.02,
+     "d1": {
+      "y2": -0.12,
+      "y5": -0.11,
+      "y10": 0.03
+     },
+     "2Y": [
+      -0.12,
+      -0.12,
+      -0.13,
+      -0.12,
+      -0.13,
+      -0.13
+     ],
+     "5Y": [
+      -0.11,
+      -0.11,
+      -0.12,
+      -0.09,
+      -0.11,
+      -0.12
+     ],
+     "10Y": [
+      0.02,
+      0.03,
+      0.01,
+      0.03,
+      0.02,
+      -0.01
+     ],
+     "c_close": [
+      -0.12,
+      -0.11,
+      0.03
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column (published 07:42 CET = JST-8h, i.e. after the JGB session of R): current col is an R-dated quote, after C; d1 (1D col) = the last Japanese close before R (= C close). Not used by the builder (JP rows excluded)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.13,
+     "y3": null,
+     "y5": 0.38,
+     "y10": 0.94,
+     "d1": {
+      "y2": 0.13,
+      "y5": 0.38,
+      "y10": 0.94
+     },
+     "2Y": [
+      0.13,
+      0.13,
+      0.12,
+      0.15,
+      0.13,
+      1.57
+     ],
+     "5Y": [
+      0.38,
+      0.38,
+      0.37,
+      0.36,
+      0.28,
+      1.67
+     ],
+     "10Y": [
+      0.94,
+      0.94,
+      0.94,
+      0.84,
+      0.68,
+      1.88
+     ],
+     "c_close": [
+      0.13,
+      0.38,
+      0.94
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column: current col [0.13, 0.38, 0.94] is an R-morning (Asian session) quote; d1 (1D col) [0.13, 0.38, 0.94] = C close (US Treasury par C close [0.12, 0.37, 0.94], within 1bp)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20201229/dzien-na-fxfi-eurpln-idzie-w-gore-spw-powinny-byc-stabilne",
+   "time": "2020-12-29 16:12",
+   "quote_time": "15:59",
+   "y2": 0.067,
+   "y5": 0.44,
+   "y10": 1.24,
+   "bonds": {
+    "PS0123": 0.067,
+    "DS0725": 0.44,
+    "DS1030": 1.24
+   },
+   "eurpln": 4.5651,
+   "usdpln": 3.7211,
+   "note": "Afternoon PAP Biznes FX/FI piece of C (published 16:12, quotes 15:59); no later piece of C found (2021 afternoon pieces quote 15:10-16:00, i.e. before the 16:30 close: an early piece by the 2026 standard); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.05/0.43/1.24; same PAP piece also on forsal.pl id 8055450 (16:44)"
+  }
+ },
+ "2021-01-04": {
+  "C": "2020-12-30",
+  "irs": {
+   "1": 0.15,
+   "2": 0.21,
+   "3": 0.32,
+   "4": 0.47,
+   "5": 0.61,
+   "7": null,
+   "8": 0.92,
+   "10": 1.08
+  },
+  "fra": {
+   "1x4": 0.16,
+   "3x6": 0.12,
+   "6x9": 0.12,
+   "9x12": 0.13,
+   "3x9": 0.16,
+   "6x12": 0.17
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 182,
+  "eur_irs": {
+   "1": -0.55,
+   "2": -0.52,
+   "3": -0.51,
+   "4": -0.49,
+   "5": -0.46,
+   "8": -0.34,
+   "10": -0.27
+  },
+  "usd_irs": {
+   "1": 0.19,
+   "2": 0.2,
+   "3": 0.24,
+   "4": 0.32,
+   "5": 0.42,
+   "8": 0.75,
+   "10": 0.91
+  },
+  "eurpln_close": null,
+  "eurpln_session": {
+   "min": null,
+   "max": null,
+   "open": null,
+   "close": null,
+   "fixing": null
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210104085422/download?id=162038&lang=pl_PL",
+   "created": "2021-01-04T07:29:11Z",
+   "upload": "url time 2021-01-04 08:54:22",
+   "header_date": "12/31/2019",
+   "fx_header_date": null,
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 4 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Santander HEADER 31.12 / DERIVED 30.12 (no Santander table headed 30.12 exists: holiday break after the 22 Dec issue, see R 30 Dec): the R-dated daily (4 Jan 2021, id 162038, 'Polska w klubie zerowych stóp?', created 2021-01-04T07:29:11Z, URL stamp 08:54:22 CET) heads both tables '12/31/2019' (sic: a typo for 31 Dec 2020; 31 Dec = no Polish bond session, interbank FX/WIBOR active). C values = printed level minus change column (assumed measured against 30 Dec, the previous Datastream day): (a) PL IRS change columns are 0 in every tenor -> irs = printed [0.15, 0.21, 0.32, 0.47, 0.61, 0.92, 1.08] (1-10Y, no 7Y); (b) FRA changes 0/+4/+3/+1/+1/+3 -> fra DERIVED [0.16, 0.12, 0.12, 0.13, 0.16, 0.17] (printed 0.16/0.16/0.15/0.14/0.17/0.20 are 31 Dec quotes); (c) US IRS (31 Dec = US trading day; 10Y +1) and EZ IRS (all 0) DERIVED; (d) bonds and the PL-Bund spread show 0 change (182, both legs carried: no Polish or German bond session on 31 Dec) and CDS 50 (0) -> kept as printed; (e) FX block = the 31 Dec session (min/max/open/close 4.5360/4.5422/4.5378/4.5378, fixing 4.6148 = NBP 255/A/NBP/2020 of 31 Dec, after an NBP intervention), not C -> eurpln_close and eurpln_session null, fx_header_date null. The block's EUR/USD close 1.2137 and EUR/PLN range are inconsistent with the 31 Dec fixing 4.6148 (thin year-end Datastream prints). C-dated alternatives: pap_close.eurpln 4.5766 (30 Dec 15:16) and the NBP 30 Dec fixing 4.5272 (254/A/NBP/2020). The 5 Jan daily's change columns are consistent with these 31.12 levels (audit only, post-R). Rounding: derived values good to about +-1bp.",
+   "PAP table: the 4 Jan 07:54 edition (no stamp column) carries 31 Dec closes (after C) for CZ, TR, PT, ES, FR, UK (markets open on 31 Dec), 30 Dec closes for PL, HU, IE, IT, DE; JP/US are R-morning quotes. d1 of the after-C rows = the current col of the 31 Dec 08:50 edition (30 Dec close). The 31 Dec 08:50 edition (inside the window 30 Dec-3 Jan) is included as pap_table_1231_edition; the builder switches to it (more than 3 after_C rows), and every EU/CEE/TR row there is the C close."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210104/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-04 07:54",
+   "columns": [
+    "2021-01-04",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.08,
+     "y3": null,
+     "y5": 0.43,
+     "y10": 1.24,
+     "d1": null,
+     "2Y": [
+      0.08,
+      0.08,
+      0.15,
+      0.08,
+      0.05,
+      1.48
+     ],
+     "5Y": [
+      0.43,
+      0.43,
+      0.49,
+      0.47,
+      0.58,
+      1.81
+     ],
+     "10Y": [
+      1.24,
+      1.24,
+      1.26,
+      1.26,
+      1.32,
+      2.12
+     ],
+     "c_close": [
+      0.08,
+      0.43,
+      1.24
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column. Current col = C close carried over the 31 Dec/1 Jan break (equal to the current col of the 31 Dec 08:50 edition, whose 1D col = the 30 Dec edition current col; no 31 Dec session for this row). BondSpot C fixings PS0123/DS0725/DS1030 0.01/0.41/1.23; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 0.7,
+     "y5": 1.36,
+     "y10": 2.08,
+     "d1": null,
+     "3Y": [
+      0.7,
+      0.7,
+      0.72,
+      0.98,
+      1.4,
+      0.29
+     ],
+     "5Y": [
+      1.36,
+      1.38,
+      1.37,
+      1.49,
+      1.82,
+      1.18
+     ],
+     "10Y": [
+      2.08,
+      2.09,
+      2.09,
+      2.19,
+      2.43,
+      2.01
+     ],
+     "c_close": [
+      0.7,
+      1.36,
+      2.08
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column. Current col = C close carried over the 31 Dec/1 Jan break (equal to the current col of the 31 Dec 08:50 edition, whose 1D col = the 30 Dec edition current col; no 31 Dec session for this row)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": 0.14,
+     "y3": null,
+     "y5": 0.84,
+     "y10": 1.3,
+     "d1": {
+      "y2": 0.15,
+      "y5": 0.84,
+      "y10": 1.3
+     },
+     "2Y": [
+      0.14,
+      0.14,
+      0.1,
+      0.1,
+      0.09,
+      1.77
+     ],
+     "5Y": [
+      0.84,
+      0.84,
+      0.81,
+      0.85,
+      0.51,
+      1.46
+     ],
+     "10Y": [
+      1.3,
+      1.3,
+      1.28,
+      1.3,
+      0.85,
+      1.63
+     ],
+     "c_close": [
+      0.15,
+      0.84,
+      1.3
+     ],
+     "c_close_src": "d1 = current column of the 31 Dec 2020 08:50 edition (30 Dec close)",
+     "note": "no stamp column. Current col [0.14, 0.84, 1.3] = the 31 Dec close (this market traded on 31 Dec; current = 1D col in this edition), i.e. later than C; the 30 Dec close (C) is the current col of the 31 Dec 08:50 edition [0.15, 0.84, 1.3] (its own 1D col = the 30 Dec edition current col, so that col is the C close); this edition's 1D col is not C"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": 14.44,
+     "y3": null,
+     "y5": 12.76,
+     "y10": 12.51,
+     "d1": {
+      "y2": 14.37,
+      "y5": 12.76,
+      "y10": 12.52
+     },
+     "2Y": [
+      14.44,
+      14.37,
+      14.34,
+      13.93,
+      12.75,
+      11.45
+     ],
+     "5Y": [
+      12.76,
+      12.7,
+      12.87,
+      12.03,
+      11.56,
+      11.25
+     ],
+     "10Y": [
+      12.51,
+      12.5,
+      12.47,
+      11.93,
+      12.8,
+      11.86
+     ],
+     "c_close": [
+      14.37,
+      12.76,
+      12.52
+     ],
+     "c_close_src": "d1 = current column of the 31 Dec 2020 08:50 edition (30 Dec close)",
+     "note": "no stamp column. Current col [14.44, 12.76, 12.51] = the 31 Dec close (this market traded on 31 Dec; current = 1D col in this edition), i.e. later than C; the 30 Dec close (C) is the current col of the 31 Dec 08:50 edition [14.37, 12.76, 12.52] (its own 1D col = the 30 Dec edition current col, so that col is the C close); this edition's 1D col is not C"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.62,
+     "y10": -0.3,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.7,
+      -0.66,
+      -0.65,
+      -0.57,
+      null
+     ],
+     "5Y": [
+      -0.62,
+      -0.62,
+      -0.59,
+      -0.57,
+      -0.55,
+      -0.32
+     ],
+     "10Y": [
+      -0.3,
+      -0.3,
+      -0.27,
+      -0.23,
+      -0.17,
+      0.12
+     ],
+     "c_close": [
+      -0.7,
+      -0.62,
+      -0.3
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column. Current col = C close carried over the 31 Dec/1 Jan break (equal to the current col of the 31 Dec 08:50 edition, whose 1D col = the 30 Dec edition current col; no 31 Dec session for this row)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.41,
+     "y3": null,
+     "y5": -0.01,
+     "y10": 0.54,
+     "d1": null,
+     "2Y": [
+      -0.41,
+      -0.41,
+      -0.4,
+      -0.37,
+      -0.25,
+      -0.05
+     ],
+     "5Y": [
+      -0.01,
+      -0.01,
+      0.02,
+      0.08,
+      0.22,
+      0.68
+     ],
+     "10Y": [
+      0.54,
+      0.54,
+      0.59,
+      0.67,
+      0.82,
+      1.41
+     ],
+     "c_close": [
+      -0.41,
+      -0.01,
+      0.54
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column. Current col = C close carried over the 31 Dec/1 Jan break (equal to the current col of the 31 Dec 08:50 edition, whose 1D col = the 30 Dec edition current col; no 31 Dec session for this row)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.73,
+     "y3": null,
+     "y5": -0.44,
+     "y10": 0.03,
+     "d1": {
+      "y2": -0.72,
+      "y5": -0.43,
+      "y10": 0.03
+     },
+     "2Y": [
+      -0.73,
+      -0.73,
+      -0.73,
+      -0.68,
+      -0.56,
+      -0.56
+     ],
+     "5Y": [
+      -0.44,
+      -0.44,
+      -0.43,
+      -0.42,
+      -0.23,
+      -0.11
+     ],
+     "10Y": [
+      0.03,
+      0.03,
+      0.06,
+      0.08,
+      0.25,
+      0.44
+     ],
+     "c_close": [
+      -0.72,
+      -0.43,
+      0.03
+     ],
+     "c_close_src": "d1 = current column of the 31 Dec 2020 08:50 edition (30 Dec close)",
+     "note": "no stamp column. Current col [-0.73, -0.44, 0.03] = the 31 Dec close (this market traded on 31 Dec; current = 1D col in this edition), i.e. later than C; the 30 Dec close (C) is the current col of the 31 Dec 08:50 edition [-0.72, -0.43, 0.03] (its own 1D col = the 30 Dec edition current col, so that col is the C close); this edition's 1D col is not C"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.63,
+     "y3": null,
+     "y5": -0.39,
+     "y10": 0.05,
+     "d1": {
+      "y2": -0.62,
+      "y5": -0.39,
+      "y10": 0.05
+     },
+     "2Y": [
+      -0.63,
+      -0.63,
+      -0.62,
+      -0.58,
+      -0.51,
+      -0.39
+     ],
+     "5Y": [
+      -0.39,
+      -0.39,
+      -0.39,
+      -0.35,
+      -0.31,
+      -0.08
+     ],
+     "10Y": [
+      0.05,
+      0.05,
+      0.07,
+      0.12,
+      0.23,
+      0.47
+     ],
+     "c_close": [
+      -0.62,
+      -0.39,
+      0.05
+     ],
+     "c_close_src": "d1 = current column of the 31 Dec 2020 08:50 edition (30 Dec close)",
+     "note": "no stamp column. Current col [-0.63, -0.39, 0.05] = the 31 Dec close (this market traded on 31 Dec; current = 1D col in this edition), i.e. later than C; the 30 Dec close (C) is the current col of the 31 Dec 08:50 edition [-0.62, -0.39, 0.05] (its own 1D col = the 30 Dec edition current col, so that col is the C close); this edition's 1D col is not C"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.74,
+     "y10": -0.57,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.7,
+      -0.71,
+      -0.72,
+      -0.71,
+      -0.6
+     ],
+     "5Y": [
+      -0.74,
+      -0.74,
+      -0.72,
+      -0.72,
+      -0.72,
+      -0.47
+     ],
+     "10Y": [
+      -0.57,
+      -0.57,
+      -0.55,
+      -0.53,
+      -0.54,
+      -0.19
+     ],
+     "c_close": [
+      -0.7,
+      -0.74,
+      -0.57
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column. Current col = C close carried over the 31 Dec/1 Jan break (equal to the current col of the 31 Dec 08:50 edition, whose 1D col = the 30 Dec edition current col; no 31 Dec session for this row)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.69,
+     "y3": null,
+     "y5": -0.67,
+     "y10": -0.34,
+     "d1": {
+      "y2": -0.68,
+      "y5": -0.67,
+      "y10": -0.34
+     },
+     "2Y": [
+      -0.69,
+      -0.69,
+      -0.65,
+      -0.66,
+      -0.66,
+      -0.59
+     ],
+     "5Y": [
+      -0.67,
+      -0.67,
+      -0.63,
+      -0.62,
+      -0.62,
+      -0.3
+     ],
+     "10Y": [
+      -0.34,
+      -0.34,
+      -0.31,
+      -0.29,
+      -0.26,
+      0.12
+     ],
+     "c_close": [
+      -0.68,
+      -0.67,
+      -0.34
+     ],
+     "c_close_src": "d1 = current column of the 31 Dec 2020 08:50 edition (30 Dec close)",
+     "note": "no stamp column. Current col [-0.69, -0.67, -0.34] = the 31 Dec close (this market traded on 31 Dec; current = 1D col in this edition), i.e. later than C; the 30 Dec close (C) is the current col of the 31 Dec 08:50 edition [-0.68, -0.67, -0.34] (its own 1D col = the 30 Dec edition current col, so that col is the C close); this edition's 1D col is not C"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.16,
+     "y3": null,
+     "y5": -0.09,
+     "y10": 0.2,
+     "d1": {
+      "y2": -0.15,
+      "y5": -0.07,
+      "y10": 0.21
+     },
+     "2Y": [
+      -0.16,
+      -0.16,
+      -0.12,
+      -0.01,
+      -0.04,
+      0.55
+     ],
+     "5Y": [
+      -0.09,
+      -0.09,
+      -0.05,
+      0.04,
+      -0.07,
+      0.6
+     ],
+     "10Y": [
+      0.2,
+      0.2,
+      0.26,
+      0.35,
+      0.23,
+      0.82
+     ],
+     "c_close": [
+      -0.15,
+      -0.07,
+      0.21
+     ],
+     "c_close_src": "d1 = current column of the 31 Dec 2020 08:50 edition (30 Dec close)",
+     "note": "no stamp column. Current col [-0.16, -0.09, 0.2] = the 31 Dec close (this market traded on 31 Dec; current = 1D col in this edition), i.e. later than C; the 30 Dec close (C) is the current col of the 31 Dec 08:50 edition [-0.15, -0.07, 0.21] (its own 1D col = the 30 Dec edition current col, so that col is the C close); this edition's 1D col is not C"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.11,
+     "y10": 0.02,
+     "d1": {
+      "y2": -0.12,
+      "y5": -0.11,
+      "y10": 0.02
+     },
+     "2Y": [
+      -0.12,
+      -0.12,
+      -0.12,
+      -0.12,
+      -0.13,
+      -0.13
+     ],
+     "5Y": [
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.12
+     ],
+     "10Y": [
+      0.02,
+      0.02,
+      0.03,
+      0.02,
+      0.02,
+      -0.01
+     ],
+     "c_close": [
+      -0.12,
+      -0.11,
+      0.02
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column (published 07:54 CET = JST-8h, i.e. after the JGB session of R): current col is an R-dated quote, after C; d1 (1D col) = the last Japanese close before R (= C close; Japan closed 31 Dec-3 Jan, so the 30 Dec close). Not used by the builder (JP rows excluded)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.13,
+     "y3": null,
+     "y5": 0.37,
+     "y10": 0.94,
+     "d1": {
+      "y2": 0.12,
+      "y5": 0.37,
+      "y10": 0.92
+     },
+     "2Y": [
+      0.13,
+      0.12,
+      0.12,
+      0.15,
+      0.13,
+      1.52
+     ],
+     "5Y": [
+      0.37,
+      0.36,
+      0.35,
+      0.42,
+      0.29,
+      1.59
+     ],
+     "10Y": [
+      0.94,
+      0.91,
+      0.92,
+      0.97,
+      0.7,
+      1.79
+     ],
+     "c_close": [
+      0.12,
+      0.37,
+      0.92
+     ],
+     "c_close_src": "1D col of the 31 Dec 2020 08:50 edition (30 Dec close)",
+     "note": "no stamp column: current col [0.13, 0.37, 0.94] = 4 Jan Asian-session quote, 1D col [0.12, 0.36, 0.91] = the 31 Dec close (after C); C close (30 Dec) taken from the 1D col of the 31 Dec 08:50 edition [0.12, 0.37, 0.92] (US Treasury par 30 Dec [0.12, 0.37, 0.93])"
+    }
+   }
+  },
+  "pap_table_1231_edition": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20201231/rentownosci-obligacji-wybranych-panstw",
+   "published": "2020-12-31 08:50",
+   "columns": [
+    "2020-12-31",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.08,
+     "y3": null,
+     "y5": 0.43,
+     "y10": 1.24,
+     "d1": null,
+     "2Y": [
+      0.08,
+      0.09,
+      0.15,
+      0.07,
+      0.08,
+      1.49
+     ],
+     "5Y": [
+      0.43,
+      0.46,
+      0.49,
+      0.44,
+      0.59,
+      1.81
+     ],
+     "10Y": [
+      1.24,
+      1.25,
+      1.26,
+      1.24,
+      1.31,
+      2.12
+     ],
+     "c_close": [
+      0.08,
+      0.43,
+      1.24
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 0.7,
+     "y5": 1.36,
+     "y10": 2.08,
+     "d1": null,
+     "3Y": [
+      0.7,
+      0.7,
+      0.72,
+      0.98,
+      1.4,
+      0.29
+     ],
+     "5Y": [
+      1.36,
+      1.38,
+      1.37,
+      1.49,
+      1.82,
+      1.18
+     ],
+     "10Y": [
+      2.08,
+      2.09,
+      2.09,
+      2.19,
+      2.43,
+      2.01
+     ],
+     "c_close": [
+      0.7,
+      1.36,
+      2.08
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.15,
+     "y3": null,
+     "y5": 0.84,
+     "y10": 1.3,
+     "d1": null,
+     "2Y": [
+      0.15,
+      0.13,
+      0.1,
+      0.1,
+      0.06,
+      1.8
+     ],
+     "5Y": [
+      0.84,
+      0.82,
+      0.81,
+      0.84,
+      0.52,
+      1.47
+     ],
+     "10Y": [
+      1.3,
+      1.28,
+      1.28,
+      1.29,
+      0.86,
+      1.63
+     ],
+     "c_close": [
+      0.15,
+      0.84,
+      1.3
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.37,
+     "y3": null,
+     "y5": 12.76,
+     "y10": 12.52,
+     "d1": null,
+     "2Y": [
+      14.37,
+      14.37,
+      14.19,
+      13.93,
+      12.75,
+      11.39
+     ],
+     "5Y": [
+      12.76,
+      12.7,
+      12.87,
+      12.03,
+      11.56,
+      11.25
+     ],
+     "10Y": [
+      12.52,
+      12.5,
+      12.47,
+      11.93,
+      12.8,
+      11.86
+     ],
+     "c_close": [
+      14.37,
+      12.76,
+      12.52
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.62,
+     "y10": -0.3,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.71,
+      -0.66,
+      -0.66,
+      -0.56,
+      -0.44
+     ],
+     "5Y": [
+      -0.62,
+      -0.63,
+      -0.59,
+      -0.59,
+      -0.53,
+      -0.31
+     ],
+     "10Y": [
+      -0.3,
+      -0.3,
+      -0.27,
+      -0.26,
+      -0.16,
+      0.12
+     ],
+     "c_close": [
+      -0.7,
+      -0.62,
+      -0.3
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.41,
+     "y3": null,
+     "y5": -0.01,
+     "y10": 0.54,
+     "d1": null,
+     "2Y": [
+      -0.41,
+      -0.42,
+      -0.4,
+      -0.4,
+      -0.22,
+      -0.05
+     ],
+     "5Y": [
+      -0.01,
+      0.0,
+      0.02,
+      0.05,
+      0.26,
+      0.68
+     ],
+     "10Y": [
+      0.54,
+      0.56,
+      0.59,
+      0.63,
+      0.87,
+      1.41
+     ],
+     "c_close": [
+      -0.41,
+      -0.01,
+      0.54
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.72,
+     "y3": null,
+     "y5": -0.43,
+     "y10": 0.03,
+     "d1": null,
+     "2Y": [
+      -0.72,
+      -0.73,
+      -0.73,
+      -0.68,
+      -0.57,
+      -0.55
+     ],
+     "5Y": [
+      -0.43,
+      -0.45,
+      -0.43,
+      -0.44,
+      -0.22,
+      -0.11
+     ],
+     "10Y": [
+      0.03,
+      0.03,
+      0.06,
+      0.03,
+      0.26,
+      0.44
+     ],
+     "c_close": [
+      -0.72,
+      -0.43,
+      0.03
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.62,
+     "y3": null,
+     "y5": -0.39,
+     "y10": 0.05,
+     "d1": null,
+     "2Y": [
+      -0.62,
+      -0.63,
+      -0.62,
+      -0.59,
+      -0.51,
+      -0.39
+     ],
+     "5Y": [
+      -0.39,
+      -0.41,
+      -0.39,
+      -0.38,
+      -0.3,
+      -0.08
+     ],
+     "10Y": [
+      0.05,
+      0.05,
+      0.07,
+      0.08,
+      0.25,
+      0.47
+     ],
+     "c_close": [
+      -0.62,
+      -0.39,
+      0.05
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.74,
+     "y10": -0.57,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.72,
+      -0.7,
+      -0.74,
+      -0.7,
+      -0.6
+     ],
+     "5Y": [
+      -0.74,
+      -0.74,
+      -0.72,
+      -0.75,
+      -0.71,
+      -0.47
+     ],
+     "10Y": [
+      -0.57,
+      -0.57,
+      -0.55,
+      -0.57,
+      -0.52,
+      -0.19
+     ],
+     "c_close": [
+      -0.7,
+      -0.74,
+      -0.57
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.68,
+     "y3": null,
+     "y5": -0.67,
+     "y10": -0.34,
+     "d1": null,
+     "2Y": [
+      -0.68,
+      -0.7,
+      -0.65,
+      -0.67,
+      -0.65,
+      -0.59
+     ],
+     "5Y": [
+      -0.67,
+      -0.67,
+      -0.63,
+      -0.65,
+      -0.61,
+      -0.3
+     ],
+     "10Y": [
+      -0.34,
+      -0.34,
+      -0.31,
+      -0.33,
+      -0.24,
+      0.12
+     ],
+     "c_close": [
+      -0.68,
+      -0.67,
+      -0.34
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.15,
+     "y3": null,
+     "y5": -0.07,
+     "y10": 0.21,
+     "d1": null,
+     "2Y": [
+      -0.15,
+      -0.15,
+      -0.12,
+      -0.02,
+      -0.02,
+      0.59
+     ],
+     "5Y": [
+      -0.07,
+      -0.07,
+      -0.04,
+      0.01,
+      -0.06,
+      0.65
+     ],
+     "10Y": [
+      0.21,
+      0.21,
+      0.29,
+      0.31,
+      0.23,
+      0.87
+     ],
+     "c_close": [
+      -0.15,
+      -0.07,
+      0.21
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; published 31 Dec 08:50 (before the 31 Dec session): current col = the 30 Dec close (C); its 1D col equals the 30 Dec edition current col (29 Dec close)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.11,
+     "y10": 0.02,
+     "d1": {
+      "y2": -0.12,
+      "y5": -0.11,
+      "y10": 0.03
+     },
+     "2Y": [
+      -0.12,
+      -0.12,
+      -0.13,
+      -0.12,
+      -0.13,
+      -0.13
+     ],
+     "5Y": [
+      -0.11,
+      -0.11,
+      -0.12,
+      -0.09,
+      -0.11,
+      -0.12
+     ],
+     "10Y": [
+      0.02,
+      0.03,
+      0.01,
+      0.03,
+      0.02,
+      -0.01
+     ],
+     "c_close": [
+      -0.12,
+      -0.11,
+      0.03
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "15:50 JST on 31 Dec (no JGB session on 31 Dec): current col = 1D col here; d1 = the 30 Dec close. Not used by the builder"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.12,
+     "y3": null,
+     "y5": 0.36,
+     "y10": 0.92,
+     "d1": {
+      "y2": 0.12,
+      "y5": 0.37,
+      "y10": 0.92
+     },
+     "2Y": [
+      0.12,
+      0.12,
+      0.12,
+      0.15,
+      0.13,
+      1.57
+     ],
+     "5Y": [
+      0.36,
+      0.37,
+      0.36,
+      0.36,
+      0.28,
+      1.69
+     ],
+     "10Y": [
+      0.92,
+      0.92,
+      0.92,
+      0.84,
+      0.68,
+      1.92
+     ],
+     "c_close": [
+      0.12,
+      0.37,
+      0.92
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "live 31 Dec Asian-session quote [0.12, 0.36, 0.92]; d1 (1D col) [0.12, 0.37, 0.92] = the 30 Dec close (US Treasury par 30 Dec [0.12, 0.37, 0.93]). Not used by the builder"
+    }
+   },
+   "why": "Supplementary: edition published 31 Dec 2020 08:50 (31 Dec: no Polish bond session (BondSpot/WSE closed), Bund and JGB markets closed; UK/US/some EU markets open), before R and inside the window (30 Dec - 3 Jan). All EU/CEE/TR rows are 30 Dec closes = C (current col). In the 4 Jan edition (the R edition) 6 of the 11 EU/CEE/TR rows (CZ, TR, PT, ES, FR, UK) carry the 31 Dec close (after C); PL, HU, IE, IT, DE carry the 30 Dec close. This edition gives the C closes with C-based 1D/5D/1M/3M/12M columns."
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20201230/dzien-na-fxfi-kurs-eurpln-w-rekach-nbp-rentownosci-spw-moga-dalej-spadac",
+   "time": "2020-12-30 15:34",
+   "quote_time": "15:16",
+   "y2": 0.029,
+   "y5": 0.41,
+   "y10": 1.23,
+   "bonds": {
+    "PS0123": 0.029,
+    "DS0725": 0.41,
+    "DS1030": 1.23
+   },
+   "eurpln": 4.5766,
+   "usdpln": 3.7228,
+   "note": "Afternoon PAP Biznes FX/FI piece of C (published 15:34, quotes 15:16); no later piece of C found (2021 afternoon pieces quote 15:10-16:00, i.e. before the 16:30 close: an early piece by the 2026 standard); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.01/0.41/1.23"
+  }
+ },
+ "2021-01-05": {
+  "C": "2021-01-04",
+  "irs": {
+   "1": 0.15,
+   "2": 0.21,
+   "3": 0.32,
+   "4": 0.45,
+   "5": 0.59,
+   "7": null,
+   "8": 0.91,
+   "10": 1.07
+  },
+  "fra": {
+   "1x4": 0.15,
+   "3x6": 0.12,
+   "6x9": 0.12,
+   "9x12": 0.13,
+   "3x9": 0.16,
+   "6x12": 0.15
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 182,
+  "eur_irs": {
+   "1": -0.56,
+   "2": -0.55,
+   "3": -0.54,
+   "4": -0.51,
+   "5": -0.49,
+   "8": -0.38,
+   "10": -0.3
+  },
+  "usd_irs": {
+   "1": 0.2,
+   "2": 0.19,
+   "3": 0.23,
+   "4": 0.31,
+   "5": 0.41,
+   "8": 0.74,
+   "10": 0.9
+  },
+  "eurpln_close": 4.5502,
+  "eurpln_session": {
+   "min": 4.5226,
+   "max": 4.5546,
+   "open": 4.5545,
+   "close": 4.5502,
+   "fixing": 4.5485
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210105085935/download?id=162041&lang=pl_PL",
+   "created": "2021-01-05T07:35:22Z",
+   "upload": "url time 2021-01-05 08:59:35",
+   "header_date": "1/4/2021",
+   "fx_header_date": "1/4/2021",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 5 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "PAP close: no C-dated afternoon FX/FI piece found; pap_close = the previous-session column of the next piece (2021-01-05 15:50, column 'poniedziałek 15.57'). See pap_close.note."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210105/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-05 07:44",
+   "columns": [
+    "2021-01-05",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.04,
+     "y3": null,
+     "y5": 0.4,
+     "y10": 1.22,
+     "d1": null,
+     "2Y": [
+      0.04,
+      0.08,
+      0.25,
+      0.08,
+      0.03,
+      1.48
+     ],
+     "5Y": [
+      0.4,
+      0.43,
+      0.43,
+      0.56,
+      0.57,
+      1.78
+     ],
+     "10Y": [
+      1.22,
+      1.24,
+      1.23,
+      1.4,
+      1.33,
+      2.07
+     ],
+     "c_close": [
+      0.04,
+      0.4,
+      1.22
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check). BondSpot C fixings PS0123/DS0725/DS1030 0.02/0.38/1.21; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 0.92,
+     "y5": 1.33,
+     "y10": 2.0,
+     "d1": null,
+     "3Y": [
+      0.92,
+      0.7,
+      0.7,
+      1.0,
+      1.35,
+      0.25
+     ],
+     "5Y": [
+      1.33,
+      1.36,
+      1.38,
+      1.55,
+      1.72,
+      1.06
+     ],
+     "10Y": [
+      2.0,
+      2.08,
+      2.09,
+      2.24,
+      2.3,
+      1.93
+     ],
+     "c_close": [
+      0.92,
+      1.33,
+      2.0
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.18,
+     "y3": null,
+     "y5": 0.82,
+     "y10": 1.33,
+     "d1": null,
+     "2Y": [
+      0.18,
+      0.14,
+      0.08,
+      0.12,
+      0.07,
+      1.84
+     ],
+     "5Y": [
+      0.82,
+      0.84,
+      0.82,
+      0.87,
+      0.51,
+      1.43
+     ],
+     "10Y": [
+      1.33,
+      1.3,
+      1.28,
+      1.33,
+      0.85,
+      1.62
+     ],
+     "c_close": [
+      0.18,
+      0.82,
+      1.33
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.44,
+     "y3": null,
+     "y5": 12.93,
+     "y10": 12.63,
+     "d1": null,
+     "2Y": [
+      14.44,
+      14.44,
+      14.26,
+      14.49,
+      12.57,
+      11.44
+     ],
+     "5Y": [
+      12.93,
+      12.9,
+      12.7,
+      12.87,
+      11.56,
+      11.8
+     ],
+     "10Y": [
+      12.63,
+      12.51,
+      12.44,
+      12.5,
+      12.8,
+      12.0
+     ],
+     "c_close": [
+      14.44,
+      12.93,
+      12.63
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.62,
+     "y10": -0.33,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.7,
+      -0.67,
+      -0.69,
+      -0.57,
+      null
+     ],
+     "5Y": [
+      -0.62,
+      -0.62,
+      -0.61,
+      -0.61,
+      -0.56,
+      -0.37
+     ],
+     "10Y": [
+      -0.33,
+      -0.3,
+      -0.29,
+      -0.26,
+      -0.17,
+      0.05
+     ],
+     "c_close": [
+      -0.7,
+      -0.62,
+      -0.33
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.42,
+     "y3": null,
+     "y5": -0.01,
+     "y10": 0.55,
+     "d1": null,
+     "2Y": [
+      -0.42,
+      -0.41,
+      -0.42,
+      -0.4,
+      -0.27,
+      -0.09
+     ],
+     "5Y": [
+      -0.01,
+      -0.01,
+      -0.02,
+      0.04,
+      0.18,
+      0.63
+     ],
+     "10Y": [
+      0.55,
+      0.54,
+      0.54,
+      0.63,
+      0.78,
+      1.35
+     ],
+     "c_close": [
+      -0.42,
+      -0.01,
+      0.55
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.72,
+     "y3": null,
+     "y5": -0.44,
+     "y10": 0.01,
+     "d1": null,
+     "2Y": [
+      -0.72,
+      -0.73,
+      -0.72,
+      -0.7,
+      -0.57,
+      -0.54
+     ],
+     "5Y": [
+      -0.44,
+      -0.44,
+      -0.45,
+      -0.42,
+      -0.25,
+      -0.17
+     ],
+     "10Y": [
+      0.01,
+      0.03,
+      0.04,
+      0.04,
+      0.22,
+      0.36
+     ],
+     "c_close": [
+      -0.72,
+      -0.44,
+      0.01
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.6,
+     "y3": null,
+     "y5": -0.4,
+     "y10": 0.02,
+     "d1": null,
+     "2Y": [
+      -0.6,
+      -0.63,
+      -0.63,
+      -0.59,
+      -0.52,
+      -0.39
+     ],
+     "5Y": [
+      -0.4,
+      -0.39,
+      -0.41,
+      -0.38,
+      -0.32,
+      -0.13
+     ],
+     "10Y": [
+      0.02,
+      0.05,
+      0.05,
+      0.08,
+      0.22,
+      0.39
+     ],
+     "c_close": [
+      -0.6,
+      -0.4,
+      0.02
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.72,
+     "y3": null,
+     "y5": -0.76,
+     "y10": -0.6,
+     "d1": null,
+     "2Y": [
+      -0.72,
+      -0.7,
+      -0.71,
+      -0.75,
+      -0.71,
+      -0.62
+     ],
+     "5Y": [
+      -0.76,
+      -0.74,
+      -0.73,
+      -0.75,
+      -0.73,
+      -0.55
+     ],
+     "10Y": [
+      -0.6,
+      -0.57,
+      -0.57,
+      -0.55,
+      -0.54,
+      -0.28
+     ],
+     "c_close": [
+      -0.72,
+      -0.76,
+      -0.6
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.66,
+     "y3": null,
+     "y5": -0.67,
+     "y10": -0.37,
+     "d1": null,
+     "2Y": [
+      -0.66,
+      -0.69,
+      -0.71,
+      -0.69,
+      -0.66,
+      -0.59
+     ],
+     "5Y": [
+      -0.67,
+      -0.67,
+      -0.65,
+      -0.66,
+      -0.62,
+      -0.37
+     ],
+     "10Y": [
+      -0.37,
+      -0.34,
+      -0.33,
+      -0.31,
+      -0.26,
+      0.03
+     ],
+     "c_close": [
+      -0.66,
+      -0.67,
+      -0.37
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.15,
+     "y3": null,
+     "y5": -0.1,
+     "y10": 0.17,
+     "d1": null,
+     "2Y": [
+      -0.15,
+      -0.16,
+      -0.12,
+      -0.04,
+      -0.04,
+      0.55
+     ],
+     "5Y": [
+      -0.1,
+      -0.09,
+      -0.05,
+      0.02,
+      -0.06,
+      0.55
+     ],
+     "10Y": [
+      0.17,
+      0.2,
+      0.26,
+      0.35,
+      0.25,
+      0.74
+     ],
+     "c_close": [
+      -0.15,
+      -0.1,
+      0.17
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col = C close (chain check: its 1D col equals the 4 Jan edition current col; the next edition (6 Jan 13:18, Polish holiday) has no C-based 1D col for an exact check)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.11,
+     "y3": null,
+     "y5": -0.12,
+     "y10": 0.01,
+     "d1": {
+      "y2": -0.12,
+      "y5": -0.11,
+      "y10": 0.02
+     },
+     "2Y": [
+      -0.11,
+      -0.12,
+      -0.12,
+      -0.12,
+      -0.13,
+      -0.13
+     ],
+     "5Y": [
+      -0.12,
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.12
+     ],
+     "10Y": [
+      0.01,
+      0.02,
+      0.03,
+      0.02,
+      0.03,
+      -0.01
+     ],
+     "c_close": [
+      -0.12,
+      -0.11,
+      0.02
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column (published 07:44 CET = JST-8h, i.e. after the JGB session of R): current col is an R-dated quote, after C; d1 (1D col) = the last Japanese close before R (= C close). Not used by the builder (JP rows excluded)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.12,
+     "y3": null,
+     "y5": 0.35,
+     "y10": 0.92,
+     "d1": null,
+     "2Y": [
+      0.12,
+      0.11,
+      0.13,
+      0.15,
+      0.14,
+      1.52
+     ],
+     "5Y": [
+      0.35,
+      0.35,
+      0.38,
+      0.42,
+      0.34,
+      1.59
+     ],
+     "10Y": [
+      0.92,
+      0.91,
+      0.94,
+      0.97,
+      0.78,
+      1.79
+     ],
+     "c_close": [
+      0.12,
+      0.35,
+      0.92
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column: current col [0.12, 0.35, 0.92] = the C close (US Treasury par [0.11, 0.36, 0.93], within 1bp), while the 1D col [0.11, 0.35, 0.91] does not match the C close (the 2021 Bloomberg US 1D field is often stale or one session old). Not used by the builder (US = Treasury curve)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210105/dzien-na-fxfi-zloty-zostanie-na-wyzszych-poziomach-rentownosci-10-latek-pojda-w",
+   "time": "2021-01-05 15:50",
+   "quote_time": "15:57",
+   "y2": 0.04,
+   "y5": 0.39,
+   "y10": 1.21,
+   "bonds": {
+    "PS0123": 0.04,
+    "DS0725": 0.39,
+    "DS1030": 1.21
+   },
+   "eurpln": 4.5545,
+   "usdpln": 3.7075,
+   "note": "NO C-DATED PIECE FOUND (strefainwestorow.pl / forsal.pl; site search not available): values = the previous-session column \"poniedziałek 15.57\" of the next PAP FX/FI piece (2021-01-05 15:50), i.e. a C-dated quote read from a later page (April 2026 precedent); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.02/0.38/1.21; Santander EUR/PLN close 4.5502; same PAP piece also on forsal.pl id 8059477 (17:51)"
+  }
+ },
+ "2021-01-07": {
+  "C": "2021-01-05",
+  "irs": {
+   "1": 0.15,
+   "2": 0.21,
+   "3": 0.31,
+   "4": 0.44,
+   "5": 0.58,
+   "7": null,
+   "8": 0.9,
+   "10": 1.07
+  },
+  "fra": {
+   "1x4": 0.15,
+   "3x6": 0.12,
+   "6x9": 0.13,
+   "9x12": 0.12,
+   "3x9": 0.17,
+   "6x12": 0.2
+  },
+  "cds5y": null,
+  "pl_bund_10y": null,
+  "eur_irs": {
+   "1": -0.56,
+   "2": -0.54,
+   "3": -0.53,
+   "4": -0.51,
+   "5": -0.48,
+   "8": -0.36,
+   "10": -0.27
+  },
+  "usd_irs": {
+   "1": 0.18,
+   "2": 0.19,
+   "3": 0.24,
+   "4": 0.32,
+   "5": 0.44,
+   "8": 0.77,
+   "10": 0.94
+  },
+  "eurpln_close": null,
+  "eurpln_session": {
+   "min": null,
+   "max": null,
+   "open": null,
+   "close": null,
+   "fixing": null
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210107091309/download?id=162042&lang=pl_PL",
+   "created": "2021-01-07T07:49:06Z",
+   "upload": "url time 2021-01-07 09:13:09 (after the 09:00 open of R; PDF created 08:49:06 CET)",
+   "header_date": "1/6/2021",
+   "fx_header_date": null,
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 7 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Santander HEADER 06.01 / DERIVED 05.01 (no Santander table headed 05.01 exists: no daily on 6 Jan, Epiphany): the R-dated daily (7 Jan 2021, id 162042, 'Demokraci biorą pełnię władzy', created 2021-01-07T07:49:06Z, URL stamp 09:13:09 CET, 13 min after the open) heads both tables '1/6/2021' (Polish holiday). All C values = printed level minus change column: PL IRS changes +1/0/0/0/0/0/0 -> irs [0.15, 0.21, 0.31, 0.44, 0.58, 0.9, 1.07]; FRA changes 0/+5/+3/+3/0/0 -> fra [0.15, 0.12, 0.13, 0.12, 0.17, 0.2] (printed 0.15/0.17/0.16/0.15/0.17/0.20); US IRS (6 Jan US session after the Georgia runoffs, +1..+7bp) and EZ IRS (0..+1) DERIVED; bonds 0 change. pl_bund_10y = null: printed 179 (-4) is a 6 Jan number (PL leg carried, Bund leg of 6 Jan; derivable 5 Jan value 183, not used, Nov 2026 R 12 precedent); cds5y = null (50 printed under the 6.01 header; PL CDS is 50 in every table of the month and its change column is always 0). FX block = the 6 Jan offshore session (min/max/open/close 4.5043/4.5365/4.5288/4.5226); its fixing 4.5446 is the NBP 5 Jan fixing (002/A/NBP/2021) carried -> eurpln_close and eurpln_session null (Nov 2026 R 12 precedent), fx_header_date null; C-dated alternatives: NBP 5 Jan fixing 4.5446 and pap_close.eurpln 4.5466 (5 Jan 15:22). Consistency: the 8 Jan daily's change columns match the 6.01 levels (audit only). Rounding: derived values good to about +-1bp.",
+   "PAP table: the 7 Jan 07:34 edition (no stamp column) carries 6 Jan closes (after C) for every EU/CEE/TR row except PL (HU, CZ, TR, IT, PT, ES, DE, FR, UK; 6 Jan was a Polish holiday only); d1 (1D col) = the 5 Jan close, cross-checked against the 6 Jan 13:18 edition (published on the holiday, inside the window 5-6 Jan; its current col is an intraday 6 Jan quote, so it is NOT added as an alt edition: the builder would read its current col). PL current col = 5 Jan close carried. Ireland is missing from the 6-13 Jan editions (row null). No alt edition: the builder's after_C rule ([d1, None] + 5D..12M) applies to the main edition."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210107/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-07 07:34",
+   "columns": [
+    "2021-01-07",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.05,
+     "y3": null,
+     "y5": 0.4,
+     "y10": 1.24,
+     "d1": null,
+     "2Y": [
+      0.05,
+      0.04,
+      0.09,
+      0.08,
+      0.04,
+      1.48
+     ],
+     "5Y": [
+      0.4,
+      0.4,
+      0.46,
+      0.56,
+      0.59,
+      1.78
+     ],
+     "10Y": [
+      1.24,
+      1.22,
+      1.25,
+      1.4,
+      1.36,
+      2.07
+     ],
+     "c_close": [
+      0.05,
+      0.4,
+      1.24
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column. 6 Jan = Polish holiday (Epiphany): current col = 5 Jan close (C) carried (equal to the current col of the 6 Jan 13:18 edition and to the 1D col of the 8 Jan edition [0.05, 0.4, 1.24]); the 1D col here (0.04/0.40/1.22) is the 4 Jan close (Bloomberg skips the holiday). Bloomberg PL 2Y generic runs +1..+3bp above the BondSpot PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 0.95,
+     "y5": 1.37,
+     "y10": 1.99,
+     "d1": {
+      "y3": 0.92,
+      "y5": 1.33,
+      "y10": 1.98
+     },
+     "3Y": [
+      0.95,
+      0.92,
+      0.7,
+      1.0,
+      1.36,
+      0.25
+     ],
+     "5Y": [
+      1.37,
+      1.33,
+      1.36,
+      1.55,
+      1.78,
+      1.07
+     ],
+     "10Y": [
+      1.99,
+      1.98,
+      2.08,
+      2.24,
+      2.31,
+      1.94
+     ],
+     "c_close": [
+      0.92,
+      1.33,
+      1.98
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the current col (5 Jan close; HU not yet updated at 13:18) of the 6 Jan 13:18 edition [0.92, 1.33, 1.98]"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": 0.26,
+     "y3": null,
+     "y5": 0.84,
+     "y10": 1.34,
+     "d1": {
+      "y2": 0.21,
+      "y5": 0.82,
+      "y10": 1.33
+     },
+     "2Y": [
+      0.26,
+      0.21,
+      0.15,
+      0.12,
+      0.08,
+      1.79
+     ],
+     "5Y": [
+      0.84,
+      0.82,
+      0.84,
+      0.87,
+      0.56,
+      1.41
+     ],
+     "10Y": [
+      1.34,
+      1.33,
+      1.3,
+      1.33,
+      1.0,
+      1.57
+     ],
+     "c_close": [
+      0.21,
+      0.82,
+      1.33
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the 1D col of the 6 Jan 13:18 edition [0.21, 0.82, 1.33]"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": 14.38,
+     "y3": null,
+     "y5": 12.96,
+     "y10": 12.74,
+     "d1": {
+      "y2": 14.41,
+      "y5": 12.99,
+      "y10": 12.78
+     },
+     "2Y": [
+      14.38,
+      14.41,
+      14.37,
+      14.49,
+      12.51,
+      11.44
+     ],
+     "5Y": [
+      12.96,
+      12.99,
+      12.7,
+      12.87,
+      11.56,
+      11.96
+     ],
+     "10Y": [
+      12.74,
+      12.78,
+      12.5,
+      12.5,
+      12.8,
+      12.08
+     ],
+     "c_close": [
+      14.41,
+      12.99,
+      12.78
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the 1D col of the 6 Jan 13:18 edition [14.41, 12.99, 12.78]"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": null,
+     "y5": null,
+     "y10": null,
+     "d1": null,
+     "2Y": null,
+     "5Y": null,
+     "10Y": null,
+     "c_close": null,
+     "c_close_src": null,
+     "note": "row not published in the 07.01 edition (Ireland dropped from the table on 6-13 Jan)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.4,
+     "y3": null,
+     "y5": 0.0,
+     "y10": 0.57,
+     "d1": {
+      "y2": -0.4,
+      "y5": 0.0,
+      "y10": 0.57
+     },
+     "2Y": [
+      -0.4,
+      -0.4,
+      -0.41,
+      -0.4,
+      -0.29,
+      -0.07
+     ],
+     "5Y": [
+      0.0,
+      0.0,
+      -0.01,
+      0.04,
+      0.16,
+      0.64
+     ],
+     "10Y": [
+      0.57,
+      0.57,
+      0.54,
+      0.63,
+      0.78,
+      1.36
+     ],
+     "c_close": [
+      -0.4,
+      0.0,
+      0.57
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the 1D col of the 6 Jan 13:18 edition [-0.4, 0.0, 0.57]"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.71,
+     "y3": null,
+     "y5": -0.42,
+     "y10": 0.02,
+     "d1": {
+      "y2": -0.71,
+      "y5": -0.43,
+      "y10": 0.01
+     },
+     "2Y": [
+      -0.71,
+      -0.71,
+      -0.72,
+      -0.7,
+      -0.58,
+      -0.54
+     ],
+     "5Y": [
+      -0.42,
+      -0.43,
+      -0.43,
+      -0.42,
+      -0.27,
+      -0.16
+     ],
+     "10Y": [
+      0.02,
+      0.01,
+      0.03,
+      0.04,
+      0.23,
+      0.37
+     ],
+     "c_close": [
+      -0.71,
+      -0.43,
+      0.01
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the 1D col of the 6 Jan 13:18 edition [-0.71, -0.43, 0.01]"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.58,
+     "y3": null,
+     "y5": -0.37,
+     "y10": 0.05,
+     "d1": {
+      "y2": -0.59,
+      "y5": -0.38,
+      "y10": 0.04
+     },
+     "2Y": [
+      -0.58,
+      -0.59,
+      -0.62,
+      -0.59,
+      -0.51,
+      -0.39
+     ],
+     "5Y": [
+      -0.37,
+      -0.38,
+      -0.39,
+      -0.38,
+      -0.32,
+      -0.12
+     ],
+     "10Y": [
+      0.05,
+      0.04,
+      0.05,
+      0.08,
+      0.24,
+      0.39
+     ],
+     "c_close": [
+      -0.59,
+      -0.38,
+      0.04
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the 1D col of the 6 Jan 13:18 edition [-0.59, -0.38, 0.04]"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.73,
+     "y10": -0.52,
+     "d1": {
+      "y2": -0.72,
+      "y5": -0.75,
+      "y10": -0.58
+     },
+     "2Y": [
+      -0.7,
+      -0.72,
+      -0.7,
+      -0.75,
+      -0.69,
+      -0.63
+     ],
+     "5Y": [
+      -0.73,
+      -0.75,
+      -0.74,
+      -0.75,
+      -0.7,
+      -0.56
+     ],
+     "10Y": [
+      -0.52,
+      -0.58,
+      -0.57,
+      -0.55,
+      -0.51,
+      -0.29
+     ],
+     "c_close": [
+      -0.72,
+      -0.75,
+      -0.58
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the 1D col of the 6 Jan 13:18 edition [-0.72, -0.75, -0.58]"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.66,
+     "y3": null,
+     "y5": -0.64,
+     "y10": -0.32,
+     "d1": {
+      "y2": -0.67,
+      "y5": -0.66,
+      "y10": -0.34
+     },
+     "2Y": [
+      -0.66,
+      -0.67,
+      -0.68,
+      -0.69,
+      -0.66,
+      -0.6
+     ],
+     "5Y": [
+      -0.64,
+      -0.66,
+      -0.67,
+      -0.66,
+      -0.61,
+      -0.37
+     ],
+     "10Y": [
+      -0.32,
+      -0.34,
+      -0.34,
+      -0.31,
+      -0.25,
+      0.02
+     ],
+     "c_close": [
+      -0.67,
+      -0.66,
+      -0.34
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the 1D col of the 6 Jan 13:18 edition [-0.67, -0.66, -0.34]"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": true,
+     "intraday_on_C": false,
+     "y2": -0.13,
+     "y3": null,
+     "y5": -0.08,
+     "y10": 0.24,
+     "d1": {
+      "y2": -0.14,
+      "y5": -0.09,
+      "y10": 0.21
+     },
+     "2Y": [
+      -0.13,
+      -0.14,
+      -0.15,
+      -0.04,
+      -0.02,
+      0.59
+     ],
+     "5Y": [
+      -0.08,
+      -0.09,
+      -0.07,
+      0.02,
+      -0.03,
+      0.59
+     ],
+     "10Y": [
+      0.24,
+      0.21,
+      0.21,
+      0.35,
+      0.29,
+      0.77
+     ],
+     "c_close": [
+      -0.14,
+      -0.09,
+      0.21
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column. 6 Jan was a trading day for this market: current col = the 6 Jan close (= 1D col of the 8 Jan edition), later than C; d1 (1D col) = the 5 Jan close (C), equal to the 1D col of the 6 Jan 13:18 edition [-0.14, -0.09, 0.21]"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.09,
+     "y10": 0.04,
+     "d1": {
+      "y2": -0.13,
+      "y5": -0.12,
+      "y10": 0.01
+     },
+     "2Y": [
+      -0.12,
+      -0.11,
+      -0.12,
+      -0.13,
+      -0.12,
+      -0.12
+     ],
+     "5Y": [
+      -0.09,
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.09,
+      -0.11
+     ],
+     "10Y": [
+      0.04,
+      0.02,
+      0.02,
+      0.02,
+      0.04,
+      -0.01
+     ],
+     "c_close": [
+      -0.13,
+      -0.12,
+      0.01
+     ],
+     "c_close_src": "1D col of the 6 Jan 13:18 edition (5 Jan close)",
+     "note": "no stamp column (07:34 CET = 15:34 JST on 7 Jan): current col is a 7 Jan quote and its 1D col the 6 Jan close (Japan traded on 6 Jan); C close (5 Jan) = the 1D col of the 6 Jan 13:18 edition (21:18 JST, current col = 6 Jan close)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.14,
+     "y3": null,
+     "y5": 0.43,
+     "y10": 1.05,
+     "d1": {
+      "y2": 0.12,
+      "y5": 0.38,
+      "y10": 0.95
+     },
+     "2Y": [
+      0.14,
+      0.14,
+      0.12,
+      0.14,
+      0.15,
+      1.54
+     ],
+     "5Y": [
+      0.43,
+      0.43,
+      0.36,
+      0.39,
+      0.34,
+      1.61
+     ],
+     "10Y": [
+      1.05,
+      1.04,
+      0.91,
+      0.92,
+      0.79,
+      1.82
+     ],
+     "c_close": [
+      0.12,
+      0.38,
+      0.95
+     ],
+     "c_close_src": "1D col of the 6 Jan 13:18 edition (5 Jan close)",
+     "note": "no stamp column: current col [0.14, 0.43, 1.05] = 7 Jan Asian-session quote, 1D col [0.14, 0.43, 1.04] = the 6 Jan close (US Treasury 6 Jan [0.14, 0.43, 1.04]), both after C; C close (5 Jan) taken from the 1D col of the 6 Jan 13:18 edition [0.12, 0.38, 0.95] (US Treasury par 5 Jan [0.13, 0.38, 0.96])"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210105/dzien-na-fxfi-zloty-zostanie-na-wyzszych-poziomach-rentownosci-10-latek-pojda-w",
+   "time": "2021-01-05 15:50",
+   "quote_time": "15:22",
+   "y2": 0.02,
+   "y5": 0.39,
+   "y10": 1.22,
+   "bonds": {
+    "PS0123": 0.02,
+    "DS0725": 0.39,
+    "DS1030": 1.22
+   },
+   "eurpln": 4.5466,
+   "usdpln": 3.705,
+   "note": "Afternoon PAP Biznes FX/FI piece of C (published 15:50, quotes 15:22); no later piece of C found (2021 afternoon pieces quote 15:10-16:00, i.e. before the 16:30 close: an early piece by the 2026 standard); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.03/0.4/1.23; same PAP piece also on forsal.pl id 8059477 (17:51)"
+  }
+ },
+ "2021-01-08": {
+  "C": "2021-01-07",
+  "irs": {
+   "1": 0.16,
+   "2": 0.23,
+   "3": 0.33,
+   "4": 0.47,
+   "5": 0.62,
+   "7": null,
+   "8": 0.94,
+   "10": 1.11
+  },
+  "fra": {
+   "1x4": 0.15,
+   "3x6": 0.13,
+   "6x9": 0.15,
+   "9x12": 0.13,
+   "3x9": 0.18,
+   "6x12": 0.19
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 181,
+  "eur_irs": {
+   "1": -0.55,
+   "2": -0.53,
+   "3": -0.52,
+   "4": -0.49,
+   "5": -0.46,
+   "8": -0.33,
+   "10": -0.23
+  },
+  "usd_irs": {
+   "1": 0.2,
+   "2": 0.21,
+   "3": 0.27,
+   "4": 0.39,
+   "5": 0.52,
+   "8": 0.88,
+   "10": 1.06
+  },
+  "eurpln_close": 4.5127,
+  "eurpln_session": {
+   "min": 4.4917,
+   "max": 4.5257,
+   "open": 4.5142,
+   "close": 4.5127,
+   "fixing": 4.4973
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210108090413/download?id=162048&lang=pl_PL",
+   "created": "2021-01-08T07:46:59Z",
+   "upload": "url time 2021-01-08 09:04:13 (after the 09:00 open of R; PDF created 08:46:59 CET)",
+   "header_date": "1/7/2021",
+   "fx_header_date": "1/7/2021",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 8 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Santander daily uploaded 09:04:13 CET (URL stamp; PDF created 08:46:59 CET), 4 min after the 09:00 open of R; values used (2026 practice: 1-24 min cases recorded in irs_src.upload only).",
+   "Santander EUR/PLN close 4.5127 differs from the PAP 15:23 quote 4.4964 by 163 pips (PAP afternoon pieces in 2021 quote 15:10-16:00, before the close). Kept as published.",
+   "PAP table: Ireland is not in this edition (IE row null; 13 rows kept for schema).",
+   "PAP close: no C-dated afternoon FX/FI piece found; pap_close = the previous-session column of the next piece (2021-01-08 16:15, column 'czwartek 15.23'). See pap_close.note."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210108/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-08 07:36",
+   "columns": [
+    "2021-01-08",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.06,
+     "y3": null,
+     "y5": 0.42,
+     "y10": 1.26,
+     "d1": null,
+     "2Y": [
+      0.06,
+      0.05,
+      0.08,
+      0.03,
+      0.04,
+      1.55
+     ],
+     "5Y": [
+      0.42,
+      0.4,
+      0.43,
+      0.5,
+      0.59,
+      1.89
+     ],
+     "10Y": [
+      1.26,
+      1.24,
+      1.24,
+      1.36,
+      1.35,
+      2.19
+     ],
+     "c_close": [
+      0.06,
+      0.42,
+      1.26
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col). BondSpot C fixings PS0123/DS0725/DS1030 0.04/0.41/1.25; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 0.98,
+     "y5": 1.39,
+     "y10": 2.02,
+     "d1": null,
+     "3Y": [
+      0.98,
+      0.95,
+      0.7,
+      1.0,
+      1.35,
+      0.24
+     ],
+     "5Y": [
+      1.39,
+      1.37,
+      1.36,
+      1.57,
+      1.79,
+      1.08
+     ],
+     "10Y": [
+      2.02,
+      1.99,
+      2.08,
+      2.25,
+      2.33,
+      1.97
+     ],
+     "c_close": [
+      0.98,
+      1.39,
+      2.02
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.25,
+     "y3": null,
+     "y5": 0.8,
+     "y10": 1.33,
+     "d1": null,
+     "2Y": [
+      0.25,
+      0.26,
+      0.14,
+      0.12,
+      0.09,
+      1.81
+     ],
+     "5Y": [
+      0.8,
+      0.84,
+      0.84,
+      0.87,
+      0.59,
+      1.45
+     ],
+     "10Y": [
+      1.33,
+      1.34,
+      1.3,
+      1.33,
+      0.99,
+      1.62
+     ],
+     "c_close": [
+      0.25,
+      0.8,
+      1.33
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.28,
+     "y3": null,
+     "y5": 12.99,
+     "y10": 12.72,
+     "d1": null,
+     "2Y": [
+      14.28,
+      14.38,
+      14.44,
+      14.54,
+      12.76,
+      11.46
+     ],
+     "5Y": [
+      12.99,
+      12.96,
+      12.76,
+      13.23,
+      11.56,
+      11.96
+     ],
+     "10Y": [
+      12.72,
+      12.74,
+      12.51,
+      12.5,
+      12.8,
+      11.92
+     ],
+     "c_close": [
+      14.28,
+      12.99,
+      12.72
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": null,
+     "y5": null,
+     "y10": null,
+     "d1": null,
+     "2Y": null,
+     "5Y": null,
+     "10Y": null,
+     "c_close": null,
+     "c_close_src": null,
+     "note": "row not published in the 08.01 edition (Ireland dropped from the table on 6-13 Jan)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.4,
+     "y3": null,
+     "y5": -0.01,
+     "y10": 0.56,
+     "d1": null,
+     "2Y": [
+      -0.4,
+      -0.4,
+      -0.41,
+      -0.41,
+      -0.3,
+      -0.06
+     ],
+     "5Y": [
+      -0.01,
+      0.0,
+      -0.01,
+      0.03,
+      0.15,
+      0.67
+     ],
+     "10Y": [
+      0.56,
+      0.57,
+      0.54,
+      0.61,
+      0.79,
+      1.38
+     ],
+     "c_close": [
+      -0.4,
+      -0.01,
+      0.56
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.71,
+     "y3": null,
+     "y5": -0.43,
+     "y10": 0.0,
+     "d1": null,
+     "2Y": [
+      -0.71,
+      -0.71,
+      -0.73,
+      -0.71,
+      -0.58,
+      -0.52
+     ],
+     "5Y": [
+      -0.43,
+      -0.42,
+      -0.44,
+      -0.45,
+      -0.27,
+      -0.14
+     ],
+     "10Y": [
+      0.0,
+      0.02,
+      0.03,
+      0.02,
+      0.23,
+      0.37
+     ],
+     "c_close": [
+      -0.71,
+      -0.43,
+      0.0
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.58,
+     "y3": null,
+     "y5": -0.39,
+     "y10": 0.04,
+     "d1": null,
+     "2Y": [
+      -0.58,
+      -0.58,
+      -0.63,
+      -0.6,
+      -0.52,
+      -0.39
+     ],
+     "5Y": [
+      -0.39,
+      -0.37,
+      -0.39,
+      -0.4,
+      -0.31,
+      -0.12
+     ],
+     "10Y": [
+      0.04,
+      0.05,
+      0.05,
+      0.05,
+      0.24,
+      0.4
+     ],
+     "c_close": [
+      -0.58,
+      -0.39,
+      0.04
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.73,
+     "y10": -0.52,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.7,
+      -0.7,
+      -0.76,
+      -0.69,
+      -0.62
+     ],
+     "5Y": [
+      -0.73,
+      -0.73,
+      -0.74,
+      -0.78,
+      -0.69,
+      -0.55
+     ],
+     "10Y": [
+      -0.52,
+      -0.52,
+      -0.57,
+      -0.58,
+      -0.49,
+      -0.29
+     ],
+     "c_close": [
+      -0.7,
+      -0.73,
+      -0.52
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.68,
+     "y3": null,
+     "y5": -0.65,
+     "y10": -0.32,
+     "d1": null,
+     "2Y": [
+      -0.68,
+      -0.66,
+      -0.69,
+      -0.7,
+      -0.65,
+      -0.59
+     ],
+     "5Y": [
+      -0.65,
+      -0.64,
+      -0.67,
+      -0.67,
+      -0.6,
+      -0.37
+     ],
+     "10Y": [
+      -0.32,
+      -0.32,
+      -0.34,
+      -0.34,
+      -0.23,
+      0.02
+     ],
+     "c_close": [
+      -0.68,
+      -0.65,
+      -0.32
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.14,
+     "y3": null,
+     "y5": -0.06,
+     "y10": 0.28,
+     "d1": null,
+     "2Y": [
+      -0.14,
+      -0.13,
+      -0.16,
+      -0.08,
+      -0.01,
+      0.6
+     ],
+     "5Y": [
+      -0.06,
+      -0.08,
+      -0.09,
+      -0.03,
+      -0.02,
+      0.61
+     ],
+     "10Y": [
+      0.28,
+      0.24,
+      0.2,
+      0.28,
+      0.3,
+      0.79
+     ],
+     "c_close": [
+      -0.14,
+      -0.06,
+      0.28
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 11.01 edition 1D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.1,
+     "y10": 0.04,
+     "d1": {
+      "y2": -0.11,
+      "y5": -0.1,
+      "y10": 0.04
+     },
+     "2Y": [
+      -0.12,
+      -0.11,
+      -0.12,
+      -0.12,
+      -0.11,
+      -0.12
+     ],
+     "5Y": [
+      -0.1,
+      -0.1,
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.11
+     ],
+     "10Y": [
+      0.04,
+      0.04,
+      0.02,
+      0.02,
+      0.04,
+      0.0
+     ],
+     "c_close": [
+      -0.11,
+      -0.1,
+      0.04
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column (published 07:36 CET = JST-8h, i.e. after the JGB session of R): current col is an R-dated quote, after C; d1 (1D col) = the last Japanese close before R (= C close). Not used by the builder (JP rows excluded)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.14,
+     "y3": null,
+     "y5": 0.47,
+     "y10": 1.1,
+     "d1": {
+      "y2": 0.14,
+      "y5": 0.46,
+      "y10": 1.08
+     },
+     "2Y": [
+      0.14,
+      0.14,
+      0.12,
+      0.15,
+      0.15,
+      1.58
+     ],
+     "5Y": [
+      0.47,
+      0.46,
+      0.36,
+      0.39,
+      0.34,
+      1.66
+     ],
+     "10Y": [
+      1.1,
+      1.08,
+      0.91,
+      0.92,
+      0.79,
+      1.87
+     ],
+     "c_close": [
+      0.14,
+      0.46,
+      1.08
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column: current col [0.14, 0.47, 1.1] is an R-morning (Asian session) quote; d1 (1D col) [0.14, 0.46, 1.08] = C close (US Treasury par C close [0.14, 0.46, 1.08], within 1bp)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210108/dzien-na-fxfi-eurpln-w-konsolidacji-rentownosci-spw-stabilne",
+   "time": "2021-01-08 16:15",
+   "quote_time": "15:23",
+   "y2": 0.04,
+   "y5": 0.39,
+   "y10": 1.24,
+   "bonds": {
+    "PS0123": 0.04,
+    "DS0725": 0.39,
+    "DS1030": 1.24
+   },
+   "eurpln": 4.4964,
+   "usdpln": 3.662,
+   "note": "NO C-DATED PIECE FOUND (strefainwestorow.pl / forsal.pl; site search not available): values = the previous-session column \"czwartek 15.23\" of the next PAP FX/FI piece (2021-01-08 16:15), i.e. a C-dated quote read from a later page (April 2026 precedent); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.04/0.41/1.25; Santander EUR/PLN close 4.5127; same PAP piece also on forsal.pl id 8063644 (16:59)"
+  }
+ },
+ "2021-01-11": {
+  "C": "2021-01-08",
+  "irs": {
+   "1": 0.15,
+   "2": 0.21,
+   "3": 0.31,
+   "4": 0.45,
+   "5": 0.59,
+   "7": null,
+   "8": 0.93,
+   "10": 1.11
+  },
+  "fra": {
+   "1x4": 0.15,
+   "3x6": 0.12,
+   "6x9": 0.12,
+   "9x12": 0.12,
+   "3x9": 0.17,
+   "6x12": 0.15
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 175,
+  "eur_irs": {
+   "1": -0.55,
+   "2": -0.53,
+   "3": -0.52,
+   "4": -0.49,
+   "5": -0.45,
+   "8": -0.32,
+   "10": -0.23
+  },
+  "usd_irs": {
+   "1": 0.2,
+   "2": 0.21,
+   "3": 0.29,
+   "4": 0.41,
+   "5": 0.55,
+   "8": 0.95,
+   "10": 1.11
+  },
+  "eurpln_close": 4.5076,
+  "eurpln_session": {
+   "min": 4.5022,
+   "max": 4.5277,
+   "open": 4.5148,
+   "close": 4.5076,
+   "fixing": 4.5189
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210111084413/download?id=162055&lang=pl_PL",
+   "created": "2021-01-11T07:40:39Z",
+   "upload": "url time 2021-01-11 08:44:13",
+   "header_date": "08.01.2021",
+   "fx_header_date": "08.01.2021",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 11 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Santander EUR/PLN close 4.5076 differs from the PAP 15:48 quote 4.5165 by -89 pips (PAP afternoon pieces in 2021 quote 15:10-16:00, before the close). Kept as published.",
+   "PAP table: Ireland is not in this edition (IE row null; 13 rows kept for schema).",
+   "PAP table: 11 Jan = Japanese holiday; JP current col = 8 Jan close (live false). US row: current col = 8 Jan close (1D col = 7 Jan, not rolled), live false."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210111/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-11 07:34",
+   "columns": [
+    "2021-01-11",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.05,
+     "y3": null,
+     "y5": 0.39,
+     "y10": 1.25,
+     "d1": null,
+     "2Y": [
+      0.05,
+      0.06,
+      0.08,
+      0.03,
+      0.02,
+      1.54
+     ],
+     "5Y": [
+      0.39,
+      0.42,
+      0.43,
+      0.5,
+      0.56,
+      1.89
+     ],
+     "10Y": [
+      1.25,
+      1.26,
+      1.24,
+      1.37,
+      1.33,
+      2.21
+     ],
+     "c_close": [
+      0.05,
+      0.39,
+      1.25
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col). BondSpot C fixings PS0123/DS0725/DS1030 0.03/0.38/1.22; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 1.0,
+     "y5": 1.39,
+     "y10": 2.09,
+     "d1": null,
+     "3Y": [
+      1.0,
+      0.98,
+      0.7,
+      1.0,
+      1.27,
+      0.25
+     ],
+     "5Y": [
+      1.39,
+      1.39,
+      1.36,
+      1.56,
+      1.73,
+      1.13
+     ],
+     "10Y": [
+      2.09,
+      2.02,
+      2.08,
+      2.25,
+      2.28,
+      2.02
+     ],
+     "c_close": [
+      1.0,
+      1.39,
+      2.09
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.24,
+     "y3": null,
+     "y5": 0.81,
+     "y10": 1.33,
+     "d1": null,
+     "2Y": [
+      0.24,
+      0.25,
+      0.14,
+      0.11,
+      0.06,
+      1.79
+     ],
+     "5Y": [
+      0.81,
+      0.8,
+      0.84,
+      0.87,
+      0.58,
+      1.44
+     ],
+     "10Y": [
+      1.33,
+      1.33,
+      1.3,
+      1.33,
+      0.98,
+      1.62
+     ],
+     "c_close": [
+      0.24,
+      0.81,
+      1.33
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.19,
+     "y3": null,
+     "y5": 12.93,
+     "y10": 12.71,
+     "d1": null,
+     "2Y": [
+      14.19,
+      14.28,
+      14.44,
+      14.19,
+      13.04,
+      11.42
+     ],
+     "5Y": [
+      12.93,
+      12.99,
+      12.76,
+      13.26,
+      11.56,
+      11.71
+     ],
+     "10Y": [
+      12.71,
+      12.72,
+      12.51,
+      12.77,
+      12.8,
+      11.77
+     ],
+     "c_close": [
+      14.19,
+      12.93,
+      12.71
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": null,
+     "y5": null,
+     "y10": null,
+     "d1": null,
+     "2Y": null,
+     "5Y": null,
+     "10Y": null,
+     "c_close": null,
+     "c_close_src": null,
+     "note": "row not published in the 11.01 edition (Ireland dropped from the table on 6-13 Jan)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.41,
+     "y3": null,
+     "y5": -0.02,
+     "y10": 0.53,
+     "d1": null,
+     "2Y": [
+      -0.41,
+      -0.4,
+      -0.41,
+      -0.42,
+      -0.31,
+      -0.04
+     ],
+     "5Y": [
+      -0.02,
+      -0.01,
+      -0.01,
+      0.02,
+      0.13,
+      0.71
+     ],
+     "10Y": [
+      0.53,
+      0.56,
+      0.54,
+      0.59,
+      0.76,
+      1.41
+     ],
+     "c_close": [
+      -0.41,
+      -0.02,
+      0.53
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.71,
+     "y3": null,
+     "y5": -0.46,
+     "y10": -0.02,
+     "d1": null,
+     "2Y": [
+      -0.71,
+      -0.71,
+      -0.73,
+      -0.72,
+      -0.6,
+      -0.49
+     ],
+     "5Y": [
+      -0.46,
+      -0.43,
+      -0.44,
+      -0.46,
+      -0.3,
+      -0.11
+     ],
+     "10Y": [
+      -0.02,
+      0.0,
+      0.03,
+      -0.01,
+      0.2,
+      0.39
+     ],
+     "c_close": [
+      -0.71,
+      -0.46,
+      -0.02
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.53,
+     "y3": null,
+     "y5": -0.4,
+     "y10": 0.04,
+     "d1": null,
+     "2Y": [
+      -0.53,
+      -0.58,
+      -0.63,
+      -0.61,
+      -0.53,
+      -0.39
+     ],
+     "5Y": [
+      -0.4,
+      -0.39,
+      -0.39,
+      -0.41,
+      -0.33,
+      -0.09
+     ],
+     "10Y": [
+      0.04,
+      0.04,
+      0.05,
+      0.03,
+      0.2,
+      0.43
+     ],
+     "c_close": [
+      -0.53,
+      -0.4,
+      0.04
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.73,
+     "y10": -0.52,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.7,
+      -0.7,
+      -0.77,
+      -0.71,
+      -0.61
+     ],
+     "5Y": [
+      -0.73,
+      -0.73,
+      -0.74,
+      -0.79,
+      -0.72,
+      -0.52
+     ],
+     "10Y": [
+      -0.52,
+      -0.52,
+      -0.57,
+      -0.61,
+      -0.52,
+      -0.21
+     ],
+     "c_close": [
+      -0.7,
+      -0.73,
+      -0.52
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.67,
+     "y3": null,
+     "y5": -0.65,
+     "y10": -0.32,
+     "d1": null,
+     "2Y": [
+      -0.67,
+      -0.68,
+      -0.69,
+      -0.72,
+      -0.67,
+      -0.57
+     ],
+     "5Y": [
+      -0.65,
+      -0.65,
+      -0.67,
+      -0.7,
+      -0.61,
+      -0.34
+     ],
+     "10Y": [
+      -0.32,
+      -0.32,
+      -0.34,
+      -0.37,
+      -0.26,
+      0.05
+     ],
+     "c_close": [
+      -0.67,
+      -0.65,
+      -0.32
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.13,
+     "y3": null,
+     "y5": -0.04,
+     "y10": 0.29,
+     "d1": null,
+     "2Y": [
+      -0.13,
+      -0.14,
+      -0.16,
+      -0.08,
+      -0.02,
+      0.63
+     ],
+     "5Y": [
+      -0.04,
+      -0.06,
+      -0.09,
+      -0.04,
+      -0.03,
+      0.63
+     ],
+     "10Y": [
+      0.29,
+      0.28,
+      0.2,
+      0.26,
+      0.29,
+      0.82
+     ],
+     "c_close": [
+      -0.13,
+      -0.04,
+      0.29
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 12.01 edition 1D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.11,
+     "y10": 0.04,
+     "d1": null,
+     "2Y": [
+      -0.12,
+      -0.11,
+      -0.12,
+      -0.12,
+      -0.11,
+      -0.12
+     ],
+     "5Y": [
+      -0.11,
+      -0.1,
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.11
+     ],
+     "10Y": [
+      0.04,
+      0.04,
+      0.02,
+      0.02,
+      0.04,
+      0.0
+     ],
+     "c_close": [
+      -0.12,
+      -0.11,
+      0.04
+     ],
+     "c_close_src": "current column",
+     "note": "11 Jan = Japanese holiday (Coming of Age Day): current col = the 8 Jan close (C) carried (8 Jan edition current col -0.12/-0.10/0.04 at 15:36 JST; 5Y differs by 1bp); 1D col = 7 Jan close"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.13,
+     "y3": null,
+     "y5": 0.48,
+     "y10": 1.12,
+     "d1": null,
+     "2Y": [
+      0.13,
+      0.14,
+      0.12,
+      0.15,
+      0.15,
+      1.58
+     ],
+     "5Y": [
+      0.48,
+      0.46,
+      0.36,
+      0.39,
+      0.34,
+      1.66
+     ],
+     "10Y": [
+      1.12,
+      1.08,
+      0.91,
+      0.92,
+      0.79,
+      1.87
+     ],
+     "c_close": [
+      0.13,
+      0.48,
+      1.12
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column: current col [0.13, 0.48, 1.12] = the C close (US Treasury par [0.14, 0.49, 1.13], within 1bp), while the 1D col [0.14, 0.46, 1.08] does not match the C close (the 2021 Bloomberg US 1D field is often stale or one session old). Not used by the builder (US = Treasury curve)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210108/dzien-na-fxfi-eurpln-w-konsolidacji-rentownosci-spw-stabilne",
+   "time": "2021-01-08 16:15",
+   "quote_time": "15:48",
+   "y2": 0.036,
+   "y5": 0.38,
+   "y10": 1.23,
+   "bonds": {
+    "PS0123": 0.036,
+    "DS0725": 0.38,
+    "DS1030": 1.23
+   },
+   "eurpln": 4.5165,
+   "usdpln": 3.6842,
+   "note": "Afternoon PAP Biznes FX/FI piece of C (published 16:15, quotes 15:48); no later piece of C found (2021 afternoon pieces quote 15:10-16:00, i.e. before the 16:30 close: an early piece by the 2026 standard); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.03/0.38/1.22; Santander EUR/PLN close 4.5076; same PAP piece also on forsal.pl id 8063644 (16:59)"
+  }
+ },
+ "2021-01-12": {
+  "C": "2021-01-11",
+  "irs": {
+   "1": 0.15,
+   "2": 0.22,
+   "3": 0.33,
+   "4": 0.48,
+   "5": 0.63,
+   "7": null,
+   "8": 0.97,
+   "10": 1.15
+  },
+  "fra": {
+   "1x4": 0.15,
+   "3x6": 0.13,
+   "6x9": 0.13,
+   "9x12": 0.14,
+   "3x9": 0.17,
+   "6x12": 0.18
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 173,
+  "eur_irs": {
+   "1": -0.54,
+   "2": -0.52,
+   "3": -0.5,
+   "4": -0.48,
+   "5": -0.44,
+   "8": -0.31,
+   "10": -0.21
+  },
+  "usd_irs": {
+   "1": 0.2,
+   "2": 0.22,
+   "3": 0.29,
+   "4": 0.42,
+   "5": 0.57,
+   "8": 0.95,
+   "10": 1.13
+  },
+  "eurpln_close": 4.5196,
+  "eurpln_session": {
+   "min": 4.5055,
+   "max": 4.5328,
+   "open": 4.5091,
+   "close": 4.5196,
+   "fixing": 4.5325
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210112084725/download?id=162068&lang=pl_PL",
+   "created": "2021-01-12T07:44:58Z",
+   "upload": "url time 2021-01-12 08:47:25",
+   "header_date": "11.01.2021",
+   "fx_header_date": "11.01.2021",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 12 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Santander EUR/PLN close 4.5196 differs from the PAP 15:27 quote 4.5251 by -55 pips (PAP afternoon pieces in 2021 quote 15:10-16:00, before the close). Kept as published.",
+   "PAP table: Ireland is not in this edition (IE row null; 13 rows kept for schema).",
+   "PAP close: no C-dated afternoon FX/FI piece found; pap_close = the previous-session column of the next piece (2021-01-12 15:32, column 'poniedziałek 15.27'). See pap_close.note."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210112/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-12 07:40",
+   "columns": [
+    "2021-01-12",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.06,
+     "y3": null,
+     "y5": 0.39,
+     "y10": 1.23,
+     "d1": null,
+     "2Y": [
+      0.06,
+      0.05,
+      0.04,
+      0.03,
+      0.02,
+      1.54
+     ],
+     "5Y": [
+      0.39,
+      0.39,
+      0.4,
+      0.49,
+      0.55,
+      1.94
+     ],
+     "10Y": [
+      1.23,
+      1.25,
+      1.22,
+      1.33,
+      1.31,
+      2.27
+     ],
+     "c_close": [
+      0.06,
+      0.39,
+      1.23
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col). BondSpot C fixings PS0123/DS0725/DS1030 0.04/0.38/1.22; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 1.03,
+     "y5": 1.44,
+     "y10": 2.17,
+     "d1": null,
+     "3Y": [
+      1.03,
+      1.0,
+      0.92,
+      0.94,
+      1.23,
+      0.26
+     ],
+     "5Y": [
+      1.44,
+      1.39,
+      1.33,
+      1.49,
+      1.69,
+      1.14
+     ],
+     "10Y": [
+      2.17,
+      2.09,
+      2.0,
+      2.18,
+      2.17,
+      2.02
+     ],
+     "c_close": [
+      1.03,
+      1.44,
+      2.17
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.26,
+     "y3": null,
+     "y5": 0.81,
+     "y10": 1.34,
+     "d1": null,
+     "2Y": [
+      0.26,
+      0.24,
+      0.18,
+      0.1,
+      0.05,
+      1.75
+     ],
+     "5Y": [
+      0.81,
+      0.81,
+      0.82,
+      0.87,
+      0.58,
+      1.42
+     ],
+     "10Y": [
+      1.34,
+      1.33,
+      1.33,
+      1.35,
+      0.99,
+      1.63
+     ],
+     "c_close": [
+      0.26,
+      0.81,
+      1.34
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.28,
+     "y3": null,
+     "y5": 13.04,
+     "y10": 12.83,
+     "d1": null,
+     "2Y": [
+      14.28,
+      14.19,
+      14.44,
+      14.19,
+      13.1,
+      10.91
+     ],
+     "5Y": [
+      13.04,
+      12.93,
+      12.9,
+      13.23,
+      11.56,
+      11.42
+     ],
+     "10Y": [
+      12.83,
+      12.71,
+      12.63,
+      12.87,
+      12.8,
+      11.16
+     ],
+     "c_close": [
+      14.28,
+      13.04,
+      12.83
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": null,
+     "y5": null,
+     "y10": null,
+     "d1": null,
+     "2Y": null,
+     "5Y": null,
+     "10Y": null,
+     "c_close": null,
+     "c_close_src": null,
+     "note": "row not published in the 12.01 edition (Ireland dropped from the table on 6-13 Jan)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.39,
+     "y3": null,
+     "y5": 0.0,
+     "y10": 0.56,
+     "d1": null,
+     "2Y": [
+      -0.39,
+      -0.41,
+      -0.42,
+      -0.44,
+      -0.33,
+      -0.07
+     ],
+     "5Y": [
+      0.0,
+      -0.02,
+      -0.01,
+      -0.02,
+      0.1,
+      0.64
+     ],
+     "10Y": [
+      0.56,
+      0.53,
+      0.55,
+      0.56,
+      0.72,
+      1.32
+     ],
+     "c_close": [
+      -0.39,
+      0.0,
+      0.56
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.68,
+     "y3": null,
+     "y5": -0.44,
+     "y10": -0.01,
+     "d1": null,
+     "2Y": [
+      -0.68,
+      -0.71,
+      -0.72,
+      -0.74,
+      -0.6,
+      -0.48
+     ],
+     "5Y": [
+      -0.44,
+      -0.46,
+      -0.44,
+      -0.49,
+      -0.31,
+      -0.11
+     ],
+     "10Y": [
+      -0.01,
+      -0.02,
+      0.01,
+      -0.04,
+      0.18,
+      0.39
+     ],
+     "c_close": [
+      -0.68,
+      -0.44,
+      -0.01
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.52,
+     "y3": null,
+     "y5": -0.38,
+     "y10": 0.06,
+     "d1": null,
+     "2Y": [
+      -0.52,
+      -0.53,
+      -0.6,
+      -0.63,
+      -0.55,
+      -0.38
+     ],
+     "5Y": [
+      -0.38,
+      -0.4,
+      -0.4,
+      -0.44,
+      -0.35,
+      -0.09
+     ],
+     "10Y": [
+      0.06,
+      0.04,
+      0.02,
+      0.0,
+      0.18,
+      0.44
+     ],
+     "c_close": [
+      -0.52,
+      -0.38,
+      0.06
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.7,
+     "y3": null,
+     "y5": -0.72,
+     "y10": -0.5,
+     "d1": null,
+     "2Y": [
+      -0.7,
+      -0.7,
+      -0.72,
+      -0.78,
+      -0.71,
+      -0.6
+     ],
+     "5Y": [
+      -0.72,
+      -0.73,
+      -0.76,
+      -0.81,
+      -0.73,
+      -0.51
+     ],
+     "10Y": [
+      -0.5,
+      -0.52,
+      -0.6,
+      -0.64,
+      -0.53,
+      -0.2
+     ],
+     "c_close": [
+      -0.7,
+      -0.72,
+      -0.5
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.63,
+     "y3": null,
+     "y5": -0.63,
+     "y10": -0.29,
+     "d1": null,
+     "2Y": [
+      -0.63,
+      -0.67,
+      -0.66,
+      -0.72,
+      -0.68,
+      -0.57
+     ],
+     "5Y": [
+      -0.63,
+      -0.65,
+      -0.67,
+      -0.71,
+      -0.62,
+      -0.34
+     ],
+     "10Y": [
+      -0.29,
+      -0.32,
+      -0.37,
+      -0.38,
+      -0.27,
+      0.04
+     ],
+     "c_close": [
+      -0.63,
+      -0.63,
+      -0.29
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.03,
+     "y10": 0.31,
+     "d1": null,
+     "2Y": [
+      -0.12,
+      -0.13,
+      -0.15,
+      -0.11,
+      -0.02,
+      0.53
+     ],
+     "5Y": [
+      -0.03,
+      -0.04,
+      -0.1,
+      -0.1,
+      -0.03,
+      0.56
+     ],
+     "10Y": [
+      0.31,
+      0.29,
+      0.17,
+      0.17,
+      0.28,
+      0.77
+     ],
+     "c_close": [
+      -0.12,
+      -0.03,
+      0.31
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 13.01 edition 1D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.11,
+     "y10": 0.03,
+     "d1": {
+      "y2": -0.12,
+      "y5": -0.11,
+      "y10": 0.04
+     },
+     "2Y": [
+      -0.12,
+      -0.12,
+      -0.13,
+      -0.13,
+      -0.13,
+      -0.14
+     ],
+     "5Y": [
+      -0.11,
+      -0.11,
+      -0.12,
+      -0.12,
+      -0.09,
+      -0.11
+     ],
+     "10Y": [
+      0.03,
+      0.04,
+      0.01,
+      0.01,
+      0.03,
+      0.0
+     ],
+     "c_close": [
+      -0.12,
+      -0.11,
+      0.04
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column (07:40 CET = 15:40 JST, 12 Jan quote); C = 11 Jan was a Japanese holiday: d1 (1D col) = the 8 Jan close carried, the last JGB close before R"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.15,
+     "y3": null,
+     "y5": 0.51,
+     "y10": 1.15,
+     "d1": {
+      "y2": 0.14,
+      "y5": 0.51,
+      "y10": 1.15
+     },
+     "2Y": [
+      0.15,
+      0.14,
+      0.12,
+      0.12,
+      0.15,
+      1.57
+     ],
+     "5Y": [
+      0.51,
+      0.51,
+      0.38,
+      0.37,
+      0.34,
+      1.63
+     ],
+     "10Y": [
+      1.15,
+      1.15,
+      0.95,
+      0.9,
+      0.77,
+      1.82
+     ],
+     "c_close": [
+      0.14,
+      0.51,
+      1.15
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column: current col [0.15, 0.51, 1.15] is an R-morning (Asian session) quote; d1 (1D col) [0.14, 0.51, 1.15] = C close (US Treasury par C close [0.14, 0.5, 1.15], within 1bp)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210112/dzien-na-fxfi-zloty-moze-sie-umocnic-spw-beda-stabilne",
+   "time": "2021-01-12 15:32",
+   "quote_time": "15:27",
+   "y2": 0.05,
+   "y5": 0.37,
+   "y10": 1.21,
+   "bonds": {
+    "PS0123": 0.05,
+    "DS0725": 0.37,
+    "DS1030": 1.21
+   },
+   "eurpln": 4.5251,
+   "usdpln": 3.7251,
+   "note": "NO C-DATED PIECE FOUND (strefainwestorow.pl / forsal.pl; site search not available): values = the previous-session column \"poniedziałek 15.27\" of the next PAP FX/FI piece (2021-01-12 15:32), i.e. a C-dated quote read from a later page (April 2026 precedent); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.04/0.38/1.22; Santander EUR/PLN close 4.5196; same PAP piece also on forsal.pl id 8066800 (17:59)"
+  }
+ },
+ "2021-01-13": {
+  "C": "2021-01-12",
+  "irs": {
+   "1": 0.16,
+   "2": 0.24,
+   "3": 0.35,
+   "4": 0.52,
+   "5": 0.67,
+   "7": null,
+   "8": 1.02,
+   "10": 1.21
+  },
+  "fra": {
+   "1x4": 0.15,
+   "3x6": 0.13,
+   "6x9": 0.14,
+   "9x12": 0.16,
+   "3x9": 0.19,
+   "6x12": 0.21
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 172,
+  "eur_irs": {
+   "1": -0.55,
+   "2": -0.52,
+   "3": -0.5,
+   "4": -0.47,
+   "5": -0.43,
+   "8": -0.29,
+   "10": -0.2
+  },
+  "usd_irs": {
+   "1": 0.21,
+   "2": 0.22,
+   "3": 0.3,
+   "4": 0.42,
+   "5": 0.57,
+   "8": 0.96,
+   "10": 1.13
+  },
+  "eurpln_close": 4.5253,
+  "eurpln_session": {
+   "min": 4.5134,
+   "max": 4.5294,
+   "open": 4.5245,
+   "close": 4.5253,
+   "fixing": 4.5228
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210113084914/download?id=162073&lang=pl_PL",
+   "created": "2021-01-13T07:46:16Z",
+   "upload": "url time 2021-01-13 08:49:14",
+   "header_date": "1/12/2021",
+   "fx_header_date": "1/12/2021",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 13 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Santander US IRS 10Y in the 13 Jan daily (headed 1/12/2021) prints 1.13 with change -4, while the 11.01 table had 1.13 (implied change 0): change column inconsistent (the level is kept; usd_irs is not used by the builder). All other blocks chain-consistent.",
+   "PAP table: Ireland is not in this edition (IE row null; 13 rows kept for schema)."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210113/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-13 07:40",
+   "columns": [
+    "2021-01-13",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.08,
+     "y3": null,
+     "y5": 0.4,
+     "y10": 1.24,
+     "d1": null,
+     "2Y": [
+      0.08,
+      0.06,
+      0.05,
+      0.03,
+      0.02,
+      1.54
+     ],
+     "5Y": [
+      0.4,
+      0.39,
+      0.4,
+      0.49,
+      0.54,
+      1.94
+     ],
+     "10Y": [
+      1.24,
+      1.23,
+      1.24,
+      1.33,
+      1.29,
+      2.27
+     ],
+     "c_close": [
+      0.08,
+      0.4,
+      1.24
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col). BondSpot C fixings PS0123/DS0725/DS1030 0.05/0.37/1.22; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 1.06,
+     "y5": 1.49,
+     "y10": 2.22,
+     "d1": null,
+     "3Y": [
+      1.06,
+      1.03,
+      0.92,
+      0.94,
+      1.23,
+      0.26
+     ],
+     "5Y": [
+      1.49,
+      1.44,
+      1.33,
+      1.49,
+      1.69,
+      1.14
+     ],
+     "10Y": [
+      2.22,
+      2.17,
+      1.98,
+      2.18,
+      2.17,
+      2.02
+     ],
+     "c_close": [
+      1.06,
+      1.49,
+      2.22
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.26,
+     "y3": null,
+     "y5": 0.8,
+     "y10": 1.33,
+     "d1": null,
+     "2Y": [
+      0.26,
+      0.26,
+      0.21,
+      0.1,
+      0.08,
+      1.75
+     ],
+     "5Y": [
+      0.8,
+      0.81,
+      0.82,
+      0.87,
+      0.6,
+      1.42
+     ],
+     "10Y": [
+      1.33,
+      1.34,
+      1.33,
+      1.35,
+      1.0,
+      1.63
+     ],
+     "c_close": [
+      0.26,
+      0.8,
+      1.33
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.19,
+     "y3": null,
+     "y5": 13.05,
+     "y10": 12.82,
+     "d1": null,
+     "2Y": [
+      14.19,
+      14.28,
+      14.41,
+      14.19,
+      13.1,
+      10.91
+     ],
+     "5Y": [
+      13.05,
+      13.04,
+      12.99,
+      13.23,
+      13.02,
+      11.42
+     ],
+     "10Y": [
+      12.82,
+      12.83,
+      12.78,
+      12.87,
+      12.8,
+      11.16
+     ],
+     "c_close": [
+      14.19,
+      13.05,
+      12.82
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": null,
+     "y5": null,
+     "y10": null,
+     "d1": null,
+     "2Y": null,
+     "5Y": null,
+     "10Y": null,
+     "c_close": null,
+     "c_close_src": null,
+     "note": "row not published in the 13.01 edition (Ireland dropped from the table on 6-13 Jan)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.33,
+     "y3": null,
+     "y5": 0.08,
+     "y10": 0.65,
+     "d1": null,
+     "2Y": [
+      -0.33,
+      -0.39,
+      -0.4,
+      -0.44,
+      -0.35,
+      -0.07
+     ],
+     "5Y": [
+      0.08,
+      0.0,
+      0.0,
+      -0.02,
+      0.07,
+      0.64
+     ],
+     "10Y": [
+      0.65,
+      0.56,
+      0.57,
+      0.56,
+      0.68,
+      1.32
+     ],
+     "c_close": [
+      -0.33,
+      0.08,
+      0.65
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.67,
+     "y3": null,
+     "y5": -0.41,
+     "y10": 0.04,
+     "d1": null,
+     "2Y": [
+      -0.67,
+      -0.68,
+      -0.71,
+      -0.74,
+      -0.58,
+      -0.48
+     ],
+     "5Y": [
+      -0.41,
+      -0.44,
+      -0.43,
+      -0.49,
+      -0.32,
+      -0.11
+     ],
+     "10Y": [
+      0.04,
+      -0.01,
+      0.01,
+      -0.04,
+      0.16,
+      0.39
+     ],
+     "c_close": [
+      -0.67,
+      -0.41,
+      0.04
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.5,
+     "y3": null,
+     "y5": -0.34,
+     "y10": 0.11,
+     "d1": null,
+     "2Y": [
+      -0.5,
+      -0.52,
+      -0.59,
+      -0.63,
+      -0.55,
+      -0.38
+     ],
+     "5Y": [
+      -0.34,
+      -0.38,
+      -0.38,
+      -0.44,
+      -0.37,
+      -0.09
+     ],
+     "10Y": [
+      0.11,
+      0.06,
+      0.04,
+      0.0,
+      0.15,
+      0.44
+     ],
+     "c_close": [
+      -0.5,
+      -0.34,
+      0.11
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.69,
+     "y3": null,
+     "y5": -0.69,
+     "y10": -0.47,
+     "d1": null,
+     "2Y": [
+      -0.69,
+      -0.7,
+      -0.72,
+      -0.78,
+      -0.73,
+      -0.6
+     ],
+     "5Y": [
+      -0.69,
+      -0.72,
+      -0.75,
+      -0.81,
+      -0.74,
+      -0.51
+     ],
+     "10Y": [
+      -0.47,
+      -0.5,
+      -0.58,
+      -0.64,
+      -0.55,
+      -0.2
+     ],
+     "c_close": [
+      -0.69,
+      -0.69,
+      -0.47
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.61,
+     "y3": null,
+     "y5": -0.6,
+     "y10": -0.26,
+     "d1": null,
+     "2Y": [
+      -0.61,
+      -0.63,
+      -0.67,
+      -0.72,
+      -0.68,
+      -0.57
+     ],
+     "5Y": [
+      -0.6,
+      -0.63,
+      -0.66,
+      -0.71,
+      -0.63,
+      -0.34
+     ],
+     "10Y": [
+      -0.26,
+      -0.29,
+      -0.34,
+      -0.38,
+      -0.29,
+      0.04
+     ],
+     "c_close": [
+      -0.61,
+      -0.6,
+      -0.26
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.08,
+     "y3": null,
+     "y5": 0.01,
+     "y10": 0.35,
+     "d1": null,
+     "2Y": [
+      -0.08,
+      -0.12,
+      -0.14,
+      -0.11,
+      -0.03,
+      0.53
+     ],
+     "5Y": [
+      0.01,
+      -0.03,
+      -0.09,
+      -0.1,
+      -0.03,
+      0.56
+     ],
+     "10Y": [
+      0.35,
+      0.31,
+      0.21,
+      0.17,
+      0.27,
+      0.77
+     ],
+     "c_close": [
+      -0.08,
+      0.01,
+      0.35
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 14.01 edition 1D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.11,
+     "y10": 0.03,
+     "d1": {
+      "y2": -0.11,
+      "y5": -0.11,
+      "y10": 0.04
+     },
+     "2Y": [
+      -0.12,
+      -0.11,
+      -0.11,
+      -0.13,
+      -0.12,
+      -0.14
+     ],
+     "5Y": [
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.12,
+      -0.1,
+      -0.11
+     ],
+     "10Y": [
+      0.03,
+      0.04,
+      0.02,
+      0.01,
+      0.03,
+      0.0
+     ],
+     "c_close": [
+      -0.11,
+      -0.11,
+      0.04
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column (published 07:40 CET = JST-8h, i.e. after the JGB session of R): current col is an R-dated quote, after C; d1 (1D col) = the last Japanese close before R (= C close). Not used by the builder (JP rows excluded)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.15,
+     "y3": null,
+     "y5": 0.49,
+     "y10": 1.12,
+     "d1": {
+      "y2": 0.14,
+      "y5": 0.5,
+      "y10": 1.13
+     },
+     "2Y": [
+      0.15,
+      0.14,
+      0.14,
+      0.12,
+      0.14,
+      1.58
+     ],
+     "5Y": [
+      0.49,
+      0.5,
+      0.43,
+      0.37,
+      0.3,
+      1.65
+     ],
+     "10Y": [
+      1.12,
+      1.13,
+      1.04,
+      0.9,
+      0.73,
+      1.85
+     ],
+     "c_close": [
+      0.14,
+      0.5,
+      1.13
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column: current col [0.15, 0.49, 1.12], 1D col [0.14, 0.5, 1.13]; neither matches the US Treasury par C close [0.14, 0.5, 1.15] within 1bp (Bloomberg generic vs par); d1 = 1D col by convention (live R-morning row). Not used by the builder (US = Treasury curve)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210112/dzien-na-fxfi-zloty-moze-sie-umocnic-spw-beda-stabilne",
+   "time": "2021-01-12 15:32",
+   "quote_time": "15:10",
+   "y2": 0.05,
+   "y5": 0.38,
+   "y10": 1.22,
+   "bonds": {
+    "PS0123": 0.05,
+    "DS0725": 0.38,
+    "DS1030": 1.22
+   },
+   "eurpln": 4.5249,
+   "usdpln": 3.7256,
+   "note": "Afternoon PAP Biznes FX/FI piece of C (published 15:32, quotes 15:10); no later piece of C found (2021 afternoon pieces quote 15:10-16:00, i.e. before the 16:30 close: an early piece by the 2026 standard); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.05/0.37/1.22; Santander EUR/PLN close 4.5253; same PAP piece also on forsal.pl id 8066800 (17:59)"
+  }
+ },
+ "2021-01-14": {
+  "C": "2021-01-13",
+  "irs": {
+   "1": 0.15,
+   "2": 0.22,
+   "3": 0.32,
+   "4": 0.48,
+   "5": 0.63,
+   "7": null,
+   "8": 0.96,
+   "10": 1.15
+  },
+  "fra": {
+   "1x4": 0.17,
+   "3x6": 0.12,
+   "6x9": 0.14,
+   "9x12": 0.14,
+   "3x9": 0.17,
+   "6x12": 0.17
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 173,
+  "eur_irs": {
+   "1": -0.55,
+   "2": -0.52,
+   "3": -0.51,
+   "4": -0.48,
+   "5": -0.45,
+   "8": -0.33,
+   "10": -0.23
+  },
+  "usd_irs": {
+   "1": 0.21,
+   "2": 0.22,
+   "3": 0.28,
+   "4": 0.41,
+   "5": 0.55,
+   "8": 0.91,
+   "10": 1.09
+  },
+  "eurpln_close": 4.536,
+  "eurpln_session": {
+   "min": 4.5145,
+   "max": 4.545,
+   "open": 4.5186,
+   "close": 4.536,
+   "fixing": 4.5272
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210114085129/download?id=162082&lang=pl_PL",
+   "created": "2021-01-14T07:49:42Z",
+   "upload": "url time 2021-01-14 08:51:29",
+   "header_date": "1/13/2021",
+   "fx_header_date": "1/13/2021",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 14 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Santander EUR/PLN close 4.536 differs from the PAP 15:15 quote 4.5251 by 109 pips (PAP afternoon pieces in 2021 quote 15:10-16:00, before the close). Kept as published."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210114/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-14 07:34",
+   "columns": [
+    "2021-01-14",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.06,
+     "y3": null,
+     "y5": 0.37,
+     "y10": 1.2,
+     "d1": null,
+     "2Y": [
+      0.06,
+      0.08,
+      0.05,
+      0.03,
+      0.01,
+      1.56
+     ],
+     "5Y": [
+      0.37,
+      0.4,
+      0.4,
+      0.49,
+      0.51,
+      2.03
+     ],
+     "10Y": [
+      1.2,
+      1.24,
+      1.24,
+      1.33,
+      1.27,
+      2.35
+     ],
+     "c_close": [
+      0.06,
+      0.37,
+      1.2
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col). BondSpot C fixings PS0123/DS0725/DS1030 0.03/0.36/1.19; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 1.03,
+     "y5": 1.44,
+     "y10": 2.29,
+     "d1": null,
+     "3Y": [
+      1.03,
+      1.06,
+      0.95,
+      0.94,
+      1.21,
+      0.26
+     ],
+     "5Y": [
+      1.44,
+      1.49,
+      1.37,
+      1.49,
+      1.67,
+      1.17
+     ],
+     "10Y": [
+      2.29,
+      2.22,
+      1.99,
+      2.18,
+      2.18,
+      2.07
+     ],
+     "c_close": [
+      1.03,
+      1.44,
+      2.29
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.25,
+     "y3": null,
+     "y5": 0.8,
+     "y10": 1.34,
+     "d1": null,
+     "2Y": [
+      0.25,
+      0.26,
+      0.26,
+      0.1,
+      0.05,
+      1.8
+     ],
+     "5Y": [
+      0.8,
+      0.8,
+      0.84,
+      0.87,
+      0.59,
+      1.47
+     ],
+     "10Y": [
+      1.34,
+      1.33,
+      1.34,
+      1.35,
+      1.01,
+      1.69
+     ],
+     "c_close": [
+      0.25,
+      0.8,
+      1.34
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.19,
+     "y3": null,
+     "y5": 13.08,
+     "y10": 12.86,
+     "d1": null,
+     "2Y": [
+      14.19,
+      14.19,
+      14.38,
+      14.19,
+      13.19,
+      10.45
+     ],
+     "5Y": [
+      13.08,
+      13.05,
+      12.96,
+      13.23,
+      13.02,
+      10.7
+     ],
+     "10Y": [
+      12.86,
+      12.82,
+      12.74,
+      12.87,
+      12.8,
+      10.94
+     ],
+     "c_close": [
+      14.19,
+      13.08,
+      12.86
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.67,
+     "y3": null,
+     "y5": -0.57,
+     "y10": -0.22,
+     "d1": null,
+     "2Y": [
+      -0.67,
+      -0.65,
+      -0.68,
+      -0.73,
+      -0.61,
+      -0.47
+     ],
+     "5Y": [
+      -0.57,
+      -0.53,
+      -0.62,
+      -0.65,
+      -0.59,
+      -0.22
+     ],
+     "10Y": [
+      -0.22,
+      -0.17,
+      -0.32,
+      -0.32,
+      -0.22,
+      0.1
+     ],
+     "c_close": [
+      -0.67,
+      -0.57,
+      -0.22
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.36,
+     "y3": null,
+     "y5": 0.04,
+     "y10": 0.6,
+     "d1": null,
+     "2Y": [
+      -0.36,
+      -0.33,
+      -0.4,
+      -0.44,
+      -0.35,
+      -0.03
+     ],
+     "5Y": [
+      0.04,
+      0.08,
+      0.0,
+      -0.02,
+      0.06,
+      0.69
+     ],
+     "10Y": [
+      0.6,
+      0.65,
+      0.57,
+      0.56,
+      0.66,
+      1.38
+     ],
+     "c_close": [
+      -0.36,
+      0.04,
+      0.6
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.66,
+     "y3": null,
+     "y5": -0.44,
+     "y10": 0.01,
+     "d1": null,
+     "2Y": [
+      -0.66,
+      -0.67,
+      -0.71,
+      -0.74,
+      -0.58,
+      -0.47
+     ],
+     "5Y": [
+      -0.44,
+      -0.41,
+      -0.42,
+      -0.49,
+      -0.33,
+      -0.1
+     ],
+     "10Y": [
+      0.01,
+      0.04,
+      0.02,
+      -0.04,
+      0.15,
+      0.43
+     ],
+     "c_close": [
+      -0.66,
+      -0.44,
+      0.01
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.51,
+     "y3": null,
+     "y5": -0.37,
+     "y10": 0.07,
+     "d1": null,
+     "2Y": [
+      -0.51,
+      -0.5,
+      -0.58,
+      -0.63,
+      -0.57,
+      -0.37
+     ],
+     "5Y": [
+      -0.37,
+      -0.34,
+      -0.37,
+      -0.44,
+      -0.37,
+      -0.06
+     ],
+     "10Y": [
+      0.07,
+      0.11,
+      0.05,
+      0.0,
+      0.14,
+      0.48
+     ],
+     "c_close": [
+      -0.51,
+      -0.37,
+      0.07
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.71,
+     "y3": null,
+     "y5": -0.71,
+     "y10": -0.52,
+     "d1": null,
+     "2Y": [
+      -0.71,
+      -0.69,
+      -0.7,
+      -0.78,
+      -0.74,
+      -0.59
+     ],
+     "5Y": [
+      -0.71,
+      -0.69,
+      -0.73,
+      -0.81,
+      -0.75,
+      -0.48
+     ],
+     "10Y": [
+      -0.52,
+      -0.47,
+      -0.52,
+      -0.64,
+      -0.56,
+      -0.16
+     ],
+     "c_close": [
+      -0.71,
+      -0.71,
+      -0.52
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.62,
+     "y3": null,
+     "y5": -0.63,
+     "y10": -0.31,
+     "d1": null,
+     "2Y": [
+      -0.62,
+      -0.61,
+      -0.66,
+      -0.72,
+      -0.69,
+      -0.55
+     ],
+     "5Y": [
+      -0.63,
+      -0.6,
+      -0.64,
+      -0.71,
+      -0.64,
+      -0.31
+     ],
+     "10Y": [
+      -0.31,
+      -0.26,
+      -0.32,
+      -0.38,
+      -0.29,
+      0.09
+     ],
+     "c_close": [
+      -0.62,
+      -0.63,
+      -0.31
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.11,
+     "y3": null,
+     "y5": -0.01,
+     "y10": 0.31,
+     "d1": null,
+     "2Y": [
+      -0.11,
+      -0.08,
+      -0.13,
+      -0.11,
+      -0.04,
+      0.49
+     ],
+     "5Y": [
+      -0.01,
+      0.01,
+      -0.08,
+      -0.1,
+      -0.05,
+      0.52
+     ],
+     "10Y": [
+      0.31,
+      0.35,
+      0.24,
+      0.17,
+      0.24,
+      0.75
+     ],
+     "c_close": [
+      -0.11,
+      -0.01,
+      0.31
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 15.01 edition 1D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.11,
+     "y3": null,
+     "y5": -0.1,
+     "y10": 0.03,
+     "d1": {
+      "y2": -0.11,
+      "y5": -0.11,
+      "y10": 0.04
+     },
+     "2Y": [
+      -0.11,
+      -0.11,
+      -0.11,
+      -0.13,
+      -0.13,
+      -0.12
+     ],
+     "5Y": [
+      -0.1,
+      -0.11,
+      -0.1,
+      -0.12,
+      -0.1,
+      -0.09
+     ],
+     "10Y": [
+      0.03,
+      0.04,
+      0.04,
+      0.01,
+      0.03,
+      0.02
+     ],
+     "c_close": [
+      -0.11,
+      -0.11,
+      0.04
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column (published 07:34 CET = JST-8h, i.e. after the JGB session of R): current col is an R-dated quote, after C; d1 (1D col) = the last Japanese close before R (= C close). Not used by the builder (JP rows excluded)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.15,
+     "y3": null,
+     "y5": 0.49,
+     "y10": 1.11,
+     "d1": null,
+     "2Y": [
+      0.15,
+      0.14,
+      0.14,
+      0.12,
+      0.14,
+      1.57
+     ],
+     "5Y": [
+      0.49,
+      0.47,
+      0.46,
+      0.36,
+      0.3,
+      1.62
+     ],
+     "10Y": [
+      1.11,
+      1.08,
+      1.08,
+      0.89,
+      0.73,
+      1.81
+     ],
+     "c_close": [
+      0.15,
+      0.49,
+      1.11
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column: current col [0.15, 0.49, 1.11] = the C close (US Treasury par [0.14, 0.48, 1.1], within 1bp), while the 1D col [0.14, 0.47, 1.08] does not match the C close (the 2021 Bloomberg US 1D field is often stale or one session old). Not used by the builder (US = Treasury curve)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210113/dzien-na-fxfi-zloty-powinien-pozostac-stabilny-rentownosci-spw-moga-pojsc-w-gore",
+   "time": "2021-01-13 15:40",
+   "quote_time": "15:15",
+   "y2": 0.04,
+   "y5": 0.36,
+   "y10": 1.2,
+   "bonds": {
+    "PS0123": 0.04,
+    "DS0725": 0.36,
+    "DS1030": 1.2
+   },
+   "eurpln": 4.5251,
+   "usdpln": 3.7169,
+   "note": "Afternoon PAP Biznes FX/FI piece of C (published 15:40, quotes 15:15); no later piece of C found (2021 afternoon pieces quote 15:10-16:00, i.e. before the 16:30 close: an early piece by the 2026 standard); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.03/0.36/1.19; Santander EUR/PLN close 4.536; same PAP piece also on forsal.pl id 8067886 (16:23)"
+  }
+ },
+ "2021-01-15": {
+  "C": "2021-01-14",
+  "irs": {
+   "1": 0.16,
+   "2": 0.23,
+   "3": 0.34,
+   "4": 0.5,
+   "5": 0.65,
+   "7": null,
+   "8": 0.99,
+   "10": 1.18
+  },
+  "fra": {
+   "1x4": 0.17,
+   "3x6": 0.14,
+   "6x9": 0.14,
+   "9x12": 0.15,
+   "3x9": 0.19,
+   "6x12": 0.18
+  },
+  "cds5y": 50,
+  "pl_bund_10y": 176,
+  "eur_irs": {
+   "1": -0.55,
+   "2": -0.53,
+   "3": -0.52,
+   "4": -0.49,
+   "5": -0.46,
+   "8": -0.34,
+   "10": -0.24
+  },
+  "usd_irs": {
+   "1": 0.21,
+   "2": 0.21,
+   "3": 0.28,
+   "4": 0.4,
+   "5": 0.55,
+   "8": 0.94,
+   "10": 1.12
+  },
+  "eurpln_close": 4.5408,
+  "eurpln_session": {
+   "min": 4.531,
+   "max": 4.5512,
+   "open": 4.54,
+   "close": 4.5408,
+   "fixing": 4.5407
+  },
+  "irs_src": {
+   "url": "https://www.erste.pl/regulation_file_server/time20210115085203/download?id=162086&lang=pl_PL",
+   "created": "2021-01-15T07:50:33Z",
+   "upload": "url time 2021-01-15 08:52:03",
+   "header_date": "1/14/2021",
+   "fx_header_date": "1/14/2021",
+   "side": "bid",
+   "side_note": "footnote: \"Informacje odnoszą się do stawek kupna na rynku międzybankowym na koniec dnia\" (bid, interbank, end of day); source \"Refinitiv, Datastream\"",
+   "publisher": "Santander Bank Polska daily (Codziennik) of 15 Jan 2021, archived at erste.pl"
+  },
+  "irs_gap_note": "IRS 7Y: null. The Santander table has only 1,2,3,4,5,8,10Y for PL/US/EZ; no 7Y is published.",
+  "flags": [
+   "Santander EUR/PLN close 4.5408 differs from the PAP 15:16 quote 4.5464 by -56 pips (PAP afternoon pieces in 2021 quote 15:10-16:00, before the close). Kept as published.",
+   "PAP close: no C-dated afternoon FX/FI piece found; pap_close = the previous-session column of the next piece (2021-01-15 18:40, column 'czwartek 15.16'). See pap_close.note."
+  ],
+  "pap_table": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210115/rentownosci-obligacji-wybranych-panstw",
+   "published": "2021-01-15 07:31",
+   "columns": [
+    "2021-01-15",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "array_order": [
+    "current",
+    "1D",
+    "5D",
+    "1M",
+    "3M",
+    "12M"
+   ],
+   "rows": {
+    "PL": {
+     "name_pl": "Polska",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.05,
+     "y3": null,
+     "y5": 0.38,
+     "y10": 1.2,
+     "d1": null,
+     "2Y": [
+      0.05,
+      0.06,
+      0.06,
+      0.02,
+      0.01,
+      1.54
+     ],
+     "5Y": [
+      0.38,
+      0.37,
+      0.42,
+      0.47,
+      0.5,
+      1.97
+     ],
+     "10Y": [
+      1.2,
+      1.2,
+      1.26,
+      1.31,
+      1.27,
+      2.28
+     ],
+     "c_close": [
+      0.05,
+      0.38,
+      1.2
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col). BondSpot C fixings PS0123/DS0725/DS1030 0.02/0.35/1.19; the Bloomberg PL 2Y generic runs about +1..+4bp above the PS0123 fixing"
+    },
+    "HU": {
+     "name_pl": "Węgry",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": null,
+     "y3": 1.02,
+     "y5": 1.43,
+     "y10": 2.3,
+     "d1": null,
+     "3Y": [
+      1.02,
+      1.03,
+      0.98,
+      0.95,
+      1.23,
+      0.28
+     ],
+     "5Y": [
+      1.43,
+      1.44,
+      1.39,
+      1.49,
+      1.72,
+      1.2
+     ],
+     "10Y": [
+      2.3,
+      2.29,
+      2.02,
+      2.19,
+      2.21,
+      2.08
+     ],
+     "c_close": [
+      1.02,
+      1.43,
+      2.3
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "CZ": {
+     "name_pl": "Czechy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.24,
+     "y3": null,
+     "y5": 0.8,
+     "y10": 1.35,
+     "d1": null,
+     "2Y": [
+      0.24,
+      0.25,
+      0.25,
+      0.11,
+      0.06,
+      1.79
+     ],
+     "5Y": [
+      0.8,
+      0.8,
+      0.8,
+      0.87,
+      0.6,
+      1.56
+     ],
+     "10Y": [
+      1.35,
+      1.34,
+      1.33,
+      1.34,
+      1.04,
+      1.72
+     ],
+     "c_close": [
+      0.24,
+      0.8,
+      1.35
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "TR": {
+     "name_pl": "Turcja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 14.23,
+     "y3": null,
+     "y5": 13.09,
+     "y10": 12.86,
+     "d1": null,
+     "2Y": [
+      14.23,
+      14.19,
+      14.28,
+      14.19,
+      13.19,
+      10.29
+     ],
+     "5Y": [
+      13.09,
+      13.08,
+      12.99,
+      13.25,
+      13.13,
+      10.7
+     ],
+     "10Y": [
+      12.86,
+      12.86,
+      12.72,
+      12.88,
+      12.8,
+      10.85
+     ],
+     "c_close": [
+      14.23,
+      13.09,
+      12.86
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "IE": {
+     "name_pl": "Irlandia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.68,
+     "y3": null,
+     "y5": -0.59,
+     "y10": -0.24,
+     "d1": null,
+     "2Y": [
+      -0.68,
+      -0.67,
+      -0.67,
+      -0.72,
+      -0.61,
+      -0.48
+     ],
+     "5Y": [
+      -0.59,
+      -0.57,
+      -0.58,
+      -0.65,
+      -0.6,
+      -0.23
+     ],
+     "10Y": [
+      -0.24,
+      -0.22,
+      -0.25,
+      -0.31,
+      -0.24,
+      0.09
+     ],
+     "c_close": [
+      -0.68,
+      -0.59,
+      -0.24
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "IT": {
+     "name_pl": "Włochy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.29,
+     "y3": null,
+     "y5": 0.1,
+     "y10": 0.64,
+     "d1": null,
+     "2Y": [
+      -0.29,
+      -0.36,
+      -0.4,
+      -0.44,
+      -0.35,
+      -0.03
+     ],
+     "5Y": [
+      0.1,
+      0.04,
+      -0.01,
+      -0.03,
+      0.06,
+      0.7
+     ],
+     "10Y": [
+      0.64,
+      0.6,
+      0.56,
+      0.54,
+      0.66,
+      1.4
+     ],
+     "c_close": [
+      -0.29,
+      0.1,
+      0.64
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "PT": {
+     "name_pl": "Portugalia",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.65,
+     "y3": null,
+     "y5": -0.44,
+     "y10": 0.01,
+     "d1": null,
+     "2Y": [
+      -0.65,
+      -0.66,
+      -0.71,
+      -0.73,
+      -0.59,
+      -0.48
+     ],
+     "5Y": [
+      -0.44,
+      -0.44,
+      -0.43,
+      -0.49,
+      -0.34,
+      -0.11
+     ],
+     "10Y": [
+      0.01,
+      0.01,
+      0.0,
+      -0.04,
+      0.13,
+      0.43
+     ],
+     "c_close": [
+      -0.65,
+      -0.44,
+      0.01
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "ES": {
+     "name_pl": "Hiszpania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.51,
+     "y3": null,
+     "y5": -0.36,
+     "y10": 0.06,
+     "d1": null,
+     "2Y": [
+      -0.51,
+      -0.51,
+      -0.58,
+      -0.63,
+      -0.57,
+      -0.36
+     ],
+     "5Y": [
+      -0.36,
+      -0.37,
+      -0.39,
+      -0.44,
+      -0.38,
+      -0.05
+     ],
+     "10Y": [
+      0.06,
+      0.07,
+      0.04,
+      0.0,
+      0.14,
+      0.48
+     ],
+     "c_close": [
+      -0.51,
+      -0.36,
+      0.06
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "DE": {
+     "name_pl": "Niemcy",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.73,
+     "y3": null,
+     "y5": -0.74,
+     "y10": -0.55,
+     "d1": null,
+     "2Y": [
+      -0.73,
+      -0.71,
+      -0.7,
+      -0.77,
+      -0.75,
+      -0.58
+     ],
+     "5Y": [
+      -0.74,
+      -0.71,
+      -0.73,
+      -0.8,
+      -0.76,
+      -0.48
+     ],
+     "10Y": [
+      -0.55,
+      -0.52,
+      -0.52,
+      -0.62,
+      -0.58,
+      -0.17
+     ],
+     "c_close": [
+      -0.73,
+      -0.74,
+      -0.55
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "FR": {
+     "name_pl": "Francja",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.63,
+     "y3": null,
+     "y5": -0.65,
+     "y10": -0.33,
+     "d1": null,
+     "2Y": [
+      -0.63,
+      -0.62,
+      -0.68,
+      -0.73,
+      -0.68,
+      -0.55
+     ],
+     "5Y": [
+      -0.65,
+      -0.63,
+      -0.65,
+      -0.71,
+      -0.65,
+      -0.31
+     ],
+     "10Y": [
+      -0.33,
+      -0.31,
+      -0.32,
+      -0.37,
+      -0.31,
+      0.08
+     ],
+     "c_close": [
+      -0.63,
+      -0.65,
+      -0.33
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "UK": {
+     "name_pl": "Wielka Brytania",
+     "stamp": null,
+     "live": false,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.03,
+     "y10": 0.29,
+     "d1": null,
+     "2Y": [
+      -0.12,
+      -0.11,
+      -0.14,
+      -0.09,
+      -0.05,
+      0.49
+     ],
+     "5Y": [
+      -0.03,
+      -0.01,
+      -0.06,
+      -0.06,
+      -0.06,
+      0.51
+     ],
+     "10Y": [
+      0.29,
+      0.31,
+      0.28,
+      0.22,
+      0.22,
+      0.72
+     ],
+     "c_close": [
+      -0.12,
+      -0.03,
+      0.29
+     ],
+     "c_close_src": "current column",
+     "note": "no stamp column; current col verified = C close (equals the 18.01 edition 1D col)"
+    },
+    "JP": {
+     "name_pl": "Japonia",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": -0.12,
+     "y3": null,
+     "y5": -0.1,
+     "y10": 0.03,
+     "d1": {
+      "y2": -0.11,
+      "y5": -0.09,
+      "y10": 0.04
+     },
+     "2Y": [
+      -0.12,
+      -0.11,
+      -0.12,
+      -0.12,
+      -0.13,
+      -0.12
+     ],
+     "5Y": [
+      -0.1,
+      -0.09,
+      -0.11,
+      -0.12,
+      -0.11,
+      -0.09
+     ],
+     "10Y": [
+      0.03,
+      0.04,
+      0.04,
+      0.01,
+      0.02,
+      0.01
+     ],
+     "c_close": [
+      -0.11,
+      -0.09,
+      0.04
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column (published 07:31 CET = JST-8h, i.e. after the JGB session of R): current col is an R-dated quote, after C; d1 (1D col) = the last Japanese close before R (= C close). Not used by the builder (JP rows excluded)"
+    },
+    "US": {
+     "name_pl": "USA",
+     "stamp": null,
+     "live": true,
+     "after_C": false,
+     "intraday_on_C": false,
+     "y2": 0.14,
+     "y3": null,
+     "y5": 0.46,
+     "y10": 1.1,
+     "d1": {
+      "y2": 0.14,
+      "y5": 0.48,
+      "y10": 1.13
+     },
+     "2Y": [
+      0.14,
+      0.14,
+      0.13,
+      0.11,
+      0.14,
+      1.55
+     ],
+     "5Y": [
+      0.46,
+      0.48,
+      0.48,
+      0.36,
+      0.31,
+      1.6
+     ],
+     "10Y": [
+      1.1,
+      1.13,
+      1.12,
+      0.91,
+      0.73,
+      1.78
+     ],
+     "c_close": [
+      0.14,
+      0.48,
+      1.13
+     ],
+     "c_close_src": "d1 column of this edition",
+     "note": "no stamp column: current col [0.14, 0.46, 1.1], 1D col [0.14, 0.48, 1.13]; neither matches the US Treasury par C close [0.16, 0.49, 1.15] within 1bp (Bloomberg generic vs par); d1 = 1D col by convention (live R-morning row). Not used by the builder (US = Treasury curve)"
+    }
+   }
+  },
+  "pap_close": {
+   "url": "https://strefainwestorow.pl/wiadomosci/20210115/dzien-na-fxfi-zloty-pozostanie-slabszy-rentownosci-spw-moga-isc-w-gore",
+   "time": "2021-01-15 18:40",
+   "quote_time": "15:16",
+   "y2": 0.03,
+   "y5": 0.35,
+   "y10": 1.18,
+   "bonds": {
+    "PS0123": 0.03,
+    "DS0725": 0.35,
+    "DS1030": 1.18
+   },
+   "eurpln": 4.5464,
+   "usdpln": 3.749,
+   "note": "NO C-DATED PIECE FOUND (strefainwestorow.pl / forsal.pl; site search not available): values = the previous-session column \"czwartek 15.16\" of the next PAP FX/FI piece (2021-01-15 18:40), i.e. a C-dated quote read from a later page (April 2026 precedent); Benchmarks of the PAP FX/FI table in Dec 2020-Jan 2021: 2Y PS0123, 5Y DS0725, 10Y DS1030 (bonds dict keyed by these tickers); BondSpot C fixings PS0123/DS0725/DS1030 0.02/0.35/1.19; Santander EUR/PLN close 4.5408; same PAP piece also on forsal.pl id 8069787 (18:55)"
+  }
+ }
+}

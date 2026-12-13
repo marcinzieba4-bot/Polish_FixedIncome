@@ -1,0 +1,607 @@
+{
+ "meta": {
+  "as_of": "2022-05-30 23:59 CEST (I of the seed report R 2022-05-31, C 2022-05-30)",
+  "built": "2026-12-10",
+  "agent": "plfacts1 (June 2022)",
+  "rule": "only items published on or before 30 May 2022 23:59 Warsaw time (CEST); later-dated pages read only to confirm values dated earlier",
+  "notes": "/tmp/claude-0/s/360802642513/scratchpad/agent_jun_plfacts1/notes_plfacts1.md"
+ },
+ "nbp_rates_in_force": {
+  "value": {
+   "reference": 5.25,
+   "lombard": 5.75,
+   "deposit": 4.75,
+   "rediscount": 5.3,
+   "discount": 5.35,
+   "required_reserve_ratio": 3.5,
+   "reserve_remuneration": "not re-verified in 2022 sources (Dec 2021 baseline: at the reference rate); not stated in the sources read",
+   "effective": "rates from 6 May 2022 (MPC resolution of 5 May); reserve ratio 3.5% (from 2.0%) decided 8 Feb 2022 (MPC resolution 4/2022; Lon sole vote against, MSiG via ISBnews 6 May); a January 2022 motion for 3.5% had failed 3:7",
+   "note": "Brief's 5.25% reference confirmed. Path: Oct 21 0.50, Nov 1.25, Dec 1.75, Jan 22 2.25, Feb 2.75, 8 Mar 3.50 (+75bp, lombard 4.00, deposit 3.00, effective 9 Mar), 6 Apr 4.50 (+100bp, lombard 5.00, deposit 4.00, rediscount 4.55, discount 4.60, effective 7 Apr), 5 May 5.25 (+75bp). Cumulative +515bp since Oct 2021 (eight hikes)."
+  },
+  "published": "2022-05-05 16:12",
+  "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl); reserve ratio: ISBnews 2022-04-01 14:41 and 2022-05-06 09:41 (upper bounds)",
+  "src": [
+   "https://strefainwestorow.pl/wiadomosci/20220505/rpp-podwyzszyla-stope-referencyjna-o-75-pb-do-525-proc-ponizej-oczekiwan",
+   "https://inwestycje.pl/gospodarka/rpp-podniosla-stope-referencyjna-o-75-pb-do-525/",
+   "https://inwestycje.pl/gospodarka/rpp-odrzucila-w-styczniu-wniosek-o-podwyzke-rezerwy-obowiazkowej-przeciw-glosowal-m-in-a-glapinski/",
+   "https://inwestycje.pl/gospodarka/e-lon-glosowal-przeciwko-podwyzce-stop-proc-w-lutym-pozostali-czlonkowie-rpp-za/",
+   "https://inwestycje.pl/gospodarka/rpp-podniosla-stope-referencyjna-o-75-pb-do-350/",
+   "https://inwestycje.pl/gospodarka/rpp-podniosla-stope-referencyjna-o-100-pb-do-450/"
+  ]
+ },
+ "mpc_decisions": [
+  {
+   "value": {
+    "date": "2022-04-06",
+    "move": "reference +100bp to 4.50% (lombard 5.00%, deposit 4.00%, rediscount 4.55%, discount 4.60%)",
+    "consensus": "+50bp (some analysts saw more) - larger than expected",
+    "statement": "NBP will take all necessary actions to limit the risk of persistently elevated inflation; despite the war, favourable activity to continue in coming quarters",
+    "effective": "2022-04-07"
+   },
+   "published": "2022-04-06 15:01",
+   "basis": "ISBnews republication on inwestycje.pl (WordPress post time, Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/rpp-podniosla-stope-referencyjna-o-100-pb-do-450/",
+    "https://inwestycje.pl/gospodarka/nbp-zapowiada-wszelkie-niezbedne-dzialania-by-ograniczyc-ryzyko-trwale-podwyzszonej-cpi/"
+   ]
+  },
+  {
+   "value": {
+    "date": "2022-05-05",
+    "move": "reference +75bp to 5.25% (lombard 5.75%, deposit 4.75%, rediscount 5.30%, discount 5.35%)",
+    "consensus": "+100bp (16 of 17 PAP-surveyed centres; one 75bp) - smaller than expected; market pricing even higher",
+    "statement": "Risk of inflation above target in the policy horizon persists; to limit it (aiming at the target in the medium term) the Council raised rates again; further decisions depend on incoming information incl. the impact of Russia's aggression; inflation to stay significantly elevated in coming quarters, then fall as shocks fade; zloty appreciation consistent with fundamentals would help; NBP may intervene in FX; gradual slowdown of GDP growth forecast.",
+    "effective": "2022-05-06",
+    "note": "One-day meeting 5 May; statement 16:30; Glapinski conference Fri 6 May 15:00. Eighth consecutive hike."
+   },
+   "published": "2022-05-05 16:12 (statement 16:30; ISBnews 16:45-17:35)",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220505/rpp-podwyzszyla-stope-referencyjna-o-75-pb-do-525-proc-ponizej-oczekiwan",
+    "https://strefainwestorow.pl/wiadomosci/20220505/rpp-podtrzymuje-ze-zrobi-wszystko-by-ograniczyc-ryzyko-wysokiej-inflacji",
+    "https://inwestycje.pl/gospodarka/rpp-wciaz-widzi-ryzyko-podwyzszonej-inflacji-oraz-stopniowego-spowolnienia-wzrostu-pkb/",
+    "https://inwestycje.pl/gospodarka/nbp-moze-stosowac-interwencje-walutowe-by-ograniczyc-niekorzystne-wahania-kursowe-2/"
+   ]
+  }
+ ],
+ "mpc_communication_to_30_may": [
+  {
+   "value": "Glapinski conference 6 May 15:00: MPC will keep raising rates 'until we are certain inflation is falling durably'; 75bp after 100bp 'is not a harbinger of the end' nor of ever-smaller steps (50 and 100bp were also discussed); no target level or end date; 'I do not say there will not be a 6% rate'; hopes rate cuts can start at end-2023.",
+   "published": "2022-05-06 15:21 .. 16:48",
+   "basis": "ISBnews republication on inwestycje.pl (WordPress post time, Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/rpp-bedzie-dalej-podnosic-stopy-procentowe/",
+    "https://inwestycje.pl/gospodarka/podwyzka-stop-proc-o-75-pb-po-100-pb-w-iv-nie-zwiastuje-konca-zaciesniania/",
+    "https://inwestycje.pl/gospodarka/nie-mowie-ze-nie-bedzie-stopy-procentowej-na-poziomie-6/",
+    "https://inwestycje.pl/gospodarka/glapinski-podtrzymuje-ze-liczy-na-rozpoczecie-obnizek-stop-proc-pod-koniec-2023/"
+   ]
+  },
+  {
+   "value": "April minutes (6 May 14:03): war to weaken growth; members saw CPI falling in following years. Glapinski re-elected NBP president for a second term by the Sejm on 12 May.",
+   "published": "2022-05-06 14:03 / 2022-05-12 18:05",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl) / ISBnews republication on inwestycje.pl (WordPress post time, Warsaw) = upper bound",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220506/protokol-rpp-z-posiedzenia-w-dniu-6-kwietnia-2022-r-dokumentacja",
+    "https://inwestycje.pl/gospodarka/sejm-powolal-adama-glapinskiego-na-stanowisko-prezesa-nbp/"
+   ]
+  },
+  {
+   "value": "Members: Kotecki 9 May (TOK FM) further hikes necessary - the 25bp 'not delivered' in May carries over; 16 May (RMF) CPI may rise by at most ~3pp more, room for further hikes. Litwiniuk 14 May (TVN24): tightening 'too fast'. Dabrowski 23 May: no stagflation risk in the next year. Glapinski 23 May (Davos message, Obserwator Finansowy): hikes will probably continue in coming months until certain that inflation falls durably, calibrated not to do excessive harm. Sura 24 May (PAP interview): calibrate the size of hikes to incoming CPI/activity data and projections; CPI peak mid-year if the shield lasts to end-2022.",
+   "published": "2022-05-09 09:24 .. 2022-05-24 14:02",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl) (each = item time)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220509/kolejne-podwyzki-stop-procentowych-sa-konieczne-kotecki-rpp",
+    "https://strefainwestorow.pl/wiadomosci/20220514/podwyzszanie-stop-procentowych-przebiega-zbyt-szybko-litwiniuk-rpp",
+    "https://strefainwestorow.pl/wiadomosci/20220516/inflacja-wzrosnie-jeszcze-o-maksymalnie-3-pkt-proc-jest-przestrzen-do-kolejnych",
+    "https://strefainwestorow.pl/wiadomosci/20220523/w-najblizszym-roku-polsce-nie-grozi-stagflacja-dabrowski-rpp",
+    "https://strefainwestorow.pl/wiadomosci/20220523/rpp-bedzie-prawdopodobnie-kontynuowala-podwyzszanie-stop-proc-w-kolejnych",
+    "https://strefainwestorow.pl/wiadomosci/20220524/skale-podwyzek-stop-nalezy-dostosowywac-do-naplywajacych-danych-o-cpi-i"
+   ]
+  },
+  {
+   "value": "Next MPC: ONE-DAY decision meeting Wed 8 Jun 2022 (2022 schedule adopted by the MPC on 3 Nov 2021; then Thu 7 Jul, no August decision meeting). The brief's '7-8 Jun' is not the published schedule. Glapinski's conference date not yet announced as of 30 May (announced 6 Jun 09:30: Thu 9 Jun 15:00).",
+   "published": "2021-11 (schedule)",
+   "basis": "secondary dating of the NBP 2022 schedule (bankier.pl table; NBP letter of Oct 2022 citing the schedule of 3 Nov 2021); confirmed by PAP 6 Jun 09:30 ('decyzja RPP ma zapasc w srode 8 czerwca')",
+   "src": [
+    "https://www.bankier.pl/wiadomosc/Najblizsze-decyzyjne-posiedzenie-RPP-zostalo-przesuniete-8249007.html",
+    "https://strefainwestorow.pl/wiadomosci/20220606/konferencja-prezesa-nbp-a-glapinskiego-odbedzie-sie-9-czerwca-o-godz-1500-nbp"
+   ]
+  }
+ ],
+ "nbp_projection_mar2022": {
+  "value": {
+   "cpi_50pct_ranges": {
+    "2022": "9.3-12.2%",
+    "2023": "7.0-11.0%",
+    "2024": "2.8-5.7%"
+   },
+   "cpi_central": {
+    "2022": 10.8,
+    "2023": 9.0,
+    "2024": 4.2
+   },
+   "gdp_50pct_ranges": {
+    "2022": "3.4-5.3%",
+    "2023": "1.9-4.1%",
+    "2024": "1.4-4.0%"
+   },
+   "gdp_central": {
+    "2022": null,
+    "2023": null,
+    "2024": null
+   },
+   "path": "CPI peak 12.1% y/y in Q3 2022; above 3.5% to the end of the horizon (2024) under unchanged rates",
+   "assumptions": "unchanged rates (reference 2.75%), data cut-off 7 Mar 2022; November 2021 projection CPI 5.8/3.6 (2022/23). Next projection: July 2022. GDP central path not captured."
+  },
+  "published": "2022-03-08 17:16 (ranges, MPC statement); 2022-03-11 09:33 (Inflation Report central CPI path)",
+  "basis": "ISBnews republication on inwestycje.pl (WordPress post time, Warsaw) = upper bound",
+  "src": [
+   "https://inwestycje.pl/gospodarka/projekcja-nbp-zaklada-inflacje-na-poziomie-93-122-w-2022/",
+   "https://inwestycje.pl/gospodarka/inflacja-wyniesie-108-r-r-w-2022/"
+  ]
+ },
+ "nbp_asset_purchases": {
+  "value": {
+   "status": "Structural bond purchases suspended since December 2021 (Glapinski 9 Dec 2021: purchases stopped, could restart). No outright-buy in 2022 through 30 May. Glapinski 7 Apr 2022: reinvestment of bonds bought under structural operations maturing 25 Apr (>7bn) 'not excluded', no decision.",
+   "fine_tuning": "Weekly 7-day NBP bills (Fridays; e.g. 172.28bn on 27 May) plus end-of-maintenance fine-tuning (2-day bills 23.96bn on 25 May).",
+   "totals": "PLN 144.03bn nominal bought Mar 2020-Nov 2021 (Dec 2021 baseline); no update seen.",
+   "glapinski": "No statement on QT; NBP's March opinion: FWSZ bonds without a Treasury guarantee could not be included in any NBP purchase programme."
+  },
+  "published": "2022-04-07 16:49",
+  "basis": "ISBnews republication on inwestycje.pl (WordPress post time, Warsaw) = upper bound",
+  "src": [
+   "https://inwestycje.pl/gielda/nbp-nie-wyklucza-reinwestycji-srodkow-z-obligacji-zapadajacych-25-kwietnia/",
+   "https://inwestycje.pl/gielda/nbp-sprzedal-7-dniowe-bony-pieniezne-za-17228-mld-zl/",
+   "https://inwestycje.pl/gielda/nbp-sprzedal-2-dniowe-bony-pieniezne-za-2396-mld-zl/",
+   "https://inwestycje.pl/gielda/nbp-postuluje-by-obligacje-na-rzecz-fwsz-byly-objete-gwarancjami-sp-z-mocy-ustawy/"
+  ]
+ },
+ "data_latest": [
+  {
+   "value": {
+    "release": "CPI flash April (GUS)",
+    "actual": "12.3% y/y, +2.0% m/m",
+    "consensus": "11.5% y/y, +1.3% m/m (PAP Biznes)",
+    "next": "May flash Tue 31 May 10:00 (PAP survey 13.8%; Santander 14.0%)"
+   },
+   "published": "2022-04-29 10:04",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220429/inflacja-w-kwietniu-wyniosla-rdr-123-proc-a-mdm-20-proc-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "CPI final April (GUS)",
+    "actual": "12.4% y/y, +2.0% m/m (food 12.7%, goods 13.1%, services 10.1%)",
+    "consensus": "12.3% (flash)",
+    "next": "May final Wed 15 Jun 10:00"
+   },
+   "published": "2022-05-13 10:07",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220513/inflacja-w-kwietniu-wyniosla-rdr-124-proc-a-mdm-20-proc-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Core inflation April (NBP)",
+    "actual": "ex food & energy 7.7% y/y (Mar 6.9%); ex administered 12.2%; ex most volatile 9.3%; 15% trimmed mean 9.2%",
+    "consensus": "7.6% (ISBnews)",
+    "next": "May core mid-June (usual NBP slot; 16 Jun holiday)"
+   },
+   "published": "2022-05-16 14:03",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220516/inflacja-bazowa-w-kwietniu-wyniosla-77-proc-wobec-69-proc-w-marcu-nbp",
+    "https://inwestycje.pl/gospodarka/inflacja-bazowa-wyniosla-77-r-r-w-kwietniu/"
+   ]
+  },
+  {
+   "value": {
+    "release": "GDP Q1 2022 flash (GUS)",
+    "actual": "8.5% y/y nsa (Q4 7.6%), +2.4% q/q sa",
+    "consensus": "8.1% (PAP Biznes)",
+    "next": "Q1 details Tue 31 May 10:00"
+   },
+   "published": "2022-05-17 10:05",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220517/pkb-w-i-kw-2022-r-wzrosl-o-85-proc-rdr-flash-szacunek-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Wages / employment April (GUS, enterprise sector)",
+    "actual": "average wage +14.1% y/y (6,626.43 PLN), employment +2.8% y/y",
+    "consensus": "wages 12.6%, employment 2.8% (PAP Biznes)",
+    "next": "May data ~21 Jun (typical slot, not confirmed as of 30 May)"
+   },
+   "published": "2022-05-20 10:10",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220520/wynagrodzenie-w-sektorze-przedsiebiorstw-w-kwietniu-wzroslo-o-141-proc-rdr-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Industrial output / PPI April (GUS)",
+    "actual": "output +13.0% y/y (-11.3% m/m; sa +15.6%); PPI +23.3% y/y (+1.9% m/m)",
+    "consensus": "output 15.5%; PPI 20.7% (PAP Biznes)",
+    "next": "May ~21 Jun (typical slot)"
+   },
+   "published": "2022-05-20 10:08",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220520/produkcja-przemyslowa-w-kwietniu-rdr-wzrosla-o-130-proc-gus",
+    "https://strefainwestorow.pl/wiadomosci/20220520/ceny-produkcji-przemyslowej-w-kwietniu-rdr-wzrosly-o-233-proc-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Construction / retail sales April (GUS)",
+    "actual": "construction +9.3% y/y; retail sales constant prices +19.0% y/y (current +33.4%)",
+    "consensus": "construction 18.7%; retail 17.8% (PAP Biznes)",
+    "next": "May ~22-23 Jun (typical slot)"
+   },
+   "published": "2022-05-23 10:07",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220523/sprzedaz-detaliczna-w-cenach-stalych-w-kwietniu-wzrosla-o-190-proc-rdr-gus",
+    "https://strefainwestorow.pl/wiadomosci/20220523/produkcja-budowlano-montazowa-w-kwietniu-rdr-wzrosla-o-93-proc-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Registered unemployment April (GUS)",
+    "actual": "5.2% (Mar 5.4%), 878k",
+    "consensus": "5.3% (MRiPS estimate of 9 May)",
+    "next": "MRiPS May estimate early June; GUS May 24 Jun"
+   },
+   "published": "2022-05-25 10:07",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220525/stopa-bezrobocia-w-kwietniu-wyniosla-52-proc-gus"
+   ]
+  },
+  {
+   "value": {
+    "release": "Manufacturing PMI April (S&P Global)",
+    "actual": "52.4 (Mar 52.7)",
+    "consensus": "52.3 (ISBnews)",
+    "next": "May PMI Wed 1 Jun 09:00 (PAP consensus 52.0; Santander 51.9)"
+   },
+   "published": "2022-05-02 09:38",
+   "basis": "ISBnews republication on inwestycje.pl (WordPress post time, Warsaw) = upper bound",
+   "src": [
+    "https://inwestycje.pl/gospodarka/wskaznik-pmi-dla-polski-spadl-m-m-do-524-pkt-w-kwietniu/"
+   ]
+  },
+  {
+   "value": {
+    "release": "Current account March (NBP)",
+    "actual": "EUR -2,972m; exports +16.2% y/y, imports +34.3%",
+    "consensus": "-2,757.5m; exports 17.1%, imports 29.7% (PAP Biznes)",
+    "next": "April C/A Mon 13 Jun 14:00"
+   },
+   "published": "2022-05-13 14:02",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220513/deficyt-w-obrotach-biezacych-w-marcu-wyniosl-2972-mln-euro-vs-konsensus-27575"
+   ]
+  },
+  {
+   "value": {
+    "release": "M3 April (NBP)",
+    "actual": "+8.2% y/y (2,013.2bn)",
+    "consensus": null,
+    "next": "May ~22-23 Jun"
+   },
+   "published": "2022-05-24 14:02",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220524/podaz-pieniadza-m3-w-kwietniu-wzrosla-o-82-proc-rdr-mdm-wzrosla-o-02-proc-nbp"
+   ]
+  },
+  {
+   "value": {
+    "release": "Central budget Jan-Apr (MoF estimate)",
+    "actual": "SURPLUS PLN 9.2bn (Jan-Mar deficit 0.3bn); April tax revenue +7% y/y",
+    "consensus": null,
+    "next": "Jan-May estimate ~mid/late June"
+   },
+   "published": "2022-05-25 08:27 (Santander daily; MoF release ~24 May, exact time not captured)",
+   "basis": "PDF CreationDate (raw UTC +2h = CEST) = upper bound (Santander Bank Polska daily (Codziennik), archived at erste.pl)",
+   "src": [
+    "https://www.erste.pl/regulation_file_server/time20220525091646/download?id=164268&lang=pl_PL",
+    "https://inwestycje.pl/gospodarka/deficyt-w-budzecie-wyniosl-03-mld-zl-na-koniec-marca-wg-wstepnych-danych/"
+   ]
+  },
+  {
+   "value": {
+    "release": "GUS consumer survey / BIEC",
+    "actual": "GUS 25 May: inflation expectations shifted toward slightly lower inflation; BIEC WWK May -1.3pt (30 May 09:08)",
+    "consensus": null,
+    "next": "EC ESI/consumer inflation expectations Mon 30 May 11:00 (same-day, see facts)"
+   },
+   "published": "2022-05-25 / 2022-05-30 09:08",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220530/wskaznik-wyprzedzajacy-koniunktury-w-maju-spadl-o-13-pkt-mdm-biec"
+   ]
+  }
+ ],
+ "flash_cpi_expectation_may": {
+  "value": {
+   "consensus": "Santander 14.0% y/y, +1.7% m/m, core >8% (weekly via PAP 30 May 06:33; daily 31 May: 14.0%, core 8.2%); the PAP Biznes survey cited after the release: 13.8% y/y, +1.6% m/m; Bank Pocztowy (26 May) 'above 13%, maybe ~14%'",
+   "drivers": "energy, fuels, food and core; Santander: 14% consistent with another 75bp in June"
+  },
+  "published": "2022-05-30 06:33",
+  "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+  "src": [
+   "https://strefainwestorow.pl/wiadomosci/20220530/tydzien-w-kraju-wstepne-dane-o-inflacji-za-maj-wyniki-pkb-za-i-kw-22-pmi-w",
+   "https://strefainwestorow.pl/wiadomosci/20220526/dzien-na-fxfi-zloty-pozostaje-mocny-na-spw-wzrosty-rentownosci-moga-byc"
+  ]
+ },
+ "ratings": {
+  "value": {
+   "S&P": "A-/A-2, outlook stable - affirmed 1 Apr 2022 (spring review); S&P (18 May) expects NBP rate at 7% or higher",
+   "Fitch": "A-, outlook stable - affirmed 18 Feb 2022",
+   "Moody's": "A2 stable - affirmed Fri 29 Apr 2022 (completed the spring cycle of the big three, PAP weekly 2 May); 27 May report: Sejm's abolition of the SN Disciplinary Chamber 'credit positive' (PAP 30 May 14:10 - same-day item, R 2022-05-31 window)",
+   "calendar_remaining_2022_after_30_may": "Spring cycle complete (Fitch 18 Feb, S&P 1 Apr, Moody's 29 Apr). Autumn 2022 review dates not established from in-window sources (no review scheduled in June per sources read).",
+   "other": "Fitch: Polish cities kept on Rating Watch Negative (Apr-May 2022, LG-level, from the Dec 2021 tax-reform watch)."
+  },
+  "published": "2022-05-02 06:32 (PAP weekly on Moody's 29 Apr); Fitch/S&P dates from MoF rating notices",
+  "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl); secondary dating (gov.pl/web/finance rating notices) for Fitch 18 Feb and S&P 1 Apr - exact times not captured",
+  "src": [
+   "https://strefainwestorow.pl/wiadomosci/20220502/tydzien-w-kraju-posiedzenie-rpp-pmi-sezon-wynikow-za-i-kw",
+   "https://www.gov.pl/web/finance/sp-rating-agency-affirmed-polands-credit-rating6",
+   "https://www.gov.pl/web/finance/fitch-rating-agency-affirmed-polands-credit-rating7",
+   "https://inwestycje.pl/gospodarka/sp-spodziewa-sie-podwyzek-stop-procentowych-w-polsce-do-poziomu-7-lub-wyzej/"
+  ]
+ },
+ "mof": {
+  "borrowing_needs_2022": {
+   "value": "2022 budget act (signed early Feb): deficit PLN 29.9bn, GDP 4.6%, CPI 3.3%; amendment planned (Patkowski 27 Apr: work from ~end-June, no major revisions). Gross borrowing needs ~66% financed after April (Skuza 29 Apr); budget accounts 87.5bn end-April (MoF Informacja 9 May: domestic marketable debt 768.2bn, liquidity consolidation 120.7bn, ATM domestic 4.12y; 87.7bn to flow from budget to market to year-end; 84.7bn of 2022 redemptions remaining). EUR 2bn 10Y eurobond (May 2032, 2.75% coupon, 2.85% yield, MS+110bp, >4bn demand) priced 18 May. 2022 regime: one sale auction a month (3-7bn) plus one switch; no T-bills.",
+   "published": "2022-05-09 13:24 (MoF Informacja) / 2022-05-19 09:28 (eurobond)",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl) / ISBnews republication on inwestycje.pl (WordPress post time, Warsaw) = upper bound",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220509/konsolidacja-plynnosci-sektora-publicznego-przyniosla-na-koniec-kwietnia-1207",
+    "https://strefainwestorow.pl/wiadomosci/20220509/poziom-krajowego-dlugu-rynkowego-na-koniec-kwietnia-22-wyniosl-7682-mld-zl-mf",
+    "https://inwestycje.pl/gielda/mf-sprzedalo-10-letnie-euroobligacje-za-2-mld-euro-przy-ponad-4-mld-euro-popytu/",
+    "https://inwestycje.pl/gospodarka/prace-nad-nowelizacja-budzetu-na-2022-rozpoczniemy-ok-konca-czerwca/"
+   ]
+  },
+  "may_auctions": [
+   {
+    "value": {
+     "date": "2022-05-12",
+     "type": "switch",
+     "settle": "2022-05-16",
+     "sold_mn": 5209.315,
+     "lines_sold": "OK0724 75.516m at 86.40 (6.888%); PS0527 792.755m at 86.15 (7.120%); WZ1127 1,732.843m at 95.34; WS0428 1,060.833m at 79.95 (6.980%); WZ1131 20.463m at 93.00; DS0432 1,526.905m at 64.50 (6.765%) (+ZG fills 4.204m: WZ1127 1.468, WS0428 0.937, DS0432 1.799)",
+     "bought_back_mn": 4259.771,
+     "lines_bought_back": "OK0722 1,454.948m at 99.078; WS0922 1,253.353m at 100.173; WZ1122 1,151.88m at 100.29; PS0123 354.59m at 97.676; OK0423 45m at 94.644 (ISBnews prints the buyback total as 6,120.571m - typo; lines and PAP total 4,259.771m)"
+    },
+    "published": "2022-05-12 12:34",
+    "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl); per-line prices/yields from the MoF DB (Obligacje_Hurtowe.xlsm, used only for these rows)",
+    "src": [
+     "https://strefainwestorow.pl/wiadomosci/20220512/mf-na-przetargu-zamiany-sprzedalo-obligacje-za-521-mld-zl-i-odkupilo-za-426-mld",
+     "https://inwestycje.pl/gielda/mf-sprzedalo-na-przetargu-zamiany-obligacje-za-521-mld-zl/",
+     "https://www.gov.pl/attachment/d12c559c-9773-4563-905e-c1d6bbcc1c75"
+    ]
+   },
+   {
+    "value": {
+     "date": "2022-05-26",
+     "type": "sale",
+     "settle": "2022-05-30",
+     "offer_mn": "4,000-7,000 (offer 24 May 15:02; plan 3-7bn)",
+     "sold_mn": 5529.328,
+     "demand_mn": 7027.328,
+     "lines_sold": "OK0724 376m (demand 456) at 6.479%; PS0527 1,511.5m (2,151.5) at 6.755%; WZ1127 1,570.1m (1,865.1) at 96.615; WS0428 116m (234) at 6.606%; WZ1131 575m (815) at 94.187; DS0432 1,380.728m (1,505.728) at 6.574%",
+     "additional_sale": "253.028m (WZ1127 85.5m, WZ1131 167.528m; PAP 15:03); total ~5.78bn; marketable bond debt after the auction 780,202.344m as of 30 May (MoF, PAP 27 May 08:52)"
+    },
+    "published": "2022-05-26 11:34 (results) / 15:03 (additional sale)",
+    "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+    "src": [
+     "https://strefainwestorow.pl/wiadomosci/20220526/mf-na-przetargu-sprzedalo-szesc-serii-obligacji-za-55-mld-zl-przy-popycie-70-m-0",
+     "https://strefainwestorow.pl/wiadomosci/20220526/mf-w-ramach-sprzedazy-dodatkowej-sprzedal-papiery-lacznie-za-253-mln-zl",
+     "https://strefainwestorow.pl/wiadomosci/20220524/mf-zaoferuje-26-maja-szesc-serii-obligacji-lacznie-za-4-7-mld-zl-komunikat",
+     "https://strefainwestorow.pl/wiadomosci/20220527/zadluzenie-w-obligacjach-po-aukcji-wg-stanu-na-30-v-bedzie-wynosilo-780202344"
+    ]
+   }
+  ],
+  "june_plan": {
+   "value": "NOT BASELINE: the June 2022 supply plan was first published 31 May (PAP 15:03; gov.pl page 31.05; PDF podaz_spw_06_2022 created 30 May 14:41 CEST but no public mention before 31 May) -> window of R 2022-06-01. As of 30 May the market expected the usual end-month plan (one sale + one switch pattern of April/May).",
+   "published": "n/a",
+   "basis": "gov.pl page date + PDF CreationDate; PAP",
+   "src": [
+    "https://www.gov.pl/web/finanse/podaz-skarbowych-papierow-wartosciowych-w-czerwcu-2022-roku"
+   ]
+  },
+  "budget_execution": {
+   "value": "Central budget Jan-Apr 2022: SURPLUS ~9.2bn (Jan-Mar -0.3bn); tax revenue boosted by nominal growth, damped by shield VAT/excise cuts (Santander 25 May). 2021 budget outturn deficit 26.4bn (government report, 24 May). Shield 1.0 (fuel excise) extended to 31 Jul (President signed, Santander 30 May). Credit-holiday bill (8 months of suspended mortgage instalments 2022-23, cost ~20bn for banks per NBP 26 May) in the Sejm; Buda 30 May: holidays available from July.",
+   "published": "2022-05-25 08:27 / 2022-05-30 08:42",
+   "basis": "PDF CreationDate (raw UTC +2h = CEST) = upper bound (Santander Bank Polska daily (Codziennik), archived at erste.pl); ISBnews/PAP",
+   "src": [
+    "https://www.erste.pl/regulation_file_server/time20220525091646/download?id=164268&lang=pl_PL",
+    "https://www.erste.pl/regulation_file_server/time20220530090526/download?id=164273&lang=pl_PL",
+    "https://inwestycje.pl/gospodarka/rzad-przyjal-uchwale-ws-sprawozdania-z-wykonania-budzetu-w-2021-z-deficytem-264-mld-zl/",
+    "https://strefainwestorow.pl/wiadomosci/20220526/koszt-wakacji-kredytowych-dla-sektora-moze-siegnac-20-mld-zl-jesli-skorzystaja",
+    "https://inwestycje.pl/gospodarka/z-wakacji-kredytowych-bedzie-mozna-skorzystac-juz-w-lipcu/"
+   ]
+  },
+  "holders_and_retail": {
+   "value": "Holders end-March: non-residents 130.1bn (+3.0bn m/m; MoF 29 Apr); April holders due ~31 May. Retail bonds April 2.939bn (Jan-Apr 14.4bn). From June: new ROR (1Y, NBP reference rate, 5.25% first month) and DOR (2Y, reference +0.25pp, 5.50%) monthly-coupon floaters; DOS (2Y fixed) withdrawn; June rates raised (OTS 3.00%, TOZ 5.50%, COI 5.50%, EDO 5.75%, ROS 5.70%, ROD 6.00%) (MoF 25 May 14:13); ROR first-month offer 6bn (PAP weekly 30 May).",
+   "published": "2022-05-25 14:13",
+   "basis": "exact article timestamp (PAP Biznes via strefainwestorow.pl)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20220525/mf-od-czerwca-rozpoczyna-emisje-nowego-rodzaju-obligacji-opartych-o-stope",
+    "https://strefainwestorow.pl/wiadomosci/20220525/mf-podnosi-od-vi-oprocentowanie-obligacji-detalicznych-bedacych-juz-w-ofercie",
+    "https://strefainwestorow.pl/wiadomosci/20220512/sprzedaz-obligacji-detalicznych-w-kwietniu-wyniosla-29-mld-zl-mf",
+    "https://strefainwestorow.pl/wiadomosci/20220429/udzial-inwestorow-zagranicznych-w-polskich-spw-w-iii-wzrosl-o-3-mld-zl-do-1301"
+   ]
+  }
+ },
+ "bgk_pfr": {
+  "value": {
+   "fpc_tenders": "BGK May calendar (29 Apr): optional 18 May tender. 18 May (offer 16 May 15:09/18:19, min 250m): FPC0328 517m + FPC0631 711.5m + FPC0733 2m + FPC1140 28m = 1,258.5m on 1,464.3m demand; additional sale 56.15m (FPC0328 23.15, FPC0631 32, FPC1140 1) (ISBnews prints 156.150 - typo).",
+   "caps_and_totals": "2022 FPC caps/totals not captured.",
+   "outstanding_examples": "not re-derived (2021-master quasi_master.json lists 2021 stocks).",
+   "pfr": "No PFR bond issue in 2022 to 30 May; PFR to prefinance KPO projects (from June, see facts); PZU/PFR/PKO BP tripartite agreement extended (PFR loan repayment to 30 May 2024; 30 May 18:26 ISBnews - same-day).",
+   "nbp": "NBP purchases suspended since Dec 2021.",
+   "fwsz": "Homeland Defence Act signed 18 Mar 2022 creates the Armed Forces Support Fund (FWSZ) at BGK, financed incl. by BGK bonds; NBP (8 Mar opinion) urged a statutory Treasury guarantee. NO FWSZ bond issued or announced as of 30 May.",
+   "june": "BGK June calendar not yet published by 30 May (published 31 May 15:04: optional 15 Jun tender)."
+  },
+  "published": "2022-05-18 12:24 / 14:44",
+  "basis": "ISBnews republication on inwestycje.pl (WordPress post time, Warsaw) = upper bound",
+  "src": [
+   "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-126-mld-zl-przy-popycie-146-mln-zl/",
+   "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-5615-mln-zl/",
+   "https://strefainwestorow.pl/wiadomosci/20220516/bgk-na-przetargu-18-maja-zaoferuje-cztery-serie-obligacji-za-minimum-250-mln-zl",
+   "https://inwestycje.pl/gospodarka/prezydent-podpisal-ustawe-o-obronie-ojczyzny-ws-modernizacji-armii-i-zwiekszenia-wydatkow/",
+   "https://inwestycje.pl/gielda/nbp-postuluje-by-obligacje-na-rzecz-fwsz-byly-objete-gwarancjami-sp-z-mocy-ustawy/"
+  ]
+ },
+ "gpwb_tbsp": {
+  "value": "TBSP.Index periodic change announced 27 May (Portfel_TBSP.Index_2022_05_27.pdf; holdings 26 May): ENTRY OK0724 (12,643,051 units), 17 bonds after the change (16 before); unit changes from the 12 May switch and 17 May OB transfer: PS0123 -354,590 to 31,625,836, WS0428 +1,061,770 to 36,269,328, OK0423 -45,000 to 21,810,179, PS0527 +900,755 to 12,884,524, DS0432 +1,582,704 to 15,476,632; effective after the 31 May session (R 2022-06-01 first report on it). 26 May auction (settle 30 May) not yet in the index. No GPWB Treasury sub-indices existed in 2022 (first published Nov 2022).",
+  "published": "2022-05-27 (PDF CreationDate 13:51 CEST, Last-Modified 17:28 CEST)",
+  "basis": "GPWB communique PDF (dates)",
+  "src": [
+   "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfel_TBSP.Index_2022_05_27.pdf",
+   "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfel_TBSP.Index_2022_04_27.pdf"
+  ]
+ },
+ "wz_coupons": {
+  "value": "May/Nov WZ lines (WZ1122, WZ0524, WZ0525, WZ1126, WZ1127, WZ0528, WZ1129, WZ1131): 6.68% for 25 May-25 Nov 2022 (WIBOR 6M 6.67/6.68/6.69 on 18-20 May; MoF notice 20 May 2022; interest 33.40 PLN per 1,000). Previous period 2.02%. Jan/Jul lines (WZ0124, WZ0126): 3.21% for 25 Jan-25 Jul 2022 (notice 20 Jan); next reset 25 Jul 2022 (notice ~20 Jul).",
+  "published": "2022-05-20",
+  "basis": "gov.pl page date only",
+  "src": [
+   "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25052022---25112022",
+   "https://www.gov.pl/web/finanse/stopa-procentowa-obligacji-serii-wz-25012022---25072022"
+  ]
+ },
+ "market_narrative_to_30_may": {
+  "value": {
+   "rates": "Late May sell-off after strong wage/PPI data and ahead of May CPI: PAP quotes (PS0424 / PS0527 / DS0432 = PAP 2Y/5Y/10Y in May 2022): 26 May 16:14 6.283/6.83/6.62; 27 May 15:49 6.407/6.91/6.70; 30 May 9:25 6.44/6.92/6.72, 16:16 6.414/6.86/6.62. PKO: ~40bp weekly rise in yields; Santander: 10Y reached 6.70% Fri vs ~6.50% a week earlier. Santander's daily table uses DS1023/DS0726/DS0432 as 2L/5L/10L.",
+   "fx": "EUR/PLN broke below 4.60 on KPO-approval hopes and hike pricing (27 May 15:49 4.5758; 30 May 9:25 4.569, 16:16 4.5821). PKO 30 May: KPO effect fading, rebound toward 4.60 possible.",
+   "priced_nbp": "June: +75bp the base case (Santander weekly 30 May: 14% CPI consistent with 75bp); Santander daily 30-31 May: hike pricing keeps rising; after the May decision (5 May) Pekao saw terminal 6.5%, ING 8.5%+, BNP 8%, PIE end of cycle in July; S&P (18 May) 7% or higher.",
+   "liquidity": "MoF supply manageable: 26 May sale 5.53bn on 7.03bn demand + 0.25bn additional; KPO funds expected to reduce SPW supply (ING).",
+   "risks": "May CPI (31 May), June MPC (8 Jun), KPO approval by the EC expected Wed 1 Jun (Buda 30 May), credit-holiday bill and WIBOR replacement, war in Ukraine/energy prices, global recession fears vs. Fed/ECB tightening."
+  },
+  "published": "2022-05-30 16:52 (latest item)",
+  "basis": "PAP FX/FI 26-30 May; Santander dailies 27/30 May (PDF CreationDate); PAP weekly 30 May",
+  "src": [
+   "https://strefainwestorow.pl/wiadomosci/20220530/dzien-na-fxfi-eurpln-moze-rozpoczac-wzrostowa-korekte-na-spw-rynek-czeka-na",
+   "https://strefainwestorow.pl/wiadomosci/20220530/dzien-na-fxfi-zloty-moze-umocnic-sie-do-455eur-wtorkowy-odczyt-cpi-moze-podniesc",
+   "https://strefainwestorow.pl/wiadomosci/20220527/dzien-na-fxfi-eurpln-moze-konsolidowac-sie-w-okolicach-458-dla-zlotego-i",
+   "https://www.erste.pl/regulation_file_server/time20220530090526/download?id=164273&lang=pl_PL",
+   "https://strefainwestorow.pl/wiadomosci/20220505/rpp-podwyzszyla-stopy-o-75-pb-mniej-od-oczekiwan-w-kolejnych-miesiacach-dalsze"
+  ]
+ },
+ "calendar_upcoming_as_of_30_may": [
+  {
+   "date": "2022-05-31",
+   "time": "10:00",
+   "event": "GUS CPI flash May (PAP survey 13.8%, Santander 14.0%) and Q1 GDP structure (flash 8.5%)",
+   "basis": "PAP weekly 30 May"
+  },
+  {
+   "date": "2022-05-31",
+   "time": "afternoon (usual)",
+   "event": "MoF June supply plan; BGK June FPC calendar; MoF April holders",
+   "basis": "usual end-month practice"
+  },
+  {
+   "date": "2022-05-31",
+   "time": null,
+   "event": "TBSP.Index periodic change effective after the session (entry OK0724, 17 bonds)",
+   "basis": "GPWB 27 May"
+  },
+  {
+   "date": "2022-06-01",
+   "time": "09:00",
+   "event": "S&P Global manufacturing PMI May (PAP consensus 52.0)",
+   "basis": "PAP weekly 30 May"
+  },
+  {
+   "date": "2022-06-01",
+   "time": null,
+   "event": "European Commission expected to approve Poland's KPO (Buda 30 May; RMF)",
+   "basis": "ISBnews 30 May 10:17"
+  },
+  {
+   "date": "2022-06-08",
+   "time": "afternoon (~15:30-16:00)",
+   "event": "MPC one-day decision meeting (base case +75bp to 6.00%); conference date not yet announced",
+   "basis": "NBP 2022 schedule"
+  },
+  {
+   "date": "2022-06-09",
+   "time": "14:15 / 14:45 CEST",
+   "event": "ECB monetary-policy meeting (global agents)",
+   "basis": "ECB calendar"
+  },
+  {
+   "date": "2022-06-13",
+   "time": "14:00",
+   "event": "NBP current account April",
+   "basis": "usual NBP slot"
+  },
+  {
+   "date": "2022-06-14/15",
+   "time": null,
+   "event": "FOMC 14-15 Jun (global agents)",
+   "basis": "Fed calendar"
+  },
+  {
+   "date": "2022-06-15",
+   "time": "10:00",
+   "event": "GUS CPI final May",
+   "basis": "usual GUS slot"
+  },
+  {
+   "date": "2022-06-16",
+   "time": null,
+   "event": "Corpus Christi - no Polish session",
+   "basis": "GPW calendar"
+  },
+  {
+   "date": "2022-06-15/17",
+   "time": "14:00",
+   "event": "NBP core inflation May (mid-June; 16 Jun is a holiday)",
+   "basis": "usual NBP slot"
+  },
+  {
+   "date": "2022-06-20 .. 24",
+   "time": "10:00",
+   "event": "GUS labour market, industry/PPI, construction/retail, unemployment (GUS 24 Jun) for May; NBP M3",
+   "basis": "typical slots - not confirmed as of 30 May"
+  },
+  {
+   "date": "2022-06 (TBD)",
+   "time": null,
+   "event": "MoF June auctions per the plan due 31 May; BGK optional FPC tender per its calendar",
+   "basis": "usual practice"
+  },
+  {
+   "date": "2022-06-27 / 30",
+   "time": null,
+   "event": "GPWB TBSP announcement / periodic change",
+   "basis": "GPWB practice"
+  },
+  {
+   "date": "2022-07-07",
+   "time": null,
+   "event": "Next MPC decision meeting (Thu; no August decision meeting); new NBP projection (July)",
+   "basis": "NBP 2022 schedule"
+  },
+  {
+   "date": "2022-07-25",
+   "time": null,
+   "event": "Next WZ coupon reset (Jan/Jul lines WZ0124, WZ0126; notice ~20 Jul)",
+   "basis": "gov.pl WZ notices"
+  }
+ ]
+}

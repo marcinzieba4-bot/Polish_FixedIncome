@@ -187,7 +187,7 @@ for R in DAYS:
     au = {}
     if ge(R, '2026-01-12'):
         au["MoF auctions & switch results"] = dict(as_of="9 Jan 2026 auction + additional sale; EUR deal 8 Jan", published="8-9 Jan 2026",
-                                                    source="MoF wholesale-bond database (9 Jan rows only, confirmed by PAP 9 Jan); MoF EUR pricing note 8 Jan", note="No switch or buyback in 5-14 Jan.")
+                                                    source="MoF wholesale-bond database (9 Jan rows only, confirmed by PAP 9 Jan); MoF EUR pricing note 8 Jan", note=f"No switch or buyback in 5-{int(R[8:]) - 1} Jan.")
     if R == '2026-01-15':
         au["NBP rates, MPC comments, 2026 MPC schedule"] = dict(as_of="14 Jan 2026 decision", published="14 Jan 2026 (14:37 decision, 16:00 statement)", source="NBP/MPC via PAP", note="Glapiński's 15 Jan press conference is after the report time.")
     au["Bank views"] = dict(as_of=f"to {WIN[R]}", published=f"<= {WIN[R].split('-')[-1] if '-' in WIN[R] else WIN[R]}", source="PKO, Erste/Santander, Millennium, ING, Deutsche Bank Polska, Credit Agricole, BPS dailies/weeklies; PAP", note="Only commentary published by the info cut-off.")

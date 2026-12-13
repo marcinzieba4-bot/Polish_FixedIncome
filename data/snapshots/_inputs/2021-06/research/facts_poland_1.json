@@ -1,0 +1,1455 @@
+{
+ "mof_ops": [
+  {
+   "date": "2021-06",
+   "type": "monthly_plan",
+   "published": "2021-05-31 (gov.pl page date 31.05.2021; attached PDF podaz_spw_06_2021.pdf CreationDate 28 May 12:07:34 CEST (draft, precedes publication); first PAP item 31 May 15:02 (plan article, attachment link), Skuza comment 15:12; ISBnews 19:27 (republication))",
+   "window_report_date": "2021-06-01",
+   "detail": "MoF June 2021 supply: NO sale auction and NO T-bill tender ('Przetargi sprzedazy bonow skarbowych nie sa planowane'). TWO switch auctions: 11 Jun (settle 15 Jun) and 24 Jun (settle 28 Jun), both selling OK0423 / PS1026 / WZ1126 / WZ1131 / DS0432 and buying back PS0721 (outstanding 22,055m), DS1021 (13,719m) and PS0422 (38,525m). DS0432 (fixed 1.75%, Apr 2032) is a line not yet sold at any auction. Skuza (MoF deputy minister, 31 May 15:12): end-May liquid PLN+FX reserve on budget accounts ~PLN 126bn; 2021 gross borrowing needs ~71% financed (65% at end-April); in April domestic SPW debt +3.6bn, domestic banks +6.9bn, non-residents -3.5bn. The only remaining 2021 calendar slots in June are 11 and 24 Jun (annual calendar of 31 Dec 2020); Q3 plan due by end-June (outside).",
+   "src": [
+    "https://www.gov.pl/web/finanse/podaz-skarbowych-papierow-wartosciowych-w-czerwcu-2021-roku",
+    "https://biznes.pap.pl/pl/news/pap/attachment/39416192,podaz_spw_06_2021.pdf,20210531/",
+    "https://strefainwestorow.pl/wiadomosci/20210531/mf-nie-planuje-w-czerwcu-przetargow-sprzedazy-obligacji-przeprowadzi-dwa",
+    "https://strefainwestorow.pl/wiadomosci/20210531/stan-srodkow-na-rachunkach-budzetowych-na-koniec-maja-wynosi-ok-126-mld-zl-skuza",
+    "https://inwestycje.pl/gielda/mf-planuje-2-przetargi-zamiany-bez-przetargow-obligacji-i-bonow-w-czerwcu/",
+    "2021-master/supply_plans.json (monthly 2021-06)"
+   ]
+  },
+  {
+   "date": "2021-06-11",
+   "type": "switch",
+   "settlement": "2021-06-15",
+   "planned_in_monthly_plan": "June plan (31 May, R 2021-06-01): switch 11 Jun / settlement 15 Jun; sold OK0423/PS1026/WZ1126/WZ1131/DS0432; bought back PS0721, DS1021, PS0422 (outstanding 22,055 / 13,719 / 38,525m)",
+   "announced": "2021-06-09 15:06 (PAP: MoF communique - the 11 Jun switch sells OK0423, PS1026, WZ1126, WZ1131 and DS0432 and buys back PS0721, DS1021 and PS0422; attachment 2021.06.11_t_bond_switch_offer.pdf; PAP Skrot 9 Jun 19:38 repeats). Same lines as the plan; switch auctions carry no fixed supply. PAP calendar 11 Jun 07:01 lists the switch.",
+   "announced_window_report_date": "2021-06-10",
+   "series_offered": [
+    "OK0423",
+    "PS1026",
+    "WZ1126",
+    "WZ1131",
+    "DS0432"
+   ],
+   "series_bought_back_offered": [
+    "PS0721",
+    "DS1021",
+    "PS0422"
+   ],
+   "results_published": "2021-06-11 13:41 (ISBnews via inwestycje.pl: MoF sold five series for 6,796.345m and bought back PS0721/DS1021/PS0422 for 6,482.716m); PAP Skrot 11 Jun 19:04 repeats the totals (no separate PAP result article found in the listing); per-line demand/prices from the MoF database (2021-master mof_operations_master.json).",
+   "window_report_date": "2021-06-14",
+   "window_report_date_note": "STRICT: result first dated ISBnews 11 Jun 13:41 -> R 2021-06-14 (DB totals 6,796.345m sold (AZ) and 6,482.716m bought back equal the ISBnews/PAP figures). Offer first dated PAP 9 Jun 15:06 -> R 2021-06-10. First-ever sale of DS0432 (new 10Y line, not on the BondSpot fixing in 2021).",
+   "auction_format": "switch: sale side uniform price (avg = min accepted); buyback at fixed switch prices set by MoF; sold_mn excludes the ZG (non-competitive) rows listed in zg_rows_note",
+   "total_sold_mn": 6796.345,
+   "total_demand_mn": 9074.142,
+   "sale_bid_to_cover": 1.34,
+   "total_bought_back_mn": 6482.716,
+   "total_tendered_for_buyback_mn": 8654.674,
+   "net_new_supply_mn": 313.629,
+   "lines": [
+    {
+     "series": "OK0423",
+     "isin": "PL0000112900",
+     "type": "zero (mat 2023-04-25) - 2Y benchmark",
+     "sold_mn": 306.846,
+     "noncomp_sold_mn": 0.0,
+     "demand_mn": 817.424,
+     "noncomp_demand_mn": 0.0,
+     "avg_price": 99.48,
+     "min_price": 99.48,
+     "avg_yield": 0.281
+    },
+    {
+     "series": "PS1026",
+     "isin": "PL0000113460",
+     "type": "fixed 0.25%, mat 2026-10-25 - 5Y benchmark",
+     "sold_mn": 3306.886,
+     "noncomp_sold_mn": 0.623,
+     "demand_mn": 3640.855,
+     "noncomp_demand_mn": 0.623,
+     "avg_price": 94.8,
+     "min_price": 94.8,
+     "avg_yield": 1.258
+    },
+    {
+     "series": "WZ1126",
+     "isin": "PL0000113130",
+     "type": "floating (WIBOR 6M), mat 2026-11-25",
+     "sold_mn": 440.774,
+     "noncomp_sold_mn": 0.946,
+     "demand_mn": 597.881,
+     "noncomp_demand_mn": 0.946,
+     "avg_price": 100.08,
+     "min_price": 100.08,
+     "avg_yield": null
+    },
+    {
+     "series": "WZ1131",
+     "isin": "PL0000113213",
+     "type": "floating (WIBOR 6M), mat 2031-11-25",
+     "sold_mn": 2234.642,
+     "noncomp_sold_mn": 0.0,
+     "demand_mn": 2283.095,
+     "noncomp_demand_mn": 0.0,
+     "avg_price": 99.45,
+     "min_price": 99.45,
+     "avg_yield": null
+    },
+    {
+     "series": "DS0432",
+     "isin": "PL0000113783",
+     "type": "fixed 1.75%, mat 2032-04-25 - NEW 10Y line (first sale)",
+     "sold_mn": 507.197,
+     "noncomp_sold_mn": 0.455,
+     "demand_mn": 1734.887,
+     "noncomp_demand_mn": 0.455,
+     "avg_price": 99.4,
+     "min_price": 99.4,
+     "avg_yield": 1.81
+    }
+   ],
+   "lines_bought_back": [
+    {
+     "series": "PS0721",
+     "isin": "PL0000109153",
+     "type": "fixed 1.75%, mat 2021-07-25",
+     "tendered_mn (DB PodazMax)": 5634.236,
+     "bought_back_mn": 3973.678,
+     "switch_price": 100.192,
+     "db_nk_fields_raw": null,
+     "outstanding_before_mn (June plan)": 22055,
+     "outstanding_after_mn (derived)": 18081.322
+    },
+    {
+     "series": "DS1021",
+     "isin": "PL0000106670",
+     "type": "fixed 5.75%, mat 2021-10-25",
+     "tendered_mn (DB PodazMax)": 272.4,
+     "bought_back_mn": 173.0,
+     "switch_price": 102.079,
+     "db_nk_fields_raw": null,
+     "outstanding_before_mn (June plan)": 13719,
+     "outstanding_after_mn (derived)": 13546.0
+    },
+    {
+     "series": "PS0422",
+     "isin": "PL0000109492",
+     "type": "fixed 2.25%, mat 2022-04-25",
+     "tendered_mn (DB PodazMax)": 2748.038,
+     "bought_back_mn": 2336.038,
+     "switch_price": 101.934,
+     "db_nk_fields_raw": null,
+     "outstanding_before_mn (June plan)": 38525,
+     "outstanding_after_mn (derived)": 36188.962
+    }
+   ],
+   "additional_sale": null,
+   "total_incl_additional_mn": 6796.345,
+   "zg_rows_note": "MoF DB ZG (non-competitive) rows: PS1026 0.623m, WZ1126 0.946m, DS0432 0.455m at the auction prices (2.024m in total; OK0423/WZ1131 zero). The noncomp_* fields above repeat these ZG amounts; they are NOT included in sold_mn (6,796.345m = AZ rows = MoF/ISBnews total).",
+   "comment": "Switch sold 6.80bn vs 9.07bn demand (cover 1.34) and retired 6.48bn of 2021-22 maturities (PS0721 3.97bn of 5.63bn tendered), net new supply +0.31bn. DS0432 debut: 507m at 99.40 (1.81%) on 1.73bn demand - a 3.4x cover, only ~29% filled; OK0423 at 0.281% (21 May: 0.118%), PS1026 at 1.258% (21 May: 1.268%). PFR TFI (Sajdak, PAP 10 Jun 16:18) had flagged the first DS0432 sale and limited benchmark supply as supportive. Previous switch 6 May sold 4,428.526m.",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210609/mf-na-przetargu-zamiany-11-czerwca-sprzeda-5-serii-obligacji-odkupi-3-serie",
+    "https://biznes.pap.pl/pl/news/pap/attachment/39500070,2021.06.11_t_bond_switch_offer.pdf,20210609/",
+    "https://inwestycje.pl/gielda/mf-sprzedalo-na-przetargu-zamiany-obligacje-za-68-mld-zl/",
+    "https://strefainwestorow.pl/wiadomosci/20210611/skrot-wiadomosci-piatek-11-czerwca-1900",
+    "https://strefainwestorow.pl/wiadomosci/20210610/dzien-na-fxfi-zloty-moze-wrocic-do-umacniania-rentownosci-w-dol",
+    "2021-master/mof_operations_master.json (rows 2021-06-11 S/AZ, O/AZ, S/ZG)"
+   ]
+  },
+  {
+   "date": "2021-06-24",
+   "type": "switch (PLAN ONLY - offer due ~22 Jun and auction 24 Jun are outside the windows)",
+   "settlement": "2021-06-28",
+   "offer_mn": null,
+   "planned_offer_in_monthly_plan_mn": null,
+   "monthly_plan_published": "2021-05-31 (June plan; R 2021-06-01)",
+   "announced": "not announced in the windows (part 2). Plan list: sells OK0423 / PS1026 / WZ1126 / WZ1131 / DS0432; buys back PS0721 / DS1021 / PS0422.",
+   "announced_window_report_date": null,
+   "series_offered": [
+    "OK0423",
+    "PS1026",
+    "WZ1126",
+    "WZ1131",
+    "DS0432"
+   ],
+   "results_published": "24 Jun (outside, part 2) - not used",
+   "window_report_date": "2021-06-01",
+   "comment": "Plan entry only. No sale auction in June (first month of 2021 without a regular sale auction).",
+   "src": [
+    "https://www.gov.pl/web/finanse/podaz-skarbowych-papierow-wartosciowych-w-czerwcu-2021-roku"
+   ]
+  },
+  {
+   "date": "n/a",
+   "type": "sale_or_tbill",
+   "detail": "No sale auction, additional sale or T-bill tender in the windows (28 May-13 Jun): the June plan has no sales and no T-bills (last T-bill matured 31 Mar 2021). MoF DB: only the 11 Jun switch rows (AZ/AZ/ZG) have trade dates in the windows; the 18 Jun OB row (OK0423 2,235m, non-market transfer) is outside. The 21 May sale (pre-window, baseline) settled 25 May: 4,000.8m sold (OK0423 275.8m @0.118%, PS1026 950m @1.268%, WZ1126 630m @100.21, DS1030 1,071m @1.841%, WZ1131 1,074m @99.20) on 7,890.3m demand; MoF DB SD (additional sale) rows 569m (OK0423 23, PS1026 100, WZ1126 10, DS1030 149, WZ1131 287) - total 4,569.8m; MoF: debt in bonds after the auction 757,629.968m (25 May 09:18).",
+   "src": [
+    "2021-master/mof_operations_master.json",
+    "https://strefainwestorow.pl/wiadomosci/20210521/mf-sprzedalo-na-przetargu-5-serii-obligacji-za-4-mld-zl-przy-popycie-789-mld-zl",
+    "https://strefainwestorow.pl/wiadomosci/20210525/zadluzenie-w-obligacjach-po-aukcji-wynosi-757629968-mln-zl-mf"
+   ],
+   "published": "2021-05-31",
+   "time_basis": "MoF DB trade dates; plan page date"
+  },
+  {
+   "date": "2021-05/06",
+   "type": "plan_status",
+   "detail": "Financing and liquidity in the windows: (1) Skuza 31 May 15:12 (R 2021-06-01): 2021 gross borrowing needs ~71% financed (65% end-April), budget accounts ~126bn end-May. (2) MoF monthly 'Informacja' (June edition; PDF CreationDate 7 Jun 15:56; first dated PAP items 8 Jun 08:14-08:18, R 2021-06-09): end-May budget accounts 125.8bn (118.7bn end-April); public-sector liquidity consolidation 101.3bn (69.7bn term deposits, 31.6bn O/N); domestic marketable debt 758.8bn (759.0bn end-April); average maturity of domestic debt 4.30y (unchanged), total 4.92y (4.88y); flows to the market in June: none (no redemptions/coupons in June), 45.4bn to the market by end-2021 (54.3bn as of end-April); remaining 2021 redemptions 63.0bn (wholesale bonds 35.8bn, retail 9.5bn, foreign 17.7bn). Financing structure as of 31 May per the Informacja: domestic sales 54.8bn, 2021 switches 11.2bn, 2020 switches 41.1bn, SURE 32.9bn, IFI 0.2bn, end-2020 cash 62.0bn. (3) Budget: Morawiecki (2 Jun, Skrot 18:18): state budget surplus >PLN 9bn after May (MoF estimate for end-April: +9.2m surplus; 2021 budget act deficit cap PLN 82.3bn). (4) 10 Jun 15:26 (R 2021-06-11): State Public Debt (PDP) end-Q1 1,152.66bn (+3.7% q/q), EDP general-government debt 1,389.84bn (+4.0%).",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210531/stan-srodkow-na-rachunkach-budzetowych-na-koniec-maja-wynosi-ok-126-mld-zl-skuza",
+    "https://strefainwestorow.pl/wiadomosci/20210608/na-koniec-maja-stan-srodkow-na-rachunkach-budzetowych-wyniosl-1258-mld-zl-mf",
+    "https://strefainwestorow.pl/wiadomosci/20210608/poziom-krajowego-dlugu-rynkowego-na-koniec-maja-wyniosl-7588-mld-zl-mf",
+    "https://strefainwestorow.pl/wiadomosci/20210608/na-koniec-maja-srednia-zapadalnosc-dlugu-krajowego-wyniosla-430-mf",
+    "https://strefainwestorow.pl/wiadomosci/20210608/skrot-wiadomosci-wtorek-8-czerwca-1830",
+    "https://inwestycje.pl/gospodarka/ministerstwo-finansow-nie-przekaze-srodkow-z-budzetu-na-rynek/",
+    "https://strefainwestorow.pl/wiadomosci/20210602/skrot-wiadomosci-sroda-2-czerwca-1815",
+    "https://strefainwestorow.pl/wiadomosci/20210610/panstwowy-dlug-publiczny-na-koniec-i-kw-21-wzrosl-do-11526552-mln-zl-mf",
+    "https://www.gov.pl/web/finanse/informacja-miesieczna-archiwalne (June 2021 Informacja, via 2021-master/supply_plans.json financing_progress)"
+   ],
+   "published": "2021-05-31 15:12",
+   "time_basis": "exact PAP/ISBnews timestamps per item; Informacja dated by the first PAP item (8 Jun 08:14; PDF CreationDate 7 Jun 15:56 is earlier but its web-publication time is unknown)",
+   "window_report_date": "2021-06-01"
+  },
+  {
+   "date": "2021-06",
+   "type": "retail_bonds",
+   "detail": "Retail savings-bond offer for June unchanged vs May (MoF, ISBnews 25 May 15:17 - pre-window): 3M fixed 0.50%, 2Y fixed 1.00%, 3Y 1.10%, 4Y 1.30%, 10Y 1.70% first-period rates; family 6Y/12Y 1.50%/2.00%. May retail sales were not published in the windows (MoF publishes ~14 Jun; outside). April retail sales 3.88bn (MoF, 14 May - baseline).",
+   "src": [
+    "https://inwestycje.pl/gielda/oprocentowanie-obligacji-detalicznych-w-czerwcu-na-poziomie-z-maja-2/",
+    "https://strefainwestorow.pl/wiadomosci/20210514/sprzedaz-obligacji-detalicznych-w-kwietniu-wyniosla-388-mld-zl-mf"
+   ],
+   "published": "2021-05-25 15:17",
+   "time_basis": "inwestycje.pl republication of ISBnews; WordPress post time = upper bound",
+   "window_report_date": "2021-05-31"
+  },
+  {
+   "date": "2021-05-31",
+   "type": "holders_and_turnover",
+   "detail": "MoF (PAP 31 May 15:16; R 2021-06-01): in April domestic SPW debt +3.6bn to 807.1bn; banks incl. NBP +6.9bn to 448.0bn (55.5% from 54.9%), domestic non-banks +0.2bn to 227.8bn (28.2%), NON-RESIDENTS -3.5bn to 131.3bn (16.3% from 16.8%; March: -4.7bn to 134.7bn). Secondary-market SPW turnover in April -12.7% m/m to 661.8bn (MoF, Skrot 1 Jun 18:36; R 2021-06-02).",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210531/udzial-inwestorow-zagranicznych-w-polskich-obligacjach-w-iv-spadl-o-35-mld-zl-do",
+    "https://strefainwestorow.pl/wiadomosci/20210601/skrot-wiadomosci-wtorek-1-czerwca-1830"
+   ],
+   "published": "2021-05-31 15:16",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)",
+   "window_report_date": "2021-06-01"
+  },
+  {
+   "date": "2021-05-28/06-01",
+   "type": "eu_funds",
+   "detail": "EU Recovery Fund / own-resources ratification: Senate passed the ratification law without amendments 27 May (pre-window); President Duda signed it (Skrot 28 May 18:22; R 2021-05-31) and ratified the Council decision on 31 May (Skrot 31 May 18:42; R 2021-06-01). Buda (MFiPR, PAP Skrot 30 May 22:01; R 2021-05-31): the EC may approve Poland's KPO within the planned two months. EC (2 Jun): ~EUR 80bn of long-term EU bonds in 2021 for the Recovery Fund. MFiPR: value of EU co-financing contracts 319.8bn (31 May) and 320.2bn (7 Jun).",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210528/skrot-wiadomosci-piatek-28-maja-1822",
+    "https://strefainwestorow.pl/wiadomosci/20210530/skrot-wiadomosci-sobota-niedziela-29-30-maja",
+    "https://strefainwestorow.pl/wiadomosci/20210531/skrot-wiadomosci-poniedzialek-31-maja-1838",
+    "https://strefainwestorow.pl/wiadomosci/20210602/skrot-wiadomosci-sroda-2-czerwca-1815"
+   ],
+   "published": "2021-05-28 18:26",
+   "time_basis": "PAP Skrot digest timestamp = upper bound",
+   "window_report_date": "2021-05-31"
+  },
+  {
+   "date": "n/a",
+   "type": "non_auction_issue",
+   "detail": "No non-auction Treasury bond issue in the windows: MoF DB OB rows are 4 May (OK0423 350m, pre-window) and 18 Jun (OK0423 2,235m, outside). Both are non-market transfers (funged into OK0423), not auctions.",
+   "src": [
+    "2021-master/mof_operations_master.json"
+   ],
+   "published": "2021-06-13",
+   "time_basis": "DB trade dates",
+   "window_report_date": "2021-06-14"
+  },
+  {
+   "date": "2021-06-08",
+   "type": "budget_2022_assumptions",
+   "window_report_date": "2021-06-09",
+   "detail": "Government adopted the macro assumptions for the 2022 budget draft (CIR, PAP 8 Jun 12:50; ISBnews 17:02): GDP 2021 +3.8%, 2022 +4.3% (excluding any Polski Lad effect); CPI 2021 avg 3.1%, 2022 2.8%; nominal wage growth 6.2%/6.4%; registered unemployment 6.0% end-2021, 5.8% end-2022; pre-pandemic GDP level reached in Q3 2021. Polski Lad costs: Patkowski (MoF) ~PLN 22.5bn/yr for the largest projects (4 Jun, Skrot 18:01; R 2021-06-07) and ~34bn for the most important costs (WP, Skrot 10 Jun 18:10; R 2021-06-11). Morawiecki (2 Jun 16:32; R 2021-06-04) presented 10 Polski Lad projects for the next 100 days (PIT free amount PLN 30k from 2022, pensions up to 2.5k tax-free, health-contribution path to 7% of GDP by 2027, state-guaranteed mortgage down payment, lump-sum tax cuts 17->14% and 15->12%). MoF 31 May: plan to lengthen the return to the original stabilising expenditure rule formula (legislative list).",
+   "time_basis": "exact PAP/ISBnews timestamps; Skrot = upper bound",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210608/wzrost-pkb-w-22-wyniesie-43-proc-srednia-inflacja-28-proc-zalozenia-proj-budzetu",
+    "https://inwestycje.pl/gospodarka/rzad-przyjal-zalozenia-do-budzetu-na-2022-ze-wzrostem-pkb-wynoszacym-43/",
+    "https://strefainwestorow.pl/wiadomosci/20210604/skrot-wiadomosci-piatek-4-czerwca-1800",
+    "https://strefainwestorow.pl/wiadomosci/20210610/skrot-wiadomosci-czwartek-10-czerwca-1807",
+    "https://inwestycje.pl/gospodarka/mateusz-morawiecki-przedstawil-10-projektow-polskiego-ladu-do-realizacji-w-100-dni/",
+    "https://strefainwestorow.pl/wiadomosci/20210531/skrot-wiadomosci-poniedzialek-31-maja-1838"
+   ]
+  }
+ ],
+ "new_series": [
+  {
+   "ticker": "DS0432",
+   "note": "NEW Treasury line first SOLD at the 11 Jun 2021 switch (fixed 1.75%, maturity 25 Apr 2032, ISIN PL0000113783): 507.197m at 99.40 (yield 1.81%) on 1,734.887m demand; ZG 0.455m. Listed in the June plan (31 May, R 2021-06-01) and in the 9 Jun offer (R 2021-06-10); result R 2021-06-14. NOT on the BondSpot fixing in 2021 (2021-master bonds_master 'sold_not_on_fixing') - no fixing level for the reports; not in TBSP.Index (June change effective 30 Jun is outside). No other new Treasury series was sold or first fixed in the windows (OK0423 first fixed 22 Feb, PS1026 6 Apr 2021). Retail savings bonds are non-marketable. BGK sold existing FPC0328/FPC0631 on 7 Jun.",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210609/mf-na-przetargu-zamiany-11-czerwca-sprzeda-5-serii-obligacji-odkupi-3-serie",
+    "https://inwestycje.pl/gielda/mf-sprzedalo-na-przetargu-zamiany-obligacje-za-68-mld-zl/",
+    "2021-master/bonds_master.json (sold_not_on_fixing)",
+    "2021-master/mof_operations_master.json"
+   ]
+  }
+ ],
+ "bgk": [
+  {
+   "date": "2021-06-07",
+   "fund": "FPC (COVID-19 Response Fund)",
+   "type": "sale",
+   "window_report_date": "2021-06-08",
+   "announced": "2021-06-02 16:39 (ISBnews: BGK offers FPC0328 (mat 12 Mar 2028) and FPC0631 (mat 12 Jun 2031, WIBOR 6M floater), minimum supply PLN 1bn; PAP Skrot 2 Jun 18:18 repeats). June calendar first published 31 May 15:35 (PAP; R 2021-06-01): tenders 7 Jun (FPC0328, FPC0631) and 30 Jun (basket FPC0328/FPC0631/FPC0733/FPC1140); possible foreign issue.",
+   "announced_window_report_date": "2021-06-04",
+   "results_published": "2021-06-07 12:37 (ISBnews: FPC0328 671.75m at min price 975.0 (yield 2.151%), FPC0631 1,274.424m at min price 986.6; demand 2,358.374m in total); additional sale 15:03 (ISBnews: FPC0328 296m + FPC0631 32m = 328m); PAP Skrot 7 Jun 17:26 repeats both.",
+   "sold_mn": 1946.174,
+   "demand_mn": 2358.374,
+   "additional_sale_mn": 328.0,
+   "additional_sale_lines": {
+    "FPC0328": 296.0,
+    "FPC0631": 32.0
+   },
+   "bought_back": {},
+   "buyback_offers_mn": null,
+   "series_sold": [
+    "FPC0328",
+    "FPC0631"
+   ],
+   "per_series": "FPC0328 671.75m @975.0 (2.151%); FPC0631 1,274.424m @986.6 (floater, WIBOR 6M + 0.50%); per-series demand not given.",
+   "comment": "Regular FPC sale: 1,946m vs 2,358m demand (cover 1.21) + 328m additional = 2,274m (Santander 8 Jun: 2.3bn incl. additional sale). Outstanding after the sale (2021-master quasi path): FPC0328 12.40bn, FPC0631 7.55bn. Santander (1 Jun): BGK has issued ~20bn of the ~33bn 2021 FPC plan (FPC 2021 issuance cap PLN 33.2bn per the FPC0328 issue letter, 5 Mar). FPC0328 yield 2.151% vs 1.89% at the 27 Apr tender.",
+   "src": [
+    "https://inwestycje.pl/gielda/bgk-zaoferuje-7-i-10-letnie-obligacje-za-min-1-mld-zl/",
+    "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-195-mld-zl-popyt-236-mld-zl/",
+    "https://inwestycje.pl/gielda/bgk-sprzedal-w-ramach-sprzedazy-dodatkowej-obligacje-o-wartosci-328-mln-zl/",
+    "https://strefainwestorow.pl/wiadomosci/20210531/bgk-planuje-w-vi-dwa-przetargi-obligacji-na-rzecz-funduszu-covid-19-mozliwa",
+    "https://strefainwestorow.pl/wiadomosci/20210607/skrot-wiadomosci-poniedzialek-7-czerwca-1725",
+    "2021-master/quasi_master.json"
+   ]
+  },
+  {
+   "date": "2021-05-31",
+   "fund": "FPC / PFR (plans and other)",
+   "type": "plans_and_other",
+   "window_report_date": "2021-06-01",
+   "published": "2021-05-31 15:35 (PAP BGK June calendar)",
+   "detail": "BGK June FPC calendar (31 May 15:35): 7 Jun (FPC0328, FPC0631) and 30 Jun (basket FPC0328/0631/0733/1140), foreign issue possible. PFR: no bond issue, offer or plan in the windows (last PFR issues Jan-Feb 2021: PFR0827 5.25bn 15 Jan, PFR0330 tap 1.25bn 3 Feb, PFR0228 EIB up to 1bn); PFR CEO Borys commented on rates/inflation (31 May, 7 Jun, 10 Jun - see facts). BGK other: up to USD 700m loan for KGHM's Sierra Gorda (ISBnews 9 Jun). No NBP purchase of BGK/PFR bonds in the windows (next NBP operation 16 Jun).",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210531/bgk-planuje-w-vi-dwa-przetargi-obligacji-na-rzecz-funduszu-covid-19-mozliwa",
+    "2021-master/quasi_master.json"
+   ],
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "note": "Pre-window May FPC tenders (baseline): 10 May FPC0631 debut 4,183.67m + FPC1140 5m (demand 5.22bn) + 296.2m additional; 24 May FPC0631 2,095.8m (demand 2,545.8m) + 107m additional. bgk.pl/pfrsa.pl/nbp.pl not used (403); ISBnews via inwestycje.pl and PAP are the sources.",
+   "src": [
+    "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-21-mld-zl-popyt-555-mld-zl/",
+    "2021-master/quasi_master.json"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "published": "2021-05-28 07:38",
+   "window_report_date": "2021-05-31",
+   "topic": "market",
+   "text": "PAP yields table (morning, Bloomberg generic): PL2Y 0.29% (prev 0.21), 5Y 1.29% (1.23), 10Y 1.92% (1.85) - i.e. the Thursday 27 May close jumped 6-8bp after the NBP 26 May outright buy that took no POLGBs.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210528/rentownosci-obligacji-wybranych-panstw",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-28 08:19",
+   "window_report_date": "2021-05-31",
+   "topic": "research",
+   "text": "Santander Codziennik 28 May ('Rentownosci obligacji dalej rosna'): 2nd day of POLGB losses after the NBP auction bought no Treasuries - 5Y +6bp to 1.29%, 10Y +6bp to 1.91%; FRA 9x12 stable ~0.65% vs WIBOR 3M 0.21% = ~40bp of hikes priced by Q1 2022; FRA/IRS stable.",
+   "src": "https://www.erste.pl/regulation_file_server/time20210528090012/download?id=162988&lang=pl_PL",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl"
+  },
+  {
+   "published": "2021-05-28 09:50",
+   "window_report_date": "2021-05-31",
+   "topic": "research",
+   "text": "PAP FX/FI 28 May: Pekao - 'dust settling after Wednesday's NBP purchase auction, but the central bank's intentions remain unclear', so POLGB yields may stay elevated; Millennium/Pekao EUR/PLN 4.47-4.50 range.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210528/dzien-na-fxfi-eurpln-w-przedziale-447-450-rentownosci-spw-na-podwyzszonych",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-28 11:16",
+   "window_report_date": "2021-05-31",
+   "topic": "data",
+   "text": "EC survey (DG EcFin): Polish consumer inflation-expectations balance rose to 48.4 in May from 46.9; ESI 106.7 (101.6).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210528/wskaznik-oczekiwan-inflacyjnych-w-polsce-w-maju-wzrosl-do-484-pkt-ke",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-28 16:26",
+   "window_report_date": "2021-05-31",
+   "topic": "research",
+   "text": "ING (Poplawski, PAP 28 May 16:26): EUR/PLN may break 4.48 toward 4.46; after the last NBP purchase volatility on the debt market stays elevated and 10Y yields may still rise.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210528/dzien-na-fxfi-zloty-ma-szanse-na-umocnienie-rentownosci-10-latek-moga-rosnac",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-28 18:26",
+   "window_report_date": "2021-05-31",
+   "topic": "fiscal",
+   "text": "President Duda signed the law ratifying the EU own-resources decision (Recovery Fund), already published in the Journal of Laws (Skrot 28 May 18:22). NBP 7-day bills 163.46bn at the Friday OMO.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210528/skrot-wiadomosci-piatek-28-maja-1822",
+   "time_basis": "PAP Skrot digest timestamp = upper bound"
+  },
+  {
+   "published": "2021-05-30 22:01",
+   "window_report_date": "2021-05-31",
+   "topic": "fiscal",
+   "text": "Buda (MFiPR deputy minister, to PAP, weekend digest): the EC may approve Poland's KPO in the planned term of two months.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210530/skrot-wiadomosci-sobota-niedziela-29-30-maja",
+   "time_basis": "PAP Skrot digest timestamp = upper bound"
+  },
+  {
+   "published": "2021-05-31 06:31",
+   "window_report_date": "2021-06-01",
+   "topic": "calendar",
+   "text": "PAP weekly 'Tydzien w kraju': Q1 GDP structure Mon (PAP consensus: GDP -1.2% flash, investment -8.6%, private consumption -0.7%, domestic demand -1.5%), May flash CPI and PMI Tue (forecasts 4.8-4.9% y/y), Thu 3 Jun holiday. PKO sees investment -6.4%, Santander -14%.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/tydzien-w-kraju-pkb-w-i-kw-pmi-i-inflacja-w-maju",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 09:13",
+   "window_report_date": "2021-06-01",
+   "topic": "research",
+   "text": "Santander Codziennik 31 May: Friday quiet - IRS ~2-3bp lower, 5Y IRS 1.51%, 10Y IRS 1.92%; short end of the POLGB curve under upward pressure, 10Y -3bp to 1.89%; 10Y spread to Bund widened to 209bp; EUR/PLN tested 4.48 (expected to break lower).",
+   "src": "https://www.erste.pl/regulation_file_server/time20210531091534/download?id=162990&lang=pl_PL",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl (CreationDate 07:13:54 UTC = 09:13 CEST)"
+  },
+  {
+   "published": "2021-05-31 08:11",
+   "window_report_date": "2021-06-01",
+   "topic": "market",
+   "text": "PAP yields table: PL2Y 0.30% (prev 0.29), 5Y 1.28% (1.29), 10Y 1.88% (1.92).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/rentownosci-obligacji-wybranych-panstw",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 08:22",
+   "window_report_date": "2021-06-01",
+   "topic": "NBP",
+   "text": "NBP (annual activity report): 2020 monetary easing (rate cuts + bond purchases) to add 1.1pp to GDP and 1.0pp to CPI in 2021 (0.3pp each in 2020).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/luzowanie-polityki-pienieznej-w-2020-roku-zwiekszy-pkb-o-11-proc-i-cpi-o-10-proc",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 10:01",
+   "window_report_date": "2021-06-01",
+   "topic": "data",
+   "text": "GUS Q1 GDP second estimate: -0.9% y/y (flash -1.2%; Q4 -2.7%); investment +1.3% y/y (PAP consensus -8.6%), private consumption +0.2% (-0.7%), domestic demand +1.0% (-1.5%); SA +1.1% q/q. Net exports -1.9pp.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/pkb-w-i-kw-2021-r-spadl-o-09-proc-rdr-wstepny-szacunek-gus",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 10:58",
+   "window_report_date": "2021-06-01",
+   "topic": "research",
+   "text": "Forecast upgrades after GDP: mBank 2021 GDP to 5.7% (from 4.7%); Millennium (11:16): a hike still in 2021 desirable to anchor expectations and limit second-round effects; ISBnews 16:45: most economists lift 2021 GDP forecasts, several above 5%. OECD (13:41 ISBnews): Poland 2021 GDP 3.7% (+0.8pp).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/ekonomisci-mbanku-podwyzszyli-prognoze-wzrostu-pkb-polski-w-21-do-57-proc-opinia ; https://strefainwestorow.pl/wiadomosci/20210531/podwyzka-stop-proc-w-21-pozadana-by-ograniczyc-ryzyko-efektow-ii-rundy ; https://inwestycje.pl/gospodarka/coraz-wiecej-ekonomistow-liczy-ze-wzrost-pkb-przekroczy-5-r-r-w-2021-roku/",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 15:02",
+   "window_report_date": "2021-06-01",
+   "topic": "MoF",
+   "text": "MoF June supply plan: no sale auctions, no T-bills; two switches 11 and 24 Jun (sell OK0423/PS1026/WZ1126/WZ1131/DS0432, buy back PS0721/DS1021/PS0422). Skuza 15:12: financing ~71%, reserve ~126bn. See mof_ops.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/mf-nie-planuje-w-czerwcu-przetargow-sprzedazy-obligacji-przeprowadzi-dwa ; https://strefainwestorow.pl/wiadomosci/20210531/stan-srodkow-na-rachunkach-budzetowych-na-koniec-maja-wynosi-ok-126-mld-zl-skuza",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 15:16",
+   "window_report_date": "2021-06-01",
+   "topic": "MoF",
+   "text": "MoF holders April: non-residents -3.5bn to 131.3bn (16.3%), banks incl. NBP +6.9bn to 448.0bn (55.5%), total domestic SPW 807.1bn.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/udzial-inwestorow-zagranicznych-w-polskich-obligacjach-w-iv-spadl-o-35-mld-zl-do",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 15:35",
+   "window_report_date": "2021-06-01",
+   "topic": "BGK",
+   "text": "BGK June calendar: FPC tenders 7 Jun (FPC0328, FPC0631) and 30 Jun (FPC0328/0631/0733/1140 basket); foreign issue possible.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/bgk-planuje-w-vi-dwa-przetargi-obligacji-na-rzecz-funduszu-covid-19-mozliwa",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 16:08",
+   "window_report_date": "2021-06-01",
+   "topic": "NBP",
+   "text": "NBP June OMO schedule: only ONE structural bond-purchase operation, 16 Jun (settle 18 Jun), with the option of additional operations (two per month in April and May); 7-day bills 4/11/18/25 Jun. Millennium (Sutowicz, 17:02): the single operation raises the probability of faster MPC normalisation; 10Y ~1.88%, EUR/PLN 4.474-4.503 range.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/nbp-planuje-w-czerwcu-1-przetarg-skupu-obligacji-w-dn-16-vi-mozliwe-wiecej ; https://strefainwestorow.pl/wiadomosci/20210531/dzien-na-fxfi-eurpln-w-przedziale-4474-4503-rentownosci-10-latek-w-okolicy-188",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-05-31 18:42",
+   "window_report_date": "2021-06-01",
+   "topic": "fiscal",
+   "text": "President ratified the EU own-resources decision (Skrot 31 May 18:38) - next step to unlock the Recovery Fund; MoF plans to lengthen the return to the original expenditure-rule formula and cover all new state funds (legislative list).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210531/skrot-wiadomosci-poniedzialek-31-maja-1838",
+   "time_basis": "PAP Skrot digest timestamp = upper bound"
+  },
+  {
+   "published": "2021-06-01 07:38",
+   "window_report_date": "2021-06-02",
+   "topic": "market",
+   "text": "PAP yields table: PL2Y 0.28%, 5Y 1.26%, 10Y 1.87% (prev 0.30/1.28/1.88).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210601/rentownosci-obligacji-wybranych-panstw",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-01 08:44",
+   "window_report_date": "2021-06-02",
+   "topic": "research",
+   "text": "Santander Codziennik 1 Jun: FRA rates edged up after strong GDP; Sura conditions any hike support on the November projection showing CPI >3.5% in 2022-23 and says the last QE auction (no Treasuries bought) is not a policy-change signal; BGK has issued ~20bn of ~33bn planned FPC for 2021.",
+   "src": "https://www.erste.pl/regulation_file_server/time20210601092355/download?id=162999&lang=pl_PL",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl"
+  },
+  {
+   "published": "2021-06-01 09:54",
+   "window_report_date": "2021-06-02",
+   "topic": "research",
+   "text": "PAP FX/FI 1 Jun: PKO - consensus and PKO CPI 4.8%; positive primary-market changes (no sales in June) should push 2Y toward 0.20% and 10Y to 1.80%.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210601/dzien-na-fxfi-duze-szanse-eurpln-na-zejscie-ponizej-448-rentownosci-spw-moga",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-01 10:01",
+   "window_report_date": "2021-06-02",
+   "topic": "data",
+   "text": "GUS flash CPI May 4.8% y/y, +0.3% m/m - exactly in line with the PAP consensus (4.8/0.3); food 1.7% y/y, energy 4.4%, fuels +33% y/y (-0.9% m/m). Highest since 2011. PMI May 57.2 (record; PAP consensus 54.0) released 09:00.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210601/inflacja-cpi-w-maju-wyniosla-rdr-48-proc-mdm-03-proc-szacunek-flash-gus ; https://strefainwestorow.pl/wiadomosci/20210601/skrot-wiadomosci-wtorek-1-czerwca-1830",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-01 10:38",
+   "window_report_date": "2021-06-02",
+   "topic": "research",
+   "text": "Citi Handlowy: a one-off 10-15bp hike would not convince the market of NBP determination; the longer the MPC delays, the faster tightening must be later. Pekao lifts 2021 GDP to 5.5%; PIE 2021 4.4%, CPI 2022 avg 2.7%.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210601/jedna-podwyzka-stop-nie-przekona-rynku-o-determinacji-nbp-do-stabilizacji ; https://strefainwestorow.pl/wiadomosci/20210601/ekonomisci-pekao-podwyzszyli-prognoze-wzrostu-pkb-polski-w-21-do-55-proc-opinia ; https://strefainwestorow.pl/wiadomosci/20210601/w-2022-r-cpi-sredniorocznie-nadal-nieco-powyzej-poziomu-celu-inflacyjnego-pie",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-01 17:32",
+   "window_report_date": "2021-06-02",
+   "topic": "market",
+   "text": "PAP FX/FI close 1 Jun: EUR/PLN 4.4635 (lowest since Dec 2020); 10Y fell ~5bp to 1.82% in the morning, back to ~1.857% after 16:30; quotes OK0423 0.27%, DS0726 1.26%, DS1030 1.86%. Santander (Ogonek): the 26 May NBP-driven jump may have been an overreaction; market assumes NBP is limiting purchases.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210601/dzien-na-fxfi-eurpln-najnizej-od-grudnia-rentownosci-10-latek-w-okolicy-186-proc",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-01 18:36",
+   "window_report_date": "2021-06-02",
+   "topic": "MoF",
+   "text": "MoF: SPW secondary-market turnover in April -12.7% m/m to 661.8bn; Eurostat April unemployment PL 3.1% (unchanged).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210601/skrot-wiadomosci-wtorek-1-czerwca-1830",
+   "time_basis": "PAP Skrot digest timestamp = upper bound"
+  },
+  {
+   "published": "2021-06-02 08:38",
+   "window_report_date": "2021-06-04",
+   "topic": "fiscal",
+   "text": "Government spokesman Muller: inflation elevated over the quarter, under control longer term; 'NBP may take anti-inflation action, but I count on high inflation being transitory'.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210602/w-ciagu-kwartalu-inflacja-na-podwyzszonym-poziomie-w-dluzszej-perspektywie",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-02 09:28",
+   "window_report_date": "2021-06-04",
+   "topic": "research",
+   "text": "Santander Codziennik 2 Jun: POLGBs lost ground with UST; growing probability that the MPC turns less dovish soon (Hardt: signalling 15bp hike worth considering on 9 Jun).",
+   "src": "https://www.erste.pl/regulation_file_server/time20210602093253/download?id=163002&lang=pl_PL",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl"
+  },
+  {
+   "published": "2021-06-02 11:25",
+   "window_report_date": "2021-06-04",
+   "topic": "research",
+   "text": "ING (Benecki, interview): most MPC members now seem to favour at least a signalling hike to stress commitment to the target; conviction will grow; ING 2021 GDP ~5.5% (from 4.8%). Goldman (14:11): May was the CPI peak, 2021 avg 4.0%, 2022 2.3%.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210602/rpp-moze-sygnalnie-podniesc-stopy-zeby-przypomniec-o-swoim-przywiazaniu-do-celu ; https://strefainwestorow.pl/wiadomosci/20210602/inflacja-w-polsce-w-21-wyniesie-srednio-40-proc-w-22-wyhamuje-do-23-proc-goldman",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-02 13:21",
+   "window_report_date": "2021-06-04",
+   "topic": "fiscal",
+   "text": "Morawiecki: state budget surplus >PLN 9bn after May (announced early, at the Polski Lad conference); 16:32 - ten Polski Lad projects for the next 100 days (PIT free amount 30k, pensions <2.5k untaxed, health-care spending to 7% of GDP by 2027, state-guaranteed down payment, lump-sum tax cuts), mostly from 1 Jan 2022.",
+   "src": "https://inwestycje.pl/gospodarka/nadwyzka-w-budzecie-wyniosla-ponad-9-mld-zl-po-maju/ ; https://inwestycje.pl/gospodarka/mateusz-morawiecki-przedstawil-10-projektow-polskiego-ladu-do-realizacji-w-100-dni/",
+   "time_basis": "inwestycje.pl republication of ISBnews; WordPress post time = upper bound"
+  },
+  {
+   "published": "2021-06-02 16:34",
+   "window_report_date": "2021-06-04",
+   "topic": "market",
+   "text": "PAP FX/FI 2 Jun: 2Y yield up as much as 6bp to 0.34%, highest in a year (MPC expectations); belly stable, 10Y -2bp; TMS (Bialas) sees EUR/PLN to 4.45 before the MPC. Close quotes OK0423 0.319%, DS0726 1.26%, DS1030 1.84%, EUR/PLN 4.4606.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210602/dzien-na-fxfi-eurpln-moze-jeszcze-znizkowac-rentownosci-spw-lekko-w-dol",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-02 16:39",
+   "window_report_date": "2021-06-04",
+   "topic": "BGK",
+   "text": "BGK offers FPC0328 and FPC0631 at the 7 Jun tender, minimum PLN 1bn.",
+   "src": "https://inwestycje.pl/gielda/bgk-zaoferuje-7-i-10-letnie-obligacje-za-min-1-mld-zl/",
+   "time_basis": "inwestycje.pl republication of ISBnews; WordPress post time = upper bound"
+  },
+  {
+   "published": "2021-06-04 07:40",
+   "window_report_date": "2021-06-07",
+   "topic": "market",
+   "text": "PAP yields table 4 Jun: PL2Y 0.35%, 5Y 1.27%, 10Y 1.85% (2 Jun close: 0.30/1.28/1.87); no Polish session on 3 Jun.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210604/rentownosci-obligacji-wybranych-panstw",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-04 17:04",
+   "window_report_date": "2021-06-07",
+   "topic": "market",
+   "text": "PAP FX/FI 4 Jun close: POLGB yields slightly lower in the belly/long end, short end higher; BNP (Stepien) - before the MPC 10Y in 1.8-1.9%; a subtle hawkish change and an announcement of the end of QE could test 2%. Quotes OK0423 0.336%, DS0726 1.24%, DS1030 1.81%; EUR/PLN 4.4596.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210604/dzien-na-fxfi-notowania-zlotego-i-obligacji-stabilne-przed-rpp",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-04 18:01",
+   "window_report_date": "2021-06-07",
+   "topic": "fiscal",
+   "text": "Patkowski (MoF): the largest Polski Lad projects cost the budget ~PLN 22.5bn a year (Skrot 4 Jun 18:00); care allowance extended to 25 Jun (~490m).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210604/skrot-wiadomosci-piatek-4-czerwca-1800",
+   "time_basis": "PAP Skrot digest timestamp = upper bound"
+  },
+  {
+   "published": "2021-06-05 10:40",
+   "window_report_date": "2021-06-07",
+   "topic": "data",
+   "text": "MRPiT (Gowin, Twitter Sat 5 Jun): May registered unemployment 6.1% (PAP consensus 6.2%; April 6.3%), unemployed -25k.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210605/stopa-bezrobocia-w-maju-wyniosla-61-proc-gowin",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-07 06:31",
+   "window_report_date": "2021-06-08",
+   "topic": "calendar",
+   "text": "PAP weekly: one-day MPC meeting Wed 9 Jun (unanimous no-change consensus; Santander sees a slightly less dovish tone), Glapinski conference probably Fri 11 Jun; 10Y rose to ~2% in late May (highest in over a year), back near 1.8%; 2Y >0.3% near 52-week high; EUR/PLN ~4.45, year low.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210607/tydzien-w-kraju-posiedzenie-rpp-i-konferencja-prezsa-nbp-w-centrum-uwagi",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-07 08:16",
+   "window_report_date": "2021-06-08",
+   "topic": "research",
+   "text": "Santander Codziennik 7 Jun: POLGB yields fell ~in line with core after weak US payrolls; Santander expects 10Y back up to 1.90% and ASW spread back to +5/+10bp; Glapinski videoconference probable Fri (not yet confirmed).",
+   "src": "https://www.erste.pl/regulation_file_server/time20210607091010/download?id=163006&lang=pl_PL",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl"
+  },
+  {
+   "published": "2021-06-07 09:54",
+   "window_report_date": "2021-06-08",
+   "topic": "research",
+   "text": "PAP FX/FI 7 Jun: PKO - 2Y yields should fall below 0.3% and 10Y below 1.80% this week; EUR/PLN may reach 4.41-4.42.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210607/dzien-na-fxfi-eurpln-moze-zejsc-do-441-442-rentownosci-spw-powinny-spadac",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-07 10:12",
+   "window_report_date": "2021-06-08",
+   "topic": "research",
+   "text": "Pekao: a hike is possible 'at any moment', even on 9 Jun - easy to justify; projection months (July, November) more convenient. Credit Agricole: base case no change, but a one-off 15bp hike or a reversal of the reserve-requirement cut (to 3.5%) possible; no tapering announcement expected. PFR CEO Borys (09:16): hikes around the turn of the year, first reserve ratio and rhetoric. CA lifts 2021 GDP to 5.3%, CPI 4.1%.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210607/podwyzka-stop-proc-w-polsce-mozliwa-w-kazdej-chwili-rpp-zaostrzy-retoryke-opinia ; https://strefainwestorow.pl/wiadomosci/20210607/podwyzki-stop-na-przelomie-roku-borys-pfr ; https://strefainwestorow.pl/wiadomosci/20210607/ekonomisci-credit-agricole-podniesli-prognoze-wzrostu-pkb-polski-w-21-do-53-proc",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-07 12:26",
+   "window_report_date": "2021-06-08",
+   "topic": "MPC",
+   "text": "PAP compilation of MPC members' remarks since the May meeting: hawkish - Hardt (signalling 15bp hike), Gatnar (10-15bp hike in June, 13 May Bloomberg); Zyzynski (13 May: one-off 10-15bp could be considered, end QE after reopening); dovish - Lon, Kropiwnicki, Kochalski (no hikes this term), Ancyparowicz ('calm at least until July projection').",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210607/zestawienie-wypowiedzi-czlonkow-rpp-od-ostatniego-posiedzenia",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-07 14:01",
+   "window_report_date": "2021-06-08",
+   "topic": "NBP",
+   "text": "NBP official reserve assets rose in May to EUR 133.38bn (April 128.70bn).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210607/oficjalne-aktywa-rezerwowe-wzrosly-w-maju-do-1333834-mln-euro-nbp",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-08 07:31",
+   "window_report_date": "2021-06-09",
+   "topic": "market",
+   "text": "PAP yields table 8 Jun: PL2Y 0.39%, 5Y 1.29%, 10Y 1.85% (prev 0.37/1.26/1.82).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210608/rentownosci-obligacji-wybranych-panstw",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-08 08:13",
+   "window_report_date": "2021-06-09",
+   "topic": "research",
+   "text": "Santander Codziennik 8 Jun: POLGB yields and IRS rose on Monday, 10Y to 1.84%; FRA-implied probability of hikes within a few quarters increased (FRA 9x12 +4bp to 0.70%); BGK raised 2.3bn incl. the additional sale.",
+   "src": "https://www.erste.pl/regulation_file_server/time20210608091421/download?id=163021&lang=pl_PL",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl"
+  },
+  {
+   "published": "2021-06-08 08:14",
+   "window_report_date": "2021-06-09",
+   "topic": "MoF",
+   "text": "MoF monthly information: end-May budget accounts 125.8bn; domestic marketable debt 758.8bn; average maturity 4.30y; no flows to the market in June; 45.4bn to the market by year-end (see mof_ops plan_status).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210608/na-koniec-maja-stan-srodkow-na-rachunkach-budzetowych-wyniosl-1258-mld-zl-mf ; https://strefainwestorow.pl/wiadomosci/20210608/poziom-krajowego-dlugu-rynkowego-na-koniec-maja-wyniosl-7588-mld-zl-mf",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-08 12:50",
+   "window_report_date": "2021-06-09",
+   "topic": "fiscal",
+   "text": "2022 budget assumptions adopted: GDP 2022 4.3% (2021 3.8%), CPI 2022 2.8% (2021 3.1%), excluding Polski Lad effects.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210608/wzrost-pkb-w-22-wyniesie-43-proc-srednia-inflacja-28-proc-zalozenia-proj-budzetu",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-08 16:52",
+   "window_report_date": "2021-06-09",
+   "topic": "research",
+   "text": "PKO (Budzicki, PAP 8 Jun 16:52): the MPC statement may cool hike expectations; short-dated yields, pressured lately by hike bets, should fall after the meeting; all tenors in a mild downtrend to quarter-end. Santander BP lifts 2021 GDP to 5.0% (10:54). Close quotes OK0423 0.37%, DS0726 1.29%, DS1030 1.85%.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210608/dzien-na-fxfi-rpp-moze-schlodzic-oczekiwania-na-podwyzki-stop-pln-moze-sie ; https://strefainwestorow.pl/wiadomosci/20210608/ekonomisci-santander-bp-podniesli-prognoze-wzrostu-pkb-polski-w-21-do-50-proc",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-09 08:39",
+   "window_report_date": "2021-06-10",
+   "topic": "research",
+   "text": "Santander Codziennik 9 Jun: small probability of a rate change today; short end +1-2bp on Tuesday, FRA rose further ahead of the meeting. PAP yields table: PL2Y 0.41%, 5Y 1.31%, 10Y 1.86%.",
+   "src": "https://www.erste.pl/regulation_file_server/time20210609090506/download?id=163025&lang=pl_PL ; https://strefainwestorow.pl/wiadomosci/20210609/rentownosci-obligacji-wybranych-panstw",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl"
+  },
+  {
+   "published": "2021-06-09 08:43",
+   "window_report_date": "2021-06-10",
+   "topic": "MoF",
+   "text": "Deputy FinMin Patkowski (reply to MPs): CPI to slow in H2 2021; average 2021 inflation below current peak levels.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210609/w-ii-polowie-roku-nastapi-oslabienie-tempa-wzrostu-cpi-patkowski-mf",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-09 09:56",
+   "window_report_date": "2021-06-10",
+   "topic": "research",
+   "text": "PAP FX/FI 9 Jun: Pekao - 'the FI market has already priced NBP tightening, so a dovish hold has more potential to move short rates'; hawkish statement could take EUR/PLN to 4.447.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210609/dzien-na-fxfi-rynek-bedzie-sledzic-zmiane-retoryki-ze-strony-rpp",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-09 15:06",
+   "window_report_date": "2021-06-10",
+   "topic": "MoF",
+   "text": "MoF offer for the 11 Jun switch: sells OK0423, PS1026, WZ1126, WZ1131, DS0432; buys back PS0721, DS1021, PS0422.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210609/mf-na-przetargu-zamiany-11-czerwca-sprzeda-5-serii-obligacji-odkupi-3-serie",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-09 16:38",
+   "window_report_date": "2021-06-10",
+   "topic": "MPC",
+   "text": "MPC held all rates (reference 0.10%, lombard 0.50%, deposit 0.00%); statement at 16:45; Glapinski internet conference Fri 11 Jun 15:00.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210609/rpp-pozostawila-wszystkie-stopy-procentowe-bez-zmian-referencyjna-nadal-010-proc",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-09 17:46",
+   "window_report_date": "2021-06-10",
+   "topic": "research",
+   "text": "Economists on the June statement: no hawkish accents and an extended justification of tolerating transitory above-target CPI - no fast hikes. PKO: road to hikes is long; hike probability rises measurably mid-2022 under the new MPC; first normalisation signal via QE changes; signalling hike in 2021 not negligible. Pekao: Council explained more extensively why it does not react.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210609/komunikat-rpp-wskazuje-ze-nie-ma-co-liczyc-na-szybkie-podwyzki-stop-opinia ; https://strefainwestorow.pl/wiadomosci/20210609/komunikat-rpp-wskazuje-ze-nie-ma-co-liczyc-na-szybkie-podwyzki-stop-opinia-aktl",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-09 18:01",
+   "window_report_date": "2021-06-10",
+   "topic": "market",
+   "text": "PAP FX/FI 9 Jun close: POLGB yields little changed before and after the statement; ING (Poplawski) - Friday's Glapinski comment on QE is key; EUR/PLN toward 4.48 this week. Quotes 17:38: OK0423 0.401%, DS0726 1.27%, DS1030 1.83%; EUR/PLN 4.4737.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210609/dzien-na-fxfi-po-decyzji-rpp-presja-na-oslabienie-zlotego-spw-w-slad-za-rynkami",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-10 08:37",
+   "window_report_date": "2021-06-11",
+   "topic": "research",
+   "text": "Santander Codziennik 10 Jun ('Stoicki spokoj RPP'): EUR/PLN clearly higher after the decision/statement; POLGBs firmer with core markets; no QE-wind-down signal, which does not help explain the NBP's recent moves (no Treasuries bought in late May, one auction in June); Santander does not rule out a change of stance before year-end. NOTE: a 10 Jun issue exists in the erste.pl archive (id 163060).",
+   "src": "https://www.erste.pl/regulation_file_server/time20210610091756/download?id=163060&lang=pl_PL",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl"
+  },
+  {
+   "published": "2021-06-10 10:04",
+   "window_report_date": "2021-06-11",
+   "topic": "research",
+   "text": "PAP FX/FI 10 Jun: PKO - 2Y toward 0.35% and 10Y below 1.80%; zloty weaker after the MPC. Goldman (11:38): only slightly more hawkish tone; no hikes at least until the end of the current MPC term (7 members replaced Q1 2022) and Glapinski's term (Q2 2022); QE trimming possible.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210610/dzien-na-fxfi-zloty-oslabiony-po-posiedzeniu-rpp-rentownosci-spw-moga-znizkowac ; https://strefainwestorow.pl/wiadomosci/20210610/komunikat-rpp-nie-zapowiada-szybkich-zmian-w-polityce-pienieznej-goldman-sachs",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-10 14:31",
+   "window_report_date": "2021-06-11",
+   "topic": "research",
+   "text": "PFR CEO Borys (SGH forum): growth may exceed 5% in the next 2-3 years, overheating risk ahead; supports some normalisation. PZU (Durjasz): 2021 GDP >5%, May the CPI peak, avg ~4%.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210610/w-najblizszych-2-3-latach-wzrost-gospodarczy-w-polsce-moze-przekraczac-5-proc ; https://strefainwestorow.pl/wiadomosci/20210610/na-ten-moment-inflacja-nie-jest-bariera-dla-gospodarki-borys-pfr ; https://strefainwestorow.pl/wiadomosci/20210610/w-21-prawdopodobny-wzrost-pkb-polski-o-ponad-5-proc-pzu-opinia",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-10 16:18",
+   "window_report_date": "2021-06-11",
+   "topic": "market",
+   "text": "PAP FX/FI 10 Jun close: POLGB curve -5-7bp, strongest on the belly/long end; 10Y lowest in a month near 1.75% (PFR TFI Sajdak: the MPC statement signalling no near-term tightening; first-ever DS0432 sale at Friday's switch; limited benchmark supply). Quotes OK0423 0.330%, DS0726 1.22%, DS1030 1.76%; EUR/PLN 4.4730.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210610/dzien-na-fxfi-zloty-moze-wrocic-do-umacniania-rentownosci-w-dol",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-10 18:10",
+   "window_report_date": "2021-06-11",
+   "topic": "fiscal",
+   "text": "Patkowski: the most important Polski Lad costs ~PLN 34bn (WP); PDP end-Q1 1,152.7bn (+3.7%), EDP 1,389.8bn (MoF 15:26).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210610/skrot-wiadomosci-czwartek-10-czerwca-1807 ; https://strefainwestorow.pl/wiadomosci/20210610/panstwowy-dlug-publiczny-na-koniec-i-kw-21-wzrosl-do-11526552-mln-zl-mf",
+   "time_basis": "PAP Skrot digest timestamp = upper bound"
+  },
+  {
+   "published": "2021-06-11 08:49",
+   "window_report_date": "2021-06-14",
+   "topic": "research",
+   "text": "Santander Codziennik 11 Jun: POLGB yields fell 6-7bp at both ends of the curve on Thursday; zloty weak in the region; Glapinski speaks today.",
+   "src": "https://www.erste.pl/regulation_file_server/time20210611092549/download?id=163087&lang=pl_PL",
+   "time_basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl"
+  },
+  {
+   "published": "2021-06-11 09:42",
+   "window_report_date": "2021-06-14",
+   "topic": "research",
+   "text": "PAP FX/FI 11 Jun: PKO - curve shifted down, 10Y below 1.80%, after the MPC pushed back hike prospects; FRA hike expectations also fell before the conference; targets 2Y <0.35%, 10Y <1.75%. Millennium: expects Glapinski to clarify the bond-purchase programme. Quotes 09:30 OK0423 0.31%, DS0726 1.20%, DS1030 1.73%.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210611/dzien-na-fxfi-eurpln-w-kierunku-gornej-granicy-wahan-4485-rentownosci-spw",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-11 13:41",
+   "window_report_date": "2021-06-14",
+   "topic": "MoF",
+   "text": "MoF switch result 11 Jun: sold 6,796.345m (OK0423 306.8, PS1026 3,306.9, WZ1126 440.8, WZ1131 2,234.6, DS0432 507.2), bought back 6,482.716m (PS0721 3,973.7, DS1021 173.0, PS0422 2,336.0). See mof_ops.",
+   "src": "https://inwestycje.pl/gielda/mf-sprzedalo-na-przetargu-zamiany-obligacje-za-68-mld-zl/",
+   "time_basis": "inwestycje.pl republication of ISBnews; WordPress post time = upper bound"
+  },
+  {
+   "published": "2021-06-11 14:01",
+   "window_report_date": "2021-06-14",
+   "topic": "MPC",
+   "text": "May minutes (5 May meeting): MPC again rejected the reserve-ratio hike to 3.5%; majority - hikes only after the pandemic ends, recovery is durable and demand-driven inflation risk emerges; some members - consider hikes if inflation pressure clearly intensifies; 2022 CPI fall expected but no level named (April minutes ~2.5%).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210611/w-maju-rpp-ponownie-odrzucila-wniosek-o-podwyzke-stopy-rezerwy-obowiazkowej-do ; https://strefainwestorow.pl/wiadomosci/20210611/wg-wiekszosci-rpp-podwyzki-stop-mozliwe-po-utrwaleniu-sie-ozywienia-i-przy ; https://strefainwestorow.pl/wiadomosci/20210611/rpp-oczekuje-w-22-obnizenia-sie-inflacji-ale-nie-wskazuje-do-jakiego-poziomu",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-11 15:14",
+   "window_report_date": "2021-06-14",
+   "topic": "MPC",
+   "text": "Glapinski conference (15:00): 'much too early' to consider normalisation; no symbolic/signalling hikes; if forecasts show strong growth and demand-driven inflation persistently above target, adjustment (a cycle) might be justified - July projection will help; QE continues in full, no decision on tapering/ending, NBP rejected all Treasury offers on 26 May as prices were 'grossly too high'; with hikes NBP would have to suspend purchases; May likely the CPI peak; FX rate an important channel, ready to intervene.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210611/jest-za-wczesnie-na-dostosowanie-polityki-pienieznej-do-polityki-normalnej ; https://strefainwestorow.pl/wiadomosci/20210611/nbp-nie-podjal-decyzji-o-ewentualnym-wygaszeniu-lub-zakonczeniu-skupu-aktywow ; https://strefainwestorow.pl/wiadomosci/20210611/dostosowanie-polityki-pien-bedzie-uzasadnione-jesli-prognozy-wskaza-na-silny ; https://strefainwestorow.pl/wiadomosci/20210611/wraz-z-podwyzkami-stop-proc-konieczne-zawieszenie-programu-skupu-aktywow-prezes",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-11 17:20",
+   "window_report_date": "2021-06-14",
+   "topic": "market",
+   "text": "PAP FX/FI 11 Jun close: SPW yields fell again; over two days 10Y -11bp and 2Y -13bp; Santander (Ogonek): IRS clearly lower, FRA hike expectations being unwound - the market had hoped Poland would follow CZ/HU; expects a rebound in yields once the echo fades. Quotes 16:52 OK0423 0.286%, DS0726 1.18%, DS1030 1.72%; EUR/PLN 4.4853 (weakest in almost a month after the Polish close).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210611/dzien-na-fxfi-gdy-echo-konferencji-prezesa-nbp-opadnie-zloty-moze-sie-umocnic-a",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-11 17:22",
+   "window_report_date": "2021-06-14",
+   "topic": "research",
+   "text": "Santander comment on the conference: despite seemingly dovish rhetoric no mention of stable rates 'for long' or 'until the end of the term' - policy now explicitly conditional; reads it as preparing the ground for normalisation.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210611/mimo-pozornie-golebiej-retoryki-nbp-przygotowuje-rynek-na-zmiane-polityki",
+   "time_basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)"
+  },
+  {
+   "published": "2021-06-11 19:04",
+   "window_report_date": "2021-06-14",
+   "topic": "NBP",
+   "text": "NBP 7-day bills 206.15bn at the 11 Jun OMO - the largest ever, first time above 200bn (Skrot 19:00).",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210611/skrot-wiadomosci-piatek-11-czerwca-1900",
+   "time_basis": "PAP Skrot digest timestamp = upper bound"
+  },
+  {
+   "published": "2021-06-13 20:18",
+   "window_report_date": "2021-06-14",
+   "topic": "calendar",
+   "text": "Weekend: no new Polish policy or fiscal item in the PAP weekend digest (12-13 Jun). Week ahead (PAP calendar 11 Jun): C/A April Mon 14:00, final May CPI Tue 15 Jun, core CPI Wed, NBP outright buy Wed 16 Jun, wages/employment Fri.",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210613/skrot-wiadomosci-sobota-niedziela-12-13-czerwca ; https://strefainwestorow.pl/wiadomosci/20210611/przewidywane-najwazniejsze-wydarzenia-gospodarcze-2021-06-11",
+   "time_basis": "PAP Skrot digest timestamp = upper bound"
+  }
+ ],
+ "gpwb": {
+  "summary": "TBSP.Index only (GPW Benchmark published no Treasury sub-indices in 2021; 1-3Y/1-4Y etc. are 2022+). Periodic change announced 27 May (communique cmn_id 1511, pre-window; known for R 2021-05-28) took EFFECT after the 31 May session (R 2021-06-01 is the first report on the new portfolio): no entries or exits (17 bonds); unit changes PS0422 -1,040,257 to 38,524,615 (6 May switch buyback), DS1030 +2,083,443 to 33,329,746, OK0423 +1,161,533 to 16,806,591, PS1026 +3,948,075 to 14,253,264 (6 May switch, 21 May sale incl. additional sale and the 4 May OB transfer). Holdings as of 26 May. The communique PDF has no statistics page (official yield/duration not published). The 11 Jun switch (settled 15 Jun) and DS0432 are not in the index until the 30 Jun change (communique 28 Jun, part 2). No bond-index communique was published 28 May-13 Jun.",
+  "effective_change": {
+   "date": "2021-05-31",
+   "window_report_date": "2021-06-01",
+   "communique_date": "2021-05-27 (GPWB page 27.05.2021, cmn_id=1511; Portfel_TBSP.Index_2021_05_27.pdf CreationDate 13:37:01 CEST, HTTP Last-Modified 17:44:12 CEST; R 2021-05-28, known)",
+   "tbsp_entries": [],
+   "tbsp_exits": [],
+   "tbsp_count_after": 17,
+   "b1y3y_entries": [],
+   "b1y3y_exits": [],
+   "b1y4y_entries": [],
+   "b1y4y_exits": [],
+   "b1y5y_entries": [],
+   "b1y5y_exits": [],
+   "b3y5y_entries": [],
+   "b3y5y_exits": [],
+   "b5y_entries": [],
+   "b5y_exits": [],
+   "bwz_entries": [],
+   "stats_as_of_2021_05_26": {
+    "TBSP": {
+     "ytm": null,
+     "mod_dur": null,
+     "value_bn": null
+    }
+   },
+   "source_detail": "2021-master/index_portfolios_2021-05-31.json (own parse of the communique PDF, units as printed by GPWB; changes vs index_portfolios_2021-04-30). Sub-index keys (b1y3y...bwz) kept for schema compatibility only - those indices did not exist in 2021 (empty lists). Official statistics not published in 2021 communiques (null)."
+  },
+  "calendar_2021": {
+   "2021-05-27": "TBSP.Index communique (known, R 2021-05-28)",
+   "2021-05-31": "periodic change effective after the session (R 2021-06-01)",
+   "2021-06-28": "communique for the 30 Jun change (outside, part 2)",
+   "2021-06-30": "periodic change (outside)"
+  },
+  "src": [
+   "https://gpwbenchmark.pl/pub/BENCHMARK/files/PDF/komunikaty_indeksowe/Portfel_TBSP.Index_2021_05_27.pdf",
+   "2021-master/index_portfolios_2021-05-31.json",
+   "2021-master/research/notes_index.md"
+  ]
+ },
+ "wz_coupons": [
+  {
+   "note": "No WZ/IZ coupon notice was published 28 May-13 Jun. Coupons in force: May/Nov lines WZ1122, WZ0524, WZ0525, WZ1126, WZ0528, WZ1129, WZ1131 at 0.25% for 25 May-25 Nov 2021 (WIBOR 6M fixings 18-20 May = 0.25%; MoF notice 20 May, pre-window); Jan/Jul lines WZ0124, WZ0126 at 0.25% for 25 Jan-25 Jul 2021 (notice 20 Jan; next reset 25 Jul, notice ~20 Jul - outside June). IZ0823 linker: real coupon 2.75% (Aug). WZ1126 and WZ1131 were sold at the 11 Jun switch at 100.08 and 99.45.",
+   "src": [
+    "2021-master/floaters_master.json",
+    "https://www.gov.pl/web/finanse/komunikaty-dlug"
+   ]
+  }
+ ],
+ "digest": {
+  "2021-05-31": "28-30 May (entry report; see 'baseline' for the full state as of 30 May): POLGBs extended losses after the 26 May NBP outright buy that took only 2.03bn of BGK paper and no Treasuries (PAP table 28 May: 2Y 0.29%, 5Y 1.29%, 10Y 1.92%; 10Y 1.89% at Friday's close per Santander); Pekao: NBP intentions unclear; Santander: FRA 9x12 ~0.65% = ~40bp of hikes priced by Q1 2022. EUR/PLN stuck at 4.47-4.50. Consumer inflation expectations (EC) up to 48.4. President signed the EU own-resources ratification law; Buda expects KPO approval within two months. GPWB 31 May change (no entries/exits) takes effect after today's session. Coming: Q1 GDP structure today, May flash CPI (consensus 4.8%) and PMI Tue, MoF June plan due today, MPC 9 Jun.",
+  "2021-06-01": "31 May: Q1 GDP revised to -0.9% y/y (flash -1.2%) with investment +1.3% vs -8.6% expected - forecast upgrades (mBank 5.7%, Millennium wants a 2021 hike). MoF June plan: no sale auctions, two switches 11 and 24 Jun (selling OK0423/PS1026/WZ1126/WZ1131 and new DS0432), financing ~71%, reserve ~126bn - supportive supply. NBP plans only ONE outright buy in June (16 Jun) vs two in Apr/May - Millennium reads it as a step toward normalisation. MPC: Hardt (Do Rzeczy) wants a symbolic 15bp hike soon; Lon - no hikes this term; Sura - first end QE, the small 26 May purchase is no signal. Non-residents -3.5bn to 131.3bn in April. BGK June FPC tenders 7 and 30 Jun. PAP: 10Y ~1.88%, EUR/PLN 4.474-4.503. US/UK holidays.",
+  "2021-06-02": "1 Jun: May flash CPI 4.8% y/y as expected (highest since 2011); PMI record 57.2 vs 54.0. Hardt: signalling 15bp hike worth considering already in June, QE should continue; Citi: one hike would not convince. EUR/PLN 4.4635, lowest since Dec 2020; 10Y dipped to 1.82% intraday, ~1.86% at the close (OK0423 0.27%, DS1030 1.86%). Forecast upgrades continue (Pekao 5.5%). TBSP.Index May change now effective.",
+  "2021-06-04": "2-3 Jun (3 Jun holiday): 2Y yield hit 0.34%, a one-year high, on MPC hike bets while the long end eased (2 Jun close OK0423 0.319%, DS1030 1.84%); ING's Benecki: most MPC members may favour at least a signalling hike; Goldman: May the CPI peak. Morawiecki: budget surplus >9bn after May; 10 Polski Lad projects for 100 days (PIT free amount 30k etc. from 2022). BGK offers FPC0328/FPC0631 (min 1bn) on 7 Jun.",
+  "2021-06-07": "4-6 Jun: SPW stable before the MPC (4 Jun close OK0423 0.336%, DS0726 1.24%, DS1030 1.81%; EUR/PLN 4.46); BNP: 10Y 1.8-1.9% range, a hawkish twist plus QE-end hint could test 2%. May unemployment 6.1% vs 6.2% expected. Polski Lad cost ~22.5bn/yr (Patkowski). Week ahead: BGK tender Mon, MPC Wed 9 Jun (hold expected; Pekao: hike possible 'at any moment'), Glapinski Fri, switch auction Fri 11 Jun.",
+  "2021-06-08": "7 Jun: BGK sold 1.95bn FPC0328/FPC0631 (FPC0328 at 2.151%) on 2.36bn demand + 328m additional. Pekao/Credit Agricole: hike or reserve-ratio reversal possible on 9 Jun; PFR's Borys: hikes around year-end. PAP compilation: Hardt and Gatnar hawkish, Lon/Kropiwnicki/Kochalski dovish, Ancyparowicz waits for July projection. FX reserves 133.4bn EUR. PKO targets 2Y <0.3%, 10Y <1.80%.",
+  "2021-06-09": "8 Jun: SPW and IRS rose (10Y 1.84-1.85%, 2Y 0.39%), FRA 9x12 +4bp to 0.70% (Santander) as hike bets built before the MPC; PKO: the statement may cool hike expectations, short end to benefit. MoF Informacja: end-May reserve 125.8bn, no flows to the market in June. 2022 budget assumptions: GDP 4.3%, CPI 2.8%. MPC decision today (no change expected), switch offer due.",
+  "2021-06-10": "9 Jun: MPC held (reference 0.10%); statement restored 'policy stabilises inflation at target in the medium term', described reactions as flexible and kept QE and FX-intervention language - read as dovish (PKO: road to hikes long; Pekao). SPW little changed into the close (OK0423 0.40%, DS1030 1.83%), EUR/PLN weaker to 4.47. MoF offer for Friday's switch: OK0423/PS1026/WZ1126/WZ1131/new DS0432 vs PS0721/DS1021/PS0422. Glapinski conference Fri 15:00. Pekao had said FI already priced tightening.",
+  "2021-06-11": "10 Jun: SPW rallied 5-7bp across the curve - 10Y at a one-month low near 1.75% (DS1030 1.76%, OK0423 0.33%) - on the dovish MPC statement and limited supply (first DS0432 sale at Friday's switch); Goldman: no hikes before the MPC/Glapinski terms end (2022). Patkowski: Polski Lad core cost ~34bn. PDP end-Q1 1.15trn. ECB kept PEPP pace; US CPI 5.0%.",
+  "2021-06-14": "11-13 Jun: Glapinski: 'much too early' to normalise, rejected a signalling hike, QE continues in full (NBP rejected all Treasury offers on 26 May as too expensive), any future hikes would come as a cycle with QE suspended, July projection key; May minutes - majority wants durable recovery and demand inflation before hikes. SPW yields fell for a second day (2-day: 10Y -11bp, 2Y -13bp; 11 Jun close OK0423 0.286%, DS1030 1.72%), FRA hike pricing unwound; EUR/PLN weakened to ~4.485. MoF switch: sold 6.80bn (DS0432 debut 507m at 1.81%, PS1026 3.31bn at 1.258%, WZ1131 2.23bn), bought back 6.48bn, net +0.31bn. Santander: conditional language prepares the ground for normalisation. Record 206bn NBP bills. Coming: C/A Mon, final CPI Tue, core Wed, NBP outright buy Wed 16 Jun, wages Fri."
+ },
+ "mpc": [
+  {
+   "member": "MPC (calendar)",
+   "date": "decision meeting Wed 9 Jun (one-day); statement 16:45; Glapinski internet conference Fri 11 Jun 15:00 (announced in the decision release, PAP 9 Jun 16:38)",
+   "window_report_date": "2021-06-10",
+   "gist": "Next meeting 8 Jul (July projection). May minutes published 11 Jun 14:00 (R 2021-06-14). May voting record not seen in the windows (April record was published 20 May)."
+  },
+  {
+   "member": "Eryk Lon",
+   "date": "2021-05-31 08:58 (Radio Maryja portal article)",
+   "window_report_date": "2021-06-01",
+   "gist": "Rates should stay unchanged at least until the end of his term; unemployment must return to ~5%; falling consumer inflation expectations argue against starting hikes."
+  },
+  {
+   "member": "Lukasz Hardt",
+   "date": "2021-05-31 10:48 (Do Rzeczy); 2021-06-01 12:22-12:40 (Biznes24)",
+   "window_report_date": "2021-06-01",
+   "gist": "31 May: MPC should soon consider a symbolic ~15bp hike to curb inflation expectations. 1 Jun (R 2021-06-02): signalling 15bp hike worth considering already in June; no forecast shows CPI below 3.5% by end-2021; inflation elevated in 2022 too; recovery stronger and more durable than expected; not yet time to end QE - June meeting to discuss its size and timing; sequence: communication, reserve ratio, then reference rate."
+  },
+  {
+   "member": "Rafal Sura",
+   "date": "2021-05-31 13:32-13:34 (ISBnews interview)",
+   "window_report_date": "2021-06-01",
+   "gist": "Adjustment only once the pandemic ends, recovery is durable and inflation exceeds target in the medium term on demand factors; first step = end of asset purchases, then rates; will not support a reserve-ratio change; the smaller 26 May purchase is not a policy signal (scale depends on market conditions); (Santander 1 Jun) support conditional on the November projection showing CPI >3.5% in 2022-23."
+  },
+  {
+   "member": "MPC (decision)",
+   "date": "2021-06-09 16:38 (statement 16:45)",
+   "window_report_date": "2021-06-10",
+   "gist": "Rates unchanged: reference 0.10%, lombard 0.50%, deposit 0.00%, rediscount 0.11%, discount 0.12%. Statement RESTORED the sentence that NBP policy 'stabilises inflation at the target in the medium term' and added it supports a durable recovery; policy reaction to shocks 'flexible', depending on their causes and persistence; May CPI driven by fuels (oil), food, electricity and waste fees - outside domestic policy; CPI likely above the upper band in coming months, lower next year; NBP continues purchases of Treasuries and guaranteed bonds, may intervene in FX; recovery pace depends on the zloty. Economists: no hawkish accents (PKO, Pekao), Goldman: only slightly more hawkish."
+  },
+  {
+   "member": "MPC (minutes of 5 May)",
+   "date": "2021-06-11 14:01",
+   "window_report_date": "2021-06-14",
+   "gist": "Reserve-ratio hike to 3.5% (and cut of its remuneration to 0.01%) rejected again; majority: hikes only after the pandemic, durable recovery and risk of excessive demand inflation; tightening against supply shocks would not curb 2021 CPI; some members: consider hikes if inflation pressure clearly intensifies in coming months; 2022 CPI decline expected (no level named, vs ~2.5% in April minutes); recovery expected in coming quarters."
+  },
+  {
+   "member": "Adam Glapinski (press conference)",
+   "date": "2021-06-11 15:00-16:10 (internet transmission; PAP items 15:14-17:16)",
+   "window_report_date": "2021-06-14",
+   "gist": "Much too early to consider normalisation; recovery not yet in all sectors, Q1 GDP still negative, unemployment above pre-pandemic. No signalling/symbolic hike ('serious central banks ease, hold or tighten'); the 'vast majority' of the MPC shares this. Adjustment (a cycle, not a one-off) possible if forecasts show strong GDP growth and inflation persistently above target on demand and a strong labour market - July projection will help. QE continues in full; no decision on winding down/ending; NBP rejected all Treasury offers on 26 May (prices 'grossly too high'); one June auction does not prejudge future presence; with hikes NBP would suspend purchases. May probably the 2021 CPI peak; half of inflation from cost factors/administered prices, sources = fiscal policy and external shock; wage growth below pre-pandemic ex base effects; Q2 GDP may exceed 10% y/y; FX an important channel, ready to intervene; statement tone unchanged, 'no change of rhetoric intended'."
+  }
+ ],
+ "data": [
+  {
+   "release": "GDP Q1 2021 second estimate (GUS)",
+   "period": "2021-Q1",
+   "actual": "-0.9% y/y nsa (flash -1.2%); +1.1% q/q sa; investment +1.3% y/y, private consumption +0.2%, public consumption +2.5%, domestic demand +1.0%; net exports -1.9pp",
+   "consensus": "GDP -1.2% (flash), investment -8.6%, private consumption -0.7%, domestic demand -1.5% (PAP)",
+   "published": "2021-05-31 10:00 (PAP 10:01)"
+  },
+  {
+   "release": "PMI manufacturing (IHS Markit)",
+   "period": "2021-05",
+   "actual": "57.2 (record since 1998; April 53.7)",
+   "consensus": "54.0 (PAP); 54.5 (ISBnews)",
+   "published": "2021-06-01 09:00 (PAP Skrot; ISBnews 11:40)"
+  },
+  {
+   "release": "CPI flash (GUS)",
+   "period": "2021-05",
+   "actual": "4.8% y/y, +0.3% m/m (food 1.7% y/y, energy 4.4%, fuels 33.0% y/y / -0.9% m/m)",
+   "consensus": "4.8% y/y, +0.3% m/m (PAP); BOS 4.9, Millennium 4.9",
+   "published": "2021-06-01 10:00 (PAP 10:01)"
+  },
+  {
+   "release": "Unemployment rate, Eurostat (LFS, sa)",
+   "period": "2021-04",
+   "actual": "3.1% (unchanged)",
+   "consensus": null,
+   "published": "2021-06-01 11:00 (PAP 11:04)"
+  },
+  {
+   "release": "Retail sales, Eurostat (wda)",
+   "period": "2021-04",
+   "actual": "+15.1% y/y, -4.2% m/m (GUS constant prices: +21.1% y/y)",
+   "consensus": null,
+   "published": "2021-06-04 11:00 (PAP 11:04)"
+  },
+  {
+   "release": "Registered unemployment, MRPiT estimate",
+   "period": "2021-05",
+   "actual": "6.1% (April 6.3%), -25k unemployed; new job offers 112.2k",
+   "consensus": "6.2% (PAP)",
+   "published": "2021-06-05 10:40 (PAP; Gowin tweet, Saturday)"
+  },
+  {
+   "release": "NBP official reserve assets",
+   "period": "2021-05",
+   "actual": "EUR 133,383.4m (April 128,703.2m)",
+   "consensus": null,
+   "published": "2021-06-07 14:01"
+  },
+  {
+   "release": "2022 budget macro assumptions (government)",
+   "period": "2021-2022",
+   "actual": "GDP 3.8% (2021), 4.3% (2022); CPI 3.1% / 2.8%",
+   "consensus": null,
+   "published": "2021-06-08 12:50"
+  },
+  {
+   "release": "State public debt / EDP debt (MoF)",
+   "period": "2021-Q1",
+   "actual": "PDP 1,152,655.2m (+3.7% q/q); EDP 1,389,836.8m (+4.0%)",
+   "consensus": null,
+   "published": "2021-06-10 15:26"
+  }
+ ],
+ "meta": {
+  "built": "2026-12-08",
+  "windows": {
+   "2021-05-28": "2021-05-31",
+   "2021-05-29": "2021-05-31",
+   "2021-05-30": "2021-05-31",
+   "2021-05-31": "2021-06-01",
+   "2021-06-01": "2021-06-02",
+   "2021-06-02": "2021-06-04",
+   "2021-06-03": "2021-06-04",
+   "2021-06-04": "2021-06-07",
+   "2021-06-05": "2021-06-07",
+   "2021-06-06": "2021-06-07",
+   "2021-06-07": "2021-06-08",
+   "2021-06-08": "2021-06-09",
+   "2021-06-09": "2021-06-10",
+   "2021-06-10": "2021-06-11",
+   "2021-06-11": "2021-06-14",
+   "2021-06-12": "2021-06-14",
+   "2021-06-13": "2021-06-14"
+  },
+  "facts_per_window": {
+   "2021-05-31": 7,
+   "2021-06-01": 11,
+   "2021-06-02": 7,
+   "2021-06-04": 6,
+   "2021-06-07": 4,
+   "2021-06-08": 6,
+   "2021-06-09": 5,
+   "2021-06-10": 7,
+   "2021-06-11": 5,
+   "2021-06-14": 9
+  },
+  "times": "Warsaw local (CEST, UTC+2) throughout. PAP article times (strefainwestorow.pl) exact; PAP Skrot digests and weekend digests = upper bounds; ISBnews times are inwestycje.pl WordPress post times (local; republication = upper bound, some batch-posted hours late, e.g. MPC decision 9 Jun posted 20:33 vs PAP 16:38); Santander Codziennik PDFs: CreationDate in UTC converted +2h = upper bound (all created 08:13-09:28 local); gov.pl = page date only (June plan PDF CreationDate 28 May 12:07 is a draft time; first PAP item 31 May 15:02); MoF DB rows = trade dates.",
+  "notes": "/tmp/claude-0/s/315787740160/scratchpad/agent_jun_plfacts1/notes_plfacts1.md",
+  "strict_vs_slot": "All items placed by first dated mention: June plan PAP 31 May 15:02 (R 2021-06-01); NBP June OMO schedule PAP 31 May 16:08 (R 2021-06-01); BGK June calendar PAP 31 May 15:35 (R 2021-06-01); BGK 7 Jun offer ISBnews 2 Jun 16:39 (R 2021-06-04), result 7 Jun 12:37/15:03 (R 2021-06-08); switch offer PAP 9 Jun 15:06 (R 2021-06-10); switch result ISBnews 11 Jun 13:41 / Skrot 19:04 (R 2021-06-14; no PAP result article found); MPC decision PAP 9 Jun 16:38 (R 2021-06-10); Glapinski 11 Jun 15:00 (R 2021-06-14); May minutes 11 Jun 14:01 (R 2021-06-14); MoF Informacja first dated PAP 8 Jun 08:14 (R 2021-06-09); MRPiT May unemployment Sat 5 Jun 10:40 (R 2021-06-07); Duda signature Skrot 28 May 18:22 (R 2021-05-31).",
+  "pre_window_not_used": [
+   "MPC 5 May decision, Glapinski 7 May, April minutes/votes, MPC member remarks 10-27 May, NBP outright buys 14/29 Apr, 12/26 May, MoF 6 May switch and 21 May sale, BGK 10/24 May tenders, April data releases, ratings, Polski Lad (15 May), KPO - all in 'baseline' only",
+   "GPWB 27 May communique - restated as the change effective after the 31 May session",
+   "WZ notice 20 May (May/Nov lines 0.25%) - static context in wz_coupons"
+  ],
+  "post_window_excluded": [
+   "14 Jun and later: C/A April (14 Jun 14:00), retail bond sales May (14 Jun), final May CPI (15 Jun), core CPI (16 Jun), NBP outright buy 16 Jun (result FPC0328 73m/FPC0630 276.54m etc.), wages/industry May, 24 Jun switch offer/result, 18 Jun OB transfer, BGK 30 Jun tender, S&P PFR rating (23 Jun), GPWB 28 Jun communique, Q3/July plans (30 Jun), July MPC and later NBP decisions",
+   "Titles seen while paging the PAP listing after 13 Jun were not read; 14 Jun PAP FX/FI (quoted in exploration) not used"
+  ],
+  "gaps": [
+   "No PAP article for the 11 Jun switch result found (listing pages p3182/p3199-3200 region partly missing); ISBnews 13:41 and PAP Skrot 19:04 used; per-line data from the MoF DB",
+   "21 May additional-sale result (569m, MoF DB SD rows) has no dated report found - context only (pre-window)",
+   "PMI release time taken as the scheduled 09:00 (PAP Skrot/ISBnews carry it later); no separate PAP PMI article fetched",
+   "May MPC voting record not seen in the windows",
+   "Ratings calendar and current ratings from secondary press summaries (agency/MoF pages not fetched); FC/LC detail for S&P from memory of the standing rating (A-/A) - flag",
+   "No consensus for April wages and retail sales (baseline) in the sources used",
+   "NBP cumulative QE after 26 May is derived (131.8bn + 2.03bn)",
+   "nbp.pl, bgk.pl and gpwbenchmark.pl not fetched (blocked); NBP items via PAP/ISBnews",
+   "Santander Codziennik of 10 Jun EXISTS in the erste.pl archive (id 163060, created 08:37 local) despite the brief's note - flag for the curves/pap agents"
+  ]
+ },
+ "baseline": {
+  "as_of": "2021-05-30 23:59 Europe/Warsaw (entry report R 2021-05-31, C = Fri 28 May)",
+  "nbp_rates": {
+   "reference": 0.1,
+   "lombard": 0.5,
+   "deposit": 0.0,
+   "rediscount": 0.11,
+   "discount": 0.12,
+   "reserve_requirement": "0.5% (remunerated at the reference rate)",
+   "since": "2020-05-29",
+   "published": "2020-05-28 (MPC decision); restated in the 5 May 2021 decision release (PAP 5 May 17:32)",
+   "basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210505/rpp-pozostawila-wszystkie-stopy-procentowe-bez-zmian-referencyjna-nadal-010-proc"
+  },
+  "mpc_last_decision": {
+   "date": "2021-05-05",
+   "published": "2021-05-05 17:32 (decision); statement 17:45",
+   "decision": "hold, reference 0.10%",
+   "statement_gist": "Inflation likely above the upper band (3.5%) in coming months, lower in 2022 after transitory factors fade (energy, waste fees, commodities, transport costs, supply chains); 2022 path depends on durability of recovery and the labour market after support schemes end; recovery depends on the zloty; pandemic main uncertainty; NBP may intervene in FX; QE continues. DROPPED the paragraph that policy 'stabilises inflation at target in the medium term' and supports financial stability (PAP 18:02). Pekao: 'the MPC blinked'; economists saw a realistic chance of hikes in 2022.",
+   "basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210505/rpp-nie-wspomina-w-komunikacie-ze-polityka-nbp-stabilizuje-inflacje-w-celu",
+    "https://strefainwestorow.pl/wiadomosci/20210505/rpp-sygnalizuje-realna-mozliwosc-podwyzek-stop-w-2022-r-opinia-aktl",
+    "https://inwestycje.pl/gospodarka/inflacja-powyzej-gornej-granicy-odchylen-od-celu-w-najblizszych-miesiacach/"
+   ]
+  },
+  "glapinski_conference": {
+   "date": "2021-05-07 (Fri, online, ~15:00)",
+   "published": "2021-05-07 15:14-17:42 (PAP)",
+   "gist": "Rate stability to the end of this MPC's term (early 2022) 'most likely'; hikes probably around mid-2022 'or a quarter earlier' and only AFTER NBP ends bond purchases ('when we stop QE, then it is time for rates'); 'will not hesitate, not a month wasted' if needed; supply factors add ~2pp to CPI and will fade; core to ease this year; strong acceleration expected in H2; statement change does not signal a policy change; MPC as a whole sees the reserve ratio as consistent; no FX intervention planned near term. ING (10 May): QE trimming in H2 2021, first hike H1 2022 (possibly November).",
+   "basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210507/podwyzki-stop-proc-okolo-polowy-22-lub-kwartal-wczesniej-prezes-nbp-opis",
+    "https://strefainwestorow.pl/wiadomosci/20210507/podwyzki-stop-proc-dopiero-po-zakonczeniu-skupu-aktywow-prezes-nbp",
+    "https://strefainwestorow.pl/wiadomosci/20210507/zmiana-w-tresci-komunikatu-rpp-nie-zapowiada-zmiany-polityki-prezes-nbp",
+    "https://strefainwestorow.pl/wiadomosci/20210510/nbp-zacznie-ograniczac-skup-aktywow-w-ii-pol-21-poczatek-podwyzek-stop-w-i-pol"
+   ]
+  },
+  "mpc_minutes_and_votes": {
+   "published": "2021-05-07 14:01 (April minutes); 2021-05-20 14:12 (April votes)",
+   "gist": "April minutes: some members - consider hikes in H2 2021 if inflation pressure clearly intensifies; majority - stable rates also in coming quarters, warned of costs of too-fast tightening, possible cuts if conditions worsen; continue bond purchases; 2022 CPI near 2.5%. Reserve-ratio hike to 3.5% rejected; votes FOR: Gatnar, Hardt, Zubelewicz; against: Glapinski, Ancyparowicz, Kochalski, Kropiwnicki, Lon, Zyzynski (Sura absent).",
+   "basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210507/rpp-odrzucila-w-iv-wniosek-o-podwyzszenie-stopy-rezerwy-obowiazkowej-do-35-proc",
+    "https://strefainwestorow.pl/wiadomosci/20210520/za-podwyzszeniem-stopy-rezerwy-obowiazkowej-w-kwietniu-glosowalo-3-czlonkow-rpp"
+   ]
+  },
+  "mpc_member_comments_may": [
+   {
+    "member": "Grazyna Ancyparowicz",
+    "published": "2021-04-27 17:42 (PAP interview); 18 May (Biznes24)",
+    "gist": "No hikes until her term ends (Feb 2022); 18 May: too early to talk about hikes, first would be a signal of QE limitation; 'calm at least until July' projection."
+   },
+   {
+    "member": "Eugeniusz Gatnar",
+    "published": "10 May (Biznes24), 13 May (Bloomberg, Radio Wnet), 17 May (Biznes24), 2021-05-27 13:48 (Gazeta Bankowa, ISBnews)",
+    "gist": "MPC should hike 10-15bp in June (signalling, e.g. to the Czech level) while continuing QE until EU funds arrive; CPI may reach 5% in June; rhetoric should change; 27 May: CPI may accelerate toward 5%, inflation not transitory, gradual normalisation needed."
+   },
+   {
+    "member": "Lukasz Hardt",
+    "published": "11 May (DGP), 19 May, 2021-05-25 11:54-12:04 (PIE debate, PAP)",
+    "gist": "Signalling hike of ~15bp worth considering soon to anchor expectations; reserve ratio back to pre-crisis level now; hike need not be preceded by end of QE; May CPI near 5%; cannot fight inflation with strong hikes."
+   },
+   {
+    "member": "Jerzy Kropiwnicki",
+    "published": "2021-05-12 16:38 (PAP interview); 2021-05-21 17:01 (Biznes24)",
+    "gist": "Will not support any hike or reserve-ratio increase until his term ends (Jan 2022), even small 'expectations' hikes; with a strong durable recovery hikes could be considered."
+   },
+   {
+    "member": "Jerzy Zyzynski",
+    "published": "2021-05-13 14:46 (PAP interview)",
+    "gist": "A one-off 10-15bp hike could be considered to anchor expectations; after restrictions are lifted (29 May) one can think about ending asset purchases and phase them out soon after."
+   },
+   {
+    "member": "Eryk Lon",
+    "published": "10 May (wGospodarce), 14 May (Bloomberg), 17 May (Radio Maryja), 2021-05-25 12:26 (Biznes24)",
+    "gist": "Rates unchanged until the end of this MPC's term; QE a permanent tool; CPI elevated for a few months, back to target in 2022; hikes would hurt sentiment."
+   },
+   {
+    "member": "Cezary Kochalski",
+    "published": "19 May (Reuters)",
+    "gist": "No need to start a hiking cycle; rates may stay until the end of the term; CPI 4.0-4.5% to year-end, signs it will not exceed 3.5% in 2022."
+   },
+   {
+    "member": "Rafal Sura / Kamil Zubelewicz / Adam Glapinski",
+    "published": "-",
+    "gist": "Sura: no May comment found before 31 May (KRS recommended him for an NSA judgeship 14/26 May); Zubelewicz: no May comment found (voted for the reserve-ratio hike in April); Glapinski: 7 May conference (see glapinski_conference)."
+   }
+  ],
+  "next_mpc": {
+   "date": "2021-06-09 (one-day meeting; conference expected Fri 11 Jun)",
+   "then": "2021-07-08 (July projection)",
+   "basis": "MPC 2021 schedule; PAP weekly calendar"
+  },
+  "market_pricing_fra": {
+   "published": "2021-05-28 08:19 (Santander Codziennik)",
+   "gist": "FRA 9x12 ~0.65% vs WIBOR 3M 0.21% - ~40bp of NBP hikes priced by Q1 2022; FRA/IRS stable on 27 May while POLGBs sold off. PAP FX/FI 25 May (Bank Pocztowy): zloty supported by rising market hike expectations.",
+   "basis": "Santander Bank Polska daily (Codziennik) PDF CreationDate (UTC+2) = upper bound; archived at erste.pl",
+   "src": [
+    "https://www.erste.pl/regulation_file_server/time20210528090012/download?id=162988&lang=pl_PL",
+    "https://strefainwestorow.pl/wiadomosci/20210525/dzien-na-fxfi-zloty-moze-sie-umacniac-pln-rentownosci-spw-beda-rosnac"
+   ]
+  },
+  "nbp_qe": {
+   "status": "Structural OMO purchases of POLGBs and State-Treasury-guaranteed BGK/PFR bonds since March 2020; two operations per month in April-May 2021 (schedule 30 Apr 16:22: 12 and 26 May, more possible). June schedule not yet published by 30 May (published 31 May 16:08: one operation, 16 Jun - window fact).",
+   "operations": [
+    {
+     "date": "2021-04-14",
+     "amount_mn": 5389,
+     "note": "~5.4bn incl. FPC0328 254.85 and FPC0630 300 (ISBnews 14 Apr 16:37)"
+    },
+    {
+     "date": "2021-04-29",
+     "published": "2021-04-29 15:18 (PAP)",
+     "amount_mn": 5000.0,
+     "demand_mn": 9856.62,
+     "note": "offer up to 7 series / max 5bn; PS0425 175, DS0726 1,074, DS0727 325, FPC0328 127, WS0428 299, DS1030 3,000; April total 10.389bn"
+    },
+    {
+     "date": "2021-05-12",
+     "published": "2021-05-12 14:50 (PAP)",
+     "amount_mn": 7971.12,
+     "demand_mn": 11092.52,
+     "note": "offer up to 10 series / max 10bn; Treasuries 7,693.96m (PS1024 1,541.7, PS0425 193.5, DS0725 573.9, DS0726 772.37, PS1026 1,508, DS0727 356.16, WS0428 447.26, DS1030 2,301.07), BGK 277.16m (FPC0328 134.6, FPC0630 142.56)"
+    },
+    {
+     "date": "2021-05-26",
+     "published": "2021-05-26 (PAP FX/FI 16:18 reports the result; Skrot 27 May 06:01; ISBnews 19:51)",
+     "amount_mn": 2030.9,
+     "demand_mn": 6785.79,
+     "note": "offer up to 8 series / max 5bn; ONLY BGK bonds bought: FPC0328 1,744.2m (1.92%), FPC0630 286.7m (2.61%); NO Treasury offer accepted - POLGB yields jumped ~4-8bp; Pekao: 'surprising NBP turn on QE', intentions unclear"
+    }
+   ],
+   "cumulative": "131.8bn nominal after 12 May (PAP: Treasuries 74.8bn, guaranteed 57.0bn = BGK 37.2bn + PFR 19.8bn); ~133.8bn after 26 May (derived: +2.03bn BGK; BGK ~39.2bn).",
+   "basis": "exact PAP Biznes article timestamp (strefainwestorow.pl feed)",
+   "src": [
+    "https://strefainwestorow.pl/wiadomosci/20210512/nbp-odkupil-na-przetargu-outright-buy-10-serii-obligacji-za-797-mld-zl-opis",
+    "https://strefainwestorow.pl/wiadomosci/20210429/nbp-odkupil-na-przetargu-outright-buy-lacznie-6-serii-obligacji-za-50-mld-zl",
+    "https://strefainwestorow.pl/wiadomosci/20210526/dzien-na-fxfi-prawdopodobne-wzrosty-eurpln-rentownosci-spw-moga-isc-w-dol",
+    "https://strefainwestorow.pl/wiadomosci/20210527/dzien-na-fxfi-kurs-eurpln-i-rentownosci-spw-moga-rosnac",
+    "https://inwestycje.pl/gielda/nbp-skupil-obligacje-za-203-mld-zl-w-operacji-outright-buy-popyt-679-mld-zl/",
+    "https://strefainwestorow.pl/wiadomosci/20210430/nbp-planuje-w-maju-przetargi-skupu-obligacji-w-dn-12-i-26-v-moze-przeprowadzic"
+   ]
+  },
+  "data": [
+   {
+    "release": "CPI flash (GUS)",
+    "period": "2021-04",
+    "actual": "4.3% y/y, +0.7% m/m (fuels +28.1% y/y)",
+    "consensus": "4.0% (ISBnews)",
+    "published": "2021-04-30 10:00 (ISBnews 11:44)"
+   },
+   {
+    "release": "PMI manufacturing",
+    "period": "2021-04",
+    "actual": "53.7 (March 54.3)",
+    "consensus": "55.0",
+    "published": "2021-05-04 09:00 (ISBnews 12:29)"
+   },
+   {
+    "release": "Registered unemployment, MRPiT estimate",
+    "period": "2021-04",
+    "actual": "6.3% (March 6.4%)",
+    "consensus": "6.2% (PAP)",
+    "published": "2021-05-07 10:42 (PAP)"
+   },
+   {
+    "release": "GDP flash (GUS)",
+    "period": "2021-Q1",
+    "actual": "-1.2% y/y nsa; +0.9% q/q sa",
+    "consensus": "-1.3% (ISBnews)",
+    "published": "2021-05-14 10:00 (ISBnews 10:51)"
+   },
+   {
+    "release": "CPI final (GUS)",
+    "period": "2021-04",
+    "actual": "4.3% y/y, +0.8% m/m (services 6.8% y/y, goods 3.6%)",
+    "consensus": "4.3% (flash)",
+    "published": "2021-05-14 10:00 (ISBnews 12:23)"
+   },
+   {
+    "release": "Core CPI ex food & energy (NBP)",
+    "period": "2021-04",
+    "actual": "3.9% y/y (March 3.9%); ex administered 4.0%, trimmed mean 3.3%",
+    "consensus": "3.8% (ISBnews)",
+    "published": "2021-05-17 14:00 (PAP 14:01)"
+   },
+   {
+    "release": "State budget (MoF estimate)",
+    "period": "2021-01/04",
+    "actual": "surplus PLN 9.2m; revenue 147.1bn (36.4% of plan), spending 137.9bn (28.3%); VAT +24.3% y/y, PIT +26.9%",
+    "consensus": null,
+    "published": "2021-05-19 12:56 (ISBnews)"
+   },
+   {
+    "release": "Wages / employment, enterprise sector (GUS)",
+    "period": "2021-04",
+    "actual": "wages +9.9% y/y (PLN 5,805.72), employment +0.9% y/y (first rise in a year)",
+    "consensus": null,
+    "published": "2021-05-20 10:00 (ISBnews 11:43)"
+   },
+   {
+    "release": "Industrial production (GUS)",
+    "period": "2021-04",
+    "actual": "+44.5% y/y, -9.2% m/m (sa +44.7% y/y, -0.4% m/m)",
+    "consensus": "+44.0% (ISBnews)",
+    "published": "2021-05-24 10:00 (ISBnews 10:37)"
+   },
+   {
+    "release": "Retail sales constant prices (GUS)",
+    "period": "2021-04",
+    "actual": "+21.1% y/y, -7.7% m/m",
+    "consensus": null,
+    "published": "2021-05-24 10:00 (ISBnews 10:38)"
+   },
+   {
+    "release": "Registered unemployment (GUS)",
+    "period": "2021-04",
+    "actual": "6.3% (March 6.4%)",
+    "consensus": "6.3% (MRPiT estimate)",
+    "published": "2021-05-26 10:00 (PAP 10:01)"
+   },
+   {
+    "release": "M3 (NBP)",
+    "period": "2021-04",
+    "actual": "+11.2% y/y, -0.1% m/m",
+    "consensus": null,
+    "published": "2021-05-25 14:01 (PAP)"
+   },
+   {
+    "release": "ESI / consumer inflation expectations (EC)",
+    "period": "2021-05",
+    "actual": "ESI 106.7 (101.6); inflation-expectations balance 48.4 (46.9); GUS consumer survey expectations at a 2-year low (30.2)",
+    "consensus": null,
+    "published": "2021-05-28 11:16 (PAP; window fact for R 2021-05-31)"
+   }
+  ],
+  "nbp_projection_march": {
+   "published": "2021-03-08 (ISBnews 11:00)",
+   "gist": "Central path: CPI 3.1% (2021), 2.8% (2022), 3.2% (2023); GDP 2021 +4.1% (projection referenced by ISBnews 2 Jun). Next projection July 2021.",
+   "basis": "inwestycje.pl republication of ISBnews; WordPress post time = upper bound",
+   "src": "https://inwestycje.pl/gospodarka/inflacja-cpi-wyniesie-31-w-2021-i-spowolni-do-28-w-2022/"
+  },
+  "fiscal": {
+   "budget_2021": "Budget act: deficit cap PLN 82.3bn; gross borrowing needs 283.6bn (MF Informacja), net 113.5bn (draft); GDP 4.0% assumed.",
+   "budget_execution": "End-April: surplus PLN 9.2m (MoF estimate, 19 May 12:56).",
+   "financing": "MoF: ~65% of 2021 needs financed at end-April (30 Apr 15:10); Informacja (7 May): domestic sales 48.1bn, 2021 switches 8.0bn, 2020 switches 41.1bn, SURE 25.9bn, end-2020 cash 62.0bn; budget accounts 122.5bn end-April (118.7bn per later revision); 54.3bn to the market by year-end, May flows 7.8bn.",
+   "polski_lad": "Presented Sat 15 May (PiS convention): PIT free amount to PLN 30k, higher threshold, health contribution 9% non-deductible (linear for businesses), pensions up to 2.5k tax-free, housing and investment package; MoF (Sarnowski 17 May): 4 tax packages, bills to parliament early autumn, in force 1 Jan 2022; Czernicki (20 May): net cost for public finances 5-7bn, +14bn to NFZ. EC spring forecast (12 May): GG deficit 4.3% of GDP 2021, 2.3% 2022; debt 57.1%. APK (convergence update, late April): GDP 2021 3.8%.",
+   "kpo_eu": "KPO adopted by the government and sent (informally) to the EC on 30 Apr; Sejm passed the own-resources ratification on 4 May; Senate 27 May (no amendments); President signed 28 May (window, R 2021-05-31).",
+   "published": "2021-04-30 to 2021-05-28 (dated items)",
+   "basis": "ISBnews/PAP timestamps per item; budget-act figures from 2021-master/supply_plans.json budget_context",
+   "src": [
+    "https://inwestycje.pl/gospodarka/nadwyzka-w-budzecie-wyniosla-92-mln-zl-na-koniec-iv-wg-wstepnych-danych/",
+    "https://strefainwestorow.pl/wiadomosci/20210430/stopien-sfinansowania-potrzeb-pozyczkowych-na-21-wynosi-ok-65-proc-skuza-mf",
+    "https://inwestycje.pl/biznes/mf-przekaze-z-budzetu-na-rynek-78-mld-zl-w-maju-543-mld-zl-do-konca-roku/",
+    "https://inwestycje.pl/gospodarka/w-ramach-polskiego-ladu-4-pakiety-zmian-podatkowych/",
+    "https://inwestycje.pl/gospodarka/zmiany-proponowane-w-polskim-ladzie-to-dodatk-14-mld-zl-do-nfz/",
+    "https://inwestycje.pl/gospodarka/deficyt-general-government-polski-wyniesie-43-pkb-w-2021-23-pkb-w-2022/",
+    "https://inwestycje.pl/gospodarka/senat-poparl-ustawe-o-zasobach-wlasnych-unii-europejskiej-bez-poprawek/"
+   ]
+  },
+  "ratings": {
+   "current": "S&P A- (FC) / A (LC), outlook stable - periodic review 2 Apr 2021 without a report; Fitch A-, stable - affirmed 19 Mar 2021; Moody's A2, stable - periodic review 30 Apr 2021 without an update.",
+   "calendar_2021": "Remaining 2021 scheduled reviews: Fitch 27 Aug, S&P 1 Oct, Moody's 29 Oct (no sovereign review in June). S&P (6 Apr): GG deficit 5.5% of GDP in 2021, debt 60.2%; >50% of 2021 borrowing needs covered by end-March.",
+   "published": "2021-03-19 / 2021-04-02 / 2021-04-30 (agency dates)",
+   "basis": "secondary (bankier.pl, money.pl, ISBnews); agency schedule as summarised in press - exact release times not captured",
+   "src": [
+    "https://www.bankier.pl/wiadomosc/Agencja-Moody-s-nie-dokonala-aktualizacji-ratingu-Polski-8215259.html",
+    "https://www.money.pl/gospodarka/rating-polski-fitch-wystawil-ocene-i-otworzyl-wiosenna-runde-przegladow-6619773975554752a.html",
+    "https://inwestycje.pl/gospodarka/sp-prognozuje-deficyt-general-govt-na-55-pkb-dlug-na-602-pkb/"
+   ]
+  },
+  "mof_may_ops": [
+   {
+    "date": "2021-05-06",
+    "type": "switch",
+    "published": "2021-05-06 13:55 (ISBnews)",
+    "detail": "Sold 4,428.526m: OK0423 15.878 (0.051%), PS1026 2,897.045 (1.025%, ISBnews printed 2,879.045 - DB sum confirms 2,897.045), WZ1126 652.759 (101.02), DS1030 862.844 (1.687%); WZ1131 0 (30m bid); bought back 4,242.876m: OK0521 2,156.46, PS0721 807.334, DS1021 238.825, PS0422 1,040.257.",
+    "src": [
+     "https://inwestycje.pl/gielda/mf-sprzedalo-na-przetargu-zamiany-obligacje-za-443-mld-zl/",
+     "2021-master/mof_operations_master.json"
+    ]
+   },
+   {
+    "date": "2021-05-21",
+    "type": "sale",
+    "published": "2021-05-21 11:35 (PAP); offer 19 May 15:20 (ISBnews: 4bn, low end of the 4-7bn plan)",
+    "detail": "Sold 4,000.8m vs 4,000m offer on 7,890.3m demand (cover 1.97): OK0423 275.8m @99.775 (0.118%), PS1026 950m @94.70 (1.268%), WZ1126 630m @100.21, DS1030 1,071m @94.921 (1.841%), WZ1131 1,074m @99.20; additional sale (DB SD rows) 569m - total 4,569.8m; settled 25 May. PKO (25 May): unsatisfied demand after the auction supports SPW.",
+    "src": [
+     "https://strefainwestorow.pl/wiadomosci/20210521/mf-sprzedalo-na-przetargu-5-serii-obligacji-za-4-mld-zl-przy-popycie-789-mld-zl",
+     "https://inwestycje.pl/gielda/mf-zaoferuje-obligacje-o-wartosci-4-mld-zl/",
+     "2021-master/mof_operations_master.json"
+    ]
+   }
+  ],
+  "june_supply_plan": "NOT published by 30 May (gov.pl/PAP 31 May 15:02 - window fact for R 2021-06-01). Known by 30 May: annual calendar slots 11 and 24 Jun ('sale or switch'); Q2 plan (31 Mar): 3-5 sale auctions 20-35bn in Q2 plus 1-3 switches in May-June; Q2 sales so far 8 Apr, 23 Apr, 21 May.",
+  "bank_views": [
+   {
+    "bank": "Pekao",
+    "published": "2021-05-27 09:26 (PAP FX/FI)",
+    "view": "Surprising NBP turn on QE pressures POLGB prices; further yield rises cannot be ruled out short term. 24 May: market expects faster-than-signalled normalisation."
+   },
+   {
+    "bank": "PKO BP",
+    "published": "2021-05-25 10:01; 2021-05-26 16:18 (PAP FX/FI)",
+    "view": "Before 26 May: 2Y toward 0.10%, 10Y below 1.80%, 1.65% later in the quarter (NBP buyback, unmet demand after the 21 May sale, dovish MPC, lower supply ahead). After 26 May (Trzciolek): buyback noticeably smaller, only BGK bonds, no Treasury offer accepted, little demand from institutions."
+   },
+   {
+    "bank": "ING",
+    "published": "2021-05-10 10:44; 2021-05-21 09:38; 2021-05-28 16:26",
+    "view": "QE trimming in H2 2021, first hike H1 2022 (November possible); fear of aggressive NBP buyback supported SPW before 26 May; after it volatility elevated, 10Y may rise further."
+   },
+   {
+    "bank": "Santander",
+    "published": "2021-05-27/28 (Codziennik)",
+    "view": "Smaller buyback could be read as preparation for hikes; ~40bp of hikes priced by Q1 2022 in FRA; IRS/yields up sharply after the NBP auction."
+   },
+   {
+    "bank": "Millennium",
+    "published": "2021-05-26 09:34; 2021-05-28 09:50",
+    "view": "Gradual yield-rise trend intact given global trends; EUR/PLN 4.4750-4.5010 range."
+   },
+   {
+    "bank": "XTB / Bank Pocztowy",
+    "published": "2021-05-21 16:42; 2021-05-25 17:08",
+    "view": "XTB: 10Y may exceed 2% within ~6 weeks; Pocztowy: May CPI ~5% will push local yields up."
+   }
+  ],
+  "quasi": {
+   "bgk": "May FPC tenders: 10 May FPC0631 debut 4,183.67m + FPC1140 5m (demand 5.22bn) + 296.2m additional (ISBnews 13:38/15:42); 24 May FPC0631 2,095.8m (demand 2,545.8m) + 107m additional (12:29/15:18). Outstanding 30 May: FPC0328 11.73bn, FPC0631 6.28bn, FPC0427 33.59bn, FPC0630 31.70bn, FPC0725 18.61bn, FPC0733 5.25bn, FPC1140 3.48bn. 2021 FPC cap 33.2bn. June calendar not yet published (31 May).",
+   "pfr": "No PFR issue since Feb 2021 (PFR0827 5.25bn 15 Jan, PFR0330 tap 1.25bn 3 Feb, PFR0228 EIB up to 1bn); PFR outstanding ~72.9bn; PFR CEO Borys (6 May): policy normalisation necessary now.",
+   "nbp_holdings": "NBP held 37.2bn BGK and 19.8bn PFR bonds after 12 May (+2.03bn BGK on 26 May).",
+   "src": [
+    "2021-master/quasi_master.json",
+    "https://inwestycje.pl/gielda/bgk-sprzedal-obligacje-za-21-mld-zl-popyt-555-mld-zl/",
+    "https://strefainwestorow.pl/wiadomosci/20210506/normalizacja-polityki-nbp-konieczna-w-tej-chwili-w-21-koniec-programow"
+   ]
+  },
+  "non_resident_holdings": {
+   "value": "End-March 134.7bn (16.8% of domestic SPW 803.5bn), -4.7bn m/m; banks incl. NBP 441.1bn (54.9%).",
+   "published": "2021-04-30 15:06 (PAP)",
+   "next": "April data published 31 May 15:16 (window)",
+   "src": "https://strefainwestorow.pl/wiadomosci/20210430/udzial-inwestorow-zagranicznych-w-polskich-obligacjach-w-iii-spadl-o-47-mld-zl"
+  },
+  "market_context": "PAP yield table 28 May 07:38: PL2Y 0.29, 5Y 1.29, 10Y 1.92 (1M ago 0.07/0.80/1.54); 10Y near 2% in late May, highest in over a year; EUR/PLN ~4.48-4.49; TBSP.Index 27 May communique: 31 May change with unit changes only (17 bonds).",
+  "pre_baseline_window_items_note": "Items dated 28-30 May are window facts for R 2021-05-31 (facts list), not baseline."
+ }
+}

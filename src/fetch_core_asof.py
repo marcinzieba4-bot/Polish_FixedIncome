@@ -28,9 +28,23 @@ def ust_year(year):
     return out
 
 
-def estr_range(start, end):
+def estr_range(start, end, tries=6):
+    """ECB data portal: retried with backoff (it sometimes answers 503 or an empty body); never returns an empty series."""
+    import time
     url = f"https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?startPeriod={start}&endPeriod={end}&format=csvdata"
-    return {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in csv.DictReader(io.StringIO(requests.get(url, headers=UA, timeout=60).text))}
+    last = None
+    for i in range(tries):
+        try:
+            r = requests.get(url, headers=UA, timeout=60)
+            if r.status_code == 200:
+                out = {x["TIME_PERIOD"]: float(x["OBS_VALUE"]) for x in csv.DictReader(io.StringIO(r.text)) if x.get("TIME_PERIOD") and x.get("OBS_VALUE")}
+                if out:
+                    return out
+            last = f"HTTP {r.status_code}, {len(r.text)} bytes"
+        except (requests.RequestException, ValueError, KeyError) as e:
+            last = repr(e)
+        time.sleep(min(5 * 2 ** i, 120))
+    raise SystemExit(f"€STR fetch failed after {tries} tries ({last}): not writing an empty series; retry later")
 
 
 def sofr_range(start, end):

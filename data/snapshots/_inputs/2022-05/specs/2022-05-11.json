@@ -1,0 +1,934 @@
+{
+ "report_date": "2022-05-11",
+ "market_cutoff": "2022-05-10",
+ "info_cutoff": "2022-05-10",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 5.01,
+  "tn": 5.19,
+  "sw": 5.34,
+  "1m": 5.43,
+  "3m": 6.36,
+  "6m": 6.62,
+  "1y": 6.79,
+  "wibid": {
+   "on": 4.71,
+   "tn": 4.89,
+   "sw": 5.14,
+   "1m": 5.23,
+   "3m": 6.16,
+   "6m": 6.42
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2022.pdf (GPW Benchmark annual table, scanned; row read visually)",
+  "src_row_date": "2022-05-10",
+  "src_fetched": "2026-12-10"
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 7.62,
+   "2": 7.46,
+   "3": 7.21,
+   "4": 7.01,
+   "5": 6.88,
+   "7": null,
+   "8": 6.61,
+   "10": 6.55
+  },
+  "header": "10.05.2022",
+  "src_label": "LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 11 May 2022, archived at erste.pl",
+  "published": "read from the Santander Codziennik of 11 May 2022 (table headed 10.05.2022)",
+  "short": "LSEG bid via the Santander daily",
+  "missing_note": "7Y not available.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not available by the daily."
+ },
+ "fra": {
+  "1x4": 7.11,
+  "3x6": 7.71,
+  "6x9": 7.78,
+  "9x12": 7.78,
+  "3x9": 7.94,
+  "6x12": 8.01
+ },
+ "cds5y": 95,
+ "pl_bund_10y": 596,
+ "euribor": {
+  "1m": -0.553,
+  "3m": -0.417,
+  "6m": -0.202,
+  "12m": 0.236,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-10)"
+ },
+ "pribor": {
+  "3m": 6.02,
+  "6m": 6.18,
+  "1y": 6.31,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2022"
+ },
+ "bubor": {
+  "date": "2022-05-10",
+  "3m": 6.8,
+  "6m": 7.15,
+  "12m": 7.53,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2022)"
+ },
+ "fx": {
+  "eur": 4.6761,
+  "usd": 4.4223,
+  "chf": 4.4528,
+  "table": "089/A/NBP/2022",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2022-04-19/2022-05-31/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 75.63,
+   "vol": 2801,
+   "traded": true,
+   "last_trade_date": "2022-05-10"
+  },
+  "FPC0630": {
+   "close": 69.0,
+   "vol": 6,
+   "traded": true,
+   "last_trade_date": "2022-05-10"
+  },
+  "FPC0725": {
+   "close": 82.45,
+   "vol": 308,
+   "traded": true,
+   "last_trade_date": "2022-05-10"
+  },
+  "FPC0733": {
+   "close": 62.41,
+   "vol": 13,
+   "traded": true,
+   "last_trade_date": "2022-05-10"
+  },
+  "FPC1140": {
+   "close": 50.0,
+   "vol": 9013,
+   "traded": true,
+   "last_trade_date": "2022-05-10"
+  },
+  "FPC0328": {
+   "close": 72.5,
+   "vol": 99,
+   "traded": true,
+   "last_trade_date": "2022-05-10"
+  },
+  "FPC0631": {
+   "close": 93.25,
+   "vol": 60,
+   "traded": true,
+   "last_trade_date": "2022-05-10"
+  },
+  "PFR0324": {
+   "close": 102.19,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2020-08-04"
+  },
+  "PFR0325": {
+   "close": 99.2,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-10-07"
+  },
+  "PFR0925": {
+   "close": 96.73,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-10-22"
+  },
+  "PFR0627": {
+   "close": 99.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "PFR0330": {
+   "close": 97.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-06"
+  }
+ },
+ "pap": {
+  "date": "10 May 2022 closes (PAP/Bloomberg table published 2022-05-11 06:38; US = US Treasury 10 May 2022 curve; live US/Japan quotes excluded)",
+  "source": "PAP Biznes/Bloomberg 'Rentowności obligacji wybranych państw' (strefainwestorow.pl) of the report morning; US from the US Treasury par curve",
+  "audit_note": "Only rows stamped 10 May 2022 (or the previous close where a market was shut) are used; live quotes dropped.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20220511/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     6.7,
+     6.74,
+     6.72,
+     6.41,
+     3.59,
+     0.13
+    ],
+    "5Y": [
+     7.33,
+     7.4,
+     6.93,
+     6.62,
+     3.95,
+     0.98
+    ],
+    "10Y": [
+     6.94,
+     6.99,
+     6.43,
+     6.05,
+     3.99,
+     1.71
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     7.29,
+     7.24,
+     7.25,
+     6.99,
+     4.39,
+     1.26
+    ],
+    "5Y": [
+     7.64,
+     7.52,
+     7.44,
+     7.14,
+     4.61,
+     1.68
+    ],
+    "10Y": [
+     7.51,
+     7.33,
+     7.16,
+     6.79,
+     4.67,
+     2.77
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     6.03,
+     5.97,
+     5.32,
+     5.32,
+     3.71,
+     1.06
+    ],
+    "5Y": [
+     5.6,
+     5.5,
+     4.82,
+     4.84,
+     3.14,
+     1.56
+    ],
+    "10Y": [
+     5.01,
+     4.93,
+     4.36,
+     4.15,
+     3.03,
+     1.83
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     23.96,
+     22.52,
+     20.63,
+     22.86,
+     19.71,
+     17.2
+    ],
+    "5Y": [
+     24.49,
+     23.61,
+     21.69,
+     24.93,
+     21.98,
+     17.53
+    ],
+    "10Y": [
+     20.9,
+     20.83,
+     21.43,
+     22.68,
+     18.69,
+     12.58
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     0.3,
+     0.4,
+     0.36,
+     0.16,
+     -0.18,
+     -0.58
+    ],
+    "5Y": [
+     0.94,
+     1.05,
+     0.9,
+     0.78,
+     0.33,
+     -0.38
+    ],
+    "10Y": [
+     1.69,
+     1.84,
+     1.65,
+     1.38,
+     0.84,
+     0.19
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     0.91,
+     1.04,
+     0.84,
+     0.5,
+     0.29,
+     -0.29
+    ],
+    "5Y": [
+     2.16,
+     2.31,
+     2.07,
+     1.69,
+     1.03,
+     0.2
+    ],
+    "10Y": [
+     3.0,
+     3.15,
+     2.88,
+     2.4,
+     1.89,
+     0.93
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     0.39,
+     0.49,
+     0.42,
+     0.13,
+     -0.2,
+     -0.54
+    ],
+    "5Y": [
+     1.42,
+     1.52,
+     1.37,
+     0.85,
+     0.37,
+     -0.24
+    ],
+    "10Y": [
+     2.15,
+     2.25,
+     2.07,
+     1.64,
+     1.11,
+     0.49
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     0.59,
+     0.68,
+     0.62,
+     0.4,
+     -0.29,
+     -0.51
+    ],
+    "5Y": [
+     1.34,
+     1.45,
+     1.35,
+     1.11,
+     0.45,
+     -0.22
+    ],
+    "10Y": [
+     2.1,
+     2.21,
+     2.02,
+     1.7,
+     1.17,
+     0.47
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     0.16,
+     0.23,
+     0.28,
+     0.05,
+     -0.33,
+     -0.69
+    ],
+    "5Y": [
+     0.69,
+     0.77,
+     0.71,
+     0.53,
+     0.08,
+     -0.59
+    ],
+    "10Y": [
+     1.0,
+     1.1,
+     0.97,
+     0.71,
+     0.28,
+     -0.21
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     0.2,
+     0.26,
+     0.29,
+     0.12,
+     -0.28,
+     -0.64
+    ],
+    "5Y": [
+     0.94,
+     1.02,
+     0.94,
+     0.81,
+     0.3,
+     -0.51
+    ],
+    "10Y": [
+     1.54,
+     1.63,
+     1.48,
+     1.26,
+     0.75,
+     0.17
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     1.33,
+     1.39,
+     1.65,
+     1.48,
+     1.36,
+     0.04
+    ],
+    "5Y": [
+     1.48,
+     1.58,
+     1.73,
+     1.53,
+     1.41,
+     0.32
+    ],
+    "10Y": [
+     1.85,
+     1.96,
+     1.96,
+     1.75,
+     1.52,
+     0.79
+    ]
+   },
+   "USA": {
+    "2Y": [
+     2.62,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     2.91,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     2.99,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "row_stamps": {
+   "Polska 2-letnie": "not stamped",
+   "Polska 5-letnie": "not stamped",
+   "Polska 10-letnie": "not stamped",
+   "Węgry 3-letnie": "not stamped",
+   "Węgry 5-letnie": "not stamped",
+   "Węgry 10-letnie": "not stamped",
+   "Czechy 2-letnie": "not stamped",
+   "Czechy 5-letnie": "not stamped",
+   "Czechy 10-letnie": "not stamped",
+   "Turcja 2-letnie": "not stamped",
+   "Turcja 5-letnie": "not stamped",
+   "Turcja 10-letnie": "not stamped",
+   "Irlandia 2-letnie": "not stamped",
+   "Irlandia 5-letnie": "not stamped",
+   "Irlandia 10-letnie": "not stamped",
+   "Włochy 2-letnie": "not stamped",
+   "Włochy 5-letnie": "not stamped",
+   "Włochy 10-letnie": "not stamped",
+   "Portugalia 2-letnie": "not stamped",
+   "Portugalia 5-letnie": "not stamped",
+   "Portugalia 10-letnie": "not stamped",
+   "Hiszpania 2-letnie": "not stamped",
+   "Hiszpania 5-letnie": "not stamped",
+   "Hiszpania 10-letnie": "not stamped",
+   "Niemcy 2-letnie": "not stamped",
+   "Niemcy 5-letnie": "not stamped",
+   "Niemcy 10-letnie": "not stamped",
+   "Francja 2-letnie": "not stamped",
+   "Francja 5-letnie": "not stamped",
+   "Francja 10-letnie": "not stamped",
+   "Wielka Brytania 2-letnie": "not stamped",
+   "Wielka Brytania 5-letnie": "not stamped",
+   "Wielka Brytania 10-letnie": "not stamped"
+  },
+  "published": "2022-05-11 06:38"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20220510/dzien-na-fxfi-pln-czeka-na-nowe-impulsy-a-rynek-dlugu-na-cpi-z-usa",
+  "time": "2022-05-10 16:32",
+  "quote_time": "16:11",
+  "y2": 6.694,
+  "y5": 7.33,
+  "y10": 6.95,
+  "bonds": {
+   "PS0424": 6.694,
+   "PS0527": 7.33,
+   "DS0432": 6.95
+  },
+  "eurpln": 4.6739,
+  "usdpln": 4.4324,
+  "note": "Quotes 16:11 (published 16:32 on strefainwestorow.pl, PAP Biznes); 2 FX/FI pieces on C (09:44, 16:32); the next piece (11.05 10:03) uses \"wtorek 16.11\" as its previous-session column with the same yields and FX. 2022 PAP FX/FI benchmarks (verified in every piece 26 Apr-23 May; no 'zmiana benchmarku'): y2 = PS0424 (quoted to 3 decimals), y5 = PS0527, y10 = DS0432; bonds holds these 2022 tickers (the Santander daily's 2L/5L are DS1023/DS0726). CHF/PLN 4.4646. Bloomberg PL C close (PAP table of R) 6.7/7.33/6.94 (BBG minus PAP +1/+0/-1bp, different bonds); Erste EUR/PLN close 4.6784"
+ },
+ "policy": {
+  "nbp_reference": 5.25,
+  "nbp_deposit": 4.75,
+  "nbp_lombard": 5.75,
+  "last_change": "5 May 2022 (+75bp to 5.25%, eff. 6 May); earlier +100bp on 6 Apr and +75bp on 8 Mar 2022",
+  "next_mpc": "2022-06-08"
+ },
+ "facts": {
+  "policy": {
+   "nbp_reference": 5.25,
+   "next_mpc_label": "MPC next: 8 Jun",
+   "pricing_text": "FRAs at the 10 May close (1x4 7.11, 3x6 7.71, 6x9 7.78, 9x12 7.78 vs WIBOR 3M 6.36) price roughly 140bp of NBP hikes within 12 months. The MPC hiked 75bp to 5.25% on 5 May (lombard 5.75%, deposit 4.75%) against a +100bp consensus; the statement keeps further tightening tied to bringing CPI back to target. Kotecki (9 May): more hikes needed, the 'missing' 25bp of May carries over; Goldman lifts its NBP terminal to 7%; Glapiński (6 May): no end in sight to hikes. April flash CPI 12.3% (29 Apr; 11.5% expected; food +4.2% m/m), the highest since 1998; core 6.9% in March. Borrower-support package (10 May): 4+4 months of credit holidays on PLN mortgages (H2 2022 and 2023), WIBOR to be replaced from 2023 - banks and economists warn of weaker policy transmission; new retail bonds announced (11 May).",
+   "risk_text": "The borrower-support package raises transmission and bank-risk concerns; risks: US CPI (11 May), the 12 May switch, the Sejm vote on Glapiński, final CPI (13 May)."
+  },
+  "macro": {
+   "cpi": {
+    "v": 12.3,
+    "m": "Apr flash (GUS, 29 Apr; 11.5% expected); core 6.9% (Mar)"
+   },
+   "projection_text": "NBP March projection (8 Mar; unchanged rate 2.75%, cut-off 7 Mar): CPI 10.8% / 9.0% / 4.2% (2022-24; 50% bands 2022 9.3-12.2%, 2023 7.0-11.0%), GDP 4.4% / 3.0% / 2.7%; CPI peak ~12% in Q3 2022; next projection July; Q4 2021 GDP 7.3% y/y.",
+   "fiscal_text": "2022 budget act: deficit PLN 29.9bn, gross borrowing needs ~PLN 222bn; APK (26 Apr): GG deficit 4.3% of GDP in 2022, 3.7% in 2023, a budget amendment planned for early summer; MoF (9 May): budget accounts PLN 87.5bn, domestic marketable debt PLN 768.2bn, PLN 84.7bn left to redeem in 2022.",
+   "fiscal_risk_text": "2022 needs ~66% financed (29 Apr); accounts PLN 87.5bn, domestic marketable debt PLN 768.2bn (MoF, 9 May); non-residents held 130.1bn at end-March; NBP structural bond purchases suspended since December 2021 (no purchases in 2022). S&P A- stable (1 Apr); Fitch A- stable (18 Feb); Moody's A2 stable (affirmed 29 Apr); no further review scheduled before H2.",
+   "backdrop_text": "The NBP hiked 75bp to 5.25% on 5 May (after +100bp on 6 Apr and +75bp on 8 Mar; +2.50pp in 2022 before May); CPI 12.3% in April (flash); Q1 GDP flash due 17 May (Q4 2021 7.3% y/y). Ratings: S&P A- stable, Fitch A- stable, Moody's A2 stable. 10 May: Government unveils borrower support: 4+4 months of PLN-mortgage credit holidays (H2 2022 and 2023), WIBOR replacement from 2023 (POLONIA fallback), FWK +1.4bn - bank cost ~8.9bn in 2022; adoption targeted 17 May; banks/economists warn of weaker transmission. MoF switch offer for 12 May: sells OK0724/PS0527/WZ1127/WS0428/WZ1131/DS0432, buys OK0722/WS0922/WZ1122/PS0123/OK0423. FinMin: new retail bonds coming. SPW stable: PAP 16:11 PS0424 6.69%, PS0527 7.33%, DS0432 6.95%; EUR/PLN 4.6739. EBRD cuts 2023 GDP to 3.5%, ING lifts 2022 to 4.0%. Abroad: HU CPI 9.5% (core 10.3%), CZ CPI 14.2%. NBR +75bp to 3.75%. EU softens oil-sanctions draft, Brent ~$102.6. ZEW -34.3. Bund -10bp to 1.00%, UST10 2.99%; S&P +0.3% before US CPI."
+  },
+  "calendar": {
+   "plan_text": "MoF May plan (29 Apr): one switch on 12 May (settle 16 May) selling OK0724, PS0527, WZ1127, WZ1131, DS0432 (+ possibly others) and buying back OK0722, WS0922, WZ1122, PS0123, OK0423; one sale on 26 May (settle 30 May) of PLN 3-7bn in the same series; no T-bills. BGK May calendar (29 Apr): one optional FPC tender on 18 May (no FPC tender held in 2022 so far). Switch offer (10 May): sells OK0724, PS0527, WZ1127, WS0428, WZ1131, DS0432; buys back OK0722, WS0922, WZ1122, PS0123, OK0423.",
+   "timing_text": "May supply: the 12 May switch and the 26 May sale (PLN 3-7bn); 2022 needs ~66% financed, so supply pressure is moderate. Next MPC: 7-8 Jun (decision 8 Jun).",
+   "events": [
+    {
+     "date": "2022-04-29",
+     "type": "Data",
+     "title": "GUS April flash CPI",
+     "note": "11.3-11.5% expected.",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2022-04-29",
+     "type": "Index",
+     "title": "TBSP.Index periodic change (effective after the session)",
+     "note": "No entries or exits; 16 bonds.",
+     "source_date": "GPW Benchmark, 27 Apr"
+    },
+    {
+     "date": "2022-04-29",
+     "type": "Rating",
+     "title": "Moody's review of Poland (A2 stable)",
+     "note": "After the close.",
+     "source_date": "PAP weekly, 25 Apr"
+    },
+    {
+     "date": "2022-05-02",
+     "type": "Data",
+     "title": "Manufacturing PMI (April)",
+     "note": "",
+     "source_date": "S&P Global"
+    },
+    {
+     "date": "2022-05-04",
+     "type": "CB",
+     "title": "FOMC decision (3-4 May)",
+     "note": "+50bp expected.",
+     "source_date": "Fed calendar"
+    },
+    {
+     "date": "2022-05-05",
+     "type": "CB",
+     "title": "BoE and CNB decisions",
+     "note": "",
+     "source_date": "BoE/CNB calendars"
+    },
+    {
+     "date": "2022-05-05",
+     "type": "MPC",
+     "title": "MPC decision",
+     "note": "+100bp consensus.",
+     "source_date": "NBP 2022 schedule"
+    },
+    {
+     "date": "2022-05-06",
+     "type": "Data",
+     "title": "US payrolls (April)",
+     "note": "",
+     "source_date": "BLS"
+    },
+    {
+     "date": "2022-05-06",
+     "type": "MPC",
+     "title": "Glapiński press conference",
+     "note": "15:00.",
+     "source_date": "PAP, 2 May"
+    },
+    {
+     "date": "2022-05-11",
+     "type": "Data",
+     "title": "US CPI (April)",
+     "note": "",
+     "source_date": "BLS"
+    },
+    {
+     "date": "2022-05-12",
+     "type": "Auction",
+     "title": "MoF switch auction",
+     "note": "Sells OK0724, PS0527, WZ1127, WS0428, WZ1131, DS0432; buys back OK0722, WS0922, WZ1122, PS0123, OK0423.",
+     "source_date": "MoF offer, 10 May"
+    },
+    {
+     "date": "2022-05-13",
+     "type": "Data",
+     "title": "GUS final April CPI; NBP current account (March)",
+     "note": "",
+     "source_date": "GUS/NBP calendars"
+    },
+    {
+     "date": "2022-05-16",
+     "type": "Data",
+     "title": "NBP core inflation (April)",
+     "note": "",
+     "source_date": "NBP calendar"
+    },
+    {
+     "date": "2022-05-17",
+     "type": "Data",
+     "title": "GUS Q1 GDP flash",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2022-05-18",
+     "type": "Auction",
+     "title": "BGK optional FPC tender",
+     "note": "Optional.",
+     "source_date": "BGK, 29 Apr"
+    },
+    {
+     "date": "2022-05-18",
+     "type": "Data",
+     "title": "UK and euro-area CPI (April)",
+     "note": "",
+     "source_date": "ONS/Eurostat"
+    },
+    {
+     "date": "2022-05-19",
+     "type": "Data",
+     "title": "GUS April wages, employment, industry, PPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2022-05-23",
+     "type": "Data",
+     "title": "GUS April retail sales; NBP M3",
+     "note": "",
+     "source_date": "GUS/NBP calendars"
+    },
+    {
+     "date": "2022-05-25",
+     "type": "CB",
+     "title": "FOMC minutes (3-4 May)",
+     "note": "",
+     "source_date": "Fed calendar"
+    },
+    {
+     "date": "2022-05-25",
+     "type": "Cash flow",
+     "title": "WZ May/Nov coupon reset",
+     "note": "WIBOR 6M-based; MoF notice ~20 May.",
+     "source_date": "bond terms"
+    },
+    {
+     "date": "2022-05-26",
+     "type": "Auction",
+     "title": "MoF sale auction",
+     "note": "PLN 3-7bn.",
+     "source_date": "MoF May plan, 29 Apr"
+    },
+    {
+     "date": "2022-05-31",
+     "type": "CB",
+     "title": "MNB decision",
+     "note": "",
+     "source_date": "MNB calendar"
+    },
+    {
+     "date": "2022-05-31",
+     "type": "Data",
+     "title": "GUS May flash CPI; Q1 GDP structure",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2022-05-31",
+     "type": "Index",
+     "title": "TBSP.Index periodic change (effective after the session)",
+     "note": "",
+     "source_date": "GPW Benchmark rules"
+    },
+    {
+     "date": "2022-06-08",
+     "type": "MPC",
+     "title": "MPC decision",
+     "note": "",
+     "source_date": "NBP 2022 schedule"
+    },
+    {
+     "date": "2022-06-09",
+     "type": "CB",
+     "title": "ECB decision",
+     "note": "",
+     "source_date": "ECB calendar"
+    }
+   ]
+  },
+  "core_policy": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "bank": "NBP",
+     "rate": 5.25,
+     "rate_disp": "5.25",
+     "last": "hiked 5 May 2022 (+75bp to 5.25%)",
+     "next": "8 Jun 2022",
+     "stance": "Hiking; no end in sight (Glapiński)",
+     "tone": "avoid",
+     "pricing": "FRAs ~140bp of hikes within 12M (10 May close)"
+    },
+    "Euro area": {
+     "bank": "ECB depo",
+     "rate": -0.5,
+     "rate_disp": "-0.50",
+     "last": "held 14 Apr 2022 (APP to end in Q3)",
+     "next": "9 Jun 2022",
+     "stance": "On hold; July lift-off openly discussed (Villeroy, Schnabel)",
+     "tone": "wait",
+     "pricing": "No new quote (10 May); last: Villeroy and Schnabel open to a July start (PSL, 9 May); Bund 10Y 1.00%."
+    },
+    "United States": {
+     "bank": "Fed",
+     "rate": 0.875,
+     "rate_disp": "0.75-1.00",
+     "last": "hiked 4 May 2022 (+50bp; QT from 1 Jun)",
+     "next": "14-15 Jun 2022",
+     "stance": "Hiking; 50bp steps at the next couple of meetings, QT from 1 June",
+     "tone": "avoid",
+     "pricing": "No new quote (10 May); markets await US CPI; UST2 2.62%, UST10 2.99%."
+    },
+    "United Kingdom": {
+     "bank": "BoE",
+     "rate": 1.0,
+     "rate_disp": "1.00",
+     "last": "hiked 5 May 2022 (+25bp to 1.00%, 6-3)",
+     "next": "16 Jun 2022",
+     "stance": "Hiking; CPI seen above 10% in Q4",
+     "tone": "avoid",
+     "pricing": "No numeric quote (10 May); Berenberg calls the BoE forecasts implausible (PSL, 10 May)."
+    },
+    "Czechia": {
+     "bank": "CNB",
+     "rate": 5.75,
+     "rate_disp": "5.75",
+     "last": "hiked 5 May 2022 (+75bp to 5.75%)",
+     "next": "22 Jun 2022",
+     "stance": "Hiking",
+     "tone": "avoid",
+     "pricing": "no pricing found"
+    },
+    "Hungary": {
+     "bank": "MNB",
+     "rate": 5.4,
+     "rate_disp": "5.40",
+     "last": "hiked 26 Apr 2022 (+100bp; 1W deposit rate 6.45% from 28 Apr)",
+     "next": "31 May 2022",
+     "stance": "Hiking monthly; 1W deposit rate set weekly above the base rate",
+     "tone": "avoid",
+     "pricing": "1W deposit 6.45% (held 5 May)"
+    },
+    "Romania": {
+     "bank": "BNR",
+     "rate": 3.75,
+     "rate_disp": "3.75",
+     "last": "hiked 10 May 2022 (+75bp to 3.75%)",
+     "next": "Jul 2022",
+     "stance": "Hiking",
+     "tone": "avoid",
+     "pricing": "not found"
+    }
+   }
+  },
+  "core_cpi": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "v": 12.3,
+     "m": "Apr flash"
+    },
+    "Euro area": {
+     "v": 7.5,
+     "m": "Apr flash (core 3.5)"
+    },
+    "United States": {
+     "v": 8.5,
+     "m": "Mar (core 6.5)"
+    },
+    "United Kingdom": {
+     "v": 7.0,
+     "m": "Mar (core 5.7)"
+    },
+    "Czechia": {
+     "v": 14.2,
+     "m": "Apr"
+    },
+    "Hungary": {
+     "v": 9.5,
+     "m": "Apr (core 10.3)"
+    },
+    "Romania": {
+     "v": 10.15,
+     "m": "Mar"
+    }
+   }
+  },
+  "core_policy_note": "Real rate = policy rate − latest CPI. Fed rate = midpoint of the range. Sources: NBP/MPC, ECB, Fed, BoE, CNB, MNB, NBR press releases; CPI releases of GUS, Eurostat, BLS, ONS, CZSO, KSH, INS published by the info cut-off (latest decisions: NBP 5 May, ECB 14 Apr, Fed 4 May, BoE 5 May, CNB 5 May, MNB 26 Apr, NBR 10 May). Market pricing is quoted with its own date; no dated CME FedWatch quotes were found for this period.",
+  "core_text": "Regime: war in Ukraine, an energy shock and global tightening; the NBP hiked to 5.25% on 5 May while FRAs price roughly 140bp of NBP hikes; the ECB is at -0.50% (a July hike debated), the Fed at 0.75-1.00% after +50bp on 4 May, the BoE at 1.00%, the CNB at 5.75% and the MNB at 5.40% (1W deposit 6.45%). Poland's 5Y CDS was 95bp and the 10Y spread to Bunds 596bp (Santander daily, 10 May close). HU CPI 9.5%, CZ 14.2%; NBR +75bp (10 May)."
+ },
+ "quasi_takeaways": [
+  "<b>FPC fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+  "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). For buy-and-hold books the guarantee makes the pickup attractive; liquidity is the cost.",
+  "<b>Supply:</b> BGK's May calendar (29 Apr) has one optional FPC tender on 18 May; no FPC sale in 2022 so far; NBP purchases suspended.",
+  "<b>Use primary offers, not Catalyst:</b> trades are small retail lots and some lines go days without a print."
+ ],
+ "audit_updates": {
+  "MoF auctions & switch results": {
+   "as_of": "21 Apr 2022 sale (+ additional sale)",
+   "published": "auction days (21 Apr: ISBnews 12:15)",
+   "source": "MoF wholesale-bond database (2022 master); MoF/PAP/ISBnews communiques",
+   "note": "Sales on 12 and 21 Apr 2022 with additional sales. MoF offers are used only from their first dated mention."
+  },
+  "Index portfolios": {
+   "as_of": "29 Apr 2022 change (holdings 26 Apr)",
+   "published": "27 Apr 2022 (PDF 17:22)",
+   "source": "GPW Benchmark 'TBSP.Index (Komunikat)'",
+   "note": "TBSP.Index only (no GPWB 1-3Y/1-4Y sub-indices in H1 2022): the 1-3Y/1-4Y buckets are rule-based replicas. 29 Apr change: no entries or exits, 16 bonds."
+  },
+  "WZ coupons": {
+   "as_of": "May/Nov lines 2.02% from 25 Nov 2021; Jan/Jul lines (WZ0124, WZ0126) 3.21% from 25 Jan 2022",
+   "published": "20 Jan 2022 (gov.pl page date)",
+   "source": "MoF rate notices",
+   "note": "Next reset of the May/Nov lines on 25 May 2022 (MoF notice ~20 May; WIBOR 6M ~6.6%)."
+  },
+  "NBP rates, MPC comments": {
+   "as_of": "5 May 2022 decision (+75bp); comments to 10 May",
+   "published": "<= 10 May",
+   "source": "NBP/MPC; PAP Biznes, ISBnews, press interviews (first dated mention)",
+   "note": ""
+  },
+  "NBP asset purchases": {
+   "as_of": "suspended since December 2021",
+   "published": "9 Dec 2021 (Glapiński)",
+   "source": "NBP; PAP Biznes",
+   "note": "No purchases in 2022; no NBP communique on reinvesting the PS0422 redemption (25 Apr) was found by the cut-off."
+  },
+  "CPI, core CPI, GDP, NBP projection": {
+   "as_of": "Apr CPI flash; core Mar; Q4 2021 GDP; NBP March projection",
+   "published": "8-9 Mar (projection), 29 Apr (flash CPI)",
+   "source": "GUS, NBP",
+   "note": ""
+  },
+  "MoF supply plan & financing": {
+   "as_of": "May 2022 plan",
+   "published": "29 Apr 2022 (PAP 15:03)",
+   "source": "MoF; PAP Biznes; ISBnews",
+   "note": "Financing status and budget accounts from MoF statements (29 Apr, 9 May)."
+  },
+  "Ratings": {
+   "as_of": "to 10 May",
+   "published": "agency releases",
+   "source": "S&P, Fitch, Moody's; MoF; PAP",
+   "note": "S&P A- stable (1 Apr); Fitch A- stable (18 Feb); Moody's A2 stable (affirmed 29 Apr); no further review scheduled before H2."
+  },
+  "Bank views": {
+   "as_of": "to 10 May",
+   "published": "<= 10 May",
+   "source": "Santander, PKO, ING, Pekao, mBank, Millennium, BOS, BNP, Goldman, Citi; via PAP Biznes and ISBnews",
+   "note": "Only commentary published by the info cut-off."
+  },
+  "Central banks (ECB, Fed, BoE, CNB, MNB, NBR), peer CPI": {
+   "as_of": "decisions and prints published by 10 May",
+   "published": "release dates",
+   "source": "ECB, Fed, BoE, CNB, MNB, NBR; Eurostat, BLS, ONS, CZSO, KSH, INS; pricing via Pound Sterling Live, PAP Biznes, bank research",
+   "note": "Market pricing quoted with its own date; no CME FedWatch quotes were found for this period."
+  }
+ },
+ "new_facts_audit": {
+  "input": "New facts 10 May 2022",
+  "as_of": "10 May",
+  "published": "10 May",
+  "source": "PAP Biznes (strefainwestorow.pl), ISBnews (inwestycje.pl), MoF, NBP, GUS, BGK, GPW Benchmark, Eurostat, BLS, ONS, CZSO, KSH, Pound Sterling Live, central banks, rating agencies, bank research",
+  "note": "Facts placed in the window they were first published; ISBnews/PAP item times are upper bounds."
+ }
+}

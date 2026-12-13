@@ -1,0 +1,986 @@
+{
+ "report_date": "2021-09-14",
+ "market_cutoff": "2021-09-13",
+ "info_cutoff": "2021-09-13",
+ "settlement_note": "normal T+2",
+ "wibor": {
+  "on": 0.09,
+  "tn": 0.09,
+  "sw": 0.1,
+  "2w": 0.16,
+  "1m": 0.18,
+  "3m": 0.24,
+  "6m": 0.28,
+  "1y": 0.43,
+  "wibid": {
+   "on": -0.09,
+   "tn": -0.08,
+   "sw": -0.06,
+   "2w": -0.04,
+   "1m": -0.02,
+   "3m": 0.04,
+   "6m": 0.08,
+   "1y": 0.23
+  },
+  "src": "https://gpwbenchmark.pl/pub/BENCHMARK/files/WIBID_WIBOR/roczne/WIBID_WIBOR_stawki_referencyjne_2021.pdf",
+  "src_row_date": "2021-09-13",
+  "src_fetched": "2026-12-08",
+  "source_label": "GPW Benchmark WIBOR/WIBID 2021 reference-rate file (cross-checked with the Santander daily)",
+  "audit_note": "WIBOR O/N, T/N, S/W, 2W and 1M-1Y fixings of the cut-off day (no 9M fixing in 2021)."
+ },
+ "polstr": null,
+ "irs": {
+  "pillars": {
+   "1": 0.54,
+   "2": 0.94,
+   "3": 1.26,
+   "4": 1.49,
+   "5": 1.64,
+   "7": null,
+   "8": 1.88,
+   "10": 1.98
+  },
+  "header": "13.09.2021",
+  "src_label": "Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 14 Sep 2021, archived at erste.pl",
+  "published": "read from the Santander Bank Polska Codziennik of 14 Sep 2021 (table headed 13.09.2021)",
+  "short": "Refinitiv bid via the Santander daily",
+  "missing_note": "7Y not published.",
+  "audit_note": "Only the cut-off-day levels are used; bid side (~1-2bp below mid); 7Y not published."
+ },
+ "fra": {
+  "1x4": 0.28,
+  "3x6": 0.39,
+  "6x9": 0.64,
+  "9x12": 0.86,
+  "3x9": 0.5,
+  "6x12": 0.76
+ },
+ "cds5y": null,
+ "pl_bund_10y": 235,
+ "euribor": {
+  "1m": -0.557,
+  "3m": -0.544,
+  "6m": -0.52,
+  "12m": -0.489,
+  "src": "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT.EURIBOR.{M01,M03,M06,M12}.BID._Z?format=csv (fetched 2026-12-08)"
+ },
+ "pribor": {
+  "3m": 1.1,
+  "6m": 1.32,
+  "1y": 1.5,
+  "src": "https://www.cnb.cz/en/financial-markets/money-market/pribor/fixing-of-interest-rates-on-interbank-deposits-pribor/year.txt?year=2021"
+ },
+ "bubor": {
+  "date": "2021-09-13",
+  "3m": 1.58,
+  "6m": 1.64,
+  "12m": 1.85,
+  "src": "https://www.mnb.hu/letoltes/bubor2.xls (sheet 2021)"
+ },
+ "fx": {
+  "eur": 4.5386,
+  "usd": 3.8495,
+  "chf": 4.1782,
+  "table": "177/A/NBP/2021",
+  "src": "https://api.nbp.pl/api/exchangerates/tables/A/2021-08-25/2021-10-01/"
+ },
+ "fpc": {
+  "FPC0427": {
+   "close": 98.6,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-07"
+  },
+  "FPC0630": {
+   "close": 98.0,
+   "vol": 20,
+   "traded": true,
+   "last_trade_date": "2021-09-13"
+  },
+  "FPC0725": {
+   "close": 99.17,
+   "vol": 166,
+   "traded": true,
+   "last_trade_date": "2021-09-13"
+  },
+  "FPC0733": {
+   "close": 96.9,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-08"
+  },
+  "FPC1140": {
+   "close": 98.94,
+   "vol": 20,
+   "traded": true,
+   "last_trade_date": "2021-09-13"
+  },
+  "FPC0328": {
+   "close": 97.21,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-09-07"
+  },
+  "FPC0631": {
+   "close": 98.85,
+   "vol": 40,
+   "traded": true,
+   "last_trade_date": "2021-09-13"
+  },
+  "PFR0324": {
+   "close": 102.19,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2020-08-04"
+  },
+  "PFR0325": {
+   "close": 102.25,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-05-11"
+  },
+  "PFR0627": {
+   "close": 99.0,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-20"
+  },
+  "PFR0330": {
+   "close": 97.5,
+   "vol": 0,
+   "traded": false,
+   "last_trade_date": "2021-07-06"
+  }
+ },
+ "pap": {
+  "date": "13 Sep 2021 closes (PAP/Bloomberg table published 2021-09-14 06:48; US = US Treasury 13 Sep 2021 curve; live US/Japan quotes excluded)",
+  "source": "PAP/Bloomberg 'Rentowności obligacji wybranych państw' table on strefainwestorow.pl (2021 edition, no row stamps: current column = C close, checked against the next edition's 1D column); US from the US Treasury curve",
+  "audit_note": "Only closes dated 13 Sep 2021; live US/Japan rows excluded.",
+  "cols": [
+   "close",
+   "1D",
+   "5D",
+   "1M",
+   "3M",
+   "12M"
+  ],
+  "url": "https://strefainwestorow.pl/wiadomosci/20210914/rentownosci-obligacji-wybranych-panstw",
+  "data": {
+   "Polska": {
+    "2Y": [
+     0.51,
+     0.48,
+     0.5,
+     0.42,
+     0.31,
+     0.09
+    ],
+    "5Y": [
+     1.3,
+     1.27,
+     1.27,
+     1.14,
+     1.2,
+     0.69
+    ],
+    "10Y": [
+     2.01,
+     2.0,
+     1.95,
+     1.79,
+     1.73,
+     1.37
+    ]
+   },
+   "Węgry": {
+    "3Y": [
+     2.17,
+     2.17,
+     2.2,
+     1.96,
+     1.72,
+     1.21
+    ],
+    "5Y": [
+     2.52,
+     2.52,
+     2.48,
+     2.17,
+     1.93,
+     1.74
+    ],
+    "10Y": [
+     3.04,
+     3.05,
+     3.02,
+     2.83,
+     2.69,
+     2.39
+    ]
+   },
+   "Czechy": {
+    "2Y": [
+     1.82,
+     1.84,
+     1.72,
+     1.74,
+     1.14,
+     0.18
+    ],
+    "5Y": [
+     1.94,
+     1.92,
+     1.82,
+     1.87,
+     1.6,
+     0.7
+    ],
+    "10Y": [
+     1.94,
+     1.93,
+     1.83,
+     1.86,
+     1.66,
+     1.11
+    ]
+   },
+   "Turcja": {
+    "2Y": [
+     17.1,
+     17.16,
+     17.42,
+     17.5,
+     18.01,
+     12.89
+    ],
+    "5Y": [
+     16.84,
+     16.91,
+     16.87,
+     17.27,
+     17.89,
+     11.56
+    ],
+    "10Y": [
+     16.53,
+     16.56,
+     16.38,
+     16.77,
+     17.34,
+     12.8
+    ]
+   },
+   "Irlandia": {
+    "2Y": [
+     -0.65,
+     -0.64,
+     -0.65,
+     -0.64,
+     -0.58,
+     -0.55
+    ],
+    "5Y": [
+     -0.5,
+     -0.5,
+     -0.52,
+     -0.58,
+     -0.42,
+     -0.48
+    ],
+    "10Y": [
+     0.04,
+     0.04,
+     0.01,
+     -0.08,
+     0.13,
+     -0.09
+    ]
+   },
+   "Włochy": {
+    "2Y": [
+     -0.49,
+     -0.48,
+     -0.5,
+     -0.49,
+     -0.41,
+     -0.13
+    ],
+    "5Y": [
+     -0.02,
+     -0.01,
+     -0.03,
+     -0.11,
+     0.02,
+     0.41
+    ],
+    "10Y": [
+     0.69,
+     0.7,
+     0.69,
+     0.55,
+     0.74,
+     0.98
+    ]
+   },
+   "Portugalia": {
+    "2Y": [
+     -0.72,
+     -0.72,
+     -0.72,
+     -0.68,
+     -0.6,
+     -0.57
+    ],
+    "5Y": [
+     -0.45,
+     -0.45,
+     -0.48,
+     -0.54,
+     -0.36,
+     -0.2
+    ],
+    "10Y": [
+     0.23,
+     0.23,
+     0.2,
+     0.11,
+     0.35,
+     0.33
+    ]
+   },
+   "Hiszpania": {
+    "2Y": [
+     -0.61,
+     -0.6,
+     -0.62,
+     -0.61,
+     -0.56,
+     -0.47
+    ],
+    "5Y": [
+     -0.36,
+     -0.35,
+     -0.37,
+     -0.42,
+     -0.31,
+     -0.26
+    ],
+    "10Y": [
+     0.33,
+     0.33,
+     0.32,
+     0.22,
+     0.36,
+     0.31
+    ]
+   },
+   "Niemcy": {
+    "2Y": [
+     -0.71,
+     -0.7,
+     -0.72,
+     -0.74,
+     -0.68,
+     -0.69
+    ],
+    "5Y": [
+     -0.64,
+     -0.64,
+     -0.67,
+     -0.73,
+     -0.63,
+     -0.69
+    ],
+    "10Y": [
+     -0.33,
+     -0.33,
+     -0.37,
+     -0.47,
+     -0.27,
+     -0.48
+    ]
+   },
+   "Francja": {
+    "2Y": [
+     -0.68,
+     -0.67,
+     -0.69,
+     -0.7,
+     -0.65,
+     -0.63
+    ],
+    "5Y": [
+     -0.43,
+     -0.42,
+     -0.45,
+     -0.51,
+     -0.55,
+     -0.56
+    ],
+    "10Y": [
+     0.0,
+     0.0,
+     -0.03,
+     -0.13,
+     0.1,
+     -0.19
+    ]
+   },
+   "Wielka Brytania": {
+    "2Y": [
+     0.23,
+     0.23,
+     0.18,
+     0.14,
+     0.05,
+     -0.13
+    ],
+    "5Y": [
+     0.41,
+     0.42,
+     0.35,
+     0.3,
+     0.29,
+     -0.12
+    ],
+    "10Y": [
+     0.75,
+     0.76,
+     0.69,
+     0.57,
+     0.71,
+     0.18
+    ]
+   },
+   "USA": {
+    "2Y": [
+     0.21,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "5Y": [
+     0.81,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "10Y": [
+     1.33,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "row_stamps": {
+   "Polska 2-letnie": "not stamped",
+   "Polska 5-letnie": "not stamped",
+   "Polska 10-letnie": "not stamped",
+   "Węgry 3-letnie": "not stamped",
+   "Węgry 5-letnie": "not stamped",
+   "Węgry 10-letnie": "not stamped",
+   "Czechy 2-letnie": "not stamped",
+   "Czechy 5-letnie": "not stamped",
+   "Czechy 10-letnie": "not stamped",
+   "Turcja 2-letnie": "not stamped",
+   "Turcja 5-letnie": "not stamped",
+   "Turcja 10-letnie": "not stamped",
+   "Irlandia 2-letnie": "not stamped",
+   "Irlandia 5-letnie": "not stamped",
+   "Irlandia 10-letnie": "not stamped",
+   "Włochy 2-letnie": "not stamped",
+   "Włochy 5-letnie": "not stamped",
+   "Włochy 10-letnie": "not stamped",
+   "Portugalia 2-letnie": "not stamped",
+   "Portugalia 5-letnie": "not stamped",
+   "Portugalia 10-letnie": "not stamped",
+   "Hiszpania 2-letnie": "not stamped",
+   "Hiszpania 5-letnie": "not stamped",
+   "Hiszpania 10-letnie": "not stamped",
+   "Niemcy 2-letnie": "not stamped",
+   "Niemcy 5-letnie": "not stamped",
+   "Niemcy 10-letnie": "not stamped",
+   "Francja 2-letnie": "not stamped",
+   "Francja 5-letnie": "not stamped",
+   "Francja 10-letnie": "not stamped",
+   "Wielka Brytania 2-letnie": "not stamped",
+   "Wielka Brytania 5-letnie": "not stamped",
+   "Wielka Brytania 10-letnie": "not stamped"
+  },
+  "published": "2021-09-14 06:48"
+ },
+ "pap_close": {
+  "url": "https://strefainwestorow.pl/wiadomosci/20210913/dzien-na-fxfi-zloty-powinien-sie-umocnic-10-latki-moga-poprawic-lokalne-maksimum",
+  "time": "2021-09-13 15:46",
+  "quote_time": "15:28",
+  "y2": 0.489,
+  "y5": 1.28,
+  "y10": 1.99,
+  "bonds": {
+   "DS1023": 0.489,
+   "DS0726": 1.28,
+   "PS1026": null,
+   "DS0432": 1.99
+  },
+  "eurpln": 4.5466,
+  "usdpln": 3.855,
+  "note": "Quotes 15:28 (published 15:46); 2 FX/FI pieces on C (09:54, 15:46); the next piece (14.09.2021 10:12) uses \"poniedziałek 15.28\" as its previous-session column (EUR/PLN 4,5466, bonds 0,489/1,28/1,99 under DS1023/PS1026/DS0432). Benchmarks in this piece: 2Y DS1023, 5Y DS0726, 10Y DS0432. Bloomberg PL C close (PAP table) 0.51/1.30/2.01 (PAP minus BBG -2/-2/-2bp); Santander EUR/PLN close 4.5497 (PAP last quote minus Santander close -31 pips). 2021 afternoon FX/FI pieces quote mid-afternoon (15:08-16:31 here), not the 17:00 close; the Santander close is the end-of-day reference. bonds.PS1026 null (not the 5Y benchmark before 14 Sep). bonds keyed by the 2021 benchmark tickers (DS1023 2Y, DS0726/PS1026 5Y, DS0432 10Y)."
+ },
+ "policy": {
+  "nbp_reference": 0.1,
+  "nbp_deposit": 0.0,
+  "nbp_lombard": 0.5,
+  "last_change": "28 May 2020 (-40bp to 0.10%, eff. 29 May 2020); held since, incl. 8 Sep 2021",
+  "next_mpc": "2021-10-06"
+ },
+ "facts": {
+  "policy": {
+   "nbp_reference": 0.1,
+   "next_mpc_label": "MPC next: 6 Oct",
+   "pricing_text": "FRAs at the 13 Sep close (bid; 1x4 0.28, 3x6 0.39, 6x9 0.64, 9x12 0.86 vs WIBOR 3M 0.24, reference 0.10%) price roughly 60bp of NBP hikes within 12 months. The MPC held on 8 Sep; Glapiński (9 Sep): no consensus for a hike, the November projection is key; Hardt (13 Sep): a signalling 15bp hike optimal now without ending QE; Żyżyński: no hike this year. Latest CPI 5.4% y/y: Aug flash (GUS, 31 Aug; 5.2% expected, +0.2% m/m); core 3.7% (Jul). Millennium (10 Sep): the market now discounts the first full 25bp hike in March 2022, not November; BNP: curve steepening, 10Y testing 2.0%.",
+   "risk_text": "10Y back above 2% (highest since early 2020) despite the dovish NBP; risks: final CPI (15 Sep), the NBP purchase (15 Sep), the 16 Sep switch, core CPI."
+  },
+  "macro": {
+   "cpi": {
+    "v": 5.4,
+    "m": "Aug flash (GUS, 31 Aug; 5.2% expected, +0.2% m/m); core 3.7% (Jul)"
+   },
+   "projection_text": "NBP July projection (8-9 Jul): central CPI 4.2% / 3.3% / 3.4% (2021-23), GDP 50% bands 4.1-5.8% (2021) and 4.2-6.5% (2022); the next projection comes with the 3 Nov MPC; Q2 GDP 11.1% y/y (second estimate, 31 Aug; investment only +5.0%).",
+   "fiscal_text": "2021 budget law deficit PLN 82.3bn, MoF expects ~13bn; 2022 draft: deficit 30bn; Polski Ład tax bill adopted (8 Sep); PDP PLN 1,152bn and EDP 1,402bn at end-Q2 (10 Sep).",
+   "fiscal_risk_text": "2021 needs fully financed after the switches; 2022 pre-financing ~10% (Kościński, 8 Sep). NBP schedule (31 Aug): one outright purchase in September (15 Sep); QE PLN ~141bn since 2020, the 18 Aug operation only 1.05bn. Ratings: Fitch A- stable (affirmed 27 Aug), S&P A- stable (review 1 Oct), Moody's A2 stable (review 29 Oct).",
+   "backdrop_text": "The NBP held at 0.10% on 8 Sep (next decision 6 Oct); CPI 5.4% y/y (Aug flash). 13 Sep: Hardt: a 15bp signalling hike optimal now, without ending QE; Zyzynski: no hike this year. July C/A -1.83bn EUR vs -0.17bn expected; EUR/PLN ~4.55-4.56. 10Y above 2% - highest since early 2020 (TMS). FPC debt 122.4bn end-June. PMI 56.0 (August; 56.5 expected)."
+  },
+  "calendar": {
+   "plan_text": "MoF September plan (31 Aug): no sale auctions and no T-bills; two switch auctions, 2 Sep (settles 6 Sep) and 16 Sep (settles 20 Sep), selling OK0724 (new 3Y zero), PS1026, WZ1126, WZ1131 and DS0432 and buying back DS1021, PS0422 and OK0722; 2021 needs fully financed (Skuza). 2 Sep switch: PLN 4.48bn sold (demand 5.61bn; OK0724 0.08bn at 0.649%, PS1026 1.51bn at 1.371%, WZ1126 1.59bn at 100.30, WZ1131 1.16bn at 99.99, DS0432 0.15bn at 1.868%) vs 4.28bn bought back (DS1021 1.38bn, PS0422 1.90bn, OK0722 1.00bn), net +0.20bn. BGK FPC tender (8 Sep): PLN 2.12bn sold (demand 2.30bn) plus 61m additional.",
+   "timing_text": "Since August every MoF auction is a switch (no new cash supply; buybacks of 2021-22 maturities), so net supply is close to zero. Remaining September switch slots: 16 Sep. Next MPC 6 Oct (decision); hike bets moved to Q1 2022 after Glapiński's 9 Sep conference.",
+   "events": [
+    {
+     "date": "2021-09-14",
+     "type": "Data",
+     "title": "US CPI (August)",
+     "note": "",
+     "source_date": "BLS calendar"
+    },
+    {
+     "date": "2021-09-15",
+     "type": "Data",
+     "title": "GUS final August CPI",
+     "note": "Flash 5.4%.",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-09-15",
+     "type": "NBP",
+     "title": "NBP outright purchase (POLGB/BGK/PFR)",
+     "note": "",
+     "source_date": "NBP schedule, 31 Aug"
+    },
+    {
+     "date": "2021-09-16",
+     "type": "Auction",
+     "title": "MoF switch auction",
+     "note": "Second September switch (plan).",
+     "source_date": "MoF September plan, 31 Aug"
+    },
+    {
+     "date": "2021-09-16",
+     "type": "Data",
+     "title": "NBP core inflation (August)",
+     "note": "",
+     "source_date": "NBP calendar"
+    },
+    {
+     "date": "2021-09-17",
+     "type": "Data",
+     "title": "GUS August wages and employment",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-09-20",
+     "type": "Data",
+     "title": "GUS August industry and PPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-09-21",
+     "type": "CB",
+     "title": "MNB decision",
+     "note": "",
+     "source_date": "MNB calendar"
+    },
+    {
+     "date": "2021-09-21",
+     "type": "Data",
+     "title": "GUS August construction and retail sales",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-09-22",
+     "type": "Auction",
+     "title": "BGK FPC tender",
+     "note": "",
+     "source_date": "BGK/PAP, 31 Aug"
+    },
+    {
+     "date": "2021-09-22",
+     "type": "CB",
+     "title": "FOMC decision (21-22 Sep)",
+     "note": "Taper signal in focus.",
+     "source_date": "Fed calendar"
+    },
+    {
+     "date": "2021-09-23",
+     "type": "CB",
+     "title": "BoE decision",
+     "note": "",
+     "source_date": "BoE calendar"
+    },
+    {
+     "date": "2021-09-26",
+     "type": "Politics",
+     "title": "German federal election",
+     "note": "",
+     "source_date": "Bundestag"
+    },
+    {
+     "date": "2021-09-30",
+     "type": "Auction",
+     "title": "MoF Q4 / October supply plan",
+     "note": "",
+     "source_date": "MoF (Kościński, 8 Sep)"
+    },
+    {
+     "date": "2021-09-30",
+     "type": "CB",
+     "title": "CNB decision",
+     "note": "",
+     "source_date": "CNB calendar"
+    },
+    {
+     "date": "2021-09-30",
+     "type": "Index",
+     "title": "TBSP.Index periodic portfolio change",
+     "note": "Communique ~28 Sep.",
+     "source_date": "GPW Benchmark rules"
+    },
+    {
+     "date": "2021-09-30",
+     "type": "MPC",
+     "title": "Minutes of the 8 Sep MPC meeting",
+     "note": "",
+     "source_date": "NBP"
+    },
+    {
+     "date": "2021-10-01",
+     "type": "Data",
+     "title": "GUS September flash CPI",
+     "note": "",
+     "source_date": "GUS calendar"
+    },
+    {
+     "date": "2021-10-01",
+     "type": "Rating",
+     "title": "S&P review of Poland (A-, stable)",
+     "note": "After the close.",
+     "source_date": "MoF rating calendar"
+    },
+    {
+     "date": "2021-10-06",
+     "type": "MPC",
+     "title": "MPC decision",
+     "note": "",
+     "source_date": "NBP 2021 MPC schedule"
+    },
+    {
+     "date": "2021-10-29",
+     "type": "Rating",
+     "title": "Moody's review of Poland (A2, stable)",
+     "note": "",
+     "source_date": "MoF rating calendar"
+    }
+   ]
+  },
+  "core_policy": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "bank": "NBP",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 8 Sep 2021 (0.10%)",
+     "next": "6 Oct 2021",
+     "stance": "On hold; Glapiński: no consensus for a hike, November projection key",
+     "tone": "wait",
+     "pricing": "FRAs ~60bp of hikes within 12M (13 Sep close)"
+    },
+    "Euro area": {
+     "bank": "ECB depo",
+     "rate": -0.5,
+     "rate_disp": "-0.50",
+     "last": "held 9 Sep (-0.50%; PEPP at a 'moderately lower' pace)",
+     "next": "28 Oct 2021",
+     "stance": "On hold; PEPP slowed, review in December",
+     "tone": "wait",
+     "pricing": "No hike priced in the sources; Bund -0.33% (13 Sep)."
+    },
+    "United States": {
+     "bank": "Fed",
+     "rate": 0.125,
+     "rate_disp": "0.00-0.25",
+     "last": "held 28 Jul (unanimous; $120bn/month QE)",
+     "next": "21-22 Sep 2021",
+     "stance": "On hold; Powell (27 Aug): taper possible this year, no rush on hikes",
+     "tone": "wait",
+     "pricing": "Unchanged; US CPI (14 Sep) seen deciding whether tapering is announced in September or November (PAP 13 Sep)."
+    },
+    "United Kingdom": {
+     "bank": "BoE",
+     "rate": 0.1,
+     "rate_disp": "0.10",
+     "last": "held 5 Aug (9-0; APF 7-1, Saunders)",
+     "next": "23 Sep 2021",
+     "stance": "On hold; modest tightening likely needed over the forecast period",
+     "tone": "wait",
+     "pricing": "Gilt 10Y 0.76% (10 Sep)."
+    },
+    "Czechia": {
+     "bank": "CNB",
+     "rate": 0.75,
+     "rate_disp": "0.75",
+     "last": "hiked 5 Aug (+25bp to 0.75%, 4-3)",
+     "next": "30 Sep 2021",
+     "stance": "Tightening gradually",
+     "tone": "go",
+     "pricing": "no pricing found"
+    },
+    "Hungary": {
+     "bank": "MNB",
+     "rate": 1.5,
+     "rate_disp": "1.50",
+     "last": "hiked 24 Aug (+30bp to 1.50%)",
+     "next": "21 Sep 2021",
+     "stance": "Tightening (third 30bp hike)",
+     "tone": "go",
+     "pricing": "no pricing found"
+    },
+    "Romania": {
+     "bank": "NBR",
+     "rate": 1.25,
+     "rate_disp": "1.25",
+     "last": "held 6 Aug (1.25%)",
+     "next": "not verified",
+     "stance": "On hold; tight liquidity control",
+     "tone": "wait",
+     "pricing": "not found"
+    }
+   }
+  },
+  "core_cpi": {
+   "_replace": true,
+   "_value": {
+    "Poland": {
+     "v": 5.4,
+     "m": "Aug flash"
+    },
+    "Euro area": {
+     "v": 3.0,
+     "m": "Aug (flash) (core 1.6)"
+    },
+    "United States": {
+     "v": 5.4,
+     "m": "Jul (core 4.3)"
+    },
+    "United Kingdom": {
+     "v": 2.0,
+     "m": "Jul"
+    },
+    "Czechia": {
+     "v": 4.1,
+     "m": "Aug"
+    },
+    "Hungary": {
+     "v": 4.9,
+     "m": "Aug"
+    },
+    "Romania": {
+     "v": 5.25,
+     "m": "Aug"
+    }
+   }
+  },
+  "core_policy_note": "Real rate = policy rate − latest CPI. Fed rate = midpoint of the range. Sources: ECB press release 22 Jul 2021; Fed FOMC statement 28 Jul 2021 and Powell's Jackson Hole speech 27 Aug; BoE Monetary Policy Summary 5 Aug 2021; CNB Board decision 5 Aug 2021; MNB decision 24 Aug 2021 (Santander calendar 27 Aug); NBR press release 6 Aug 2021; NBP/MPC 8 Jul 2021. Later decisions and CPI prints used where published by the info cut-off (ECB 9 Sep, MNB 21 Sep, FOMC 22 Sep, BoE 23 Sep; Eurostat, BLS, ONS, CZSO, KSH, INS).",
+  "core_text": "Regime (13 Sep close): the NBP held at 0.10% on 8 Sep with QE running while FRAs price roughly 60bp of NBP hikes; the ECB slowed PEPP on 9 Sep, the FOMC meets 21-22 Sep on tapering, the CNB (0.75%) and MNB (1.50%) are hiking. Poland's 10Y spread to Bunds was 235bp (Santander, benchmark bonds). US CPI (Tue) seen as the taper test. UST10 1.32%, Bund -0.33%; Brent Nov $73.5."
+ },
+ "quasi_takeaways": [
+  "<b>FPC fixed lines trade ~{lo}-{hi}bp over the POLGB curve</b> (average {avg}bp); widest ASW {widest} at {widest_asw}bp. Same State Treasury guarantee as POLGBs.",
+  "<b>Best pickup: {best}</b> ({best_sp}bp vs POLGB). The NBP buys FPC and PFR bonds under its asset-purchase programme, which caps the spread; Catalyst liquidity is the cost.",
+  "<b>Supply:</b> BGK FPC tender (8 Sep): PLN 2.12bn sold (demand 2.30bn) plus 61m additional.",
+  "<b>Use auctions, not Catalyst:</b> trades are small retail lots and some lines (most PFR) go weeks or months without a print."
+ ],
+ "audit_updates": {
+  "MoF auctions & switch results": {
+   "as_of": "2 Sep 2021 switch",
+   "published": "auction days (same-day MoF/PAP/ISBnews releases)",
+   "source": "MoF wholesale-bond database; MoF/PAP/ISBnews communiques",
+   "note": "September plan (31 Aug): two switches (2 and 16 Sep), no sales, no T-bills. MoF offers used only from their first dated mention."
+  },
+  "NBP rates, MPC comments, 2021 MPC schedule": {
+   "as_of": "8 Sep 2021 decision (hold); comments to 13 Sep",
+   "published": "<= 13 Sep",
+   "source": "NBP/MPC; PAP Biznes, ISBnews, press interviews (first dated mention)",
+   "note": ""
+  },
+  "CPI, core CPI, GDP, NBP projection": {
+   "as_of": "Aug 2021 CPI flash; Q2 GDP (31 Aug); NBP July projection",
+   "published": "31 Aug",
+   "source": "GUS, NBP",
+   "note": ""
+  },
+  "Index portfolios": {
+   "as_of": "31 Aug 2021 change (holdings 26 Aug)",
+   "published": "27 Aug 2021 (PDF 17:52)",
+   "source": "GPW Benchmark 'TBSP.Index (Komunikat)'",
+   "note": "No entries or exits; unit changes in OK0423, OK0722, PS0422, PS1026. TBSP 1-3Y / 1-4Y buckets are replicas (GPW Benchmark published no sub-index in 2021)."
+  },
+  "WZ coupons": {
+   "as_of": "periods in force: 0.25% on all WZ lines (25 May-25 Nov and 25 Jul 2021-25 Jan 2022)",
+   "published": "MoF rate notices 20 May and 22 Jul 2021",
+   "source": "MoF; floaters_master.json (session D)",
+   "note": "No WZ reset in September; next notices ~18-22 Nov (25 Nov period)."
+  }
+ },
+ "new_facts_audit": {
+  "input": "New facts 13 Sep 2021",
+  "as_of": "13 Sep",
+  "published": "13 Sep",
+  "source": "PAP Biznes (strefainwestorow.pl), ISBnews (inwestycje.pl), MoF, NBP, GUS, BGK, GPW Benchmark, Santander daily, Eurostat, BLS, ECB/Fed/BoE/CNB/MNB, rating agencies, bank research",
+  "note": "Facts placed in the window they were first published; PAP/ISBnews times are upper bounds."
+ },
+ "mof_ops_add": [
+  {
+   "date": "2021-09-02",
+   "settle": "2021-09-06",
+   "type": "O",
+   "op": "AZ",
+   "lines": [
+    {
+     "series": "DS1021",
+     "sold": -1384.509,
+     "demand": null,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "PS0422",
+     "sold": -1901.541,
+     "demand": null,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "OK0722",
+     "sold": -998,
+     "demand": null,
+     "avg_yld": null,
+     "price": null
+    }
+   ]
+  },
+  {
+   "date": "2021-09-02",
+   "settle": "2021-09-06",
+   "type": "S",
+   "op": "AZ",
+   "lines": [
+    {
+     "series": "OK0724",
+     "sold": 75.206,
+     "demand": 75.206,
+     "avg_yld": 0.649,
+     "price": 98.15
+    },
+    {
+     "series": "PS1026",
+     "sold": 1506.49,
+     "demand": 1842.578,
+     "avg_yld": 1.371,
+     "price": 94.477
+    },
+    {
+     "series": "WZ1126",
+     "sold": 1588.763,
+     "demand": 1844.353,
+     "avg_yld": null,
+     "price": 100.301
+    },
+    {
+     "series": "WZ1131",
+     "sold": 1157.033,
+     "demand": 1662.393,
+     "avg_yld": null,
+     "price": 99.99
+    },
+    {
+     "series": "DS0432",
+     "sold": 154.423,
+     "demand": 181.509,
+     "avg_yld": 1.868,
+     "price": 98.85
+    }
+   ]
+  },
+  {
+   "date": "2021-09-02",
+   "settle": "2021-09-06",
+   "type": "S",
+   "op": "ZG",
+   "lines": [
+    {
+     "series": "OK0724",
+     "sold": 0,
+     "demand": 0,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "PS1026",
+     "sold": 0,
+     "demand": 0,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "WZ1126",
+     "sold": 0.863,
+     "demand": 0.863,
+     "avg_yld": null,
+     "price": 100.301
+    },
+    {
+     "series": "WZ1131",
+     "sold": 0,
+     "demand": 0,
+     "avg_yld": null,
+     "price": null
+    },
+    {
+     "series": "DS0432",
+     "sold": 0.382,
+     "demand": 0.382,
+     "avg_yld": 1.868,
+     "price": 98.85
+    }
+   ]
+  }
+ ]
+}

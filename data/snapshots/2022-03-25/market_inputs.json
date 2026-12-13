@@ -1,0 +1,46 @@
+{
+ "asof": "2022-03-24",
+ "policy": {
+  "nbp_reference": 3.5,
+  "nbp_deposit": 3.0,
+  "nbp_lombard": 4.0,
+  "last_change": "8 Mar 2022 (+75bp to 3.50%, eff. 9 Mar); earlier +50bp on 4 Jan and 8 Feb 2022",
+  "next_mpc": "2022-04-06"
+ },
+ "money_market": {
+  "wibor_1m": 3.9,
+  "wibor_3m": 4.52,
+  "wibor_6m": 4.87,
+  "wibor_1y": 4.97,
+  "wibor_on": 3.33,
+  "overnight_label": "WIBOR O/N 3.33",
+  "funding_rate": 3.073,
+  "repo_special_on": 3.073,
+  "repo_gc": null,
+  "repo_label": "special 3.07, term 3.25, no GC trade",
+  "source": "WIBOR fixings of 24 Mar 2022 (GPW Benchmark delayed data); repo from the Treasury BondSpot Poland session of 24 Mar 2022. Funding = nominal-weighted special repo starting within one day, <= 3 days (3.07%)."
+ },
+ "irs": {
+  "pillars": {
+   "1": 5.83,
+   "2": 5.89,
+   "3": 5.72,
+   "4": 5.54,
+   "5": 5.41,
+   "8": 5.13,
+   "10": 5.05
+  },
+  "asof": "24 Mar 2022 close",
+  "source": "PLN IRS vs 6M WIBOR at the 24 Mar 2022 close: LSEG/Refinitiv end-of-day interbank bid rates in the Santander Bank Polska daily (Codziennik) of 25 Mar 2022, archived at erste.pl (table headed 24.03.2022; only the 24 Mar 2022 levels are used). Bid side, so roughly 1-2bp below mid. 7Y not available. PCHIP interpolation through 6M WIBOR and the pillars; beyond 10Y extrapolated.",
+  "short_source": "PLN IRS at the 24 Mar 2022 close (LSEG bid via the Santander daily), WIBOR fixings 24 Mar 2022"
+ },
+ "curve": {
+  "front_anchor": {
+   "tau": 0.25,
+   "rate": 4.5,
+   "weight": 0.5
+  },
+  "source": "NSS zero curve fitted to BondSpot closing fixings of 24 Mar 2022; front end anchored at a 3M zero of 4.50% = average of sub-1Y fixed POLGB yields (OK0722 4.20%, PS0123 4.80%)."
+ },
+ "macro": {}
+}

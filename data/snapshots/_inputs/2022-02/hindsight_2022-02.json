@@ -1,0 +1,4597 @@
+{
+ "month": "2022-02",
+ "method": "* entry = the report's market cut-off C (the prices the report was built on); horizon H = first BondSpot session on or\n    after R + 1 month / R + 3 months (h1m / h3m); settlement T+2 on both sides (Polish holidays as in analytics.py);\n  * bond total return = (clean_H + accrued_H + coupons paid in between) / (clean_C + accrued_C) - 1, from BondSpot fixings;\n    repo cost = the report's funding rate x days / 365; excess = total return - repo;\n  * idea types (ideas.json \"type\"):\n      carry       long the listed bonds (equal weights): excess return; yield change = average change\n      rv_switch   long the cheap bond, short the rich one: excess = TR(buy) - TR(sell); spread change = change of y(buy) - y(sell)\n      asw_long    long the bond, pay fixed PLN IRS of the same maturity: excess = TR - repo + MD x dIRS + (WIBOR 6M - IRS) x h;\n                  spread change = change of the asset swap (yield - IRS); needs the IRS at H (snapshot or --irs), else null\n      floater     long the WZ line: TR from fixing prices + running coupon x h; DM change from the snapshot at H when present\n      linker      long the IZ line vs its nominal neighbour: TR(IZ) adds indexation at the latest CPI y/y known at H (facts of the\n                  snapshot at H, else the report's CPI) x h; excess = TR(IZ) - TR(nominal)\n      hedged_bund 1Y Bund hedged into PLN vs 1Y POLGB: excess = pickup at entry x h - (1 - h) x (dDE1Y - dPL1Y) (core.json at H)\n      sub1y       long the sub-1Y bonds: excess over repo (the report said avoid)\n  * verdict: excess > +0.10% -> worked for go/wait ideas, < -0.10% -> failed, else flat; for \"avoid\" ideas the sign is\n    reversed (worked = the avoided position lost more than 0.10% vs repo / vs the alternative).",
+ "reports": {
+  "2022-02-01": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-01",
+     "days": 29,
+     "repo_pct": 0.143,
+     "total_return_pct": -0.297,
+     "yield_change_bp": 29.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.238,
+       "dy_bp": 33.0
+      },
+      "PS0424": {
+       "tr_pct": -0.343,
+       "dy_bp": 31.0
+      },
+      "PS1024": {
+       "tr_pct": -0.31,
+       "dy_bp": 24.0
+      }
+     },
+     "excess_return_pct": -0.44,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 92,
+     "repo_pct": 0.4537,
+     "total_return_pct": -4.5524,
+     "yield_change_bp": 302.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -3.008,
+       "dy_bp": 288.0
+      },
+      "PS0424": {
+       "tr_pct": -4.496,
+       "dy_bp": 303.0
+      },
+      "PS1024": {
+       "tr_pct": -6.153,
+       "dy_bp": 317.0
+      }
+     },
+     "excess_return_pct": -5.0061,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-01",
+     "days": 29,
+     "repo_pct": 0.143,
+     "total_return_pct": 0.0165,
+     "spread_change_bp": -1.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -0.219,
+       "dy_bp": 16.999999999999993
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -0.202,
+       "dy_bp": 16.000000000000014
+      }
+     },
+     "excess_return_pct": 0.0165,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 92,
+     "repo_pct": 0.4537,
+     "total_return_pct": -0.2712,
+     "spread_change_bp": 1.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -7.252,
+       "dy_bp": 303.99999999999994
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -7.523,
+       "dy_bp": 305.0
+      }
+     },
+     "excess_return_pct": -0.2712,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1030, ASW −7bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1030"
+    ],
+    "h1m": {
+     "date": "2022-03-01",
+     "days": 29,
+     "repo_pct": 0.143,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 92,
+     "repo_pct": 0.4537,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1129",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1129"
+    ],
+    "h1m": {
+     "date": "2022-03-01",
+     "days": 29,
+     "repo_pct": 0.143,
+     "total_return_pct": -0.1425,
+     "price_change": -0.3,
+     "excess_return_pct": -0.2855,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 92,
+     "repo_pct": 0.4537,
+     "total_return_pct": -2.8398,
+     "price_change": -3.29,
+     "excess_return_pct": -3.2935,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-01",
+     "days": 29,
+     "repo_pct": 0.143,
+     "total_return_pct": -0.0093,
+     "nominal_return_pct": -0.2379,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.693,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 0.2286,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 92,
+     "repo_pct": 0.4537,
+     "total_return_pct": 1.1883,
+     "nominal_return_pct": -3.0078,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.979,
+      "indexation_pct": 2.168
+     },
+     "excess_return_pct": 4.1961,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-01",
+     "days": 29,
+     "repo_pct": 0.143,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 92,
+     "repo_pct": 0.4537,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-02": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-02",
+     "days": 29,
+     "repo_pct": 0.143,
+     "total_return_pct": -0.2815,
+     "yield_change_bp": 28.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.199,
+       "dy_bp": 31.0
+      },
+      "PS0424": {
+       "tr_pct": -0.253,
+       "dy_bp": 27.0
+      },
+      "PS1024": {
+       "tr_pct": -0.393,
+       "dy_bp": 28.0
+      }
+     },
+     "excess_return_pct": -0.4245,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "total_return_pct": -4.464,
+     "yield_change_bp": 298.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.942,
+       "dy_bp": 284.0
+      },
+      "PS0424": {
+       "tr_pct": -4.378,
+       "dy_bp": 297.0
+      },
+      "PS1024": {
+       "tr_pct": -6.072,
+       "dy_bp": 313.0
+      }
+     },
+     "excess_return_pct": -4.9128,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2022-03-02",
+     "days": 29,
+     "repo_pct": 0.143,
+     "total_return_pct": 0.3079,
+     "spread_change_bp": -6.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -0.33,
+       "dy_bp": 11.999999999999966
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -0.023,
+       "dy_bp": 5.999999999999961
+      }
+     },
+     "excess_return_pct": 0.3079,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "total_return_pct": -0.0578,
+     "spread_change_bp": 15.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -11.961,
+       "dy_bp": 255.00000000000003
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -12.018,
+       "dy_bp": 270.0
+      }
+     },
+     "excess_return_pct": -0.0578,
+     "verdict": "flat"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −8bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-02",
+     "days": 29,
+     "repo_pct": 0.143,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0528",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0528"
+    ],
+    "h1m": {
+     "date": "2022-03-02",
+     "days": 29,
+     "repo_pct": 0.143,
+     "total_return_pct": -0.9725,
+     "price_change": -1.12,
+     "excess_return_pct": -1.1155,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "total_return_pct": -2.5607,
+     "price_change": -3.03,
+     "excess_return_pct": -3.0094,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-02",
+     "days": 29,
+     "repo_pct": 0.143,
+     "total_return_pct": -0.1278,
+     "nominal_return_pct": -0.1988,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.811,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 0.071,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "total_return_pct": 1.194,
+     "nominal_return_pct": -2.9419,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.95,
+      "indexation_pct": 2.144
+     },
+     "excess_return_pct": 4.1359,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-02",
+     "days": 29,
+     "repo_pct": 0.143,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-02",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-03": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-03",
+     "days": 31,
+     "repo_pct": 0.1529,
+     "total_return_pct": -0.3928,
+     "yield_change_bp": 35.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.315,
+       "dy_bp": 40.0
+      },
+      "PS0424": {
+       "tr_pct": -0.349,
+       "dy_bp": 33.0
+      },
+      "PS1024": {
+       "tr_pct": -0.514,
+       "dy_bp": 33.0
+      }
+     },
+     "excess_return_pct": -0.5457,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "total_return_pct": -4.6368,
+     "yield_change_bp": 308.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -3.186,
+       "dy_bp": 302.0
+      },
+      "PS0424": {
+       "tr_pct": -4.479,
+       "dy_bp": 303.0
+      },
+      "PS1024": {
+       "tr_pct": -6.246,
+       "dy_bp": 321.0
+      }
+     },
+     "excess_return_pct": -5.0856,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2022-03-03",
+     "days": 31,
+     "repo_pct": 0.1529,
+     "total_return_pct": 0.4568,
+     "spread_change_bp": -7.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -1.101,
+       "dy_bp": 25.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -0.644,
+       "dy_bp": 18.000000000000014
+      }
+     },
+     "excess_return_pct": 0.4568,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "total_return_pct": 0.1919,
+     "spread_change_bp": 10.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -12.877,
+       "dy_bp": 274.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -12.685,
+       "dy_bp": 284.00000000000006
+      }
+     },
+     "excess_return_pct": 0.1919,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −9bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-03",
+     "days": 31,
+     "repo_pct": 0.1529,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0528",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0528"
+    ],
+    "h1m": {
+     "date": "2022-03-03",
+     "days": 31,
+     "repo_pct": 0.1529,
+     "total_return_pct": -1.4656,
+     "price_change": -1.62,
+     "excess_return_pct": -1.6185,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "total_return_pct": -2.7082,
+     "price_change": -3.18,
+     "excess_return_pct": -3.1569,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-03",
+     "days": 31,
+     "repo_pct": 0.1529,
+     "total_return_pct": -0.0761,
+     "nominal_return_pct": -0.3147,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.807,
+      "indexation_pct": 0.73
+     },
+     "excess_return_pct": 0.2386,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "total_return_pct": 1.2121,
+     "nominal_return_pct": -3.1861,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.932,
+      "indexation_pct": 2.144
+     },
+     "excess_return_pct": 4.3982,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-03",
+     "days": 31,
+     "repo_pct": 0.1529,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 91,
+     "repo_pct": 0.4488,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-04": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-04",
+     "days": 29,
+     "repo_pct": 0.147,
+     "total_return_pct": -0.7762,
+     "yield_change_bp": 53.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -0.573,
+       "dy_bp": 56.0
+      },
+      "PS0424": {
+       "tr_pct": -0.795,
+       "dy_bp": 54.0
+      },
+      "PS1024": {
+       "tr_pct": -0.961,
+       "dy_bp": 50.0
+      }
+     },
+     "excess_return_pct": -0.9232,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 88,
+     "repo_pct": 0.446,
+     "total_return_pct": -4.5767,
+     "yield_change_bp": 304.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -3.103,
+       "dy_bp": 295.0
+      },
+      "PS0424": {
+       "tr_pct": -4.45,
+       "dy_bp": 300.0
+      },
+      "PS1024": {
+       "tr_pct": -6.177,
+       "dy_bp": 317.0
+      }
+     },
+     "excess_return_pct": -5.0227,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2022-03-04",
+     "days": 29,
+     "repo_pct": 0.147,
+     "total_return_pct": 0.1466,
+     "spread_change_bp": -1.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -2.0,
+       "dy_bp": 42.000000000000036
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -1.853,
+       "dy_bp": 41.000000000000014
+      }
+     },
+     "excess_return_pct": 0.1466,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 88,
+     "repo_pct": 0.446,
+     "total_return_pct": 0.0923,
+     "spread_change_bp": 11.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -12.725,
+       "dy_bp": 271.00000000000006
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -12.633,
+       "dy_bp": 282.0
+      }
+     },
+     "excess_return_pct": 0.0923,
+     "verdict": "flat"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −10bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-04",
+     "days": 29,
+     "repo_pct": 0.147,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 88,
+     "repo_pct": 0.446,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1129",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1129"
+    ],
+    "h1m": {
+     "date": "2022-03-04",
+     "days": 29,
+     "repo_pct": 0.147,
+     "total_return_pct": -2.7131,
+     "price_change": -2.84,
+     "excess_return_pct": -2.8601,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 88,
+     "repo_pct": 0.446,
+     "total_return_pct": -3.6582,
+     "price_change": -4.1,
+     "excess_return_pct": -4.1043,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-04",
+     "days": 29,
+     "repo_pct": 0.147,
+     "total_return_pct": -0.2181,
+     "nominal_return_pct": -0.5725,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.901,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 0.3544,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 88,
+     "repo_pct": 0.446,
+     "total_return_pct": 1.058,
+     "nominal_return_pct": -3.1032,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.015,
+      "indexation_pct": 2.073
+     },
+     "excess_return_pct": 4.1611,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "avoid",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-04",
+     "days": 29,
+     "repo_pct": 0.147,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-04",
+     "days": 88,
+     "repo_pct": 0.446,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-07": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-07",
+     "days": 29,
+     "repo_pct": 0.1549,
+     "total_return_pct": -2.0196,
+     "yield_change_bp": 117.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -1.514,
+       "dy_bp": 118.0
+      },
+      "PS0424": {
+       "tr_pct": -2.046,
+       "dy_bp": 119.0
+      },
+      "PS1024": {
+       "tr_pct": -2.499,
+       "dy_bp": 114.0
+      }
+     },
+     "excess_return_pct": -2.1746,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 92,
+     "repo_pct": 0.4915,
+     "total_return_pct": -4.8219,
+     "yield_change_bp": 320.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -3.182,
+       "dy_bp": 305.0
+      },
+      "PS0424": {
+       "tr_pct": -4.641,
+       "dy_bp": 314.0
+      },
+      "PS1024": {
+       "tr_pct": -6.643,
+       "dy_bp": 342.0
+      }
+     },
+     "excess_return_pct": -5.3134,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2022-03-07",
+     "days": 29,
+     "repo_pct": 0.1549,
+     "total_return_pct": 0.1513,
+     "spread_change_bp": 2.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -4.856,
+       "dy_bp": 93.99999999999994
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -4.704,
+       "dy_bp": 96.00000000000004
+      }
+     },
+     "excess_return_pct": 0.1513,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 92,
+     "repo_pct": 0.4915,
+     "total_return_pct": 0.3297,
+     "spread_change_bp": 9.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -14.85,
+       "dy_bp": 318.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -14.52,
+       "dy_bp": 327.0
+      }
+     },
+     "excess_return_pct": 0.3297,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −14bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-07",
+     "days": 29,
+     "repo_pct": 0.1549,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 92,
+     "repo_pct": 0.4915,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1129",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1129"
+    ],
+    "h1m": {
+     "date": "2022-03-07",
+     "days": 29,
+     "repo_pct": 0.1549,
+     "total_return_pct": -3.3184,
+     "price_change": -3.44,
+     "excess_return_pct": -3.4733,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 92,
+     "repo_pct": 0.4915,
+     "total_return_pct": -3.6739,
+     "price_change": -4.14,
+     "excess_return_pct": -4.1654,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-07",
+     "days": 29,
+     "repo_pct": 0.1549,
+     "total_return_pct": -0.2823,
+     "nominal_return_pct": -1.5137,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.966,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 1.2314,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 92,
+     "repo_pct": 0.4915,
+     "total_return_pct": 1.2336,
+     "nominal_return_pct": -3.1819,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.934,
+      "indexation_pct": 2.168
+     },
+     "excess_return_pct": 4.4156,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-07",
+     "days": 29,
+     "repo_pct": 0.1549,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 92,
+     "repo_pct": 0.4915,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-08": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-08",
+     "days": 29,
+     "repo_pct": 0.147,
+     "total_return_pct": -1.9882,
+     "yield_change_bp": 116.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -1.582,
+       "dy_bp": 123.0
+      },
+      "PS0424": {
+       "tr_pct": -1.906,
+       "dy_bp": 112.0
+      },
+      "PS1024": {
+       "tr_pct": -2.477,
+       "dy_bp": 113.0
+      }
+     },
+     "excess_return_pct": -2.1352,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 91,
+     "repo_pct": 0.4612,
+     "total_return_pct": -4.8519,
+     "yield_change_bp": 321.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -3.202,
+       "dy_bp": 306.0
+      },
+      "PS0424": {
+       "tr_pct": -4.647,
+       "dy_bp": 314.0
+      },
+      "PS1024": {
+       "tr_pct": -6.707,
+       "dy_bp": 344.0
+      }
+     },
+     "excess_return_pct": -5.3131,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-08",
+     "days": 29,
+     "repo_pct": 0.147,
+     "total_return_pct": 0.0232,
+     "spread_change_bp": -4.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -2.87,
+       "dy_bp": 108.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -2.847,
+       "dy_bp": 104.0
+      }
+     },
+     "excess_return_pct": 0.0232,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 91,
+     "repo_pct": 0.4612,
+     "total_return_pct": -0.246,
+     "spread_change_bp": -1.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -8.198,
+       "dy_bp": 342.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -8.444,
+       "dy_bp": 341.0
+      }
+     },
+     "excess_return_pct": -0.246,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW −4bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-08",
+     "days": 29,
+     "repo_pct": 0.147,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 91,
+     "repo_pct": 0.4612,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1129",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1129"
+    ],
+    "h1m": {
+     "date": "2022-03-08",
+     "days": 29,
+     "repo_pct": 0.147,
+     "total_return_pct": -3.106,
+     "price_change": -3.23,
+     "excess_return_pct": -3.253,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 91,
+     "repo_pct": 0.4612,
+     "total_return_pct": -3.6695,
+     "price_change": -4.13,
+     "excess_return_pct": -4.1308,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-08",
+     "days": 29,
+     "repo_pct": 0.147,
+     "total_return_pct": -0.3732,
+     "nominal_return_pct": -1.5821,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.057,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 1.2088,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 91,
+     "repo_pct": 0.4612,
+     "total_return_pct": 1.2123,
+     "nominal_return_pct": -3.2018,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.932,
+      "indexation_pct": 2.144
+     },
+     "excess_return_pct": 4.4141,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-08",
+     "days": 29,
+     "repo_pct": 0.147,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 91,
+     "repo_pct": 0.4612,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-09": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-09",
+     "days": 29,
+     "repo_pct": 0.1547,
+     "total_return_pct": -2.6688,
+     "yield_change_bp": 153.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.218,
+       "dy_bp": 166.0
+      },
+      "PS0424": {
+       "tr_pct": -2.644,
+       "dy_bp": 151.0
+      },
+      "PS1024": {
+       "tr_pct": -3.144,
+       "dy_bp": 142.0
+      }
+     },
+     "excess_return_pct": -2.8235,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 90,
+     "repo_pct": 0.4801,
+     "total_return_pct": -4.9198,
+     "yield_change_bp": 325.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -3.288,
+       "dy_bp": 311.0
+      },
+      "PS0424": {
+       "tr_pct": -4.749,
+       "dy_bp": 319.0
+      },
+      "PS1024": {
+       "tr_pct": -6.722,
+       "dy_bp": 345.0
+      }
+     },
+     "excess_return_pct": -5.3999,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-09",
+     "days": 29,
+     "repo_pct": 0.1547,
+     "total_return_pct": -0.0185,
+     "spread_change_bp": -3.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -3.565,
+       "dy_bp": 131.99999999999997
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -3.584,
+       "dy_bp": 128.99999999999997
+      }
+     },
+     "excess_return_pct": -0.0185,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 90,
+     "repo_pct": 0.4801,
+     "total_return_pct": -0.2795,
+     "spread_change_bp": 1.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -8.2,
+       "dy_bp": 340.99999999999994
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -8.48,
+       "dy_bp": 342.00000000000006
+      }
+     },
+     "excess_return_pct": -0.2795,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW 0bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-09",
+     "days": 29,
+     "repo_pct": 0.1547,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 90,
+     "repo_pct": 0.4801,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1129",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1129"
+    ],
+    "h1m": {
+     "date": "2022-03-09",
+     "days": 29,
+     "repo_pct": 0.1547,
+     "total_return_pct": -3.0461,
+     "price_change": -3.17,
+     "excess_return_pct": -3.2008,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 90,
+     "repo_pct": 0.4801,
+     "total_return_pct": -3.6457,
+     "price_change": -4.1,
+     "excess_return_pct": -4.1258,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-09",
+     "days": 29,
+     "repo_pct": 0.1547,
+     "total_return_pct": -0.246,
+     "nominal_return_pct": -2.218,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.929,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 1.972,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 90,
+     "repo_pct": 0.4801,
+     "total_return_pct": 1.2,
+     "nominal_return_pct": -3.2881,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.921,
+      "indexation_pct": 2.121
+     },
+     "excess_return_pct": 4.4881,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-09",
+     "days": 29,
+     "repo_pct": 0.1547,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-09",
+     "days": 90,
+     "repo_pct": 0.4801,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-10": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-10",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "total_return_pct": -3.0165,
+     "yield_change_bp": 171.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.334,
+       "dy_bp": 175.0
+      },
+      "PS0424": {
+       "tr_pct": -3.03,
+       "dy_bp": 172.0
+      },
+      "PS1024": {
+       "tr_pct": -3.685,
+       "dy_bp": 166.0
+      }
+     },
+     "excess_return_pct": -3.2118,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-10",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -4.8647,
+     "yield_change_bp": 321.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -3.239,
+       "dy_bp": 307.0
+      },
+      "PS0424": {
+       "tr_pct": -4.788,
+       "dy_bp": 321.0
+      },
+      "PS1024": {
+       "tr_pct": -6.567,
+       "dy_bp": 337.0
+      }
+     },
+     "excess_return_pct": -5.4318,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2022-03-10",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "total_return_pct": 0.098,
+     "spread_change_bp": 5.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -6.328,
+       "dy_bp": 123.00000000000004
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -6.23,
+       "dy_bp": 128.00000000000003
+      }
+     },
+     "excess_return_pct": 0.098,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-10",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -0.1102,
+     "spread_change_bp": 18.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -14.378,
+       "dy_bp": 308.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -14.488,
+       "dy_bp": 326.0
+      }
+     },
+     "excess_return_pct": -0.1102,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW 0bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-10",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-10",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0528",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0528"
+    ],
+    "h1m": {
+     "date": "2022-03-10",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "total_return_pct": -1.9746,
+     "price_change": -2.12,
+     "excess_return_pct": -2.1699,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-10",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -2.4848,
+     "price_change": -2.95,
+     "excess_return_pct": -3.052,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-10",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "total_return_pct": -0.2209,
+     "nominal_return_pct": -2.3337,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.951,
+      "indexation_pct": 0.73
+     },
+     "excess_return_pct": 2.1128,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-10",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": 1.1643,
+     "nominal_return_pct": -3.2391,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.956,
+      "indexation_pct": 2.121
+     },
+     "excess_return_pct": 4.4034,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-10",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-10",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-11": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-11",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -3.0362,
+     "yield_change_bp": 171.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.364,
+       "dy_bp": 176.0
+      },
+      "PS0424": {
+       "tr_pct": -3.046,
+       "dy_bp": 172.0
+      },
+      "PS1024": {
+       "tr_pct": -3.698,
+       "dy_bp": 166.0
+      }
+     },
+     "excess_return_pct": -3.219,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-11",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": -4.7813,
+     "yield_change_bp": 316.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -3.171,
+       "dy_bp": 301.0
+      },
+      "PS0424": {
+       "tr_pct": -4.674,
+       "dy_bp": 314.0
+      },
+      "PS1024": {
+       "tr_pct": -6.498,
+       "dy_bp": 333.0
+      }
+     },
+     "excess_return_pct": -5.3358,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2022-03-11",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.308,
+     "spread_change_bp": 1.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -6.243,
+       "dy_bp": 121.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -5.935,
+       "dy_bp": 121.99999999999997
+      }
+     },
+     "excess_return_pct": 0.308,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-11",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": -0.0322,
+     "spread_change_bp": 17.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -14.208,
+       "dy_bp": 304.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -14.24,
+       "dy_bp": 321.0
+      }
+     },
+     "excess_return_pct": -0.0322,
+     "verdict": "flat"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW −1bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-11",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-11",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1126"
+    ],
+    "h1m": {
+     "date": "2022-03-11",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -1.4291,
+     "price_change": -1.58,
+     "excess_return_pct": -1.6118,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-11",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": -1.6842,
+     "price_change": -2.16,
+     "excess_return_pct": -2.2388,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-11",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -0.3361,
+     "nominal_return_pct": -2.3643,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.019,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 2.0281,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-11",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": 1.1126,
+     "nominal_return_pct": -3.1713,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.961,
+      "indexation_pct": 2.073
+     },
+     "excess_return_pct": 4.284,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-11",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-11",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-14": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-14",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -3.2492,
+     "yield_change_bp": 182.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.502,
+       "dy_bp": 186.0
+      },
+      "PS0424": {
+       "tr_pct": -3.217,
+       "dy_bp": 182.0
+      },
+      "PS1024": {
+       "tr_pct": -4.029,
+       "dy_bp": 180.0
+      }
+     },
+     "excess_return_pct": -3.4319,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": -3.876,
+     "yield_change_bp": 268.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.57,
+       "dy_bp": 260.0
+      },
+      "PS0424": {
+       "tr_pct": -3.877,
+       "dy_bp": 272.0
+      },
+      "PS1024": {
+       "tr_pct": -5.181,
+       "dy_bp": 274.0
+      }
+     },
+     "excess_return_pct": -4.4557,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-14",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.1295,
+     "spread_change_bp": -10.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -4.687,
+       "dy_bp": 174.00000000000003
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -4.558,
+       "dy_bp": 163.99999999999997
+      }
+     },
+     "excess_return_pct": 0.1295,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": -0.2584,
+     "spread_change_bp": 1.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.537,
+       "dy_bp": 279.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.795,
+       "dy_bp": 280.0
+      }
+     },
+     "excess_return_pct": -0.2584,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW −2bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-14",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0528",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0528"
+    ],
+    "h1m": {
+     "date": "2022-03-14",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -2.3747,
+     "price_change": -2.51,
+     "excess_return_pct": -2.5575,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": -2.3154,
+     "price_change": -2.8,
+     "excess_return_pct": -2.8952,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-14",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -0.3635,
+     "nominal_return_pct": -2.5017,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.047,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 2.1382,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": 1.2705,
+     "nominal_return_pct": -2.5699,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.897,
+      "indexation_pct": 2.168
+     },
+     "excess_return_pct": 3.8405,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-14",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-15": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-15",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -2.7019,
+     "yield_change_bp": 154.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.007,
+       "dy_bp": 154.0
+      },
+      "PS0424": {
+       "tr_pct": -2.684,
+       "dy_bp": 154.0
+      },
+      "PS1024": {
+       "tr_pct": -3.415,
+       "dy_bp": 154.0
+      }
+     },
+     "excess_return_pct": -2.8847,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 91,
+     "repo_pct": 0.5734,
+     "total_return_pct": -3.5803,
+     "yield_change_bp": 253.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.322,
+       "dy_bp": 244.0
+      },
+      "PS0424": {
+       "tr_pct": -3.603,
+       "dy_bp": 257.0
+      },
+      "PS1024": {
+       "tr_pct": -4.816,
+       "dy_bp": 258.0
+      }
+     },
+     "excess_return_pct": -4.1537,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-15",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.1987,
+     "spread_change_bp": -11.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -3.942,
+       "dy_bp": 147.00000000000003
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -3.744,
+       "dy_bp": 136.00000000000003
+      }
+     },
+     "excess_return_pct": 0.1987,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 91,
+     "repo_pct": 0.5734,
+     "total_return_pct": -0.2691,
+     "spread_change_bp": 2.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.151,
+       "dy_bp": 265.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.42,
+       "dy_bp": 267.0
+      }
+     },
+     "excess_return_pct": -0.2691,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW −6bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-15",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 91,
+     "repo_pct": 0.5734,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1126"
+    ],
+    "h1m": {
+     "date": "2022-03-15",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -1.1507,
+     "price_change": -1.3,
+     "excess_return_pct": -1.3335,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 91,
+     "repo_pct": 0.5734,
+     "total_return_pct": -0.7941,
+     "price_change": -1.29,
+     "excess_return_pct": -1.3676,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-15",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -0.0833,
+     "nominal_return_pct": -2.0069,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.767,
+      "indexation_pct": 0.683
+     },
+     "excess_return_pct": 1.9236,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 91,
+     "repo_pct": 0.5734,
+     "total_return_pct": 1.4569,
+     "nominal_return_pct": -2.3219,
+     "cpi_used": 8.6,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.687,
+      "indexation_pct": 2.144
+     },
+     "excess_return_pct": 3.7788,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-15",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 91,
+     "repo_pct": 0.5734,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-16": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-16",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -2.7152,
+     "yield_change_bp": 155.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.054,
+       "dy_bp": 157.0
+      },
+      "PS0424": {
+       "tr_pct": -2.668,
+       "dy_bp": 153.0
+      },
+      "PS1024": {
+       "tr_pct": -3.424,
+       "dy_bp": 155.0
+      }
+     },
+     "excess_return_pct": -2.8979,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -3.7952,
+     "yield_change_bp": 263.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.428,
+       "dy_bp": 250.0
+      },
+      "PS0424": {
+       "tr_pct": -3.813,
+       "dy_bp": 267.0
+      },
+      "PS1024": {
+       "tr_pct": -5.145,
+       "dy_bp": 272.0
+      }
+     },
+     "excess_return_pct": -4.3623,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-16",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.0463,
+     "spread_change_bp": -6.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -3.738,
+       "dy_bp": 139.99999999999994
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -3.691,
+       "dy_bp": 134.00000000000003
+      }
+     },
+     "excess_return_pct": 0.0463,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -0.3702,
+     "spread_change_bp": 5.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.358,
+       "dy_bp": 272.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.728,
+       "dy_bp": 277.0
+      }
+     },
+     "excess_return_pct": -0.3702,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −6bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-16",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ0528",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ0528"
+    ],
+    "h1m": {
+     "date": "2022-03-16",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -2.0416,
+     "price_change": -2.18,
+     "excess_return_pct": -2.2243,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -2.2968,
+     "price_change": -2.77,
+     "excess_return_pct": -2.8639,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-16",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.0468,
+     "nominal_return_pct": -2.0538,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.684,
+      "indexation_pct": 0.731
+     },
+     "excess_return_pct": 2.1006,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": 1.5111,
+     "nominal_return_pct": -2.4283,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.757,
+      "indexation_pct": 2.268
+     },
+     "excess_return_pct": 3.9394,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-16",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-16",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-17": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-17",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "total_return_pct": -2.6082,
+     "yield_change_bp": 151.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -1.943,
+       "dy_bp": 152.0
+      },
+      "PS0424": {
+       "tr_pct": -2.634,
+       "dy_bp": 153.0
+      },
+      "PS1024": {
+       "tr_pct": -3.247,
+       "dy_bp": 149.0
+      }
+     },
+     "excess_return_pct": -2.8035,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-17",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -3.6417,
+     "yield_change_bp": 256.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.467,
+       "dy_bp": 253.0
+      },
+      "PS0424": {
+       "tr_pct": -3.652,
+       "dy_bp": 259.0
+      },
+      "PS1024": {
+       "tr_pct": -4.806,
+       "dy_bp": 257.0
+      }
+     },
+     "excess_return_pct": -4.2088,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-17",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "total_return_pct": 0.14,
+     "spread_change_bp": -9.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -3.769,
+       "dy_bp": 142.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -3.629,
+       "dy_bp": 133.00000000000006
+      }
+     },
+     "excess_return_pct": 0.14,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-17",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -0.2621,
+     "spread_change_bp": 1.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.257,
+       "dy_bp": 268.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.519,
+       "dy_bp": 269.0
+      }
+     },
+     "excess_return_pct": -0.2621,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −8bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-17",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-17",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1131",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1131"
+    ],
+    "h1m": {
+     "date": "2022-03-17",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "total_return_pct": -2.5514,
+     "price_change": -2.67,
+     "excess_return_pct": -2.7467,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-17",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": -3.2085,
+     "price_change": -3.64,
+     "excess_return_pct": -3.7756,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-17",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "total_return_pct": 0.2017,
+     "nominal_return_pct": -1.9431,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.58,
+      "indexation_pct": 0.781
+     },
+     "excess_return_pct": 2.1448,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-17",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "total_return_pct": 1.5108,
+     "nominal_return_pct": -2.4666,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.758,
+      "indexation_pct": 2.268
+     },
+     "excess_return_pct": 3.9773,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-17",
+     "days": 31,
+     "repo_pct": 0.1953,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-17",
+     "days": 90,
+     "repo_pct": 0.5671,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-18": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-18",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -2.6813,
+     "yield_change_bp": 154.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.012,
+       "dy_bp": 155.0
+      },
+      "PS0424": {
+       "tr_pct": -2.745,
+       "dy_bp": 158.0
+      },
+      "PS1024": {
+       "tr_pct": -3.287,
+       "dy_bp": 149.0
+      }
+     },
+     "excess_return_pct": -2.864,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-18",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": -3.707,
+     "yield_change_bp": 259.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.535,
+       "dy_bp": 257.0
+      },
+      "PS0424": {
+       "tr_pct": -3.732,
+       "dy_bp": 262.0
+      },
+      "PS1024": {
+       "tr_pct": -4.854,
+       "dy_bp": 258.0
+      }
+     },
+     "excess_return_pct": -4.2615,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-18",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.0593,
+     "spread_change_bp": -7.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -3.75,
+       "dy_bp": 141.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -3.691,
+       "dy_bp": 134.0
+      }
+     },
+     "excess_return_pct": 0.0593,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-18",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": -0.4498,
+     "spread_change_bp": 8.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.227,
+       "dy_bp": 266.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.676,
+       "dy_bp": 274.0
+      }
+     },
+     "excess_return_pct": -0.4498,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −6bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-18",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-18",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1131",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1131"
+    ],
+    "h1m": {
+     "date": "2022-03-18",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -2.5884,
+     "price_change": -2.7,
+     "excess_return_pct": -2.7711,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-18",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": -3.5908,
+     "price_change": -4.01,
+     "excess_return_pct": -4.1453,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-18",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.3554,
+     "nominal_return_pct": -2.0123,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.376,
+      "indexation_pct": 0.731
+     },
+     "excess_return_pct": 2.3676,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-18",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": 1.6002,
+     "nominal_return_pct": -2.5353,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.618,
+      "indexation_pct": 2.218
+     },
+     "excess_return_pct": 4.1355,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-18",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-18",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-21": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-21",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -3.0778,
+     "yield_change_bp": 175.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.294,
+       "dy_bp": 174.0
+      },
+      "PS0424": {
+       "tr_pct": -3.103,
+       "dy_bp": 178.0
+      },
+      "PS1024": {
+       "tr_pct": -3.836,
+       "dy_bp": 173.0
+      }
+     },
+     "excess_return_pct": -3.2606,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": -3.7945,
+     "yield_change_bp": 268.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.647,
+       "dy_bp": 270.0
+      },
+      "PS0424": {
+       "tr_pct": -3.802,
+       "dy_bp": 270.0
+      },
+      "PS1024": {
+       "tr_pct": -4.935,
+       "dy_bp": 264.0
+      }
+     },
+     "excess_return_pct": -4.3742,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-21",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.082,
+     "spread_change_bp": -9.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -4.533,
+       "dy_bp": 169.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -4.451,
+       "dy_bp": 159.99999999999997
+      }
+     },
+     "excess_return_pct": 0.082,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": -0.3505,
+     "spread_change_bp": 4.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.28,
+       "dy_bp": 270.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.63,
+       "dy_bp": 274.0
+      }
+     },
+     "excess_return_pct": -0.3505,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW −2bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-21",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1126"
+    ],
+    "h1m": {
+     "date": "2022-03-21",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -1.1164,
+     "price_change": -1.27,
+     "excess_return_pct": -1.2991,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": -0.8058,
+     "price_change": -1.31,
+     "excess_return_pct": -1.3855,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-21",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.2458,
+     "nominal_return_pct": -2.2944,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.485,
+      "indexation_pct": 0.731
+     },
+     "excess_return_pct": 2.5402,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": 1.2995,
+     "nominal_return_pct": -2.6466,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.019,
+      "indexation_pct": 2.319
+     },
+     "excess_return_pct": 3.946,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-21",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-22": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-22",
+     "days": 29,
+     "repo_pct": 0.1828,
+     "total_return_pct": -3.2392,
+     "yield_change_bp": 183.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.382,
+       "dy_bp": 181.0
+      },
+      "PS0424": {
+       "tr_pct": -3.283,
+       "dy_bp": 187.0
+      },
+      "PS1024": {
+       "tr_pct": -4.052,
+       "dy_bp": 183.0
+      }
+     },
+     "excess_return_pct": -3.422,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 91,
+     "repo_pct": 0.5737,
+     "total_return_pct": -3.7893,
+     "yield_change_bp": 267.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.648,
+       "dy_bp": 270.0
+      },
+      "PS0424": {
+       "tr_pct": -3.789,
+       "dy_bp": 268.0
+      },
+      "PS1024": {
+       "tr_pct": -4.932,
+       "dy_bp": 264.0
+      }
+     },
+     "excess_return_pct": -4.363,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-22",
+     "days": 29,
+     "repo_pct": 0.1828,
+     "total_return_pct": -0.1121,
+     "spread_change_bp": -1.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -4.785,
+       "dy_bp": 178.00000000000003
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -4.897,
+       "dy_bp": 177.0
+      }
+     },
+     "excess_return_pct": -0.1121,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 91,
+     "repo_pct": 0.5737,
+     "total_return_pct": -0.4345,
+     "spread_change_bp": 8.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.241,
+       "dy_bp": 268.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.676,
+       "dy_bp": 276.0
+      }
+     },
+     "excess_return_pct": -0.4345,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW +3bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-22",
+     "days": 29,
+     "repo_pct": 0.1828,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 91,
+     "repo_pct": 0.5737,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1126"
+    ],
+    "h1m": {
+     "date": "2022-03-22",
+     "days": 29,
+     "repo_pct": 0.1828,
+     "total_return_pct": -1.127,
+     "price_change": -1.28,
+     "excess_return_pct": -1.3099,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 91,
+     "repo_pct": 0.5737,
+     "total_return_pct": -0.7514,
+     "price_change": -1.25,
+     "excess_return_pct": -1.3251,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-22",
+     "days": 29,
+     "repo_pct": 0.1828,
+     "total_return_pct": 0.1363,
+     "nominal_return_pct": -2.3825,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.595,
+      "indexation_pct": 0.731
+     },
+     "excess_return_pct": 2.5188,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 91,
+     "repo_pct": 0.5737,
+     "total_return_pct": 1.2674,
+     "nominal_return_pct": -2.6475,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.026,
+      "indexation_pct": 2.294
+     },
+     "excess_return_pct": 3.915,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-22",
+     "days": 29,
+     "repo_pct": 0.1828,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 91,
+     "repo_pct": 0.5737,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-23": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-23",
+     "days": 29,
+     "repo_pct": 0.1831,
+     "total_return_pct": -3.1559,
+     "yield_change_bp": 179.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.326,
+       "dy_bp": 177.0
+      },
+      "PS0424": {
+       "tr_pct": -3.097,
+       "dy_bp": 178.0
+      },
+      "PS1024": {
+       "tr_pct": -4.046,
+       "dy_bp": 183.0
+      }
+     },
+     "excess_return_pct": -3.339,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 90,
+     "repo_pct": 0.5684,
+     "total_return_pct": -3.6973,
+     "yield_change_bp": 262.0,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.572,
+       "dy_bp": 264.0
+      },
+      "PS0424": {
+       "tr_pct": -3.68,
+       "dy_bp": 262.0
+      },
+      "PS1024": {
+       "tr_pct": -4.84,
+       "dy_bp": 260.0
+      }
+     },
+     "excess_return_pct": -4.2657,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-23",
+     "days": 29,
+     "repo_pct": 0.1831,
+     "total_return_pct": 0.1603,
+     "spread_change_bp": -12.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -5.02,
+       "dy_bp": 187.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -4.859,
+       "dy_bp": 174.99999999999994
+      }
+     },
+     "excess_return_pct": 0.1603,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 90,
+     "repo_pct": 0.5684,
+     "total_return_pct": -0.3311,
+     "spread_change_bp": 4.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.111,
+       "dy_bp": 263.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.442,
+       "dy_bp": 267.00000000000006
+      }
+     },
+     "excess_return_pct": -0.3311,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW +6bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-23",
+     "days": 29,
+     "repo_pct": 0.1831,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 90,
+     "repo_pct": 0.5684,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1126"
+    ],
+    "h1m": {
+     "date": "2022-03-23",
+     "days": 29,
+     "repo_pct": 0.1831,
+     "total_return_pct": -1.2299,
+     "price_change": -1.38,
+     "excess_return_pct": -1.413,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 90,
+     "repo_pct": 0.5684,
+     "total_return_pct": -0.5768,
+     "price_change": -1.07,
+     "excess_return_pct": -1.1451,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-23",
+     "days": 29,
+     "repo_pct": 0.1831,
+     "total_return_pct": 0.2271,
+     "nominal_return_pct": -2.3255,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.504,
+      "indexation_pct": 0.731
+     },
+     "excess_return_pct": 2.5526,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 90,
+     "repo_pct": 0.5684,
+     "total_return_pct": 1.3439,
+     "nominal_return_pct": -2.5721,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.925,
+      "indexation_pct": 2.268
+     },
+     "excess_return_pct": 3.916,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-23",
+     "days": 29,
+     "repo_pct": 0.1831,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-23",
+     "days": 90,
+     "repo_pct": 0.5684,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-24": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-24",
+     "days": 31,
+     "repo_pct": 0.197,
+     "total_return_pct": -3.5802,
+     "yield_change_bp": 204.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.696,
+       "dy_bp": 206.0
+      },
+      "PS0424": {
+       "tr_pct": -3.535,
+       "dy_bp": 204.0
+      },
+      "PS1024": {
+       "tr_pct": -4.509,
+       "dy_bp": 204.0
+      }
+     },
+     "excess_return_pct": -3.7771,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-24",
+     "days": 90,
+     "repo_pct": 0.5718,
+     "total_return_pct": -3.6552,
+     "yield_change_bp": 260.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.572,
+       "dy_bp": 264.0
+      },
+      "PS0424": {
+       "tr_pct": -3.631,
+       "dy_bp": 260.0
+      },
+      "PS1024": {
+       "tr_pct": -4.762,
+       "dy_bp": 257.0
+      }
+     },
+     "excess_return_pct": -4.227,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-24",
+     "days": 31,
+     "repo_pct": 0.197,
+     "total_return_pct": 0.1102,
+     "spread_change_bp": -11.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -5.338,
+       "dy_bp": 199.99999999999994
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -5.228,
+       "dy_bp": 189.0
+      }
+     },
+     "excess_return_pct": 0.1102,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-24",
+     "days": 90,
+     "repo_pct": 0.5718,
+     "total_return_pct": -0.3699,
+     "spread_change_bp": 5.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -6.011,
+       "dy_bp": 260.0
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -6.381,
+       "dy_bp": 265.0
+      }
+     },
+     "excess_return_pct": -0.3699,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW +6bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-24",
+     "days": 31,
+     "repo_pct": 0.197,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-24",
+     "days": 90,
+     "repo_pct": 0.5718,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1126"
+    ],
+    "h1m": {
+     "date": "2022-03-24",
+     "days": 31,
+     "repo_pct": 0.197,
+     "total_return_pct": -1.3001,
+     "price_change": -1.46,
+     "excess_return_pct": -1.4971,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-24",
+     "days": 90,
+     "repo_pct": 0.5718,
+     "total_return_pct": -0.3652,
+     "price_change": -0.86,
+     "excess_return_pct": -0.937,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-24",
+     "days": 31,
+     "repo_pct": 0.197,
+     "total_return_pct": 0.2547,
+     "nominal_return_pct": -2.6959,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.527,
+      "indexation_pct": 0.781
+     },
+     "excess_return_pct": 2.9506,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-24",
+     "days": 90,
+     "repo_pct": 0.5718,
+     "total_return_pct": 1.2892,
+     "nominal_return_pct": -2.5718,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.979,
+      "indexation_pct": 2.268
+     },
+     "excess_return_pct": 3.861,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-24",
+     "days": 31,
+     "repo_pct": 0.197,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-24",
+     "days": 90,
+     "repo_pct": 0.5718,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-25": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-25",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -3.0622,
+     "yield_change_bp": 176.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.186,
+       "dy_bp": 171.0
+      },
+      "PS0424": {
+       "tr_pct": -3.063,
+       "dy_bp": 178.0
+      },
+      "PS1024": {
+       "tr_pct": -3.938,
+       "dy_bp": 180.0
+      }
+     },
+     "excess_return_pct": -3.245,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-25",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": -3.1197,
+     "yield_change_bp": 231.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.14,
+       "dy_bp": 235.0
+      },
+      "PS0424": {
+       "tr_pct": -3.099,
+       "dy_bp": 231.0
+      },
+      "PS1024": {
+       "tr_pct": -4.12,
+       "dy_bp": 229.0
+      }
+     },
+     "excess_return_pct": -3.6742,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell PS0425, buy DS0725",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "PS0425",
+     "DS0725"
+    ],
+    "h1m": {
+     "date": "2022-03-25",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -0.0364,
+     "spread_change_bp": -4.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -4.665,
+       "dy_bp": 176.00000000000003
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -4.701,
+       "dy_bp": 171.99999999999997
+      }
+     },
+     "excess_return_pct": -0.0364,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-25",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": -0.4444,
+     "spread_change_bp": 10.0,
+     "detail": {
+      "PS0425": {
+       "side": "sell",
+       "tr_pct": -5.386,
+       "dy_bp": 236.99999999999997
+      },
+      "DS0725": {
+       "side": "buy",
+       "tr_pct": -5.83,
+       "dy_bp": 246.99999999999997
+      }
+     },
+     "excess_return_pct": -0.4444,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS0432, ASW +11bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS0432"
+    ],
+    "h1m": {
+     "date": "2022-03-25",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-25",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1126"
+    ],
+    "h1m": {
+     "date": "2022-03-25",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -0.6484,
+     "price_change": -0.8,
+     "excess_return_pct": -0.8311,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-25",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": 0.0679,
+     "price_change": -0.42,
+     "excess_return_pct": -0.4866,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-25",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.245,
+     "nominal_return_pct": -2.1863,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.486,
+      "indexation_pct": 0.731
+     },
+     "excess_return_pct": 2.4313,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-25",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "total_return_pct": 1.2974,
+     "nominal_return_pct": -2.1405,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.921,
+      "indexation_pct": 2.218
+     },
+     "excess_return_pct": 3.4379,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-25",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-25",
+     "days": 88,
+     "repo_pct": 0.5545,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ],
+  "2022-02-28": [
+   {
+    "idea": "Core: own the best carry-per-risk sector (DS1023, PS0424, PS1024)",
+    "status": "go",
+    "type": "carry",
+    "instruments": [
+     "DS1023",
+     "PS0424",
+     "PS1024"
+    ],
+    "h1m": {
+     "date": "2022-03-28",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -3.2608,
+     "yield_change_bp": 187.6667,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.284,
+       "dy_bp": 178.0
+      },
+      "PS0424": {
+       "tr_pct": -3.292,
+       "dy_bp": 192.0
+      },
+      "PS1024": {
+       "tr_pct": -4.206,
+       "dy_bp": 193.0
+      }
+     },
+     "excess_return_pct": -3.4436,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-30",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": -3.4124,
+     "yield_change_bp": 254.3333,
+     "detail": {
+      "DS1023": {
+       "tr_pct": -2.402,
+       "dy_bp": 261.0
+      },
+      "PS0424": {
+       "tr_pct": -3.442,
+       "dy_bp": 256.0
+      },
+      "PS1024": {
+       "tr_pct": -4.394,
+       "dy_bp": 246.0
+      }
+     },
+     "excess_return_pct": -3.9921,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "RV switch: sell WS0429, buy WS0428",
+    "status": "go",
+    "type": "rv_switch",
+    "instruments": [
+     "WS0429",
+     "WS0428"
+    ],
+    "h1m": {
+     "date": "2022-03-28",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -0.025,
+     "spread_change_bp": 8.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -8.406,
+       "dy_bp": 166.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -8.431,
+       "dy_bp": 174.00000000000003
+      }
+     },
+     "excess_return_pct": -0.025,
+     "verdict": "flat"
+    },
+    "h3m": {
+     "date": "2022-05-30",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": 0.1679,
+     "spread_change_bp": 9.0,
+     "detail": {
+      "WS0429": {
+       "side": "sell",
+       "tr_pct": -11.945,
+       "dy_bp": 259.0
+      },
+      "WS0428": {
+       "side": "buy",
+       "tr_pct": -11.777,
+       "dy_bp": 268.00000000000006
+      }
+     },
+     "excess_return_pct": 0.1679,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "Asset-swap long in the widest long bond (DS1029, ASW +6bp)",
+    "status": "wait",
+    "type": "asw_long",
+    "instruments": [
+     "DS1029"
+    ],
+    "h1m": {
+     "date": "2022-03-28",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-30",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "note": "no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   },
+   {
+    "idea": "No-duration spread: WZ1126",
+    "status": "go",
+    "type": "floater",
+    "instruments": [
+     "WZ1126"
+    ],
+    "h1m": {
+     "date": "2022-03-28",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": -0.8499,
+     "price_change": -1.0,
+     "excess_return_pct": -1.0327,
+     "verdict": "failed"
+    },
+    "h3m": {
+     "date": "2022-05-30",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": -0.254,
+     "price_change": -0.76,
+     "excess_return_pct": -0.8337,
+     "verdict": "failed"
+    }
+   },
+   {
+    "idea": "Linker vs nominal: IZ0823",
+    "status": "wait",
+    "type": "linker",
+    "instruments": [
+     "IZ0823",
+     "DS1023"
+    ],
+    "h1m": {
+     "date": "2022-03-28",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "total_return_pct": 0.336,
+     "nominal_return_pct": -2.284,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -0.395,
+      "indexation_pct": 0.731
+     },
+     "excess_return_pct": 2.62,
+     "verdict": "worked"
+    },
+    "h3m": {
+     "date": "2022-05-30",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "total_return_pct": 1.1501,
+     "nominal_return_pct": -2.4016,
+     "cpi_used": 9.2,
+     "yield_change_bp": null,
+     "detail": {
+      "real_return_pct": -1.169,
+      "indexation_pct": 2.319
+     },
+     "excess_return_pct": 3.5518,
+     "verdict": "worked"
+    }
+   },
+   {
+    "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+    "status": "go",
+    "type": "hedged_bund",
+    "instruments": [
+     "DE 1Y (hedged into PLN)",
+     "PL 1Y"
+    ],
+    "h1m": {
+     "date": "2022-03-28",
+     "days": 29,
+     "repo_pct": 0.1827,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    },
+    "h3m": {
+     "date": "2022-05-30",
+     "days": 92,
+     "repo_pct": 0.5797,
+     "note": "no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)",
+     "excess_return_pct": null,
+     "verdict": null
+    }
+   }
+  ]
+ },
+ "summary": {
+  "by_idea_type": {
+   "carry": {
+    "n": 20,
+    "h1m": {
+     "worked": 0,
+     "failed": 20,
+     "flat": 0,
+     "n/a": 0,
+     "avg_excess_pct": -2.5633
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 20,
+     "flat": 0,
+     "n/a": 0,
+     "avg_excess_pct": -4.658
+    },
+    "statuses": {
+     "go": 20
+    }
+   },
+   "rv_switch": {
+    "n": 20,
+    "h1m": {
+     "worked": 10,
+     "failed": 1,
+     "flat": 9,
+     "n/a": 0,
+     "avg_excess_pct": 0.1121
+    },
+    "h3m": {
+     "worked": 3,
+     "failed": 14,
+     "flat": 3,
+     "n/a": 0,
+     "avg_excess_pct": -0.1878
+    },
+    "statuses": {
+     "go": 20
+    }
+   },
+   "asw_long": {
+    "n": 20,
+    "h1m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "statuses": {
+     "wait": 20
+    }
+   },
+   "floater": {
+    "n": 20,
+    "h1m": {
+     "worked": 0,
+     "failed": 20,
+     "flat": 0,
+     "n/a": 0,
+     "avg_excess_pct": -1.9302
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 20,
+     "flat": 0,
+     "n/a": 0,
+     "avg_excess_pct": -2.6219
+    },
+    "statuses": {
+     "go": 20
+    }
+   },
+   "linker": {
+    "n": 20,
+    "h1m": {
+     "worked": 19,
+     "failed": 0,
+     "flat": 1,
+     "n/a": 0,
+     "avg_excess_pct": 1.7867
+    },
+    "h3m": {
+     "worked": 20,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 0,
+     "avg_excess_pct": 4.0598
+    },
+    "statuses": {
+     "wait": 20
+    }
+   },
+   "hedged_bund": {
+    "n": 20,
+    "h1m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "h3m": {
+     "worked": 0,
+     "failed": 0,
+     "flat": 0,
+     "n/a": 20,
+     "avg_excess_pct": null
+    },
+    "statuses": {
+     "avoid": 4,
+     "go": 16
+    }
+   }
+  },
+  "notes": [
+   "20 reports scored; excess returns in % of the dirty price; 'avoid' ideas are scored with the sign reversed in avg_excess_pct.",
+   "Hindsight file: uses data published after each report date; never shown inside a report.",
+   "n/a cases: no PLN IRS at the horizon (no snapshot with that cut-off and no --irs file)",
+   "n/a cases: no core.json at the horizon (needs the snapshot whose cut-off is the horizon date)"
+  ]
+ }
+}

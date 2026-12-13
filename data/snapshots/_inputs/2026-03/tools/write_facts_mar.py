@@ -71,7 +71,9 @@ for R in DAYS:
             V += ["Glapiński (5 Mar): if things calm within about two months, one more cut is back on the table; no forward guidance."]
         if ge(R, '09'):
             V += ["Wnorowski (6 Mar): no further cuts while the war lasts; Kotecki: room 'much smaller'." if R < '2026-03-12' else
+                  "Kotecki (11 Mar): the March cut was probably the last this year." if R < '2026-03-13' else
                   "Kotecki (11-12 Mar): the March cut was probably the last this year; Janczyk: wait-and-see for months." if R < '2026-03-20' else
+                  "Dąbrowski (19 Mar): the MPC waits for the war to end." if R < '2026-03-24' else
                   "Dąbrowski (19 Mar): the MPC waits for the war to end; Kotecki (23 Mar): wait-and-see, neither cuts nor hikes." if R < '2026-03-27' else
                   "Dąbrowski (26 Mar): the MPC leans to holding rather than hiking; Tyrowicz (24 Mar) sees 4.75% as appropriate."]
         if ge(R, '17'):
@@ -95,7 +97,7 @@ for R in DAYS:
               + ("; budget deficit after February PLN 48.5bn (17.8% of the limit)" if ge(R, '17') else "") + ("; fuel package from 27 Mar (VAT 8%, minimum excise, price caps)" if ge(R, '27') else "") + ".")
     fin = "~38% (25 Feb)" if R < '2026-03-26' else "~41% (25 Mar)"
     adj = ("; MoF cancelled the 11 Mar switch" if ge(R, '10') else "") + ("; turned the 18 Mar sale into a switch" if ge(R, '17') else "") + ("; cut the 25 Mar offer to PLN 3-8bn" if ge(R, '24') else "")
-    frisk = (f"2026 needs {fin} financed{adj}; budget accounts ~PLN 171.6bn at end-February. "
+    frisk = (f"2026 needs {fin} financed{adj}; budget accounts {'~PLN 171.6bn at end-February' if ge(R, '09') else '~PLN 170bn at end-February (Drop, 27 Feb estimate)'}. "
              + ("Moody's reviews Poland on 20 Mar (A2, negative)." if R < '2026-03-23' else "Moody's took no action (20 Mar); " + ("S&P reviews on 8 May." if ge(R, '24') else "")))
     base = (("The NBP cut to 3.75% on 4 Mar after holding at 4.00% in January and February" if cut else "The NBP held at 4.00% in January and February")
             + ("; February CPI 2.1% y/y on new weights" if ge(R, '16') else "; January flash CPI 2.2%") + "; 2025 GDP 3.6%, Q4 4.0%. Ratings: Fitch A- negative (affirmed 27 Feb), Moody's A2 negative"
