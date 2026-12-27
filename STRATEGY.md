@@ -452,6 +452,31 @@ In-sample study (needs the history inputs and panel above):
 python src/strategy_insample.py                   # -> data/strategy/history/insample.json + insample_tables.md (~20 s)
 ```
 
+**Live run and the daily strategy desk (from 14 Dec 2026).**
+
+The adopted mix (Portfolio B: S1 + S5b + S6 at 0.5 dur-yr, hybrid funding, bid/ask 0.06, switches at one spread) runs
+live after every BondSpot close. The result is the "What to do now" card at the top of the dashboard: the trades for
+the coming closes with tickets, the reasons, the market background, the book and the record. The "Strategy document"
+button on the dashboard opens `REPORT.md` rendered at `/polishfi/strategy/`.
+
+```bash
+python src/strategy_live.py            # fetch new fixings, extend the history panel, run, -> data/strategy/live/today.json
+python src/build_strategy_desk.py --page <dashboard.html> --out dist/polishfi/index.html   # card + button (idempotent)
+python src/build_strategy_doc.py       # REPORT.md -> dist/polishfi/strategy/index.html
+python src/publish_strategy_desk.py    # download the live dashboard, insert the card, upload both pages, check live
+```
+
+Hand-kept inputs, all in `data/strategy/live/`:
+- `events.json`: every MoF sale or switch auction (S6 needs the date three sessions ahead), NBP decisions, the next MPC
+  meeting, new TBSP communiqués and statics for any new fixed-rate line. Give each row a source.
+- `notes.json`: the day's market background (news, supply, MPC), with sources. The card shows it only when it is dated
+  for the same close or later.
+
+`publish_strategy_desk.py` reads its targets from `PFI_S3_BUCKET`, `PFI_S3_PREFIX`, `PFI_CF_DIST` and `PFI_SITE`. They
+are not stored in this repository. A weekday scheduled task runs all of this after the close and commits the outputs.
+The live run adds the 9 Dec 2026 sale, which the report's inputs (to 25 Nov) did not have. That moves the 2021–2026
+total by +0.9bp, to +646bp at 0.06.
+
 To extend: add NBP decisions to `NBP` / `NBP_HIKES` in `strategy_backtest.py`, new GPW Benchmark communiqués to
 `data/index_portfolios.json`, and new MoF operations to `data/market/mof_operations_2026.json`.
 

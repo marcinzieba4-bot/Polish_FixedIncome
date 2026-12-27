@@ -53,7 +53,7 @@ def _pl_holidays(y0=2020, y1=2027):
     return out
 
 
-HOL = _pl_holidays()
+HOL = _pl_holidays(2020, 2030)
 
 
 def add_bdays(d: dt.date, n: int) -> dt.date:

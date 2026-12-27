@@ -511,6 +511,11 @@ def run(hs=1.0, start=IS0, end=OOS1, sleeves=CORE_SLEEVES, rv_kw=None, pn=None):
         rec["pos"] = {s: {t: round(v, 5) for t, v in pos[s].items()} for s in pos}
         rec["net"] = net
         rows.append(rec)
+    if rows:  # targets decided at the last close, traded at the next one (the live brief reads these)
+        rows[-1]["pending"] = {s: {t: v for t, v in pending[s].items()} for s in sleeves if s in LAGGED}
+        rows[-1]["live"] = dict(rv_state=dict(funcs["rv"].state) if "rv" in sleeves else {},
+                                pol_dur=dict(on=funcs["pol_dur"].on, pnl=funcs["pol_dur"].pnl, locked=funcs["pol_dur"].locked)
+                                if "pol_dur" in sleeves else {})
     # net-level costs (offsetting sleeve trades are not charged twice)
     prev = {}
     for r in rows:

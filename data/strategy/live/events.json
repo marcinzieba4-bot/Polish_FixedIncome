@@ -1,0 +1,60 @@
+{
+ "_note": "Hand-kept inputs for the live strategy run (src/strategy_live.py). Add every MoF sale/switch auction as soon as its date is published (S6 needs it 3 sessions ahead): kind = sale | switch | tbc; set kind to cancelled if the MoF cancels one. Add every NBP decision (nbp: [first close at the new level, rate]), the next MPC meeting, each new TBSP communique file (portfolios) and the static data of any new fixed-rate line (statics: {ticker: {isin, coupon, maturity}}). Keep a source for each row.",
+ "auctions": [
+  {
+   "date": "2026-12-09",
+   "kind": "sale",
+   "lines": [
+    "OK0129",
+    "PS1031",
+    "NZ0332",
+    "DS1034",
+    "DS0436",
+    "WS0437"
+   ],
+   "sold_mln": 12028.8,
+   "demand_mln": 23466.8,
+   "src": "PAP Biznes / strefainwestorow.pl, 9 Dec 2026 (MF: 12,028.8m sold, demand 23,466.8m)"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "switch",
+   "lines": [
+    "NZ0928",
+    "OK0129",
+    "PS1031",
+    "NZ0332",
+    "DS1033",
+    "DS0436"
+   ],
+   "buyback": [
+    "OK0127",
+    "PS0527",
+    "DS0727",
+    "WZ1127"
+   ],
+   "sold_mln": 26696.0,
+   "bought_back_mln": 25413.8,
+   "src": "strefainwestorow.pl, 16 Dec 2026 (MF communique)"
+  },
+  {
+   "date": "2027-01-07",
+   "kind": "tbc",
+   "lines": [],
+   "src": "MoF 2027 auction calendar: first T-bond auction 7 Jan 2027 (press, Dec 2026); type and series in the January supply plan"
+  }
+ ],
+ "nbp": [
+  [
+   "2026-03-05",
+   3.75
+  ]
+ ],
+ "nbp_note": "MPC held at 3.75% on 4 Nov and 2 Dec 2026 (no change since 5 Mar 2026).",
+ "mpc_next": "2027-01-13",
+ "mpc_next_note": "12–13 Jan 2027",
+ "portfolios": [
+  "data/snapshots/_inputs/2026-11/index_portfolios_2026-11-30.json"
+ ],
+ "statics": {}
+}

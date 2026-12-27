@@ -469,6 +469,8 @@ Tested on 2021–2026 (INSAMPLE.md). Each fails after costs, or works only in 20
 
 ## 8. What to do now
 
+The live version of this section is rebuilt after every BondSpot close at the top of the dashboard ("What to do now"), from `src/strategy_live.py`. The list below is the 13 Dec 2026 view.
+
 1. **Choose the risk level.**
    - Portfolio B if the fund accepts about 62bp of TE and a −126bp fortnight.
    - Otherwise Portfolio A: 35bp TE, −65bp worst drawdown.
