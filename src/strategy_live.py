@@ -10,7 +10,11 @@ Steps (idempotent, safe to run every session):
      S5b as frozen), bid/ask 0.06 in price, switches at one spread. Auctions announced for later dates are put on the
      calendar, so S6's pre-auction underweight is known three sessions ahead;
   5. write data/strategy/live/today.json: the book from the last close, the trades for the next close with the reason for
-     each, the S6 calendar for the coming weeks, S1 flags, the S5b policy gap, the live record and the market context.
+     each, the S6 calendar for the coming weeks, S1 flags, the S5b policy gap, the live record and the market context;
+  6. book the trades of every new close in data/strategy/live/blotter.json (append-only): trade = the engine's target at
+     that close minus the booked position, executed at the BondSpot fixing, charged the model spread; the booked book is
+     marked to market every session. Past entries are never rewritten, so a late input change shows up as a correcting
+     trade on the next close, not as revised history.
 
 Usage: python src/strategy_live.py [--no-fetch] [--size 0.5] [--tick 3]
 REPORT.md explains the sleeves; STRATEGY.md section 3 has the full rules.
@@ -181,6 +185,7 @@ def live(size=0.5, tick=3.0, ev=None):
         pn.auc_days = sorted(set(pn.auc_days) | {a for a in upcoming if a in pn.i})
         rows, _ = sb.run(start="2021-01-04", end=last, sleeves=sb.ADOPTED_SLEEVES, pn=pn)
         out = brief(pn, rows, last, fut, upcoming, ev, size, tick)
+        out["blotter"] = blotter_brief(book(pn, rows, ev, tick), pn, last)
     finally:
         sb.PAR.clear()
         sb.PAR.update(keep)
@@ -344,6 +349,128 @@ def _compound(rs):
     return v - 1
 
 
+
+BLOTTER = LIVE / "blotter.json"
+SLEEVE = {"auc10": "S6 auction cycle", "rv": "S1 rich/cheap", "pol_dur": "S5b policy duration", "lo_fix": "long-only repair"}
+
+
+def _fmt_d(d):
+    x = dt.date.fromisoformat(d)
+    return f"{x.day} {x:%b %Y}"
+
+
+def _reason(pn, s, d, dprev, kinds):
+    """one line on why sleeve s traded at close d."""
+    if s == "auc10":
+        a, b = s6_size_at(pn, dprev), s6_size_at(pn, d)
+        near = [x for x in pn.auc_days if -sb.PAR["auc10_pre"] <= pn.i[d] - pn.i[x] <= sb.PAR["auc10_post"]]
+        lab = ", ".join(f"{_fmt_d(x)} {kinds.get(x) or 'auction'}" for x in near) or "no auction in the window"
+        if abs(a - b) < 1e-9:
+            return f"S6 {b:+.2f} dur-yr held; basket re-weighted ({lab})"
+        if b < 0:
+            return f"S6 {a:+.2f} -> {b:+.2f} dur-yr: underweight the 10Y into the {lab}"
+        if b > 0:
+            return f"S6 {a:+.2f} -> {b:+.2f} dur-yr: overweight the 10Y (2Y-funded) after the {lab}"
+        return f"S6 {a:+.2f} -> 0 dur-yr: cycle closed ({lab})"
+    if s == "rv":
+        return "S1 rich/cheap: bonds more than 4bp off the fitted curve enter (buy cheap, sell rich within the bucket); they exit when back inside"
+    if s == "pol_dur":
+        return "S5b policy duration: switched by the gap between the 1y1y swap and the NBP rate"
+    return "long-only repair: keeps every bond at or above 10% of its TBSP weight"
+
+
+def book(pn, rows, ev, tick):
+    """append the trades of every close after the last booked one; returns the blotter."""
+    kinds = {e["date"]: e.get("kind") for e in _j(INPUTS)["auction_events"]}
+    kinds.update({a["date"]: a.get("kind") for a in ev.get("auctions", [])})
+    D = [r["d"] for r in rows]
+    by = {r["d"]: r for r in rows}
+    clean = lambda P: {s: {t: v for t, v in P.get(s, {}).items() if abs(v) > 1e-6} for s in SLEEVE}
+    if BLOTTER.exists():
+        B = _j(BLOTTER)
+    else:  # opening book: the engine's positions at the last close before the live start
+        d0 = D[[i for i, d in enumerate(D) if d >= LIVE_START][0] - 1]
+        B = dict(_note=("Append-only trade blotter of the live strategy (src/strategy_live.py). trades: one row per bond and sleeve "
+                        "at a close, side BUY/SELL of active duration (dur_yr), mv_pct = market value in % of NAV, nominal_pln_m = "
+                        "face value per PLN 100m of NAV, clean/ytm = BondSpot fixing of that close, cost_ticks = model spread per "
+                        "side (0.01 of price each). daily: P&L of the booked book per sleeve (bp of NAV, carry and repo included) "
+                        "and the trading cost charged at that close (switch packages pay one spread)."),
+                 start=LIVE_START, opened=d0, last=d0, positions=clean(by[d0]["pos"]), trades=[], daily=[])
+        for s, P in B["positions"].items():
+            for t, x in sorted(P.items()):
+                v = pn.px[d0][t]
+                B["trades"].append(dict(d=d0, sleeve=s, ticker=t, side="BUY" if x > 0 else "SELL", dur_yr=round(x, 4),
+                                        mv_pct=round(x / v[2] * 100, 3), nominal_pln_m=round(x / v[2] * 1e2 / v[3] * 100, 3),
+                                        clean=round(v[0], 3), ytm=round(v[1], 3), cost_ticks=0.0,
+                                        reason=f"opening position (book at the {_fmt_d(d0)} close, before the live start)"))
+    pos = B["positions"]
+    for d in [x for x in D if x > B["last"]]:
+        k = pn.i[d]
+        dprev = pn.D[k - 1]
+        dtau = (dt.date.fromisoformat(d) - dt.date.fromisoformat(dprev)).days / 365.0
+        pnl = {}
+        for s, P in pos.items():
+            v = 0.0
+            for t, x in P.items():
+                if t not in pn.px[dprev]:
+                    continue
+                tr = pn.px[d][t][4] if t in pn.px[d] and pn.px[d][t][4] is not None else 0.0
+                v += x / pn.px[dprev][t][2] * (tr - pn.repo[dprev] / 100 * dtau)
+            pnl[s] = round(v * 1e4, 3)
+        tgt, cost = clean(by[d]["pos"]), {}
+        for s in SLEEVE:
+            old, new = pos.get(s, {}), tgt[s]
+            cost[s] = round(sb.trade_cost(pn, d, new, old), 3)
+            for t in sorted(set(old) | set(new)):
+                dx = new.get(t, 0.0) - old.get(t, 0.0)
+                if abs(dx) < 1e-4 or t not in pn.px[d]:
+                    continue
+                v = pn.px[d][t]
+                B["trades"].append(dict(d=d, sleeve=s, ticker=t, side="BUY" if dx > 0 else "SELL", dur_yr=round(dx, 4),
+                                        mv_pct=round(dx / v[2] * 100, 3), nominal_pln_m=round(dx / v[2] * 1e2 / v[3] * 100, 3),
+                                        clean=round(v[0], 3), ytm=round(v[1], 3), cost_ticks=tick,
+                                        reason=_reason(pn, s, d, dprev, kinds)))
+        pos = tgt
+        B["daily"].append(dict(d=d, pnl=pnl, cost=cost, net_bp=round(sum(pnl.values()) - sum(cost.values()), 3)))
+        B["last"] = d
+    B["positions"] = pos
+    BLOTTER.write_text(json.dumps(B, indent=1))
+    return B
+
+
+def blotter_brief(B, pn, last, min_mv=0.05):
+    """what the card shows: the net execution of each recent close (all sleeves summed per bond, as one would deal it;
+    re-weights below min_mv % of NAV per bond are booked but not listed), the open book by sleeve, P&L since the start."""
+    T = [x for x in B["trades"] if x["d"] > B["opened"]]
+    closes = {}
+    for x in T:
+        c = closes.setdefault(x["d"], {"legs": {}, "why": {}})
+        g = c["legs"].setdefault(x["ticker"], dict(ticker=x["ticker"], dur_yr=0.0, mv_pct=0.0, nominal_pln_m=0.0, clean=x["clean"], ytm=x["ytm"], by={}))
+        g["dur_yr"] += x["dur_yr"]; g["mv_pct"] += x["mv_pct"]; g["nominal_pln_m"] += x["nominal_pln_m"]
+        g["by"][x["sleeve"]] = round(g["by"].get(x["sleeve"], 0.0) + x["mv_pct"], 3)
+        if abs(x["mv_pct"]) >= min_mv:
+            c["why"].setdefault(x["sleeve"], x["reason"])
+    recent = []
+    for d in sorted(closes, reverse=True):
+        legs = [dict(g, side="BUY" if g["mv_pct"] > 0 else "SELL", dur_yr=round(g["dur_yr"], 4), mv_pct=round(g["mv_pct"], 2),
+                     nominal_pln_m=round(g["nominal_pln_m"], 2)) for g in closes[d]["legs"].values() if abs(g["mv_pct"]) >= min_mv]
+        if not legs:
+            continue
+        legs.sort(key=lambda g: -abs(g["mv_pct"]))
+        recent.append(dict(d=d, legs=legs, why=[dict(sleeve=s, name=SLEEVE[s], reason=r) for s, r in closes[d]["why"].items()],
+                           buy_pct=round(sum(g["mv_pct"] for g in legs if g["mv_pct"] > 0), 2),
+                           sell_pct=round(-sum(g["mv_pct"] for g in legs if g["mv_pct"] < 0), 2)))
+    open_ = {}
+    for s, P in B["positions"].items():
+        if P:
+            open_[s] = dict(name=SLEEVE[s], dur_yr=round(sum(P.values()), 3), lines=len(P),
+                            gross_mv_pct=round(sum(abs(x) / pn.px[last][t][2] for t, x in P.items() if t in pn.px[last]) * 100, 2))
+    pnl = {s: round(sum(r["pnl"].get(s, 0.0) - r["cost"].get(s, 0.0) for r in B["daily"]), 1) for s in SLEEVE}
+    return dict(start=B["start"], opened=B["opened"], last=B["last"], n_trades=len(T), min_mv=min_mv, recent=recent[:8], open=open_,
+                pnl_bp={k: v for k, v in pnl.items() if abs(v) >= 0.05}, net_bp=round(sum(r["net_bp"] for r in B["daily"]), 1),
+                cost_bp=round(sum(sum(r["cost"].values()) for r in B["daily"]), 1))
+
+
 def main():
     args = sys.argv[1:]
     size = float(args[args.index("--size") + 1]) if "--size" in args else 0.5
@@ -361,6 +488,9 @@ def main():
     print("S1 flags", [(f["ticker"], f["side"], f["signal_bp"]) for f in out["s1"]["flags"]])
     print("S5b", out["s5b"])
     print("live record", {k: v for k, v in out["record"].items() if k != "cum"})
+    bl = out["blotter"]
+    print(f"blotter: {bl['n_trades']} trades since {bl['start']}, booked to {bl['last']}, net {bl['net_bp']:+.1f}bp (cost {bl['cost_bp']:.1f}bp)",
+          "| last executions:", [(r["d"], len(r["legs"]), r["buy_pct"], r["sell_pct"]) for r in bl["recent"][:4]])
 
 
 if __name__ == "__main__":

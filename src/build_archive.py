@@ -1,7 +1,8 @@
 """Archive of the point-in-time daily reports + navigation links.
 
 Usage: python src/build_archive.py [--year YYYY]
-  - reads every data/snapshots/YYYY-MM-DD/ that has dist/index.html (built by build_report.py, build_retrospective.py
+  - reads every data/snapshots/YYYY-MM-DD/ that has dist/index.html, and for reports not built in this checkout their row
+    in data/snapshots/_archive_rows.json (refreshed on every full build) (built by build_report.py, build_retrospective.py
     or, for July-December 2022, the replay tool in data/snapshots/_inputs/2022-H2/tools)
   - writes dist/archive/index.html: one section per series year (newest first: 2026 back to 2021), each with its month
     navigation, two charts and one row per report (key numbers + link)
@@ -20,6 +21,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SNAP = ROOT / "data" / "snapshots"
 OUT = ROOT / "dist" / "archive" / "index.html"
+CACHE = SNAP / "_archive_rows.json"  # committed: one archive row per report (see main)
 BASE = "/polishfi"
 E = html.escape
 NAV_RE = re.compile(r"\n?<!--pfi-nav-->.*?<!--/pfi-nav-->\n?", re.S)
@@ -340,9 +342,16 @@ def main():
     dirs = sorted(d for d in SNAP.iterdir()
                   if re.fullmatch(r"\d{4}-\d\d-\d\d", d.name) and (d / "dist" / "index.html").exists()
                   and (args.year is None or d.name[:4] == str(args.year)))
-    if not dirs:
+    # rows of reports not built in this checkout (dist/ is not tracked) come from the committed cache, so a fresh clone
+    # rebuilds the whole archive after building only its new reports; the cache is refreshed from every local build
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    local = {d.name: extract(d) for d in dirs}
+    if args.year is None and local:
+        cache.update(local)
+        CACHE.write_text(json.dumps(dict(sorted(cache.items())), separators=(",", ":")) + "\n")
+    rows = [local.get(k) or cache[k] for k in sorted(set(local) | {k for k in cache if args.year is None or k[:4] == str(args.year)})]
+    if not rows:
         parser.error("No built reports match the requested archive")
-    rows = [extract(d) for d in dirs]
     groups = {}
     for x in rows:
         groups.setdefault(x["report"][:4], []).append(x)
@@ -362,6 +371,8 @@ def main():
     for run in runs:
         newest = run is runs[-1] and "slope" not in groups[run[-1][:4]][-1]
         for i, n in enumerate(run):
+            if n not in local:  # not built here: its deployed page keeps its links (rebuild it to refresh them)
+                continue
             inject(SNAP / n / "dist" / "index.html", nav_html(run[i - 1] if i else None, run[i + 1] if i + 1 < len(run) else None, n[:4], newest,
                                                               anchor=n[:4] != latest_year),
                    '<div class="wrap" id="app">')

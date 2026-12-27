@@ -21,6 +21,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIVE = ROOT / "data/strategy/live"
 DOC_URL = "/polishfi/strategy/"
+BLOTTER_URL = "https://github.com/marcinzieba4-bot/Polish_FixedIncome/blob/claude/cool-brown-kfpw8g/data/strategy/live/blotter.json"
 
 CSS = """
 .sd .sd-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:18px;align-items:start}
@@ -30,6 +31,7 @@ CSS = """
 .sd ol.sd-act>li::before{counter-increment:a;content:counter(a);position:absolute;left:12px;top:10px;width:22px;height:22px;
  border-radius:50%;background:var(--ink);color:var(--surface);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .sd .sd-when{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.sd tr.sd-why-row td{color:var(--ink-2);border-bottom:1px solid var(--line)}
 .sd .sd-tk{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-2);margin-top:4px}
 .sd .sd-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sd .sd-kpi{background:var(--surface-2);border-radius:6px;padding:9px 11px}
@@ -243,6 +245,36 @@ def book_table(t):
             f'<p class="small">Active = vs the TBSP holding. Long-only: no bond goes below 10% of its benchmark weight.</p></details>')
 
 
+
+def blotter_html(t):
+    """the trade blotter: net executions of the recent closes, the P&L of the booked book, the open book by sleeve."""
+    b = t.get("blotter")
+    if not b:
+        return ""
+    names = {"auc10": "S6", "rv": "S1", "pol_dur": "S5b", "lo_fix": "repair"}
+    pn = " &middot; ".join(f"{names.get(k, k)} {bp(v)}" for k, v in b["pnl_bp"].items())
+    rows = []
+    for r in b["recent"]:
+        why = "; ".join(esc(w["reason"]) for w in r["why"] if w["sleeve"] != "lo_fix") or "re-weights"
+        for i, g in enumerate(r["legs"]):
+            by = ", ".join(f"{names.get(k, k)} {v:+.2f}" for k, v in g["by"].items() if abs(v) >= 0.005)
+            rows.append(f'<tr><td class="l">{day(r["d"]) if i == 0 else ""}</td><td class="l">{esc(g["ticker"])}</td>'
+                        f'<td class="l">{g["side"]}</td><td>{g["mv_pct"]:+.2f}%</td><td>{g["nominal_pln_m"]:+.2f}</td>'
+                        f'<td>{g["clean"]:.2f}</td><td>{g["ytm"]:.3f}%</td><td class="l small">{esc(by)}</td></tr>')
+        rows.append(f'<tr class="sd-why-row"><td></td><td class="l small" colspan="7">{why}</td></tr>')
+    op = "; ".join(f'{esc(o["name"])} {o["dur_yr"]:+.2f} dur-yr in {o["lines"]} lines ({o["gross_mv_pct"]:.1f}% of NAV gross)'
+                   for o in b["open"].values()) or "flat"
+    return (f'<h3>Trade blotter: booked since {day(b["start"])}</h3>'
+            f'<p class="small">{b["n_trades"]} bond trades booked at the BondSpot fixing of each close; net P&amp;L of the booked book '
+            f'<b>{bp(b["net_bp"])}</b> of NAV ({pn}), after {b["cost_bp"]:.1f}bp of spread at the model {t["settings"]["ticks_per_side"]:.0f} ticks per side. '
+            f'Open after the {day(b["last"])} close: {op}.</p>'
+            f'<div class="tablewrap"><table class="t"><thead><tr><th class="l">Close</th><th class="l">Bond</th><th class="l">Side</th>'
+            f'<th>% of NAV</th><th>PLN m face per 100m NAV</th><th>Clean</th><th>Yield</th><th class="l">From sleeve, % NAV</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            f'<p class="small">Net execution per bond across sleeves (what one would deal), last {len(b["recent"])} trading closes; re-weights under '
+            f'{b["min_mv"]:.2f}% of NAV per bond are booked but not listed. Every row, sleeve by sleeve, is in the append-only '
+            f'<a href="{BLOTTER_URL}" rel="noopener">blotter file</a>.</p>')
+
 def card(t, notes=None):
     acts = "".join(f'<li>{f"<span class=sd-when>{day(w)} close</span>" if w else ""}{a}'
                    f'{f"<div class=sd-tk>{tk}</div>" if tk else ""}</li>' for w, a, tk in actions(t))
@@ -268,6 +300,7 @@ Updated every session after the fixing. Full rules and the 2021&ndash;2026 recor
 <h3>Record: cumulative active return vs TBSP since 2 Jan 2025, bp of NAV, net of costs</h3>
 {chart(t)}
 <p class="small">Daily. Backtest to 11 Dec 2026 (frozen rules); live from 14 Dec. Hover for the value.</p>
+{blotter_html(t)}
 {book_table(t)}
 <p class="sd-stale">This box is rebuilt after every BondSpot close (last: {esc(t["generated"])}). The sections below it are the
 market desk snapshot from the 9 Nov 2026 close; for the daily point-in-time reports use the archive link at the top.</p>

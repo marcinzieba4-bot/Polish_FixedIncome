@@ -173,12 +173,20 @@ charts) and injects previous / archive / next links into every report and an arc
 invalidation (targets from `PFI_S3_BUCKET`, `PFI_S3_PREFIX`, `PFI_CF_DIST`). After adding new daily reports, run both.
 The archive holds 1,498 reports from 4 Jan 2021 to 23 Dec 2026: 251 in 2021, 251 in 2022, 250 in 2023, 249 in 2024,
 249 in 2025 and 248 in 2026.
-`dist/` is not tracked: in a fresh clone, rebuild the 2023-2025 archive rows with `src/build_retrospective.py --year YYYY`
-(writes `dist/archive_row.json` next to each report) and the other reports with their month's `run_chain.py`, or copy
-the deployed pages into `data/snapshots/<date>/dist/index.html`, before `build_archive.py`; otherwise the archive lists
-only the reports built locally. Publish with `publish_site.py --no-dashboard` to keep the strategy card on the live
-dashboard (`--month=YYYY-MM` limits the upload to one month's reports).
+`dist/` is not tracked. `build_archive.py` takes the row of every report not built in the checkout from the committed
+`data/snapshots/_archive_rows.json` (refreshed on each full build), so a fresh clone rebuilds the complete archive after
+building only its new reports; nav links are injected only into the pages built locally. Publish with
+`publish_site.py --no-dashboard` to keep the strategy card on the live dashboard (`--month=YYYY-MM` or `--dates=D1,D2`
+limit the upload to those reports).
 Previous / next links run as one chain through all of them; a gap of more than 10 days between reports would end it.
+
+Daily continuation (from 28 Dec 2026). `python src/pit_day.py prep R` fetches the raw market inputs for one report date and
+writes its day spec (copied from the previous report's spec, with a `_refresh` list of the keys to re-read) and a TODO;
+after the research, `python src/pit_day.py build R` checks that every listed key was refreshed, builds the snapshot and
+report, rebuilds the previous report's page and the archive (rows of reports not built locally come from the committed
+`data/snapshots/_archive_rows.json`), publishes the two reports and the archive with `--no-dashboard` and checks them
+live. The steps, sources and rules are in `data/snapshots/_inputs/DAILY_RUNBOOK.md`; the weekday morning scheduled task
+follows it.
 
 ### 2023–2025 series and look-ahead checks
 
@@ -259,7 +267,18 @@ Hand-kept inputs, all in `data/strategy/live/`:
 - `notes.json`: the day's market background (news, supply, MPC), with sources. The card shows it only when it is dated
   for the same close or later.
 
+Trade blotter (`data/strategy/live/blotter.json`, append-only, from 14 Dec 2026). Each run books the trades of every new
+close: trade = the engine's target position at that close minus the booked position, per sleeve and bond, executed at
+the BondSpot fixing (clean price and yield recorded) and charged the model spread (3 ticks per side; switch packages pay
+one spread). The opening book is the engine's position at the 11 Dec close. The booked book is marked to market every
+session (carry and repo included), so its P&L matches the live record (−6.8bp booked vs −6.7bp engine to 23 Dec).
+Booked rows are never rewritten: a late input change (say, an auction date added after the fact) shows up as a
+correcting trade at the next close. The card's "Trade blotter" table shows the net execution per bond for the last
+eight closes, i.e. all sleeves summed as one would deal it, with the sleeve split and the reason. Re-weights under
+0.05% of NAV per bond are booked but not listed.
+
 `publish_strategy_desk.py` reads its targets from `PFI_S3_BUCKET`, `PFI_S3_PREFIX`, `PFI_CF_DIST` and `PFI_SITE`. They
-are not stored in this repository. A weekday scheduled task runs all of this after the close and commits the outputs.
+are not stored in this repository. A weekday scheduled task runs all of this each morning (after the Erste daily, see
+below), books the previous close's trades and commits the outputs.
 The live run adds the 9 Dec 2026 sale, which the report's inputs (to 25 Nov) did not have. That moves the 2021–2026
 total by +0.9bp, to +646bp at 0.06.
