@@ -220,10 +220,27 @@ def main(prev, out, spec_path, raw):
     # closing sentence of the hedge method: spec "hedge_note", else carried from the previous snapshot
     m_prev = re.search(r"1Y T-bill -?[\d.]+%\)\. (.+)$", (CI.get("hedge_rates_1y") or {}).get("method", ""), re.S)
     hedge_note = S.get("hedge_note") or (m_prev.group(1) if m_prev else DEFAULT_HEDGE_NOTE)
-    CI["hedge_rates_1y"] = {"PLN": w["1y"], "EUR": eur1y, "USD": ust["1 Yr"],
-                            "method": (f"no market forward points were found, so hedges use covered interest parity on 1Y fixings of {dmy(C)} (WIBOR 1Y {w['1y']:.2f}%, "
-                                       f"EURIBOR 12M {e['12m']:.3f}% ACT/360, 1Y T-bill {ust['1 Yr']:.2f}%). {hedge_note}")}
-    CI["ibor_1y"] = {"PLN": w["1y"], "EUR": eur1y, "CZK": round(S["pribor"]["1y"] * 365 / 360, 3), "HUF": round(S["bubor"]["12m"] * 365 / 360, 3), "USD": ust["1 Yr"]}
+    # a missing 1Y fixing (WIBOR 1Y discontinued from 22 Dec 2026; PRIBOR published with a lag) is replaced by the spec's
+    # labelled fallback (the last fixing published by the build), and the substitution is stated in the notes
+    ib_notes = []
+    w1y = w["1y"]
+    if w1y is None:
+        fbw = S["wibor_1y_fallback"]
+        w1y = fbw["value"]
+        ib_notes.append(fbw["note"])
+    pr1y = S["pribor"]["1y"]
+    if pr1y is None:
+        fbp = S["pribor_fallback"]
+        pr1y = fbp["1y"]
+        ib_notes.append(fbp["note"])
+    CI.pop("ibor_1y_note", None)
+    if ib_notes:
+        CI["ibor_1y_note"] = " ".join(ib_notes)
+    CI["hedge_rates_1y"] = {"PLN": w1y, "EUR": eur1y, "USD": ust["1 Yr"],
+                            "method": (f"no market forward points were found, so hedges use covered interest parity on 1Y fixings of {dmy(C)} (WIBOR 1Y {w1y:.2f}%, "
+                                       f"EURIBOR 12M {e['12m']:.3f}% ACT/360, 1Y T-bill {ust['1 Yr']:.2f}%). "
+                                       + (f"{ib_notes[0]} " if w["1y"] is None else "") + f"{hedge_note}")}
+    CI["ibor_1y"] = {"PLN": w1y, "EUR": eur1y, "CZK": round(pr1y * 365 / 360, 3), "HUF": round(S["bubor"]["12m"] * 365 / 360, 3), "USD": ust["1 Yr"]}
     dump(out / "core_inputs.json", CI)
 
     # 7) quasi inputs: Catalyst closes

@@ -556,7 +556,7 @@ def core_html(K, F, A, B, cutoff):
         sw_html = f"""<h3>Peer government bonds FX-hedged into PLN / EUR (rolling 1Y hedge)</h3>
   <p class="small">No verifiable swap curves for EUR, CZK or HUF were found for the cut-off, so peers are compared with a rolling 1Y FX hedge priced by covered parity on 1Y interbank fixings of {E(dmy(K['asof']))}
   (WIBOR 1Y {f(ib.get('PLN'))}%, EURIBOR 12M {f(ib.get('EUR'))}%, PRIBOR 1Y {f(ib.get('CZK'))}%, BUBOR 12M {f(ib.get('HUF'))}%, 1Y T-bill {f(ib.get('USD'))}%; ACT/360 fixings converted to ACT/365).
-  Hedged yield = local yield + (PLN 1Y − local 1Y). Yields: PAP/Bloomberg, {E(K.get('pap_date') or '')}. A rolling hedge carries the risk that the short-rate gap changes.</p>
+  Hedged yield = local yield + (PLN 1Y − local 1Y). Yields: PAP/Bloomberg, {E(K.get('pap_date') or '')}. A rolling hedge carries the risk that the short-rate gap changes.{(' ' + E((K.get('inputs') or {}).get('ibor_1y_note', ''))) if (K.get('inputs') or {}).get('ibor_1y_note') else ''}</p>
   <div class="tablewrap"><table class="t"><thead><tr><th class="l">Tenor</th><th class="l">Country</th><th class="l">Ccy</th><th>Yield %</th><th>Hedge pickup into PLN %</th><th>Hedged → PLN %</th><th>Hedged → EUR %</th><th>vs POLGB bp</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>"""
     return f"""
 <section class="card" id="core">
