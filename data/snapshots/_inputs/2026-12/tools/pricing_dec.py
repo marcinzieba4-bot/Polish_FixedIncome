@@ -1,0 +1,62 @@
+"""Short central-bank pricing labels for the Dec 2026 reports (from agent_dec_global1/2 fed_pricing_by_R, ecb_pricing, boe_pricing; date = publication).
+Trading Economics was unavailable to both global agents: where no quantified pricing was captured, the label says what the sources state, with the date
+of the latest quantified figure (no numbers are invented)."""
+US = {
+ '01': "a 25bp hike on 9 Dec fully expected (30 Nov)",
+ '02': "27bp for 9 Dec, 79bp by Sep 2027 (LSEG, 1 Dec)",
+ '03': "a December hike a 'foregone conclusion' (Jefferies, 2 Dec)",
+ '04': "all expect +25bp on 9 Dec, ~60% another in Q1 (Reuters poll, 3 Dec)",
+ '07': "94.6% for +25bp after payrolls; OIS ~80bp by July (4 Dec)",
+ '08': "two more hikes priced for H1 2027 beyond December (PKO, 7 Dec)",
+ '09': "~95% for +25bp on 9 Dec (8 Dec)",
+ '10': "+25bp delivered as priced; dots: two more in 2027 (9 Dec)",
+ '11': "~80% for January after CPI, ~50% for March (10 Dec)",
+ '14': "bets on more than two 2027 hikes trimmed (11 Dec)",
+ '15': "no new FedWatch figure; ~80% for January on 10 Dec",
+ '16': "several 2027 hikes feared after core PPI 4.9% (15 Dec)",
+ '17': "82.7% for January, 74.1% a week earlier (16 Dec)",
+ '18': "82.7% for January (16 Dec)",
+ '21': "82.7% for January (16 Dec); Hammack: several more in 2027 (18 Dec)",
+ '22': "almost 85% for January (21 Dec)",
+ '23': "almost 85% for January (21 Dec)",
+}
+EZ = {
+ '01': "a 17 Dec hike, two by June 2027 (LSEG via TE, 26-27 Nov)",
+ '02': "no new quantified pricing (latest: two hikes by June 2027, 27 Nov)",
+ '03': "no new quantified pricing (latest: two hikes by June 2027, 27 Nov)",
+ '04': "no new quantified pricing (latest: two hikes by June 2027, 27 Nov)",
+ '07': "no new quantified pricing (latest: two hikes by June 2027, 27 Nov)",
+ '08': "no new quantified pricing (latest: two hikes by June 2027, 27 Nov)",
+ '09': "Lane: barring surprises a December hike to 2.75% (8 Dec); no quantified pricing",
+ '10': "Lane: a December hike to 2.75% (8 Dec); no quantified pricing",
+ '11': "Lane: a December hike to 2.75% (8 Dec); no quantified pricing",
+ '14': "a 17 Dec hike widely expected (PAP, 11-13 Dec); no quantified pricing",
+ '15': "a hike to 2.75%, one more by mid-2027 priced (PAP, 14 Dec)",
+ '16': "a hike to 2.75%, one more by mid-2027 priced (PAP, 14 Dec)",
+ '17': "a hike to 2.75%, one more by mid-2027 priced (PAP, 14 Dec)",
+ '18': "one more hike by mid-2027 priced before the meeting (PAP, 14 Dec)",
+ '21': "no new quantified pricing (latest: one more by mid-2027, 14 Dec)",
+ '22': "no new quantified pricing (latest: one more by mid-2027, 14 Dec)",
+ '23': "no new quantified pricing (latest: one more by mid-2027, 14 Dec)",
+}
+UK = {
+ '01': "~80% for a December hike (LSEG via TE, 26 Nov)",
+ '02': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '03': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '04': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '07': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '08': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '09': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '10': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '11': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '14': "no new quantified pricing (latest ~80% for December, 26 Nov)",
+ '15': "+25bp to 4.25% expected on 17 Dec (PAP week ahead, 14 Dec)",
+ '16': "a 17 Dec hike still expected (PAP, 14 Dec)",
+ '17': "a 17 Dec hike still expected (PAP, 14 Dec)",
+ '18': "held 5-4 although ~80% was priced for a hike (FT, 17 Dec)",
+ '21': "a February hike possible (BoE, 17 Dec); no new quantified pricing",
+ '22': "a February hike possible (BoE, 17 Dec); no new quantified pricing",
+ '23': "a February hike possible (BoE, 17 Dec); no new quantified pricing",
+}
+# Czech CPI (CZSO): October final carried; November flash 4 Dec 09:00 (R 7 Dec); November final 10 Dec 09:00 (R 11 Dec)
+CZ = {'01': dict(v=2.4, m="Oct"), '07': dict(v=2.4, m="Nov flash"), '11': dict(v=2.4, m="Nov")}

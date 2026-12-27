@@ -1,0 +1,294 @@
+# Global PIT facts 11-22 Dec 2026: working notes
+Windows (Warsaw publication time, CET throughout; US eastern time +6h, so 08:30 ET = 14:30, 14:00 ET = 20:00): R1214 = 11-13 Dec; R1215 = 14 Dec; R1216 = 15 Dec; R1217 = 16 Dec; R1218 = 17 Dec; R1221 = 18-20 Dec; R1222 = 21 Dec; R1223 = 22 Dec. No US, UK or euro-area holiday in the windows. Information cut-off: 22 Dec 23:59 Warsaw. Nothing published later is used.
+Output: facts.json (104 facts, 5 fed_pricing rows, 29 cb_decisions, 18 cpi rows). It is built by build/make_json.py from:
+- build/data.py: facts F and Fed-pricing rows FP. Morning yield tables are generated from dl/tabs.json by build/common.py:table_fact.
+- build/extra.py: fed_pricing_by_R, ecb_pricing, boe_pricing, CB decisions, CPI, digest and glob.
+
+The schema follows the November facts_global_2.json:
+- facts: published / window_report_date / topic / text / src.
+- fed_pricing rows: published / text / src / window_report_date.
+- fed_pricing_by_R, ecb_pricing, boe_pricing: dicts keyed by the 8 R dates. Each value is a short text naming the date of its source.
+- cb_decisions: {bank, date, decision, rate, vote, published, note, src}, sorted by date.
+  - Carried from the November file (notes prefixed "pre-window; ...; carried from the November file", src unchanged, TE URLs included): CBR 23 Oct, RBNZ 28 Oct, ECB 29 Oct, BoJ 30 Oct, Riksbank 4 Nov, Norges 5 Nov, BoE 5 Nov, CNB 5 Nov, NBR 12 Nov, MNB 17 Nov, BI 18 Nov, SARB 19 Nov, PBoC 20 Nov, BoI 23 Nov, BoK 26 Nov.
+  - New pre-window rows, from sources up to 10 Dec:
+    - RBA hold 4.85% (8 Dec)
+    - **Fed +25bp to 4.00-4.25%, 12-0 (9 Dec 20:00; official statement)**
+    - BoC +25bp to 2.75% (9 Dec)
+    - SNB hold 0% (10 Dec; SNB release)
+    - CBRT hold 36% (10 Dec)
+  - In-window:
+    - MNB hold 5.50% (15 Dec)
+    - Riksbank hold 2.00% (16 Dec)
+    - BSP +25bp to 5.75% (17 Dec)
+    - Norges hold 4.50% (17 Dec)
+    - **BoE hold 4.00%, 5-4 (17 Dec)**
+    - **ECB +25bp, DFR 2.75% (17 Dec)**
+    - CNB hold 4.00%, 7-0 (17 Dec)
+    - **BoJ +25bp to 1.50%, 7-2 (18 Dec)**
+    - PBoC LPR hold (21 Dec)
+- cpi: {country, period, value, core, published, note, src}. Pre-window prints are stamped at their original release times.
+  - New rows:
+    - EA: November flash and final
+    - DE: November flash and final (Destatis)
+    - FR: November final HICP
+    - ES: November final (INE)
+    - US: November CPI (Odaily)
+    - UK: November
+    - CZ: November final (CZSO)
+    - HU: November (value from the MNB statement)
+  - Carried from November: FR November flash, IT October final, ES November flash, US PCE October, UK October, JP October, CZ October final, RO October.
+- digest (<= 450 characters, max 439) and glob (<= 60 characters with a leading space, max 53): dicts keyed by R. Each digest starts with its window dates.
+- No `yield_tables` key: the November global_2 template has none. The eight morning tables are "sovereign" facts in November style, ending "Live: UST10 x%, UST2 y%, JGB10 z%.".
+
+Topics:
+- markets 28, geopolitics 18, sovereign 11 (8 tables), US data 10, Fed 8, ECB 7, BoE 7, EZ data 7, other CB 4, MNB 2, CNB 2.
+- No NBR item: no NBR decision was found in the windows.
+- Per window: R1214 15, R1215 11, R1216 12, R1217 12, R1218 17, R1221 17, R1222 11, R1223 9.
+
+Sources:
+- Facts: PAP 77 (including the 8 tables), Odaily 16, official 11 (INE, MNB, Riksbank, Bowman speech, BoE MPS/minutes, ECB decision, ECB statement x2, CNB, BoJ, ECB wage tracker).
+- fed_pricing: PAP 4, Odaily 1.
+- **No Trading Economics source** is used in any new row (see Access).
+
+## Validation (as described in the November notes)
+- **build/make_json.py**: "no warnings". It checks:
+  - every src key resolves to a downloaded PAP article (unique slug prefix in dl/art/idx.tsv) or an Odaily ID in dl/od/idx.tsv;
+  - for PAP, Odaily and table facts, the published time equals the cited item's time, and that item's time falls in the same window;
+  - CB/CPI rows are published by 22 Dec 23:59; "pre-window" rows are published by 10 Dec 23:59; the other rows are inside the windows;
+  - PAP-sourced CB/CPI rows are not stamped later than their source;
+  - topics are in the allowed list;
+  - the dict key sets equal the 8 R dates;
+  - length limits (digest/glob), ASCII only, facts sorted by time;
+  - hindsight-phrase scan (later, turned out, subsequently, eventually, ultimately, proved, went on to, ...): one hit ("eventually", a Bloomberg quote paraphrase) was reworded; no hits remain.
+- **scripts/schema_check.py**, comparing with the November template: **SCHEMA OK**. It covers top-level keys and their order, row key order, value types per field, and published formats.
+  - INFO: the five dicts have 8 keys against 10 in November. This is by design: the brief defines 8 report dates for 11-22 Dec.
+- **build/numcheck.py**: checks every number in a fact against its cited item (PAP text with Polish number formats, Odaily item, or official page/PDF). 416 numbers checked; 4 facts have unmatched numbers, all explained:
+  - Spain: INE says "nine tenths"/"five tenths", and the 4.1% flash is the pre-window 27 Nov print.
+  - US PPI: the fact combines Odaily 547175 (14:30, headline) and 547181 (14:33, core). It is stamped at the later item.
+  - Nasdaq 24,420.18: PAP gives 24.420,175.
+  - BoJ "25bp": the PDF says 0.25 percentage point.
+  - The first pass found 15 such facts. The fixes:
+    - ECB fixings, taken from separate 16:xx articles, were removed from the 18:xx European-close facts (they are listed under Key series).
+    - Rounded oil and TTF changes were restored to PAP's decimals.
+    - A UMich consensus from another item was dropped.
+- **Cross-section check**: every number in the digest, glob and pricing dicts appears in the facts or rows of the same window, apart from rounding and dated pre-window references (FedWatch 75.8% of 10 Dec; 82.7% of 16 Dec cited as "latest").
+  - Two fixes came out of this check:
+    - The gilt level in boe_pricing R1217 was corrected to the 15 Dec close from the table published on 16 Dec.
+    - The Bund level in ecb_pricing R1221 was corrected to PAP's 18 Dec close.
+  - Two facts were added so that the digest's claims have a fact: Deutsche's Wall quote and the Board of Peace statement.
+- Kashkari's 13 Dec AI-bubble remark (Odaily 13 Dec 20:05) was removed from the 14 Dec Kashkari fact (first published in R1214; not policy-relevant).
+- **Date scan**: no date later than its window appears in any text except scheduled or forward items:
+  - stopgap to 19 March
+  - Christmas truce 24-26 Dec
+  - MNB minutes 20 Jan
+  - effective dates 21/23 Dec (BoJ, Riksbank, ECB)
+  - Lagarde's departure 7 Feb 2027
+  - RRF funds due 23 Dec
+  - PCE/GDP due 23 Dec
+  - 30 Dec in the year-end preview
+
+## Big picture (as sourced, no hindsight)
+Going in (sources dated up to 10 Dec):
+- Fed: hiked 25bp to 4.00-4.25% on 9 Dec (12-0), its second hike of 2026. SEP median: two more hikes in 2027 (8 of 18 see three), cuts from 2028. FedWatch was 75.8% for a January hike before the 10 Dec CPI.
+- US November CPI 3.7%, core 2.9% (NSA y/y, as expected; -0.1% m/m).
+- Other central banks: BoC +25bp to 2.75%; SNB, CBRT and RBA on hold.
+- European inflation: EA November flash HICP 3.7%; German November CPI 2.6% (final 10 Dec); Czech 2.4%.
+- Thursday 10 Dec: an AI-led Wall Street rout (S&P -2.91% to 7,046.57, Dow -3.13%).
+- 11 Dec table (10 Dec closes): Bund 3.14%, gilt 5.10%, PL10 6.00%; live UST10 4.87%.
+
+By window:
+- **11-13 Dec**:
+  - Markets: the AI sell-off hit Asia (Kospi -5.36%, Nikkei -3.76%) and Europe (DAX -1.13%), then US stocks steadied (S&P +0.28%). Oil slumped (Brent -6% to $84.6-84.8) on the IEA's demand outlook and Israel's new Eisenkot government. UST10 -5bp to 4.86%, Bund 3.12%, TTF EUR74.4.
+  - Fed: Goolsbee supports hikes; Barkin prefers slow and steady; markets trimmed bets on more than two 2027 hikes.
+  - Data: France HICP final 3.1%; UK October GDP flat.
+  - US politics: the Senate passed the stopgap to 19 March and Trump signed it on Saturday.
+  - Ukraine: Trump says Putin agreed holiday truces; Zelensky backs the US ceasefire proposal.
+  - Weekend: three tankers mined in Hormuz.
+- **14 Dec**:
+  - PAP week ahead: hikes expected from the ECB (to 2.75%), BoE (4.25%, 5-4 or 6-3) and BoJ (1.50%); holds at the CNB, MNB, Norges and Riksbank; one more ECB hike priced by mid-2027.
+  - Fed: Kashkari says inflation is too high.
+  - Rates: UST10 4.86%, Bund 3.10%.
+  - Energy: TTF -6% to EUR70.16; EU storage 57.7% vs 77.7%.
+  - Geopolitics: EU 22nd Russia package; IRGC strike on a US site in Kuwait; Trump's 24-26 Dec truce at the G20.
+  - Stocks: S&P -1.15% (AI, bank cyber worries).
+- **15 Dec**:
+  - US PPI 5.7% (5.9% expected), core 4.9%; Williams: policy may need to tighten further next year.
+  - MNB held 5.50% and sees inflation at the top of its band by mid-2027.
+  - Data: UK unemployment 4.7%; ZEW +24; Spain CPI 4.0%; China retail sales +0.5%.
+  - Markets: global hike worries pushed stocks lower (S&P -1.30%, Nvidia at a 2026 low). UST10 4.88%, Bund 3.11%; Brent -2.4% to $82.77.
+  - Politics and policy people: the EP backed de Cos; Trump-Modi trade deal.
+- **16 Dec**:
+  - UK CPI 3.6% (3.7% expected).
+  - Flash PMIs undershot: EZ manufacturing 52.1, German services 52.3, US composite 51.3.
+  - US data: retail sales flat, IP -0.1%, NAHB 24.
+  - Central banks: Riksbank held 2.00%. Bowman backed the December hike but urged caution before another. FedWatch 82.7% for January; Goldman now sees the last hike in January.
+  - Markets: UST10 4.88%, DXY +0.81% to 106.58; Brent +3.1% to $85.69 on Hormuz incidents. China-US chip cooperation; S&P +1.17%.
+- **17 Dec**:
+  - ECB +25bp to DFR 2.75% (staff HICP 3.1% in 2026-27), meeting-by-meeting, no pre-commitment. Deutsche: the last hike under Lagarde.
+  - BoE held 4.00% 5-4 (MaPS median had a hike), 'a further increase as soon as February is possible'.
+  - Other central banks: CNB 4.00% (7-0), Norges 4.50%, BSP +25bp.
+  - Data: EZ HICP 3.7%, core 2.4%; US claims 181k, Philly Fed 2.3, starts/permits 1.191m.
+  - Leaders confirmed de Cos.
+  - Markets: UST10 +8bp to 4.98%, Bund +9bp to 3.20%; oil up on Iran's tanker strikes; S&P +3.19% on chips.
+- **18-20 Dec**:
+  - BoJ hiked to 1.50% (7-2).
+  - Fed: Williams and Hammack signal more 2027 hikes; Trump is disappointed with Warsh and wants Cook out.
+  - US data: UMich 56.4, 1y expectations 3.5%; Q3 current-account gap $361bn; LEI -0.5%.
+  - Europe: UK retail sales +0.3%; German GfK -31.2; ECB wage tracker 2.7% for 2027.
+  - Geopolitics: Iran hit eight tankers in 24 hours; Brent ~$90. The Senate failed to advance the NDAA.
+  - Markets: S&P +1.46% (week +3%); UST10 4.98%, Bund 3.17%.
+- **21 Dec**:
+  - FedWatch almost 85% for January (PAP year-end preview: over 80%). November PCE (consensus 3.7%, core 3.3%) and Q3 GDP are due 23 Dec.
+  - PBoC LPR unchanged.
+  - Geopolitics: tankers hit at Basra; Houthi drone on Jeddah; UNCTAD says Hormuz traffic is down >90%; Brent $90.30.
+  - Rates and gas: UST10 5.00%, Bund 3.21%; TTF -4.67%.
+  - Czechia to end fuel price caps.
+  - Stocks: S&P +0.66% to 7,349.16, a fourth gain.
+- **22 Dec**:
+  - US Conference Board confidence 92.2 (101.6 expected); UK Q3 GDP revised to 0.6%.
+  - Chips: the House passed chip export controls and S&P cut Nvidia to AA- (Nasdaq -1.08%).
+  - Trump: 100% anthracite tariff.
+  - Geopolitics: tanker attacked off Sohar; Brent +3.1% to $93.42. Board of Peace after meeting Eisenkot: a real chance to disarm Hamas diplomatically.
+  - Markets: UST10 5.02%, Bund 3.23%, EUR/USD 1.0697.
+
+## Access (as of 27 Dec 2026)
+- **strefainwestorow (PAP)**:
+  - Listing pages are saved in dl/list; there are 1,764 node ids in dl/list/all.tsv (scripts/getlist.sh, idx.py).
+  - Articles were selected by slug (scripts/sel.py), fetched (getart.sh), and extracted (ext.py) to dl/txt and dl/art/idx.tsv: 362 articles in total. These are 30 Nov-10 Dec for pre-window rows and context (dl/sel_pre.txt, 43 of 44; the 5-6 Dec weekend digest failed) and 11-22 Dec in-window. The 23 Dec items (27) were fetched only to check timing and are excluded.
+  - Yield tables are parsed by scripts/tab.py into dl/tabs.json: 10, 11, 14-18, 21, 22 and 23 Dec. All eight in-window morning tables were found; the 23 Dec table is excluded.
+  - ECB fixing articles were found for every weekday except 18 Dec (not in the selection).
+- **Odaily newsflash (English)**:
+  - IDs 544501-551433 (8 Dec 20:55 to 27 Dec), 3,638 items in dl/od/idx.tsv (scripts/odget.sh, odslim.py, odidx.py). The idx times are Warsaw times.
+  - The `/en/` path is needed (the root path redirects). Most items are crypto and are filtered by keyword (scripts/odk.py).
+- **Trading Economics**:
+  - Returned HTTP 403 for every request in this run. Per the session's rules this was not worked around: no cookies or browser headers, and no retries of proxy denials.
+  - So no TE data or timing is used. TE URLs appear only in rows carried verbatim from the November file.
+- **Official sources** (dl/off, dl/off2), read:
+  - Fed: statement monetary20261209a; Bowman "Cross Currents..." 16 Dec, 9:00 am ET (Fed speech feed).
+  - MNB press release 15 Dec.
+  - CNB Board decision 17 Dec: page id 1797494400000 = epoch ms of 17 Dec 08:00 UTC.
+  - BoE Monetary Policy Summary and minutes, December 2026.
+  - ECB: decision ecb.mp261217; press-conference statement ecb.is261217; de Cos appointment-process release ecb.pr261214_1; wage tracker ecb.pr261218.
+  - BoJ statement k261218a.pdf, with the PDF creation timestamp.
+  - Riksbank policy-rate table (2.00% from 23 Dec, decision 16 Dec).
+  - SNB press release of 10 Dec.
+  - INE Spain CPI (15 Dec).
+  - Destatis CPI (final 10 Dec, flash 30 Nov).
+  - CZSO CPI (10 Dec).
+- **Official sources, failed or not used**:
+  - bnr.ro returned an error page; rbnz.govt.nz 403 (not retried); insse.ro connection failure.
+  - The KSH request was rejected; the Istat page had no data.
+  - e-Stat Japan CPI: dataset dates only (updated 18 Dec), no value.
+  - Lane slides of 21 Dec: little text and no reliable publication time, so not used.
+  - Cook's 11 Dec speech (financial-stability analysis): downloaded, not used.
+- Scripts: scripts/ (fetch and parse), build/ (common.py, data.py, extra.py, make_json.py, numcheck.py), scripts/schema_check.py.
+
+## Key series (dates = close date; morning tables show the previous close in the EU rows; US/JP rows are live at about 06:40-07:45)
+- **Bund 10Y**:
+  - Table: 3.14 (10 Dec), 3.12 (11), 3.09 (14), 3.11 (15), 3.11 (16), 3.20 (17), 3.18 (18), 3.20 (21).
+  - PAP European close: 3.12 (11), 3.10 (14), 3.11 (15), 3.11 (16), 3.20 (17), 3.17 (18), 3.21 (21), 3.23 (22).
+- **Schatz**: 2.99, 2.97, 2.96, 2.96, 2.91, 3.04, 3.01, 3.02.
+- **Spreads vs Bund (10Y, bp)**:
+  - OAT 131, 129, 132, 130, 136, 134, 134, 137.
+  - BTP 102, 102, 103, 101, 103, 100, 101, 101.
+  - Spain 55, 55, 56, 55, 56, 54, 54, 55.
+  - PL10 6.00, 6.00, 5.95, 5.97, 5.99, 6.04, 6.04, 6.02.
+- **Gilt 10Y**: 5.10, 5.03, 4.99, 4.97, 4.98, 5.05, 5.01, 5.03. **Gilt 2Y**: 4.85, 4.74, 4.70, 4.66, 4.63, 4.70, 4.66, 4.66.
+- **UST10**:
+  - Table, live: 4.87 (11 Dec), 4.90 (14), 4.86 (15), 4.85 (16), 4.93 (17), 4.98 (18), 4.98 (21, equal to the 1D column), 5.01 (22, equal to the 1D column).
+  - PAP European close: 4.86 (11), 4.86 (14), 4.88 (15), 4.88 (16), 4.98 (17), 4.98 (18), 5.00 (21), 5.02 (22).
+  - UST30 (PAP): 5.26, 5.23, 5.25, 5.30, 5.37, 5.37, 5.40, 5.41.
+  - UST2 (table): 4.72, 4.77, 4.72, 4.70, 4.74, 4.80, 4.80, 4.85.
+- **JGB10**: 2.54, 2.55, 2.57, 2.57, 2.65, 2.70, 2.71, 2.73.
+- **CEE 10Y**: CZ10 5.23, 5.19, 5.18, 5.19, 5.18, 5.22, 5.23, 5.23; HU10 5.22, 5.23, 5.25, 5.22, 5.24, 5.31, 5.33, 5.33.
+- **Brent February (PAP, morning / European close ~18:00 / late ~22:00)**:
+  - 11 Dec: 86.80 / 84.80 (-6.0%) / 84.61
+  - 14 Dec: 85.81 / 85.27 / 84.84
+  - 15 Dec: - / 82.77 / -
+  - 16 Dec: 83.71 / 85.69 / -
+  - 17 Dec: 88.07 / level conflicting (+3.67%) / 89.34
+  - 18 Dec: 89.29 / 89.9 / 90.41
+  - 21 Dec: - / 90.30 / 90.62
+  - 22 Dec: - / 93.42 / 93.9
+  - WTI January: 78.75 (11 Dec morning), 76.73 (11 Dec close), 75.85 (15), 78.02 (16), 81.69 (17), 82.08 (21), 84.53 (22).
+  - No exchange settlements.
+- **TTF (EUR/MWh)**: 74.4 (11 Dec close), 70.16 (14), 71.31 (15, PAP digest) / 70.80 (15 close), 67.23 (16), 69.74 (17), 68.04 (21 morning) / 68.33 (21 close), 69.40 (22).
+  - EU storage (GIE via PAP): 57.7% vs 77.7% five-year average (14 Dec); 55.7% vs 74.7% (21 Dec; Germany 44.6%).
+- **ECB EUR/USD fixings** (PAP ~16:00): 1.0880 (9 Dec), 1.0855 (10), 1.0820 (11), 1.0754 (14), 1.0733 (15), 1.0704 (16), 1.0711 (17), 18 Dec not retrieved, 1.0707 (21), 1.0690 (22).
+- **DXY**: 105.45 (11), 105.87 (14, 15), 106.58 (16), 106.20 (17), 106.3 (18), 106.22 (21), 106.15 (22).
+- **EUR/USD** (PAP close): 1.0787, 1.0746, 1.0760, 1.0677, 1.0708, 1.069, 1.0705, 1.0697.
+- **USD/JPY**: 161.2-162.2. **GBP/USD**: 1.2921 (11) -> 1.2740 (16) -> 1.2777 (17).
+- **Gold**: $3,735 (11), 3,691 (14), 3,714 (15), 3,681 (16), 3,694 (17), 3,647 (21), 3,613 (22).
+- **Equities (PAP)**:
+  - S&P 500: 7,046.57 (10 Dec), 7,066.17, 6,984.58, 6,893.46, 6,974.08, 7,196.60 (17), 7,301.33 (18), 7,349.16 (21), 7,318.07 (22).
+  - Dow: 49,148.59 (10), 48,993.88, 48,499.55, 47,713.51, 47,916.42, 48,973.79, 49,574.63, 49,799.83.
+  - Nasdaq: 23,334 (10), 23,588 (11), 24,420 (17), 25,017 (21).
+
+## Timing judgements
+- **Morning tables**: each table is a fact in the window of its publication time.
+  - The 14 Dec (06:44) and 21 Dec (06:39) tables carry Friday closes in the EU rows; the fact says so.
+  - In the 21 and 22 Dec tables the live UST10 equals the 1D column; the fact marks it "(same as 1D column)".
+  - The 23 Dec table (06:43) is outside the windows and is not used.
+- **Stamps**:
+  - PAP, Odaily and table facts carry the cited item's time. A fact that combines items is stamped with the latest item it uses: US PPI at 14:33; the 22:22 Wall Street facts include earlier same-day data.
+  - Data facts sourced from a PAP digest are stamped at the digest time (~17:00 or 21:00), an upper bound. These are UK GDP and labour, FR HICP, China activity, ZEW, PMIs, US IP/NAHB, Ifo, Norges, GfK, UK retail, LEI, PBoC, UK GDP revision and Conference Board. Every official release time is in the same window.
+  - cpi and cb_decisions rows use official release or decision times (November convention), with the basis in the note.
+- **Official stamps**:
+  - INE 15 Dec 09:00.
+  - MNB 15 Dec 14:00 (MNB convention).
+  - Riksbank 16 Dec 09:30 (PAP calendar).
+  - Bowman 16 Dec 9:00 ET = 15:00 (Fed feed).
+  - BoE 17 Dec 13:00.
+  - ECB decision 17 Dec 14:15; press-conference statement 14:45 (used for the HICP breakdown).
+  - CNB 17 Dec 14:30.
+  - **BoJ 18 Dec 03:39** (PDF creation timestamp; the decision came in the Tokyo morning, so it falls in R1221 either way).
+  - ECB wage tracker 18 Dec 10:00.
+- **Asia/other CB**: BSP +25bp: PAP Asia report 17 Dec 08:27 (upper bound) -> R1218. PBoC LPR: PAP digest 21 Dec 17:04 (fixing 02:00) -> R1222.
+- **Fed speakers**:
+  - Goolsbee: Odaily 11 Dec.
+  - Barkin: Odaily 17:05, inside the 17:20 fed_pricing row.
+  - Kashkari: 14 Dec.
+  - Williams: 15 Dec, and again in R1221.
+  - Hammack, Goolsbee and Trump on Warsh: Odaily 18-19 Dec -> R1221.
+  - Trump on Cook: Odaily -> R1221.
+- **FedWatch**:
+  - 75.8% (10 Dec, pre-window, named as such).
+  - 82.7% vs 74.1% a week earlier (PAP 16 Dec 22:22) -> R1217.
+  - "Over 80%" (PAP year-end preview 21 Dec 06:33) and "almost 85%" (PAP 21 Dec 22:22, with 83% at 15:04) -> R1222.
+- **BoE pricing**: "close to 80% priced for a hike" comes from FT via Odaily, 17 Dec 17:52, after the 13:00 decision. It is used only in boe_pricing R1218 as the pre-decision benchmark, and kept out of the CB note and of R1217.
+- **US stopgap**:
+  - The Senate vote (Friday evening) was first reported by PAP 12 Dec 09:04; Trump's signing by PAP 12 Dec 20:21. These are two facts.
+  - Odaily's 11 Dec 13:20 "shutdown now expected" line, based on the earlier failed Senate vote, is not used.
+- **Israel**: Knesset approved Eisenkot's government (PAP digest 11 Dec 17:00) -> R1214. The Board of Peace meeting took place on Monday 21 Dec, but PAP first reported it in the 22 Dec 17:00 digest -> R1223.
+- **Not published by 22 Dec 23:59**: US November PCE and Q3 GDP third estimate (23 Dec), FOMC minutes (30 Dec), Tokyo December CPI, the 23 Dec table, ECB fixing and all 23 Dec items.
+
+## Caveats / conflicts
+- **Brent, 17 Dec**:
+  - PAP 14:12 gives 84.87; PAP 18:08 gives 84.31 (+3.67%); PAP 22:22 gives 89.34 (+3.7%). The morning level was 88.07.
+  - The 18:xx levels look like the wrong contract or a typo. The European-close fact gives only the percentage change; the 22:22 fact gives 89.34.
+- **US housing**: PAP reports November starts and permits both at 1.191m SAAR (starts 1.282m prior, permits 1.31m expected). This is possibly a copy error and is quoted as published.
+- **German flash manufacturing PMI**: the PAP line ("52.1 vs 55.1") appears garbled, and the EZ manufacturing figure is also 52.1. The German manufacturing value is omitted; the EZ manufacturing 52.1 and German services 52.3 are used.
+- **Bund levels**: PAP 18 Dec close 3.17% vs 3.18% in the 21 Dec table; PAP 21 Dec close 3.21% vs 3.20% in the 22 Dec table. Each is quoted from its own source.
+- **FedWatch reference points**: 74.1% "a week earlier" (PAP 16 Dec) vs 75.8% (10 Dec). These are different days and sources; both are quoted with dates.
+- **Hungary November CPI**: the KSH release was not retrieved. The value (2.2%, from 2.0%) comes from the MNB statement of 15 Dec; the row is stamped at the KSH release time from the PAP calendar (8 Dec 08:30) and flagged.
+- **US November CPI**: NSA y/y as published (no prior 12-month rate published); m/m SA -0.1%, core +0.2%. Source: Odaily/Jinshi 10 Dec 14:30.
+- **France November**: only the final HICP (3.1%) is in sources; the final CPI is not. The flash CPI 2.9% row is carried.
+- **RBNZ**: the 28 Oct row is carried, but a 9 Dec decision took place (PAP: +25bp expected). Its outcome was not retrieved (rbnz.govt.nz 403), so the row may be stale.
+- **Riksbank**: the decision time is from the PAP calendar; the official table gives the decision date and the 23 Dec effective date, not a time.
+- **PBoC**: PAP says the LPRs were unchanged but gives no levels. The 1Y 3.0% / 5Y 3.5% in the note come from the November file.
+
+## Gaps
+- **Trading Economics blocked** (403): there is no TE timing cross-check, and TE-only items (e.g. some Asian data and CB times) are missing. Times rely on PAP, Odaily and official pages.
+- **CPI not retrieved**:
+  - Japan November (18 Dec 00:30)
+  - Romania November (14 Dec 08:00; insse.ro down)
+  - Italy November flash and final
+  - Czech November flash
+  - Hungary KSH release page
+  - core for UK November, Czechia and Hungary
+- **CEE**: no NBR decision in the windows (bnr.ro error page; the 12 Nov row is carried). MNB and CNB statements read; no minutes in the windows.
+- **Fed**: no minutes or SEP in the windows; Bowman read in full; other speakers via Odaily/PAP only.
+- **ECB**: decision, statement and wage tracker read; Lane slides not used; no account in the windows.
+- **BoE**: MPS and minutes read; no MPC speeches in the windows.
+- **Prices**: no exchange settlements; no 18 Dec ECB fixing; TTF and gold missing on 18 Dec.
+- **Coverage**: weekend coverage (12-13 and 19-20 Dec) is thin (PAP weekend digest of 13 Dec, Odaily).

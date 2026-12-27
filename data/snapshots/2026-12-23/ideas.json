@@ -1,0 +1,85 @@
+{
+ "report_date": "2026-12-23",
+ "market_cutoff": "2026-12-22",
+ "funding": 3.5,
+ "wibor_6m": 3.93,
+ "ideas": [
+  {
+   "status": "go",
+   "idea": "Core: own the best carry-per-risk sector (OK0129, PS0729, WS0429)",
+   "type": "carry",
+   "instruments": [
+    "OK0129",
+    "PS0729",
+    "WS0429"
+   ],
+   "text": "OK0129: 5.19% 12M on an unchanged curve, +1.69% over repo, 85bp per duration year, breakeven 164bp.",
+   "risk": "Risk: the forwards (4.25% implied 6M WIBOR in 6M) realise or the NBP path changes; Retail sales beat (5.4%); risks: the CPN decision (29 Dec cabinet), US PCE and Q3 GDP (23 Dec), the Q1 2027 supply plan (30 Dec slot), December flash CPI (31 Dec), thin year-end liquidity."
+  },
+  {
+   "status": "go",
+   "idea": "RV switch: sell DS1029, buy PS0729",
+   "type": "rv_switch",
+   "instruments": [
+    "DS1029",
+    "PS0729"
+   ],
+   "text": "−1bp of yield at similar duration (2.62 → 2.33); 10bp is rich/cheap.",
+   "risk": "Risk: residuals can persist (coupon/tax effects, index flows)."
+  },
+  {
+   "status": "wait",
+   "idea": "Asset-swap long in the widest long bond (DS0436, ASW +136bp)",
+   "type": "asw_long",
+   "instruments": [
+    "DS0436"
+   ],
+   "text": "Running carry ≈ ASW + (6M WIBOR − repo) ≈ 179bp/yr with little rate duration.",
+   "risk": "Risk: fiscal/supply news widens ASW. Czarnecki (16 Dec): ~20% of 2027 borrowing needs prefinanced at year-end, gross needs ~PLN 565bn, a Q1 2027 EUR issue planned; budget accounts PLN 208.9bn and FX EUR 8.11bn at end-November; State Treasury debt PLN 2,351.4bn at end-November (FX 20.2%; 21 Dec); 9 Dec sale: PLN 12.03bn vs 23.47bn demand (cover 1.95), the highest regular-auction demand since February, plus 1.74bn; OK0129 4.552%, PS1031 5.429%, DS1034 5.859%, DS0436 6.081%, WS0437 6.177%; floaters NZ0332 1.35bn; 16 Dec switch: PLN 26.70bn sold (demand 33.48bn) vs 25.41bn bought back (WZ1127 19.34bn, PS0527 2.37bn, DS0727 1.87bn, OK0127 1.83bn), net +1.28bn; OK0129 4.496%, PS1031 5.305%, DS1033 5.579%, DS0436 5.959%; floaters NZ0332 5.53bn, NZ0928 3.74bn. S&P A- negative (2027 reviews 7 May, 5 Nov); Fitch A- negative (2027 reviews 12 Feb, 6 Aug; 18 Dec); DBRS A- stable; Moody's A3 stable."
+  },
+  {
+   "status": "wait",
+   "idea": "No-duration spread: WZ0930",
+   "type": "floater",
+   "instruments": [
+    "WZ0930"
+   ],
+   "text": "DM +70bp over WIBOR, 20bp per spread-duration year, −7bp vs same-maturity fixed ASW; 12M carry vs repo +1.13%.",
+   "risk": "Risk: spread widening hits floaters too (spread duration ~3.5)."
+  },
+  {
+   "status": "wait",
+   "idea": "Linker vs nominal: IZ0836",
+   "type": "linker",
+   "instruments": [
+    "IZ0836",
+    "DS0436"
+   ],
+   "text": "Breakeven 2.45%. In the central CPI scenario it trails the nominal neighbour by 0.11 percentage points over 12M. Annual CPI needed to match ≈3.0%.",
+   "risk": "Risk: CPI undershoots the scenario; wide bid/offer."
+  },
+  {
+   "status": "avoid",
+   "idea": "PLN cash: 1Y Bund/Schatz hedged into PLN vs short POLGB",
+   "type": "hedged_bund",
+   "instruments": [
+    "DE 1Y (hedged into PLN)",
+    "PL 1Y"
+   ],
+   "text": "1Y Bund hedged ≈3.63% vs 1Y POLGB 3.80% (−17bp); sub-1Y POLGBs 3.09-3.40%.",
+   "risk": "Hedge from no market forward points were found, so hedges use covered interest parity on 1Y fixings of 22 Dec 2026 (WIBOR 1Y 3.99%, EURIBOR 12M 3.352% ACT/360, 1Y T-bill 4.74%). WIBOR 1Y is no longer fixed from 22 Dec 2026 (GPW Benchmark); its last fixing (21 Dec 2026, 3.99%) stands in as the PLN 1Y rate. With NBP hikes priced (FRAs above WIBOR 3M), WIBOR 1Y already embeds part of them; the FX-implied PLN rate may still differ from WIBOR 1Y (bank credit premium, FX-swap basis), so treat these pickups as indicative; verify live forward points before executing."
+  },
+  {
+   "status": "avoid",
+   "idea": "Sub-1Y POLGBs",
+   "type": "sub1y",
+   "instruments": [
+    "OK0127",
+    "PS0527",
+    "DS0727"
+   ],
+   "text": "Yield 3.09-3.40% below repo 3.50%: negative carry.",
+   "risk": "Use T-bills, deposits or the hedged EUR alternative."
+  }
+ ]
+}
